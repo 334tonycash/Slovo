@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=3, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>Slovo</title>
-<script>try{var s0=JSON.parse(localStorage.getItem("settings")||"{}"),t0=s0.theme||"system";if(t0==="system")t0=window.AndroidApp&&AndroidApp.isNight?(AndroidApp.isNight()?"dark":"light"):(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");if(t0==="light"||t0==="dark")document.documentElement.setAttribute("data-theme",t0)}catch(e){}</script>
+<script>try{var s0=JSON.parse(localStorage.getItem("settings")||"{}"),t0=s0.theme||"system";if(t0==="system")t0=window.AndroidApp&&AndroidApp.isNight?(AndroidApp.isNight()?"dark":"light"):(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");if(t0==="light"||t0==="dark")document.documentElement.setAttribute("data-theme",t0);if((s0.design||"uj")==="uj")document.documentElement.classList.add("uj")}catch(e){}</script>
 <style>@font-face{font-family:"PT Sans";src:url(fonts/PT_Sans-Web-Regular.ttf);font-weight:400;font-display:swap}
 @font-face{font-family:"PT Sans";src:url(fonts/PT_Sans-Web-Bold.ttf);font-weight:700;font-display:swap}
 @font-face{font-family:"Marck Script";src:url(fonts/MarckScript-Regular.ttf);font-display:block}
@@ -1975,10 +1975,136 @@ html.orb-smoke:not(.isdark) .orb.col .ic{color:var(--oc)}
 .stv{color:var(--accent)}
 .fire .ic,.fl .ic{width:1em;height:1em;color:#FF9500;stroke-width:2}
 .fire.cold .ic,.taskpill.cold .fl .ic{color:var(--faint)}
+/* ===== 8.64: wygląd „Uniwersytecki” – studia eurazjatyckie i rosjoznawstwo UJ ===== */
+@font-face{font-family:"UJ Sans";src:url(fonts/ubuntu-latin-400-normal.woff2) format("woff2");font-weight:300 449;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"UJ Sans";src:url(fonts/ubuntu-latin-ext-400-normal.woff2) format("woff2");font-weight:300 449;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"UJ Sans";src:url(fonts/ubuntu-cyrillic-400-normal.woff2) format("woff2");font-weight:300 449;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"UJ Sans";src:url(fonts/ubuntu-latin-500-normal.woff2) format("woff2");font-weight:450 599;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"UJ Sans";src:url(fonts/ubuntu-latin-ext-500-normal.woff2) format("woff2");font-weight:450 599;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"UJ Sans";src:url(fonts/ubuntu-cyrillic-500-normal.woff2) format("woff2");font-weight:450 599;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"UJ Sans";src:url(fonts/ubuntu-latin-700-normal.woff2) format("woff2");font-weight:600 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"UJ Sans";src:url(fonts/ubuntu-latin-ext-700-normal.woff2) format("woff2");font-weight:600 900;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"UJ Sans";src:url(fonts/ubuntu-cyrillic-700-normal.woff2) format("woff2");font-weight:600 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"UJ Serif";src:url(fonts/libre-baskerville-latin-400-normal.woff2) format("woff2");font-weight:300 549;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"UJ Serif";src:url(fonts/libre-baskerville-latin-ext-400-normal.woff2) format("woff2");font-weight:300 549;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"UJ Serif";src:url(fonts/pt-serif-cyrillic-400-normal.woff2) format("woff2");font-weight:300 549;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"UJ Serif";src:url(fonts/libre-baskerville-latin-700-normal.woff2) format("woff2");font-weight:550 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"UJ Serif";src:url(fonts/libre-baskerville-latin-ext-700-normal.woff2) format("woff2");font-weight:550 900;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"UJ Serif";src:url(fonts/pt-serif-cyrillic-700-normal.woff2) format("woff2");font-weight:550 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+
+/* paleta: papier biblioteczny, granat i niebieski UJ, złoto; kategorie – stonowane barwy atlasu */
+html.uj{--sans:"UJ Sans","RuSans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif;--serif:"UJ Serif",Georgia,"Times New Roman",serif;
+  --bg:#F4F1EA;--surface:#FFFFFF;--surface-2:#ECE8DF;--fill:rgba(27,35,51,.07);--fill-2:rgba(27,35,51,.12);
+  --ink:#1B2333;--muted:#596173;--faint:#878D99;--line:rgba(27,35,51,.13);--line-strong:rgba(27,35,51,.24);
+  --gold:#A87A12;--gold-f:#F8C53A;--navy:#0B2A4A;--map:#33507A;--map-o:.14;--grat:#A87A12;--grat-o:.10;
+  --ok:#2F7A4E;--okf:#3E9A63;--ok-soft:rgba(47,122,78,.12);--bad:#A3242A;--badf:#C2393F;--bad-soft:rgba(163,36,42,.10);
+  --warn:#9A5B07;--warnf:#C98A1A;--warn-soft:rgba(201,138,26,.13);--inverse:#1B2333;--on-inverse:#F4F1EA;--tonal:#1B2333;--on-tonal:#F4F1EA;
+  --bar-bg:rgba(244,241,234,.86);--shadow:none;--radius:10px;
+  --c-studia:#005CA7;--c-nauka:#2E6B4F;--c-pliki:#4E5C79;--c-dzis:#A87A12;--c-news:#8E2433;--c-sluch:#6A4277;--c-pis:#2B6B7B;--c-gram:#3D7449;--c-eur:#1F6FB2}
+html.uj[data-theme="dark"]{--bg:#0A1424;--surface:#111E33;--surface-2:#192A45;--fill:rgba(170,190,225,.09);--fill-2:rgba(170,190,225,.16);
+  --ink:#ECEFF4;--muted:#A6AFBF;--faint:#7C869A;--line:rgba(170,190,225,.15);--line-strong:rgba(170,190,225,.26);
+  --gold:#E9B949;--gold-f:#E9B949;--map:#8FA9CF;--map-o:.16;--grat:#E9B949;--grat-o:.08;
+  --ok:#62B987;--okf:#62B987;--ok-soft:rgba(98,185,135,.15);--bad:#E0676A;--badf:#E0676A;--bad-soft:rgba(224,103,106,.15);
+  --warn:#E2A642;--warnf:#E2A642;--warn-soft:rgba(226,166,66,.15);--inverse:#ECEFF4;--on-inverse:#0A1424;--tonal:#192A45;--on-tonal:#ECEFF4;
+  --scrim:rgba(3,8,16,.6);--bar-bg:rgba(10,20,36,.84);--shadow:none;
+  --c-studia:#6EA8E0;--c-nauka:#6DB491;--c-pliki:#9AA7C2;--c-dzis:#E2B14A;--c-news:#D9767D;--c-sluch:#B096C8;--c-pis:#6CB6C4;--c-gram:#7DB78C;--c-eur:#6EA8E0}
+/* złoto w ciemnym ma ciemny napis; w jasnym niebieski UJ ma biały */
+html.uj[data-theme="dark"][data-acc="uj"]{--on-accent:#1A1406}
+html.uj[data-theme="light"][data-acc="uj"]{--on-accent:#fff}
+html.uj body{font-family:var(--sans);letter-spacing:0}
+html.uj ::selection{background:color-mix(in srgb,var(--gold-f) 40%,transparent)}
+
+/* nagłówki – szeryf jak w druku akademickim; rosyjskie słowa – jak hasła w słowniku */
+html.uj .sechead h2,html.uj .appbar-title,html.uj .splash p,html.uj .wotd b,html.uj .daycard .dcn,html.uj h2,html.uj h3{font-family:var(--serif)}
+html.uj .sechead h2{font-weight:400;letter-spacing:-.01em}
+html.uj .appbar-title{font-weight:400;font-size:1.0625rem}
+html.uj [lang=ru] b,html.uj b[lang=ru],html.uj .wrow .ru,html.uj .wmain .ru{font-family:var(--serif)}
+html.uj .lsub,html.uj small{letter-spacing:0}
+html.uj .group h3,html.uj .ios-h{font-family:var(--serif);font-weight:400;font-size:1.0625rem;color:var(--accent);text-transform:none;letter-spacing:0}
+
+/* podpis: podwójna linia jak w druku – pod paskiem tytułu i nad paskiem kart */
+html.uj .appbar{box-shadow:none;border-bottom:0;background-image:linear-gradient(var(--line),var(--line)),linear-gradient(var(--line),var(--line));background-size:100% 1px,100% 1px;background-position:0 100%,0 calc(100% - 3px);background-repeat:no-repeat}
+html.uj .tabnav{box-shadow:none;border-top:0;background-image:linear-gradient(var(--line),var(--line)),linear-gradient(var(--line),var(--line));background-size:100% 1px,100% 1px;background-position:0 0,0 3px;background-repeat:no-repeat}
+html.uj .appbar .backbtn{background:transparent;box-shadow:inset 0 0 0 1px var(--line)}
+
+/* karty i listy – płaskie, cienka linia, mniejsze zaokrąglenia */
+html.uj .card,html.uj .daycard,html.uj .ios-list,html.uj .dwid,html.uj .gtile,html.uj .ghero,html.uj .plcard,html.uj .list,html.uj .wotd{box-shadow:inset 0 0 0 1px var(--line)!important;border-radius:var(--radius)}
+html.uj .daycard,html.uj .ios-list,html.uj .dwid,html.uj .gtile,html.uj .plcard,html.uj .list{background:var(--surface)}
+html.uj .btn{border-radius:8px;font-weight:500}
+html.uj .btn.primary{background:var(--accent);color:var(--on-accent)}
+html.uj .seg,html.uj .search{border-radius:8px;background:var(--fill)}
+html.uj .seg button{border-radius:6px;font-weight:500}
+html.uj .seg button[aria-pressed="true"]{background:var(--surface)!important;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line-strong)}
+html.uj .chip{border-radius:8px}
+html.uj .sq{border-radius:7px;background:var(--surface-2)!important;color:var(--accent)!important;box-shadow:inset 0 0 0 1px var(--line)}
+html.uj .sq .ic{color:inherit}
+html.uj #toast{font-family:var(--sans)}
+
+/* Słowo dnia – hasło słownikowe z cienką złotą linią u góry */
+html.uj .wotd{background:var(--surface);position:relative;overflow:hidden}
+html.uj .wotd>small{color:var(--gold)}
+html.uj .wotd b{font-weight:700;font-size:1.75rem;letter-spacing:0}
+html.uj .stv{color:var(--gold)}
+html.uj .fire .ic,html.uj .fl .ic{color:var(--gold)}
+
+/* kółka menu – medaliony: płaskie tło, podwójny pierścień w barwie kategorii */
+html.uj .orb.col{background:var(--surface)!important;color:var(--ink);border:0!important;
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--oc) 70%,transparent),inset 0 0 0 5px var(--surface),inset 0 0 0 6px color-mix(in srgb,var(--oc) 30%,transparent)!important}
+html.uj .orb.col b{font-family:var(--serif);font-weight:400;font-size:1.125em;letter-spacing:0}
+html.uj .orb.col .ic{color:var(--oc)}
+/* „Начать” – pieczęć uczelni: granat (w ciemnym – złoto), cienki wewnętrzny pierścień */
+html.uj .c-start,html.uj .orb.col.c-start{background:var(--accent)!important;color:var(--on-accent)!important;
+  box-shadow:inset 0 0 0 7px var(--accent),inset 0 0 0 8px color-mix(in srgb,var(--on-accent) 55%,transparent),0 0 0 1px color-mix(in srgb,var(--accent) 35%,transparent),0 0 0 7px color-mix(in srgb,var(--accent) 10%,transparent)!important}
+html.uj .c-start b{font-family:var(--serif);font-weight:400;letter-spacing:.01em}
+html.uj .c-back,html.uj .gearbtn{background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)!important}
+html.uj .streakpill,html.uj .taskpill{background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+
+/* mapa Eurazji: cienkie linie atlasu, Kraków złotą kropką */
+#ujmap{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .7s var(--ease-out)}
+html.uj.bghome #ujmap{opacity:1}
+html.uj.hasbg #ujmap{display:none}
+.ujm{position:absolute;inset:0;width:100%;height:100%;-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 82%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 82%,transparent)}
+.ujm path{fill:none;vector-effect:non-scaling-stroke}
+.ujm .mg{stroke:var(--grat);stroke-opacity:var(--grat-o);stroke-width:1}
+.ujm .ml{stroke:var(--map);stroke-opacity:var(--map-o);stroke-width:1.1;stroke-linejoin:round}
+.ujm .mr{stroke:var(--gold);stroke-opacity:.45;stroke-width:1.2;stroke-dasharray:2 4;stroke-linecap:round}
+.ujm .mm{fill:var(--map);fill-opacity:.5}
+.ujm .mk{fill:var(--gold)}
+.ujm .mkr{fill:none;stroke:var(--gold);stroke-width:1.2;opacity:0}
+@media (orientation:portrait){.ujm{inset:auto 0 auto 0;top:8%;height:60%}}
+/* ekran ładowania: mapa rysuje się, droga Kraków–Moskwa, sygnet Krakowa */
+html.uj .splash{background:var(--bg)}
+html.uj .splash .spin,html.uj .splash .spfoot{position:relative;z-index:1}
+html.uj .splash p{font-weight:400;letter-spacing:-.01em}
+.ujsp .ml{stroke-opacity:calc(var(--map-o)*2.2);stroke-dasharray:1;stroke-dashoffset:1;animation:ujdraw 2.2s .1s cubic-bezier(.45,.05,.2,1) forwards}
+.ujsp .mg{stroke-dasharray:1;stroke-dashoffset:1;animation:ujdraw 1.6s cubic-bezier(.45,.05,.2,1) forwards}
+.ujsp .mr{opacity:0;animation:ujfade .5s 1.7s forwards}
+.ujsp .mk,.ujsp .mm{opacity:0;transform-box:fill-box;transform-origin:center;animation:ujpin .5s 1.5s var(--spring) forwards}
+.ujsp .mkr{transform-box:fill-box;transform-origin:center;animation:ujring 1.4s 1.9s ease-out}
+@keyframes ujdraw{to{stroke-dashoffset:0}}
+@keyframes ujfade{to{opacity:1}}
+@keyframes ujpin{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:scale(1)}}
+@keyframes ujring{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(5)}}
+@media (prefers-reduced-motion:reduce){.ujsp .ml,.ujsp .mg{animation:none;stroke-dashoffset:0}.ujsp .mr,.ujsp .mk,.ujsp .mm{animation:none;opacity:1}.ujsp .mkr{animation:none}}
+
+/* pieczątka „Зачёт” i złoty pył – efekty ukończenia */
+.ujstamp{position:fixed;left:50%;top:42%;z-index:400;pointer-events:none;translate:-50% -50%;display:grid;place-items:center;
+  width:min(62vw,260px);aspect-ratio:1;border-radius:50%;color:var(--stc);font-family:var(--serif);text-align:center;
+  box-shadow:inset 0 0 0 3px var(--stc),inset 0 0 0 9px transparent,inset 0 0 0 10px var(--stc);--stc:color-mix(in srgb,var(--bad) 88%,transparent);background:color-mix(in srgb,var(--surface) 92%,transparent)}
+html[data-theme="dark"] .ujstamp{--stc:var(--gold)}
+.ujstamp b{display:block;font-size:clamp(2rem,10vw,3.25rem);font-weight:700;letter-spacing:.06em;line-height:1}
+.ujstamp small{display:block;margin-top:14px;font-size:.8125rem;letter-spacing:.14em;font-family:var(--sans);font-weight:500}
+.ujstamp .ring{position:absolute;inset:14px;border-radius:50%;border:1px dashed var(--stc);opacity:.6}
+.ujdust{position:fixed;inset:0;z-index:399;pointer-events:none}
+html.uj .celebr .medal.ujmedal,html.uj .celebr.gold .medal.ujmedal{width:112px;height:112px;background:var(--surface);color:var(--gold);font-size:1rem;
+  box-shadow:inset 0 0 0 2px var(--gold),inset 0 0 0 7px var(--surface),inset 0 0 0 8px color-mix(in srgb,var(--gold) 55%,transparent)}
+html.uj .celebr .ujmedal b{font-family:var(--serif);font-weight:700;font-size:1.25rem;letter-spacing:.02em}
+html.uj .celebr h2{font-weight:400}
 </style>
 </head>
 <body>
 <div class="splash in" id="splash"><div class="spin"><p lang="ru" id="splg">Добрый день</p></div><div class="spfoot"><div class="spbar" aria-hidden="true"><i id="spbar"></i></div><small id="spst">Przygotowuję aplikację…</small></div></div>
+<script src="data/eurazja.js"></script>
 <script>(function(){var h=new Date().getHours();document.getElementById("splg").textContent=h>=5&&h<18?"Добрый день":"Добрый вечер"})()</script>
 <div id="app"></div>
 <div id="toast" role="status" aria-live="polite"></div>

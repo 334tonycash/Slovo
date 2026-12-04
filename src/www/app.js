@@ -50,7 +50,7 @@ function highlight(text,q){
 
 /* ---------- Ustawienia ---------- */
 /* domyślne ustawienia po instalacji (8.42: zestaw Oskara z 28.11.2026, bez zdjęcia tła) */
-const DEFAULTS={"voice":"piper","pvoice":"dmitri","aiTr":true,"aiWhy":true,"nfDone":"ok","odmKind":"std","odmSteps":"case","odmCases":"all","odmC1":true,"odmC2":true,"odmC3":true,"odmC4":true,"odmC5":true,"ntSound":"dzwonek","ntProv":true,"ntFact":true,"ntAkt":true,"homeChrome":"faint","resPlain":true,"dateLang":"ru","dateNum":"both","loadWait":"limit","loadSkip":true,"hz":"max","bg":"none","bgBlobs":false,"bgMove":true,"bgAll":true,"bgDim":"h","bgBlur":"s","orbStyle":"color","histDays":"30","calDays":"30","notif":true,"ntOn1":true,"ntOn2":true,"ntOn3":true,"ntT1":"08:00","ntT2":"14:00","ntT3":"20:00","ntWeather":true,"ntWord":true,"start":"menu","flip":"flip","cardTag":"hide","homeProgress":false,"fsSwipe":"judge","counter":"split","theme":"dark","textSize":"s","accents":true,"ttsRate":"n","exKbd":true,"fquiz":false,"gearPos":"top","orbPos":"center","ansMode":"click","pickMode":"form","showTyping":true,"showDykt":true,"showDaily":true,"groupCount":false,"selfDot":false,"tab_teoria":true,"tab_slowka":true,"tab_teksty":true,"tab_czasowniki":true,"tab_cwiczenia":true,"tab_fiszki":true,"umiem":false,"games":false,"txTasks":false,"ctxCard":false,"exam":false,"examLen":"30","exLevels":true,"exSort":"level","exRule":true,"exSelf":true,"drillOn":true,"optCount":"6","tileFakes":true,"slMode":"pen","hwStyle":"adult","hwTrace":true,"hwCopy":true,"hwMem":true,"hwAnim":true,"hwScore":"hist","hwPen":"auto","hwSize":"m","hwGuides":true,"hwPaper":"lines","hwNewsMode":"trace","hwNewHi":true,"hwTapWord":true,"hwQuiz":false,"hwSave":true,"hwKSize":"m","accentC":"purple","sound":true,"haptics":true,"celebrate":true,"showStreak":true,"odmMode":"click","odmLevel":"hard","streakFisz":true,"streakOdm":true,"streakNews":true,"streakSluch":false,"wChips":false,"deckBar":false,"fsBtn":false,"exNav":false,"v60":true,"dailyN":"25","newsN":"3","srcMeduza":true,"srcSwoboda":true,"showFiles":true,"showStudia":true,"showNauka":true,"showGram":true,"offDays":"7","devMode":"auto","showBadges":true,"goalC":"20","goalR":"1","goalW":"1","v29":true,"v31":true,"v41":true,"v51":true,"v511":true,"order1":["files","sec:N","sec:S"],"v612":true,"v616":true};
+const DEFAULTS={"voice":"piper","pvoice":"dmitri","aiTr":true,"aiWhy":true,"nfDone":"ok","odmKind":"std","odmSteps":"case","odmCases":"all","odmC1":true,"odmC2":true,"odmC3":true,"odmC4":true,"odmC5":true,"ntSound":"dzwonek","ntProv":true,"ntFact":true,"ntAkt":true,"homeChrome":"faint","resPlain":true,"dateLang":"ru","dateNum":"both","loadWait":"limit","loadSkip":true,"hz":"max","bg":"none","bgBlobs":false,"bgMove":true,"bgAll":true,"bgDim":"h","bgBlur":"s","orbStyle":"color","histDays":"30","calDays":"30","notif":true,"ntOn1":true,"ntOn2":true,"ntOn3":true,"ntT1":"08:00","ntT2":"14:00","ntT3":"20:00","ntWeather":true,"ntWord":true,"start":"menu","flip":"flip","cardTag":"hide","homeProgress":false,"fsSwipe":"judge","counter":"split","theme":"dark","textSize":"s","accents":true,"ttsRate":"n","exKbd":true,"fquiz":false,"gearPos":"top","orbPos":"center","ansMode":"click","pickMode":"form","showTyping":true,"showDykt":true,"showDaily":true,"groupCount":false,"selfDot":false,"tab_teoria":true,"tab_slowka":true,"tab_teksty":true,"tab_czasowniki":true,"tab_cwiczenia":true,"tab_fiszki":true,"umiem":false,"games":false,"txTasks":false,"ctxCard":false,"exam":false,"examLen":"30","exLevels":true,"exSort":"level","exRule":true,"exSelf":true,"drillOn":true,"optCount":"6","tileFakes":true,"slMode":"pen","hwStyle":"adult","hwTrace":true,"hwCopy":true,"hwMem":true,"hwAnim":true,"hwScore":"hist","hwPen":"auto","hwSize":"m","hwGuides":true,"hwPaper":"lines","hwNewsMode":"trace","hwNewHi":true,"hwTapWord":true,"hwQuiz":false,"hwSave":true,"hwKSize":"m","accentC":"uj","design":"uj","sound":true,"haptics":true,"celebrate":true,"showStreak":true,"odmMode":"click","odmLevel":"hard","streakFisz":true,"streakOdm":true,"streakNews":true,"streakSluch":false,"wChips":false,"deckBar":false,"fsBtn":false,"exNav":false,"v60":true,"dailyN":"25","newsN":"3","srcMeduza":true,"srcSwoboda":true,"showFiles":true,"showStudia":true,"showNauka":true,"showGram":true,"offDays":"7","devMode":"auto","showBadges":true,"goalC":"20","goalR":"1","goalW":"1","v29":true,"v31":true,"v41":true,"v51":true,"v511":true,"order1":["files","sec:N","sec:S"],"v612":true,"v616":true};
 let S=Object.assign({},DEFAULTS,store.get("settings",{}));
 /* migracje z wersji 2.9–5.27 usunięte w 7.6 – wszystkie urządzenia je przeszły */
 /* 6.0: czysty wygląd z projektu także w zainstalowanej aplikacji (postęp i pozostałe ustawienia zostają) */
@@ -60,6 +60,8 @@ if(!S.v616){S.streakSluch=false;S.v616=true;store.set("settings",S)}
 /* 8.57: Słuchanie dnia – notatka rysikiem na kartce A4 jako domyślna */
 if(!S.v857){S.slMode="pen";S.v857=true;store.set("settings",S)}
 if(!S.v863){S.bgBlobs=false;S.orbStyle="color";S.v863=true;store.set("settings",S)}
+/* 8.64: wygląd „Uniwersytecki” (styl studiów eurazjatyckich i rosjoznawstwa UJ) dla wszystkich */
+if(!S.v864){S.design="uj";S.accentC="uj";S.v864=true;store.set("settings",S)}
 /* 6.12: trudniejsza Odmiana dnia jako domyślna */
 if(!S.v612){S.odmLevel="hard";S.v612=true;store.set("settings",S)}
 const TEXT_SCALE={s:.9,m:1,l:1.12,xl:1.25,xxl:1.45};
@@ -88,6 +90,7 @@ function applyBg(){
   r.classList.remove("orb-tint","orb-smoke");if(S.orbStyle==="tint"||S.orbStyle==="smoke")r.classList.add("orb-"+S.orbStyle);
   let k=BG_DIM[S.bg]?S.bg:"none",src=k==="photo"?bgPhoto():k==="none"?"":BG_DIR+k+".webp";
   let L=document.getElementById("bgl");
+  {const app=document.getElementById("app");if(!bgObs&&app){bgObs=new MutationObserver(bgSync);bgObs.observe(app,{childList:true})}bgSync()}
   if(!src){if(L)L.remove();r.classList.remove("hasbg");return}
   if(!L){L=document.createElement("div");L.id="bgl";L.setAttribute("aria-hidden","true");L.innerHTML='<div class="bgi"></div><div class="bgtw"></div><div class="bgdim"></div>';b.prepend(L)}
   L.dataset.k=k;const d=BG_DIM[k],a=BG_ADD[S.bgDim]||0;
@@ -96,7 +99,6 @@ function applyBg(){
   const bi=L.children[0];if(bi._src!==src){bi.style.backgroundImage=`url("${src}")`;bi._src=src}
   const tw=L.children[1];if(!tw.childElementCount){let h="";const R=Math.random;for(let i=0;i<36;i++)h+=`<i style="left:${(R()*100).toFixed(1)}%;top:${(R()*60).toFixed(1)}%;--t:${(3+R()*5).toFixed(1)}s;--dl:-${(R()*8).toFixed(1)}s;--s:${(.6+R()*.9).toFixed(2)}"></i>`;tw.innerHTML=h}
   r.classList.add("hasbg");r.classList.toggle("bgmove",S.bgMove!==false);r.classList.toggle("bgall",!!S.bgAll);
-  const app=document.getElementById("app");if(!bgObs&&app){bgObs=new MutationObserver(bgSync);bgObs.observe(app,{childList:true})}
   bgSync()}
 /* Android: wybór zdjęcia/pliku albo „Zapisz jako” – start(A) otwiera okno systemu, cb(wynik) albo cb(null) po anulowaniu */
 function pickWait(start,cb){const A=window.AndroidPick;try{start(A)}catch(e){cb(null);return}
@@ -154,11 +156,17 @@ function applyLook0(){
   r.setAttribute("data-theme",dark?"dark":"light");
   r.style.setProperty("--ts",TEXT_SCALE[S.textSize]||1);
   r.classList.toggle("isdark",dark);
+  r.classList.toggle("uj",isUJ());ujMap();
   /* paski systemowe w kolorze tła aplikacji */
   try{if(A&&A.setBars)A.setBars(dark?0xFF000000|0:0xFFF2F2F7|0,dark)}catch(e){}
   try{applyBg()}catch(e){}
   try{const hm=S.hz!=="60";if(window.AndroidHz&&applyLook._hz!==hm){applyLook._hz=hm;AndroidHz.set(hm)}}catch(e){}
 }
+/* 8.64: wygląd „Uniwersytecki” – mapa Eurazji pod ekranem startowym */
+const isUJ=()=>(S.design||"uj")==="uj";
+function ujMap(){let L=document.getElementById("ujmap");const E=window.EURAZJA;
+  if(!isUJ()||!E||!document.body){if(L)L.remove();return}
+  if(!L){L=document.createElement("div");L.id="ujmap";L.setAttribute("aria-hidden","true");L.innerHTML=E.svg("ujm");document.body.prepend(L)}}
 const hzMax=()=>{try{return window.AndroidHz?AndroidHz.max():60}catch(e){return 60}};
 try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{if(S.theme==="system")applyLook()})}catch(e){}
 window.__sysNight=()=>applyLook();
@@ -360,7 +368,7 @@ function goBack(){history.length>1?history.back():(location.hash="")}
    EKRAN TEMATÓW – tylko tematy (postęp/numery do włączenia w Ustawieniach)
    ====================================================================== */
 const GROUPS=["Studia eurazjatyckie","Rosjoznawstwo","Gramatyka"];
-const VERSION="8.63";
+const VERSION="8.64";
 function greeting(){const h=new Date().getHours();return h>=5&&h<18?"Добрый день":"Добрый вечер"}
 /* ---------- Menu główne: kółka na orbicie ----------
    poziom 0: „Начать”; 1: Studia / Nauka / Moje pliki (#o); 2: sekcja (#o/S, #o/N); 3: tematy kierunku (#o/<nr>); 4: podgrupa (#o/<nr>/<nr>). */
@@ -868,7 +876,7 @@ const SETPAGES={
   "":{t:"Ustawienia",groups:[
     {h:"Konto i synchronizacja",items:[{go:"sync",val:()=>syncOn()?"Włączona":"Wyłączona"}]},
     {h:"Wygląd",items:[{go:"wyglad",val:()=>({system:"Automatyczny",light:"Jasny",dark:"Ciemny"})[S.theme]||"Automatyczny"},{go:"tlo",val:()=>(BGS.find(x=>x[0]===S.bg)||BGS[0])[1]},
-      {html:()=>`<div class="irow static hasic">${sq("palette","#FF2D55")}<span class="lb">Kolor</span><span class="swl" role="radiogroup" aria-label="Kolor akcentu">${ACCENTS.slice(0,6).map(a=>`<button type="button" class="swatch sm" data-act="acc" data-v="${a[0]}" style="--sw:${a[2]}" aria-pressed="${(S.accentC||"blue")===a[0]}" aria-label="${a[1]}"></button>`).join("")}</span></div>`,l:"Kolor"},
+      {html:()=>`<div class="irow static hasic">${sq("palette","#FF2D55")}<span class="lb">Kolor</span><span class="swl" role="radiogroup" aria-label="Kolor akcentu">${ACCENTS.slice(0,7).map(a=>`<button type="button" class="swatch sm" data-act="acc" data-v="${a[0]}" style="--sw:${a[2]}" aria-pressed="${(S.accentC||"blue")===a[0]}" aria-label="${a[1]}"></button>`).join("")}</span></div>`,l:"Kolor"},
       {go:"menu"}]},
     {h:"Na dziś",items:[{go:"dzf",val:()=>S.dailyN+" słówek"},{go:"dzo",val:()=>S.odmKind==="train"?"Trening":"Zwykła"},{go:"dzn",val:()=>S.newsN+" dziennie"},{go:"dzs",val:()=>({pen:"Kartka A4",kbd:"W aplikacji",paper:"Na kartce"})[S.slMode]||""},{go:"motyw"},{go:"dzadv",val:()=>histDays()+" dni"}]},
     {h:"Nauka",items:[{go:"fisz"},{go:"cw"},{go:"gry"}]},
@@ -879,6 +887,7 @@ const SETPAGES={
     {h:"Kopia i zaawansowane",items:[{go:"bk"},{go:"adv"}]}],
     acts:{acc:b=>{S.accentC=b.dataset.v;saveSettings();applyAccent();$$(".swatch").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v===b.dataset.v));buzz(6);sfx("ok")}}},
   wyglad:{t:"Motyw",ic:"moon",c:"#5856D6",up:"",groups:[
+    {h:"Styl",items:[{seg:"design",o:[["uj","Uniwersytecki"],["classic","Klasyczny"]]}],hi:"Uniwersytecki – w duchu studiów eurazjatyckich i rosjoznawstwa UJ: kolory uczelni, szeryfowe nagłówki, mapa Eurazji, dźwięki dzwonków i strun, pieczątka „Зачёт” za ukończone zadania. • Klasyczny – poprzedni wygląd i dźwięki."},
     {items:[{r:"theme",o:[["system","Automatyczny","Jasny albo ciemny – jak w telefonie."],["light","Jasny"],["dark","Ciemny"]]}]},
     {h:"Data na górze",items:[{seg:"dateLang",o:[["ru","Po rosyjsku"],["pl","Po polsku"]]},{seg:"dateNum",o:[["both","Cyframi i słownie"],["digits","Tylko cyframi"]]}],hi:"Data i napis „Dziś” na ekranie Na dziś. • Słownie: pod datą, np. „двадцать восьмое ноября”. • Kreski akcentu – gdy włączone Akcenty."},
     {h:"Układ",items:[{r:"devMode",o:[["auto","Automatyczny","Aplikacja sama rozpoznaje, czy to telefon, tablet czy komputer."],["phone","Telefon"],["tablet","Tablet"],["desktop","Komputer"]]}],f:()=>`Teraz: ${({phone:"telefon",tablet:"tablet",desktop:"komputer"})[detectDevice()]} (rozpoznany automatycznie).`},
@@ -1846,6 +1855,7 @@ function drillRule(lab){const t=typeof T!=="undefined"&&T?T:{};lab=String(lab||"
   return t.drillRule||REG().drill||""}
 const REG=()=>((window.ROSYJSKI_REGULY||{})[T&&T.id]||{});
 window.__kl=()=>KEYS;
+window.__fx=(k,a,b)=>k==="sfx"?sfx(a,b):confetti(a,b);
 
 /* ---------- Rosyjska klawiatura w aplikacji (Ćwiczenia, trening odmiany, fiszki z wpisywaniem) ----------
    Pole z klasą „rukin”: przy włączonej klawiaturze telefon nie pokazuje swojej (inputmode=none).
@@ -3305,8 +3315,8 @@ function syncTyping(sub){
    świętowanie (konfetti), menu ⋯ i opisy pod ⓘ
    ====================================================================== */
 /* --- kolor akcentu --- */
-const ACCENTS=[["blue","Niebieski","#007AFF","#0A84FF"],["green","Zielony","#34C759","#30D158"],["orange","Pomarańczowy","#FF9500","#FF9F0A"],["pink","Różowy","#FF2D55","#FF375F"],["purple","Fioletowy","#AF52DE","#BF5AF2"],["teal","Morski","#30B0C7","#40C8E0"],["indigo","Indygo","#5856D6","#5E5CE6"],["red","Czerwony","#FF3B30","#FF453A"]];
-function applyAccent(){const a=ACCENTS.find(x=>x[0]===S.accentC)||ACCENTS[0],r=document.documentElement;r.style.setProperty("--acc",a[2]);r.style.setProperty("--acc-d",a[3])}
+const ACCENTS=[["uj","Uniwersytecki","#005CA7","#E9B949"],["blue","Niebieski","#007AFF","#0A84FF"],["green","Zielony","#34C759","#30D158"],["orange","Pomarańczowy","#FF9500","#FF9F0A"],["pink","Różowy","#FF2D55","#FF375F"],["purple","Fioletowy","#AF52DE","#BF5AF2"],["teal","Morski","#30B0C7","#40C8E0"],["indigo","Indygo","#5856D6","#5E5CE6"],["red","Czerwony","#FF3B30","#FF453A"]];
+function applyAccent(){const a=ACCENTS.find(x=>x[0]===S.accentC)||ACCENTS[0],r=document.documentElement;r.dataset.acc=a[0];r.style.setProperty("--acc",a[2]);r.style.setProperty("--acc-d",a[3])}
 applyAccent();
 
 /* --- dźwięki: krótkie, delikatne tony syntezowane na miejscu (bez plików) --- */
@@ -3335,7 +3345,7 @@ function popBuf(c,back){const kk=typeof back==="number"?back:(back?.84:1),key="k
 function orbPop(k){if(S.sound===false)return;try{const c=actx();if(!c)return;const s=c.createBufferSource(),g=c.createGain();g.gain.value=.85;s.buffer=popBuf(c,k);s.connect(g);g.connect(c.destination);s.start(c.currentTime+.003)}catch(e){}}
 /* 8.7: szklana nuta zderzenia kółek – każde kółko inna nuta akordu (pentatonika), głośność od siły uderzenia */
 /* krótkie podświetlenie elementu – przez Web Animations, żeby nie restartować jego własnych animacji CSS */
-function flash(el){try{if(el._fl)el._fl.cancel();el._fl=el.animate([{boxShadow:"0 0 0 0 color-mix(in srgb,var(--accent) 60%,transparent),0 0 22px 4px color-mix(in srgb,var(--accent) 45%,transparent)",filter:"brightness(1.2)"},
+function flash(el){try{if(el._fl)el._fl.cancel();if(isUJ()){el._fl=el.animate([{outline:"1.5px solid color-mix(in srgb,var(--gold) 80%,transparent)",outlineOffset:"0px"},{outline:"1px solid color-mix(in srgb,var(--gold) 0%,transparent)",outlineOffset:"16px"}],{duration:560,easing:"cubic-bezier(.2,.7,.3,1)"});return}el._fl=el.animate([{boxShadow:"0 0 0 0 color-mix(in srgb,var(--accent) 60%,transparent),0 0 22px 4px color-mix(in srgb,var(--accent) 45%,transparent)",filter:"brightness(1.2)"},
   {boxShadow:"0 0 0 14px color-mix(in srgb,var(--accent) 0%,transparent),0 0 0 0 transparent",filter:"brightness(1)"}],{duration:550,easing:"ease-out",composite:"replace"})}catch(e){}}
 /* każdy poziom menu ma swoją melodię (pentatonika w innej tonacji) */
 const MELS=[[293.66,369.99,440,493.88,587.33,739.99,880,987.77],   /* start – D-dur (oktawę niżej, ciszej) */
@@ -3349,7 +3359,37 @@ function chimeF(f,v){if(S.sound===false)return;try{const c=actx();if(!c)return;c
   [[1,1,1.1],[2.76,.32,.45],[5.4,.1,.22]].forEach(([m,a,d])=>{const o=c.createOscillator(),g=c.createGain();o.type="sine";o.frequency.value=f*m;
     g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol*a,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(out);o.start(t);o.stop(t+d+.05)})}catch(e){}}
 function softFlip(back,c0){const c=c0||actx();if(!c)return;const s=c.createBufferSource(),g=c.createGain();g.gain.value=.45;s.buffer=popBuf(c,back);s.connect(g);g.connect(c.destination);s.start(c.currentTime+.003)}
+/* 8.64: dźwięki wyglądu „Uniwersytecki” – szarpana struna (jak bałałajka), dzwonki cerkiewne, szelest kartki, stuk pieczątki */
+const PLK={};
+function pluckBuf(c,f,dur,br){const R=c.sampleRate,key=f+"_"+br+"_"+R;if(PLK[key])return PLK[key];
+  const n=Math.floor(R*dur),L=Math.max(2,Math.round(R/f)),d=new Float32Array(n),b=new Float32Array(L);let pk=0,lp=0;
+  for(let i=0;i<L;i++){lp=lp*(1-br)+(Math.random()*2-1)*br;b[i]=lp}
+  for(let i=0,j=0;i<n;i++){const a=b[j],nx=b[(j+1)%L];b[j]=.4985*(a+nx);d[i]=a;pk=Math.max(pk,Math.abs(a));j=(j+1)%L}
+  const fk=Math.floor(R*.01);for(let i=0;i<n;i++){d[i]=d[i]/(pk||1)*Math.min(1,(n-i)/fk)}
+  const buf=c.createBuffer(1,n,R);buf.getChannelData(0).set(d);return PLK[key]=buf}
+function pluck(f,at,vol,dur,br){const c=actx();if(!c)return;const s=c.createBufferSource(),g=c.createGain(),lp=c.createBiquadFilter();
+  s.buffer=pluckBuf(c,Math.round(f),dur||.9,br||.55);lp.type="lowpass";lp.frequency.value=Math.min(9000,f*7);g.gain.value=vol||.12;
+  s.connect(lp);lp.connect(g);g.connect(c.destination);s.start(c.currentTime+(at||0)+.003)}
+function bell(f,at,vol,dur){const c=actx();if(!c)return;const t=c.currentTime+(at||0)+.003,D=dur||1.6,out=c.createGain();out.gain.value=vol||.05;out.connect(c.destination);
+  [[.5,.35,1.1],[1,1,1],[1.19,.38,.7],[1.5,.22,.55],[2,.3,.5],[2.74,.16,.32],[4.07,.08,.2]].forEach(([m,a,d])=>{const o=c.createOscillator(),g=c.createGain();o.type="sine";o.frequency.value=f*m;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(a,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+D*d);o.connect(g);g.connect(out);o.start(t);o.stop(t+D*d+.05)})}
+function thud(at,vol){const c=actx();if(!c)return;tone(95,at||0,.14,"sine",(vol||.1),55);noise(at||0,.07,(vol||.1)*.5,300,140)}
+const PENTA=[293.66,349.23,392,440,523.25,587.33,698.46,783.99,880,1046.5];   /* d-moll pentatonika */
+function sfxUJ(k,n){const up=Math.pow(2,Math.min(n||0,14)/12);
+  if(k==="tap")tone(1250,0,.025,"triangle",.014);
+  else if(k==="flip"){noise(0,.13,.03,2200,5200);tone(n?330:392,.01,.05,"sine",.018)}
+  else if(k==="swipe")noise(0,.2,.035,3200,900);
+  else if(k==="ok"){pluck(440*up,0,.13,.9,.6);pluck(659.25*up,.075,.1,1.1,.6)}
+  else if(k==="no"){pluck(146.83,0,.13,.35,.25);tone(110,0,.12,"sine",.03,90)}
+  else if(k==="combo"){[0,2,4,7].forEach((x,i)=>pluck(PENTA[Math.min(PENTA.length-1,x+Math.min(n||0,4))]*1,i*.07,.1,.9,.65))}
+  else if(k==="done"){[587.33,739.99,880].forEach((f,i)=>bell(f*2,i*.14,.03,1.4));bell(293.66,.42,.03,2.2)}
+  else if(k==="gold"){[1174.66,1318.51,1174.66,1567.98,1318.51,1760].forEach((f,i)=>bell(f,i*.09,.022,.9));bell(392,.62,.045,2.6);bell(196,.64,.035,3.2)}
+  else if(k==="badge"){thud(0,.11);bell(880,.12,.035,1.4)}
+  else if(k==="stamp"){thud(0,.13);noise(.005,.05,.04,1600,600)}
+  else if(k==="ring"){bell(659.25,0,.04,1.4);bell(987.77,.16,.035,1.4)}
+  else return false;return true}
 function sfx(k,n){if(S.sound===false)return;try{
+  if(isUJ()&&sfxUJ(k,n))return;
   const up=Math.pow(2,Math.min(n||0,14)/12);
   if(k==="tap")tone(1500,0,.03,"sine",.025);
   else if(k==="flip")softFlip(!!n);
@@ -3381,7 +3421,7 @@ function dayTasks(){const d=DAY(),out=[];
   const sl=slToday();if(S.streakSluch&&sl&&sl.list.length){const sn=slNotes();out.push({k:"sluch",l:"Słuchanie dnia",done:sl.list.every(a=>sn[a.id]&&sn[a.id].r)})}
   return {items:out,n:out.filter(x=>x.done).length,all:out.length>0&&out.every(x=>x.done)}}
 function checkDay(){try{histSave()}catch(e){}const t=dayTasks();if(!t.all)return;ntSync(true);const d=DAY(),h=store.get("streakdays",{});if(h[d])return;h[d]=1;store.set("streakdays",h);
-  setTimeout(()=>{sfx("gold");confetti(true);toast("Wszystkie zadania dnia zrobione – seria "+streak6().n+" "+plural(streak6().n,"dzień","dni","dni"),"info")},600)}
+  setTimeout(()=>{sfx("gold");confetti(true,["Зачёт","задания дня"]);toast("Wszystkie zadania dnia zrobione – seria "+streak6().n+" "+plural(streak6().n,"dzień","dni","dni"),"info")},600)}
 /* --- seria dni 🔥: dzień się liczy, gdy coś zrobisz; jeden opuszczony dzień w tygodniu nie przerywa serii --- */
 const wkOf=d=>Math.floor((d+3)/7);
 function streak6(){const h=store.get("streakdays",{}),on=d=>!!h[d];
@@ -3772,7 +3812,22 @@ function comboPop(n){const el=document.createElement("div");el.className="combo"
   void el.offsetWidth;el.classList.add("go");setTimeout(()=>el.remove(),1550)}
 
 /* --- konfetti --- */
-function confetti(gold){if(reduceMotion())return;const c=document.createElement("canvas");c.className="confetti";document.body.appendChild(c);
+/* 8.64: efekty wyglądu „Uniwersytecki” – pieczątka jak w indeksie i złoty pył (płatki złocenia) zamiast konfetti */
+function ujStamp(t,sub){try{const d=document.createElement("div");d.className="ujstamp";d.setAttribute("aria-hidden","true");
+  d.innerHTML=`<span class="ring"></span><div><b lang="ru">${esc(t)}</b>${sub?`<small>${esc(sub)}</small>`:""}</div>`;document.body.appendChild(d);
+  const rm=reduceMotion(),rot=(-6-Math.random()*6).toFixed(1);
+  const a=d.animate(rm?[{opacity:0},{opacity:1}]:[{opacity:0,transform:`scale(1.9) rotate(${rot*2.2}deg)`},{opacity:1,transform:`scale(.95) rotate(${rot}deg)`,offset:.6},{opacity:1,transform:`scale(1) rotate(${rot}deg)`}],{duration:rm?200:440,easing:"cubic-bezier(.5,0,.75,0)",fill:"forwards"});
+  setTimeout(()=>{sfx("stamp");buzz(18)},rm?0:260);
+  a.finished.then(()=>setTimeout(()=>{const b=d.animate([{opacity:1},{opacity:0}],{duration:600,fill:"forwards",easing:"ease-in"});b.finished.then(()=>d.remove(),()=>d.remove())},1300),()=>d.remove())}catch(e){}}
+function ujDust(gold){if(reduceMotion())return;const c=document.createElement("canvas");c.className="ujdust";document.body.appendChild(c);
+  const k=devicePixelRatio||1,W=c.width=innerWidth*k,H=c.height=innerHeight*k,x=c.getContext("2d");
+  const cols=gold?["#E9B949","#F8D77A","#C9971F","#FFF1C4"]:["#E9B949","#C9971F","#F4EBD6"];
+  const P=Array.from({length:gold?90:55},()=>({x:Math.random()*W,y:-Math.random()*H*.5,vy:(1.2+Math.random()*1.8)*k,sw:Math.random()*6,sa:(1+Math.random()*2)*k,w:(3+Math.random()*5)*k,h:(1.5+Math.random()*2.5)*k,a:Math.random()*6,va:(Math.random()-.5)*.12,c:cols[Math.random()*cols.length|0]}));
+  const t0=performance.now();let lt=t0;const step=t=>{const el=t-t0,f=Math.min(3,Math.max(0,(t-lt)/16.667));lt=t;x.clearRect(0,0,W,H);
+    P.forEach(p=>{p.y+=p.vy*f;p.sw+=.04*f;p.a+=p.va*f;const sx=p.x+Math.sin(p.sw)*p.sa*8;x.save();x.translate(sx,p.y);x.rotate(p.a);
+      x.globalAlpha=Math.max(0,Math.min(1,(3000-el)/700))*(.55+.45*Math.abs(Math.cos(p.a*3)));x.fillStyle=p.c;x.fillRect(-p.w/2,-p.h/2,p.w,p.h*Math.abs(Math.cos(p.a)));x.restore()});
+    if(el<3000)requestAnimationFrame(step);else c.remove()};requestAnimationFrame(step)}
+function confetti(gold,stamp){if(isUJ()){if(stamp)ujStamp(stamp[0],stamp[1]);ujDust(gold);return}if(reduceMotion())return;const c=document.createElement("canvas");c.className="confetti";document.body.appendChild(c);
   const W=c.width=innerWidth*devicePixelRatio,H=c.height=innerHeight*devicePixelRatio,x=c.getContext("2d"),k=devicePixelRatio;
   const cols=gold?["#FFD60A","#FFB800","#FFE680","#FF9F0A","#FFF4C2"]:["#FF3B30","#FF9500","#FFCC00","#34C759","#007AFF","#AF52DE","#FF2D55"];
   const P=Array.from({length:gold?170:130},()=>({x:W/2+(Math.random()-.5)*W*.3,y:H*.35,vx:(Math.random()-.5)*16*k,vy:(-Math.random()*16-6)*k,r:(4+Math.random()*5)*k,c:cols[Math.random()*cols.length|0],a:Math.random()*6,va:(Math.random()-.5)*.3,s:Math.random()<.3}));
@@ -3785,7 +3840,7 @@ function confetti(gold){if(reduceMotion())return;const c=document.createElement(
 function celebrate(o){if(S.celebrate===false){sfx(o.perfect?"gold":"done");return}
   const dur=durTxt(o.ms!=null?o.ms:SESS.ms);
   if(o.perfect)stat6("perfect");
-  const sh=sheet(`<div class="celebr${o.perfect?" gold":""}"><div class="medal">${o.perfect?"🏆":"⭐"}</div><h2>${esc(o.title)}</h2>${o.sub?`<p class="sub">${esc(o.sub)}</p>`:""}
+  const sh=sheet(`<div class="celebr${o.perfect?" gold":""}">${isUJ()?`<div class="medal ujmedal"><b lang="ru">${o.perfect?"отлично":"зачёт"}</b></div>`:`<div class="medal">${o.perfect?"🏆":"⭐"}</div>`}<h2>${esc(o.title)}</h2>${o.sub?`<p class="sub">${esc(o.sub)}</p>`:""}
     <div class="cstats"><div class="g"><b>${o.y}</b><small>${o.yl||"umiem"}</small></div><div class="r"><b>${o.n}</b><small>${o.nl||"do powtórki"}</small></div><div><b>${dur}</b><small>czas</small></div></div>
     <div class="acts col">${o.again?`<button type="button" class="btn primary block" id="cagain">${esc(o.again)}</button>`:""}<button type="button" class="btn ${o.again?"text":"primary"} block" data-close>Gotowe</button></div></div>`,o.title,true);
   const a=sh.querySelector("#cagain");if(a)a.onclick=()=>{closeLocal();setTimeout(o.onAgain,60)};
@@ -4454,7 +4509,7 @@ function gqRun(el,kind,exam){const cfg=gqCfg(kind),pool=gqPool(kind,cfg),klik=cf
     const sb=el.querySelector(".oxst");if(sb)sb.outerHTML=head()};
   const gonext=()=>{buzz(6);draw();scrollTo(0,0)};
   const end=()=>{const ok=X.res.filter(x=>x.ok).length,n=X.res.length,p=Math.round(ok/n*100),bad=X.res.filter(x=>!x.ok);store.set("gq:"+kind+":exam",{p,d:Date.now()});
-    try{if(S.celebrate!==false&&p>=90)confetti(p===100)}catch(e){}
+    try{if(S.celebrate!==false&&p>=90)confetti(p===100,[p===100?"Отлично":"Зачёт","egzamin · "+p+"%"])}catch(e){}
     el.innerHTML=sechead("Wynik egzaminu")+`<div class="examres"><p class="big"><b>${p}%</b></p><p>${ok} z ${n} dobrze · ocena: <b>${p>=91?"5":p>=81?"4+":p>=71?"4":p>=61?"3+":p>=51?"3":"2"}</b></p></div>`+
       (bad.length?`<h3 class="exbadh">Do poprawy (${bad.length})</h3>`+bad.map(x=>{const K=x.it.K,corr=K.m&&K.m.mode==="tiles"||/[a-ząćęłńóśźż]/i.test(K.k)?klMain(K):K.k;return `<div class="ex bad">${x.it.sub?`<p class="gqsub">${esc(x.it.sub)}</p>`:""}<p class="q" lang="ru">${ruH(x.it.q)}</p>
         <div class="fb bad">${icon("close")}<span>Twoja odpowiedź: <span lang="ru">${esc(x.v)}</span><br>Poprawnie: <span class="ans" lang="ru">${klDiff(x.v,corr)}</span>${K.pl?`<span class="tr">${esc(K.pl)}</span>`:""}${gqWhy(K)}${aiWhyBtn(x.v==="—"?"":x.v,corr)}</span></div></div>`}).join(""):`<p class="note">Bez błędów!</p>`)+
