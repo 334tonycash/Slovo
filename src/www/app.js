@@ -50,7 +50,7 @@ function highlight(text,q){
 
 /* ---------- Ustawienia ---------- */
 /* domyślne ustawienia po instalacji (8.42: zestaw Oskara z 28.11.2026, bez zdjęcia tła) */
-const DEFAULTS={"nfDone":"ok","odmKind":"std","odmSteps":"case","odmCases":"all","odmC1":true,"odmC2":true,"odmC3":true,"odmC4":true,"odmC5":true,"ntSound":"dzwonek","ntProv":true,"ntFact":true,"ntAkt":true,"homeChrome":"faint","resPlain":true,"dateLang":"ru","dateNum":"both","loadWait":"limit","loadSkip":true,"hz":"max","bg":"none","bgBlobs":false,"bgMove":true,"bgAll":true,"bgDim":"h","bgBlur":"s","orbStyle":"tint","histDays":"30","calDays":"30","notif":true,"ntOn1":true,"ntOn2":true,"ntOn3":true,"ntT1":"08:00","ntT2":"14:00","ntT3":"20:00","ntWeather":true,"ntWord":true,"start":"menu","flip":"flip","cardTag":"hide","homeProgress":false,"fsSwipe":"judge","counter":"split","theme":"dark","textSize":"s","accents":true,"ttsRate":"n","exKbd":true,"fquiz":false,"gearPos":"top","orbPos":"center","ansMode":"click","pickMode":"form","showTyping":true,"showDykt":true,"showDaily":true,"groupCount":false,"selfDot":false,"tab_teoria":true,"tab_slowka":true,"tab_teksty":true,"tab_czasowniki":true,"tab_cwiczenia":true,"tab_fiszki":true,"umiem":false,"games":false,"txTasks":false,"ctxCard":false,"exam":false,"examLen":"30","exLevels":true,"exSort":"level","exRule":true,"exSelf":true,"drillOn":true,"optCount":"6","tileFakes":true,"slMode":"kbd","hwStyle":"adult","hwTrace":true,"hwCopy":true,"hwMem":true,"hwAnim":true,"hwScore":"hist","hwPen":"auto","hwSize":"m","hwGuides":true,"hwPaper":"lines","hwNewsMode":"trace","hwNewHi":true,"hwTapWord":true,"hwQuiz":false,"hwSave":true,"hwKSize":"m","accentC":"purple","sound":true,"haptics":true,"celebrate":true,"showStreak":true,"odmMode":"click","odmLevel":"hard","streakFisz":true,"streakOdm":true,"streakNews":true,"streakSluch":false,"wChips":false,"deckBar":false,"fsBtn":false,"exNav":false,"v60":true,"dailyN":"25","newsN":"3","srcMeduza":true,"srcSwoboda":true,"showFiles":true,"showStudia":true,"showNauka":true,"showGram":true,"offDays":"7","devMode":"auto","showBadges":true,"goalC":"20","goalR":"1","goalW":"1","v29":true,"v31":true,"v41":true,"v51":true,"v511":true,"order1":["files","sec:N","sec:S"],"v612":true,"v616":true};
+const DEFAULTS={"aiTr":true,"aiWhy":true,"nfDone":"ok","odmKind":"std","odmSteps":"case","odmCases":"all","odmC1":true,"odmC2":true,"odmC3":true,"odmC4":true,"odmC5":true,"ntSound":"dzwonek","ntProv":true,"ntFact":true,"ntAkt":true,"homeChrome":"faint","resPlain":true,"dateLang":"ru","dateNum":"both","loadWait":"limit","loadSkip":true,"hz":"max","bg":"none","bgBlobs":false,"bgMove":true,"bgAll":true,"bgDim":"h","bgBlur":"s","orbStyle":"tint","histDays":"30","calDays":"30","notif":true,"ntOn1":true,"ntOn2":true,"ntOn3":true,"ntT1":"08:00","ntT2":"14:00","ntT3":"20:00","ntWeather":true,"ntWord":true,"start":"menu","flip":"flip","cardTag":"hide","homeProgress":false,"fsSwipe":"judge","counter":"split","theme":"dark","textSize":"s","accents":true,"ttsRate":"n","exKbd":true,"fquiz":false,"gearPos":"top","orbPos":"center","ansMode":"click","pickMode":"form","showTyping":true,"showDykt":true,"showDaily":true,"groupCount":false,"selfDot":false,"tab_teoria":true,"tab_slowka":true,"tab_teksty":true,"tab_czasowniki":true,"tab_cwiczenia":true,"tab_fiszki":true,"umiem":false,"games":false,"txTasks":false,"ctxCard":false,"exam":false,"examLen":"30","exLevels":true,"exSort":"level","exRule":true,"exSelf":true,"drillOn":true,"optCount":"6","tileFakes":true,"slMode":"kbd","hwStyle":"adult","hwTrace":true,"hwCopy":true,"hwMem":true,"hwAnim":true,"hwScore":"hist","hwPen":"auto","hwSize":"m","hwGuides":true,"hwPaper":"lines","hwNewsMode":"trace","hwNewHi":true,"hwTapWord":true,"hwQuiz":false,"hwSave":true,"hwKSize":"m","accentC":"purple","sound":true,"haptics":true,"celebrate":true,"showStreak":true,"odmMode":"click","odmLevel":"hard","streakFisz":true,"streakOdm":true,"streakNews":true,"streakSluch":false,"wChips":false,"deckBar":false,"fsBtn":false,"exNav":false,"v60":true,"dailyN":"25","newsN":"3","srcMeduza":true,"srcSwoboda":true,"showFiles":true,"showStudia":true,"showNauka":true,"showGram":true,"offDays":"7","devMode":"auto","showBadges":true,"goalC":"20","goalR":"1","goalW":"1","v29":true,"v31":true,"v41":true,"v51":true,"v511":true,"order1":["files","sec:N","sec:S"],"v612":true,"v616":true};
 let S=Object.assign({},DEFAULTS,store.get("settings",{}));
 /* migracje z wersji 2.9–5.27 usunięte w 7.6 – wszystkie urządzenia je przeszły */
 /* 6.0: czysty wygląd z projektu także w zainstalowanej aplikacji (postęp i pozostałe ustawienia zostają) */
@@ -231,6 +231,8 @@ addEventListener("hashchange",()=>{if(TTSC&&TTSC.on)ttsReset()});
 
 /* ---------- Ikony (proste, z podpisem obok – bez „hamburgera” i ukrytych znaczeń) ---------- */
 const I={
+  spark:'<path d="M11 3.5l1.9 5.1 5.1 1.9-5.1 1.9L11 17.5l-1.9-5.1L4 10.5l5.1-1.9z"/><path d="M18 15l.8 2.2 2.2.8-2.2.8L18 21l-.8-2.2-2.2-.8 2.2-.8z"/>',
+  chat:'<path d="M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v8.5A1.5 1.5 0 0 1 19 17H10l-4.5 3.5V17H5a1.5 1.5 0 0 1-1.5-1.5V7A1.5 1.5 0 0 1 5 5.5z"/>',
   image:'<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M4 17.5l5-4.5 4 3.5 2.5-2 5 4"/>',
   /* ikony w stylu SF Symbols (iOS): zaokrąglone końce, linia 1,8, proste kształty */
   back:'<path d="M14.5 5.5L8 12l6.5 6.5"/>',
@@ -344,7 +346,7 @@ function goBack(){history.length>1?history.back():(location.hash="")}
    EKRAN TEMATÓW – tylko tematy (postęp/numery do włączenia w Ustawieniach)
    ====================================================================== */
 const GROUPS=["Studia eurazjatyckie","Rosjoznawstwo","Gramatyka"];
-const VERSION="8.53";
+const VERSION="8.54";
 function greeting(){const h=new Date().getHours();return h>=5&&h<18?"Добрый день":"Добрый вечер"}
 /* ---------- Menu główne: kółka na orbicie ----------
    poziom 0: „Начать”; 1: Studia / Nauka / Moje pliki (#o); 2: sekcja (#o/S, #o/N); 3: tematy kierunku (#o/<nr>); 4: podgrupa (#o/<nr>/<nr>). */
@@ -436,7 +438,7 @@ function orbit(lv,gi,si){{const aw=(lv||0)>0;["spill","gear"].forEach(id=>{const
   else if(lv===2){const nm=gi==="S"?"Studia":"Nauka";center={html:`${icon("back")}<b>Wstecz</b><small>${nm}</small>`,cls:"c-back c-group"+(gi==="N"?" c-gram":""),label:"Wstecz – "+nm};
     const grp=(g,i)=>({k:"g"+i,cls:"col",oc:gCol(g),html:`${g==="Gramatyka"?icon("book"):""}<b>${esc(g)}</b>${g==="Gramatyka"||!S.groupCount?"":`<small>${TOPICS.filter(t=>gOf(t)===g).length} ${plural(TOPICS.filter(t=>gOf(t)===g).length,"temat","tematy","tematów")}</small>`}`});
     items=gi==="S"?G.map((g,i)=>[g,i]).filter(([g])=>secOfGroup(g)==="S").map(([g,i])=>grp(g,i))
-      :(()=>{const N={typing:{k:"typing",cls:"col",oc:"var(--c-pis)",html:`${icon("keyboard")}<b>Pisanie cyrylicą</b>`},gry:{k:"gry",cls:"col",oc:"#5E5CE6",html:`${icon("play")}<b>Gry</b><small>4 gry</small>`},daily:{k:"daily",cls:"col",oc:"var(--c-dzis)",html:`${icon("calendar")}<b>Na dziś</b>`}};
+      :(()=>{const N={typing:{k:"typing",cls:"col",oc:"var(--c-pis)",html:`${icon("keyboard")}<b>Pisanie cyrylicą</b>`},gry:{k:"gry",cls:"col",oc:"#5E5CE6",html:`${icon("play")}<b>Gry</b><small>${GRY.length} ${plural(GRY.length,"gra","gry","gier")}</small>`},daily:{k:"daily",cls:"col",oc:"var(--c-dzis)",html:`${icon("calendar")}<b>Na dziś</b>`}};
         G.forEach((g,i)=>{if(secOfGroup(g)==="N")N["g:"+g]=grp(g,i)});
         return menuOrder("orderN").filter(k=>N[k]).map(k=>N[k])})()}
   else{const g=G[gi],subs=subsOf(g),sb=lv===4?subs[si]:null;
@@ -815,7 +817,7 @@ const SETPAGES={
       {html:()=>`<div class="irow static hasic">${sq("palette","#FF2D55")}<span class="lb">Kolor</span><span class="swl" role="radiogroup" aria-label="Kolor akcentu">${ACCENTS.slice(0,6).map(a=>`<button type="button" class="swatch sm" data-act="acc" data-v="${a[0]}" style="--sw:${a[2]}" aria-pressed="${(S.accentC||"blue")===a[0]}" aria-label="${a[1]}"></button>`).join("")}</span></div>`},
       {s:"sound",l:"Dźwięki",ic:["sound","#FF3B30"]},{s:"haptics",l:"Wibracje",ic:["vib","#FF9500"]}]},
     {items:[{go:"menu"},{go:"fisz"},{go:"cw"},{go:"pisz"},{go:"dzis"},{go:"przyp",val:()=>S.notif&&ntSlots().length?ntSlots().length+"× dziennie":"Wyłączone"}]},
-    {items:[{go:"sync",val:()=>syncOn()?"Włączona":"Wyłączona"},{go:"adv"},{go:"bk"}]}],
+    {items:[{go:"ai",val:()=>aiOn()?"Włączony":"Wyłączony"},{go:"sync",val:()=>syncOn()?"Włączona":"Wyłączona"},{go:"adv"},{go:"bk"}]}],
     acts:{acc:b=>{S.accentC=b.dataset.v;saveSettings();applyAccent();$$(".swatch").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v===b.dataset.v));buzz(6);sfx("ok")}}},
   wyglad:{t:"Motyw",ic:"moon",c:"#5856D6",up:"",groups:[
     {items:[{r:"theme",o:[["system","Automatyczny","Jasny albo ciemny – jak w telefonie."],["light","Jasny"],["dark","Ciemny"]]}]},
@@ -928,6 +930,18 @@ const SETPAGES={
     {items:[{html:()=>`<button type="button" class="irow" data-act="reset"><span class="lb" style="color:var(--bad)">Przywróć ustawienia domyślne</span></button>`}]},
     {h:"Informacje",items:[{html:()=>`<div class="irow static"><span class="lb"><small>Słownik w newsach: Wikisłownik (pl.wiktionary.org), CC BY-SA 4.0. Tłumaczenie z internetu: MyMemory (maszynowe). Artykuły pobierają się z Radia Swoboda i Meduzy tylko na tym urządzeniu. Wzory pisma: Marck Script (Denis Masharov) i Bad Script, SIL Open Font License 1.1. Czcionka PT Sans (ParaType), OFL.</small></span></div>`}]}],
     acts:{setout:()=>setOut(),setin:()=>setIn(),setundo:()=>confirmSheet("Cofnąć wczytanie ustawień?","Wrócą ustawienia sprzed ostatniego wczytania pliku.","Cofnij",()=>{const p=store.get("setbk:prev",null);if(p&&setApply(p,false)){store.del("setbk:prev");setDone("Przywrócono poprzednie ustawienia")}},true),reset:()=>confirmSheet("Przywrócić ustawienia domyślne?","Ustawienia wrócą do stanu z pierwszego uruchomienia. • Postęp, fiszki i wyniki zostają.","Przywróć",()=>{S=Object.assign({},DEFAULTS,{v29:true,v31:true,v41:true,v51:true,v511:true});saveSettings();applyLook();applyAccent();try{typing().setStrict(true)}catch(e){}toast("Przywrócono ustawienia domyślne");setTimeout(()=>settingsView("adv"),250)},true)}},
+  ai:{t:"Asystent AI",ic:"spark",c:"#5E5CE6",up:"",groups:[
+    {h:"Serwer",hi:"Twój serwer FreeLLMAPI (albo inny zgodny z OpenAI). • Adres, np. https://slovo-ai.onrender.com. • Klucz – „unified API key” z panelu serwera. • Adres i klucz przechodzą na inne urządzenia z synchronizacją.",
+      items:[{html:()=>{const c=aiCfg();return `<div class="irow static aifld"><label class="lb" for="aiurl">Adres</label><input id="aiurl" class="aiin" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://…" value="${esc(c.url)}"></div>
+        <div class="irow static aifld"><label class="lb" for="aikey">Klucz</label><input id="aikey" class="aiin" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="klucz API" value="${esc(c.key)}"></div>
+        <button type="button" class="irow hasic" data-act="aitest">${sq("check","#34C759")}<span class="lb">Sprawdź połączenie</span>${icon("chev","chv")}</button>`}}],f:()=>`<span id="aist">${aiOn()?"Serwer ustawiony.":"Bez serwera aplikacja działa jak dotąd."}</span>`},
+    {h:"Gdzie pomaga AI",hi:"Rozmowa po rosyjsku – w Nauka → Gry. • Zadania od AI – przełącznik w ustawieniach Gry: Imiesłowy i Gry: Rozkaz. • Treści od AI mogą zawierać błędy.",
+      items:[{s:"aiTr",l:"Tłumaczenia",d:"Słowa i zdania spoza słownika (Newsy, Słuchanie) tłumaczy AI. • Gdy serwer nie odpowie – zwykły tłumacz z internetu."},
+        {s:"aiWhy",l:"„Wyjaśnij” przy błędzie",d:"Przycisk pod złą odpowiedzią w ćwiczeniach, sprawdzianach i grach. • AI tłumaczy po polsku, dlaczego jest źle, i daje podobny przykład."}]}],
+    acts:{aitest:async b=>{aiSaveIn();const f=$("#aist");if(!aiOn()){toast("Wpisz adres (https://…) i klucz","info");return}b.disabled=true;if(f)f.textContent="Sprawdzam…";
+      try{const t=await aiAsk([{role:"user",content:"Ответь одним словом: привет"}],{max:20,timeout:30000});if(f)f.textContent="Działa. Odpowiedź serwera: "+t.slice(0,60);toast("Serwer AI działa","")}
+      catch(e){if(f)f.textContent=aiErr(e);toast(aiErr(e),"alert")}b.disabled=false}},
+    bind:app=>{app.querySelectorAll("input.aiin").forEach(i=>{i.onclick=e=>e.stopPropagation();i.onchange=i.onblur=()=>{aiSaveIn();const f=$("#aist");if(f)f.textContent=aiOn()?"Serwer ustawiony.":"Bez serwera aplikacja działa jak dotąd."}})}},
   sync:{t:"Synchronizacja",ic:"share",c:"#5AC8FA",up:"",groups:[
     {h:"Google Drive",hi:"Ten sam postęp i te same zadania dnia na telefonie, tablecie i w wersji z GitHuba. • Dane są w ukrytym folderze aplikacji na Twoim Dysku Google – Slovo nie widzi innych plików. • Synchronizuje się przy starcie, po zmianach i przy wyjściu. • Ustawienia przenosi się osobno (Zaawansowane).",
       items:[{html:()=>`<div class="irow static"><span class="lb"><small>${syncStatus()}</small></span></div>`+(syncOn()?`<button type="button" class="irow hasic" data-act="now">${sq("reset","#34C759")}<span class="lb">Synchronizuj teraz</span>${icon("chev","chv")}</button><button type="button" class="irow" data-act="off"><span class="lb" style="color:var(--bad)">Rozłącz to urządzenie</span></button>`
@@ -1816,7 +1830,7 @@ function examEnd(){const ok=EXM.res.filter(x=>x.ok).length,n=EXM.res.length,p=Ma
   const bad=EXM.res.filter(x=>!x.ok);
   el.innerHTML=sechead("Wynik sprawdzianu")+`<div class="examres"><p class="big"><b>${p}%</b></p><p>${ok} z ${n} dobrze</p></div>`+
     (bad.length?`<h3 class="exbadh">Do poprawy (${bad.length})</h3>`+bad.map(x=>`<div class="ex bad"><p class="q"${x.it.ru?' lang="ru"':""}>${x.it.ru?ruH(x.it.q):esc(x.it.q)}</p>
-      <div class="fb bad">${icon("close")}<span>Twoja odpowiedź: <span lang="ru">${esc(x.v)}</span><br>Poprawnie: <span class="ans" lang="ru">${klDiff(x.v,x.it.K.m&&x.it.K.m.mode==="tiles"||/[a-ząćęłńóśźż]/i.test(x.it.K.k)?klMain(x.it.K):x.it.K.k)}</span>${x.it.K.pl?`<span class="tr">${esc(x.it.K.pl)}</span>`:""}${klRule(x.it.K)}</span></div></div>`).join(""):`<p class="note">Bez błędów!</p>`)+
+      <div class="fb bad">${icon("close")}<span>Twoja odpowiedź: <span lang="ru">${esc(x.v)}</span><br>Poprawnie: <span class="ans" lang="ru">${klDiff(x.v,x.it.K.m&&x.it.K.m.mode==="tiles"||/[a-ząćęłńóśźż]/i.test(x.it.K.k)?klMain(x.it.K):x.it.K.k)}</span>${x.it.K.pl?`<span class="tr">${esc(x.it.K.pl)}</span>`:""}${klRule(x.it.K)}${aiWhyBtn(x.v==="—"?"":x.v,x.it.K.m&&x.it.K.m.mode==="tiles"||/[a-ząćęłńóśźż]/i.test(x.it.K.k)?klMain(x.it.K):x.it.K.k)}</span></div></div>`).join(""):`<p class="note">Bez błędów!</p>`)+
     `<div class="acts examacts"><button type="button" class="btn primary" id="exagain">${icon("reset")}<span>Nowy sprawdzian</span></button><button type="button" class="btn" id="exback">Wróć do ćwiczeń</button></div>`;
   $("#exagain").onclick=examStart;$("#exback").onclick=()=>{EXM=null;renderCw();scrollTo(0,0)};scrollTo(0,0)}
 /* stopnie trudności: najpierw pojedyncze formy, potem wyrażenia w zdaniu, na końcu tłumaczenia */
@@ -1854,9 +1868,9 @@ function check(id,restoring){const raw=$("#in-"+id).value,v=norm(raw),K=KEYS[id]
   if(v===""){fb.className="fb key";fb.innerHTML=`${icon("info")}<span>Wpisz odpowiedź albo stuknij „Pokaż odpowiedź”.</span>`;return}
   fb.className="fb "+(ok?"ok":"bad");if(ok&&!restoring&&prev.s!=="ok")plusOne();
   if(ok)fb.innerHTML=`${icon("check")}<span><b>Dobrze${prev.h?" – z podpowiedzią":"!"}</b>${K.pl?` <span class="tr">${esc(K.pl)}</span>`:""}</span>`;
-  else if(KLIK()){fb.innerHTML=`${icon("close")}<span><b>Nie.</b> Poprawnie: <span class="ans" lang="ru">${klDiff(v,K.m&&K.m.mode!=="tiles"&&!/[a-ząćęłńóśźż]/i.test(K.k)?K.k:klMain(K))}</span>${K.pl?`<span class="tr">${esc(K.pl)}</span>`:""}${klRule(K)}</span>`}
+  else if(KLIK()){const corr=K.m&&K.m.mode!=="tiles"&&!/[a-ząćęłńóśźż]/i.test(K.k)?K.k:klMain(K);fb.innerHTML=`${icon("close")}<span><b>Nie.</b> Poprawnie: <span class="ans" lang="ru">${klDiff(v,corr)}</span>${K.pl?`<span class="tr">${esc(K.pl)}</span>`:""}${klRule(K)}${aiWhyBtn(raw,corr)}</span>`}
   else if(tries<2){const fi=firstBad(v,K),rw=raw.replace(/[.,!?;:«»„“”"…–—\-()]/g," ").trim().split(/\s+/),fw=fi==null?null:(rw[fi]||v.split(" ")[fi]);fb.innerHTML=`${icon("close")}<span><b>Jeszcze nie – spróbuj jeszcze raz.</b>${fw?` Sprawdź słowo <span class="ans" lang="ru">${esc(fw)}</span>.`:""}</span>`}
-  else fb.innerHTML=`${icon("close")}<span><b>Jeszcze nie.</b> Poprawnie: <span class="ans" lang="ru">${klDiff(v,K.k)}</span>${klRule(K)}</span>`;
+  else fb.innerHTML=`${icon("close")}<span><b>Jeszcze nie.</b> Poprawnie: <span class="ans" lang="ru">${klDiff(v,K.k)}</span>${klRule(K)}${aiWhyBtn(raw,K.k)}</span>`;
   if(KLIK()){klLock(box,raw,ok);const ks=box.querySelector(".kshow");if(ks)ks.hidden=true}
   if(!restoring){EX.a[id]={v:raw,s:ok?"ok":"bad",n:KLIK()?Math.max(tries,2):tries,h:prev.h||(!ok&&(KLIK()||tries>=2)?1:0)};saveEx();exProgress();buzz(ok?12:20);try{feel(ok);act("c");if(!ok){box.classList.remove("shake");void box.offsetWidth;box.classList.add("shake")}exSetDone(id)}catch(e){}}}
 /* koniec zestawu ćwiczeń → świętowanie (złote konfetti bez błędu) */
@@ -2462,10 +2476,12 @@ const MT_URL="https://api.mymemory.translated.net/get?langpair=ru|pl&q=";
 /* tłumaczenie z internetu; raz przetłumaczone zdania i słowa zostają w telefonie (działają potem offline) */
 const trKey=t=>String(t).trim().toLowerCase().slice(0,480);
 const trCached=t=>{const c=store.get("tr:cache",{});return c[trKey(t)]||null};
+function trSave(text,r){const c=store.get("tr:cache",{});c[trKey(text)]=r;const ks=Object.keys(c);ks.slice(0,Math.max(0,ks.length-400)).forEach(k=>delete c[k]);store.set("tr:cache",c)}
+/* 8.54: z serwerem AI najpierw tłumaczy AI, a gdy nie odpowie – zwykły tłumacz z internetu */
 function netTranslate(text,cb){const hit=trCached(text);if(hit){cb(hit);return}if(!isOnline()){cb(null);return}
-  xhrGet(MT_URL+encodeURIComponent(text),t=>{let r=null;try{const j=JSON.parse(t);r=j&&j.responseData&&j.responseData.translatedText}catch(e){}
-  if(r&&(/MYMEMORY|INVALID|QUERY LENGTH/i.test(r)||r.trim().toLowerCase()===text.trim().toLowerCase()))r=null;r=r?htmlText(r):null;
-  if(r){const c=store.get("tr:cache",{});c[trKey(text)]=r;const ks=Object.keys(c);ks.slice(0,Math.max(0,ks.length-400)).forEach(k=>delete c[k]);store.set("tr:cache",c)}cb(r)})}
+  const mt=()=>xhrGet(MT_URL+encodeURIComponent(text),t=>{let r=null;try{const j=JSON.parse(t);r=j&&j.responseData&&j.responseData.translatedText}catch(e){}
+    if(r&&(/MYMEMORY|INVALID|QUERY LENGTH/i.test(r)||r.trim().toLowerCase()===text.trim().toLowerCase()))r=null;r=r?htmlText(r):null;if(r)trSave(text,r);cb(r)});
+  if(aiOn()&&S.aiTr!==false)aiTranslate(text).then(r=>{if(r){trSave(text,r);cb(r)}else mt()});else mt()}
 function openExt(url){try{if(window.AndroidApp&&AndroidApp.openUrl){AndroidApp.openUrl(url);return}}catch(e){}try{window.open(url,"_blank","noopener")}catch(e){}}
 
 /* --- talia „Z newsów” --- */
@@ -4048,9 +4064,98 @@ function genRzSent(types,r){const ok=types.filter(t=>t==="asp"||t==="dav");if(!o
 function gqGen(kind,cfg,r){r=r||Math.random;const cats=cfg.cats.filter(c=>c==="forma"||c==="wybor");if(!cats.length)return null;
   for(let i=0;i<6;i++){const c=pick1(cats,r),t=kind==="im"?(c==="forma"?genPtForm(cfg.types,r):genPtSent(cfg.types,r)):(c==="forma"?genRzForm(cfg.types,r):genRzSent(cfg.types,r));if(t)return t}
   return null}
+/* ======================================================================
+   8.54: Asystent AI – własny serwer FreeLLMAPI (albo inny zgodny z OpenAI: POST /v1/chat/completions)
+   Adres i klucz: Ustawienia → Asystent AI (klucz „ai:cfg” synchronizuje się jak postęp). Bez serwera wszystko działa jak dotąd.
+   ====================================================================== */
+const aiSaveIn=()=>{const u=$("#aiurl"),k=$("#aikey");if(!u||!k)return;let url=u.value.trim();if(url&&!/^https?:\/\//i.test(url))url="https://"+url;u.value=url;store.set("ai:cfg",{url,key:k.value.trim()})};
+const aiCfg=()=>{const c=store.get("ai:cfg",{})||{};return {url:String(c.url||"").trim().replace(/\/+$/,""),key:String(c.key||"").trim()}};
+const aiOn=()=>{const c=aiCfg();return /^https?:\/\/\S+$/i.test(c.url)&&!!c.key};
+const aiBase=u=>/\/v1$/.test(u)?u:u+"/v1";
+async function aiAsk(msgs,o){o=o||{};const c=aiCfg();if(!aiOn())throw new Error("cfg");if(!isOnline())throw new Error("offline");
+  const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),o.timeout||45000);
+  try{const r=await fetch(aiBase(c.url)+"/chat/completions",{method:"POST",signal:ctl.signal,headers:{"Content-Type":"application/json",Authorization:"Bearer "+c.key},
+      body:JSON.stringify({model:"auto",messages:msgs,temperature:o.temp==null?.4:o.temp,max_tokens:o.max||700})});
+    if(r.status===401||r.status===403)throw new Error("auth");if(!r.ok)throw new Error("http");
+    const j=await r.json(),t=j&&j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content;
+    const out=String(t||"").replace(/<think>[\s\S]*?<\/think>/g,"").trim();if(!out)throw new Error("empty");return out}
+  finally{clearTimeout(tm)}}
+const aiErr=e=>{const m=e&&e.message;return m==="cfg"?"Najpierw ustaw serwer AI (Ustawienia → Asystent AI).":m==="offline"?"Brak internetu.":m==="auth"?"Serwer AI odrzucił klucz – sprawdź go w ustawieniach.":e&&e.name==="AbortError"?"Serwer AI nie odpowiedział na czas.":"Nie udało się połączyć z serwerem AI."};
+/* JSON z odpowiedzi modelu (bywa w ```json … ``` albo z tekstem wokół) */
+function aiJSON(t){const s=String(t||"").replace(/```(?:json)?/gi,""),a=s.indexOf("["),b=s.indexOf("{"),i=a<0?b:b<0?a:Math.min(a,b);if(i<0)return null;
+  try{return JSON.parse(s.slice(i,(s[i]==="["?s.lastIndexOf("]"):s.lastIndexOf("}"))+1))}catch(e){return null}}
+/* tekst modelu → bezpieczny HTML: **pogrubienie**, punkty, akapity */
+const aiHTML=t=>esc(String(t||"").trim()).replace(/\*\*([^*\n]+)\*\*/g,"<b>$1</b>").replace(/^\s*[-*•]\s+/gm,"• ").replace(/^#+\s*/gm,"").replace(/\n{2,}/g,"<br><br>").replace(/\n/g,"<br>");
+const AI_SYS="Jesteś nauczycielem rosyjskiego dla polskiego studenta rosjoznawstwa (poziom B1–B2). Piszesz po polsku, krótko i konkretnie, bez wstępów. Rosyjskie słowa piszesz cyrylicą.";
+/* tłumaczenie przez AI (Newsy, słowa spoza słownika) – null, gdy się nie uda */
+async function aiTranslate(text){const one=!/\s/.test(String(text).trim());
+  try{let r=await aiAsk([{role:"system",content:"Tłumaczysz z rosyjskiego na polski. Zwracasz wyłącznie tłumaczenie – bez cudzysłowów, komentarzy, transkrypcji i wyjaśnień."},
+      {role:"user",content:one?"Słowo: "+text+"\nPodaj 1–3 najczęstsze polskie znaczenia, po przecinku (dla odmienionej formy – znaczenia formy podstawowej).":"Przetłumacz: "+text}],{temp:.1,max:one?60:700,timeout:20000});
+    r=r.replace(/^["„«']+|["”»']+$/g,"").trim();if(one)r=r.split("\n")[0].slice(0,120);return r||null}catch(e){return null}}
+/* „Wyjaśnij (AI)” pod złą odpowiedzią – działa w każdym ćwiczeniu i grze (pole .ex z pytaniem .q) */
+const aiWhyBtn=(v,corr)=>aiOn()&&S.aiWhy!==false?`<button type="button" class="btn text small aiwhy" data-aiw="1" data-v="${esc(v||"")}" data-c="${esc(corr||"")}">${icon("spark")}<span>Wyjaśnij (AI)</span></button>`:"";
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-aiw]");if(!b)return;e.preventDefault();e.stopPropagation();if(b.disabled)return;
+  const box=b.closest(".ex")||document,q=box.querySelector(".q"),sub=box.querySelector(".gqsub"),v=b.dataset.v,c=b.dataset.c;
+  b.disabled=true;const out=document.createElement("div");out.className="aibox";out.innerHTML=`<span class="aiload">Myślę…</span>`;b.after(out);buzz(6);
+  aiAsk([{role:"system",content:AI_SYS},{role:"user",content:`Zadanie${T?` (temat: ${T.pl||T.id})`:""}: ${sub?sub.textContent.trim()+" ":""}${q?q.textContent.trim().replace(/^\d+\s*/,""):""}\n${v?"Moja odpowiedź: "+v+"\n":"Nie znałem odpowiedzi.\n"}Poprawna odpowiedź: ${c}\nWyjaśnij w 2–4 krótkich punktach, dlaczego poprawna jest właśnie ta forma${v?" i na czym polega mój błąd":""}. Podaj regułę i jeden podobny przykład.`}],{max:450})
+    .then(t=>{b.remove();out.innerHTML=`<b class="aih">${icon("spark")} Wyjaśnienie AI</b><span>${aiHTML(t)}</span>`},err=>{out.innerHTML=`<span class="aierr">${esc(aiErr(err))}</span>`;b.disabled=false})},true);
+/* zadania od AI w grach (Imiesłowy, Rozkaz): paczki po 6, zapas w telefonie, by grać też bez czekania */
+const AIQ_BUSY={};
+function aiqTake(kind,cfg){const L=store.get("gq:"+kind+":aiq",[]),ok=L.filter(x=>cfg.types.includes(x.type));if(ok.length<3)aiqFill(kind,cfg);if(!ok.length)return null;
+  const it=ok[0];store.set("gq:"+kind+":aiq",L.filter(x=>x!==it&&x.key!==it.key));return Object.assign({},it,{K:Object.assign({},it.K)})}
+function aiqFill(kind,cfg){if(AIQ_BUSY[kind]||!aiOn()||!isOnline())return;AIQ_BUSY[kind]=1;const G=GQ[kind],types=G.types.filter(([k])=>cfg.types.includes(k)),pick=types[Math.floor(Math.random()*types.length)];
+  if(!pick){AIQ_BUSY[kind]=0;return}
+  const what=kind==="im"?"imiesłowy (причастия i деепричастия)":"tryb rozkazujący (повелительное наклонение)";
+  aiAsk([{role:"system",content:AI_SYS+" Odpowiadasz wyłącznie poprawnym JSON-em."},{role:"user",content:`Ułóż 6 zadań na ${what}, zakres: „${pick[1]}”. Każde zadanie to naturalne rosyjskie zdanie z luką ___ na jedno słowo (albo krótką formę), a tuż przed luką w nawiasie forma wyjściowa do przekształcenia, np. „(написать) ___”. Zwróć tablicę JSON obiektów: {"q":"zdanie z (forma) ___","a":"poprawna forma","bad":["3 błędne, ale podobne formy"],"pl":"tłumaczenie całego zdania na polski","why":"jedno zdanie po polsku: jak powstaje ta forma"}. Bez akcentów. Formy muszą być w 100% poprawne.`}],{temp:.7,max:1600,timeout:60000})
+    .then(t=>{const J=aiJSON(t),cyr=/^[а-яё\s-]+$/i;if(!Array.isArray(J))return;const L=store.get("gq:"+kind+":aiq",[]);
+      J.forEach(x=>{if(!x||typeof x.q!=="string"||typeof x.a!=="string"||!/___/.test(x.q))return;const a=x.a.trim().toLowerCase();if(!cyr.test(a))return;
+        const bad=(Array.isArray(x.bad)?x.bad:[]).map(s=>String(s).trim().toLowerCase()).filter(s=>s&&s!==a&&cyr.test(s));
+        L.push({key:"ai|"+kind+"|"+a+"|"+x.q.slice(0,40),type:pick[0],cat:"ai",ai:1,q:x.q.trim(),sub:"Zadanie od AI · "+pick[1]+".",K:{a:[a],k:a,pl:String(x.pl||"").slice(0,300),opts:[...new Set([a,...bad])].slice(0,6),why:x.why?[esc(String(x.why).slice(0,400))]:[]}})});
+      store.set("gq:"+kind+":aiq",L.slice(-40))},()=>{}).finally(()=>{AIQ_BUSY[kind]=0})}
+/* ---------- Rozmowa po rosyjsku (AI) – Nauka → Gry ---------- */
+const CHAT_TOP=[["","Wolny temat"],["Учёба в университете","Studia"],["Новости и политика","Newsy"],["Путешествия","Podróże"],["Культура и кино","Kultura"],["Собеседование на работу","Rozmowa o pracę"],["В магазине и в кафе","Sklep i kawiarnia"]];
+const chatGet=()=>{const c=store.get("ai:chat",null);return c&&Array.isArray(c.m)?c:{top:"",m:[]}};
+function chatSys(top){return "Jesteś przyjaznym rozmówcą-Rosjaninem i nauczycielem rosyjskiego dla polskiego studenta (poziom B1–B2). Rozmawiasz po rosyjsku prostym, naturalnym językiem, 1–3 zdania, i zawsze kończysz pytaniem, żeby rozmowa trwała."+(top?" Temat rozmowy: "+top+".":"")+
+  " Odpowiadasz WYŁĄCZNIE JSON-em: {\"ru\":\"twoja odpowiedź po rosyjsku\",\"fix\":\"poprawiona wersja ostatniej wiadomości ucznia albo pusty tekst, gdy była bez błędów\",\"why\":\"po polsku, krótko: co było źle (pusty tekst, gdy bez błędów)\"}. Drobne literówki i brak wielkich liter pomijasz."}
+function chatView(){closeOverlays(true);VIEW="chat";T=null;saveLast();const anim=enterClass(2);document.title="Rozmowa · Slovo";document.body.classList.add("nonav");
+  $("#app").innerHTML=`<div class="screen scr-gram ${anim}">
+    <header class="appbar"><div class="appbar-in"><button class="backbtn" id="back" aria-label="Wstecz – Gry">${icon("back")}<span>Gry</span></button>
+      <div class="appbar-title"><b>Rozmowa</b></div></div></header>
+    <main class="wrap section" id="chat"></main></div>`;
+  $("#back").onclick=()=>{if(!navLocked())goBack()};chatRender();scrollTo(0,0)}
+function chatRender(){const el=$("#chat");if(!el)return;
+  if(!aiOn()){el.innerHTML=sechead("Rozmowa po rosyjsku","")+emptyBox("spark","Potrzebny serwer AI","Rozmowa działa z Twoim serwerem FreeLLMAPI. • Ustawisz go w Ustawienia → Asystent AI.","Ustaw serwer",'id="chset"');
+    el.onclick=e=>{if(e.target.closest("#chset"))location.hash="ustawienia/ai"};return}
+  const c=chatGet(),busy=!!CHAT_BUSY;
+  const msg=(m,i)=>m.r==="u"?`<div class="cmsg u"><p lang="ru">${esc(m.t)}</p>${m.fix?`<div class="cfix">${icon("pen")}<span><span class="ans" lang="ru">${klDiff(m.t,m.fix)}</span>${m.why?`<small>${esc(m.why)}</small>`:""}</span></div>`:""}</div>`
+    :`<div class="cmsg a"><p lang="ru">${ruH(m.t)}</p><span class="cact"><button type="button" class="btn text small" data-say="${i}">${icon("speaker")}</button><button type="button" class="btn text small" data-tr="${i}">${m.pl?"Ukryj":"Po polsku"}</button></span>${m.pl&&m.pl!=="…"?`<small class="ctr">${esc(m.pl)}</small>`:m.pl==="…"?`<small class="ctr">…</small>`:""}</div>`;
+  el.innerHTML=`${sechead("Rozmowa po rosyjsku","")}${c.m.length?`<p class="lsub">${c.top?`Temat: <b lang="ru">${esc(c.top)}</b> · `:""}Piszesz po rosyjsku – AI odpowiada i poprawia Twoje błędy.</p>`
+      :`<p class="lsub">Piszesz po rosyjsku – AI odpowiada i poprawia Twoje błędy. Wybierz temat, a AI zacznie rozmowę.</p><div class="chips gqc" id="chtop">${CHAT_TOP.map(([v,l])=>`<button type="button" class="chip" data-top="${esc(v)}">${esc(l)}</button>`).join("")}</div>`}
+    <div class="clog" id="clog">${c.m.map(msg).join("")}${busy?`<div class="cmsg a"><p class="aiload">Пишет…</p></div>`:""}</div>
+    ${c.m.length?`<div class="cin"><input id="chin" class="rukin" autocomplete="off" autocapitalize="sentences" spellcheck="false" lang="ru" enterkeyhint="send" placeholder="Napisz po rosyjsku…" aria-label="Wiadomość po rosyjsku"${S.exKbd?' inputmode="none"':""}${busy?" disabled":""}><button type="button" class="btn primary" id="chsend" aria-label="Wyślij"${busy?" disabled":""}>${icon("right")}</button></div>
+      <div class="acts" style="justify-content:center"><button type="button" class="btn text small" id="chnew">Nowa rozmowa</button></div>`:""}`;
+  const inp=$("#chin");if(inp)inp.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();chatSend(inp.value)}};
+  el.onclick=e=>{const b=e.target.closest("button");if(!b||b.disabled)return;const c2=chatGet();
+    if(b.dataset.top!=null){buzz(6);store.set("ai:chat",{top:b.dataset.top,m:[]});chatReply();return}
+    if(b.id==="chsend"){chatSend($("#chin").value);return}
+    if(b.id==="chnew"){confirmSheet("Zacząć nową rozmowę?","Obecna rozmowa zniknie.","Nowa rozmowa",()=>{store.del("ai:chat");chatRender()});return}
+    if(b.dataset.say!=null){const m=c2.m[+b.dataset.say];if(m)speak(m.t);return}
+    if(b.dataset.tr!=null){const i=+b.dataset.tr,m=c2.m[i];if(!m)return;if(m.pl){delete m.pl;store.set("ai:chat",c2);chatRender();return}
+      m.pl="…";store.set("ai:chat",c2);chatRender();aiTranslate(m.t).then(t=>{const c3=chatGet();if(c3.m[i]){c3.m[i].pl=t||"Nie udało się przetłumaczyć.";store.set("ai:chat",c3)}chatRender()})}};
+  const lg=$("#clog");if(lg&&c.m.length)requestAnimationFrame(()=>{const last=lg.lastElementChild;if(last)last.scrollIntoView({block:"nearest"})})}
+let CHAT_BUSY=0;
+function chatSend(v){v=String(v||"").trim();if(!v||CHAT_BUSY)return;const c=chatGet();c.m.push({r:"u",t:v.slice(0,600)});store.set("ai:chat",c);buzz(6);chatReply()}
+function chatReply(){const c=chatGet();CHAT_BUSY=1;chatRender();
+  const hist=c.m.slice(-16).map(m=>m.r==="u"?{role:"user",content:m.t}:{role:"assistant",content:JSON.stringify({ru:m.t,fix:"",why:""})});
+  if(!hist.length)hist.push({role:"user",content:"(Zacznij rozmowę: przywitaj się i zadaj pierwsze pytanie.)"});
+  aiAsk([{role:"system",content:chatSys(c.top)},...hist],{temp:.8,max:500,timeout:60000}).then(t=>{const J=aiJSON(t),c2=chatGet();
+      const ru=J&&typeof J.ru==="string"&&J.ru.trim()?J.ru.trim():String(t).replace(/^\{[\s\S]*$/,"").trim();if(!ru)throw new Error("empty");
+      const u=c2.m.length&&c2.m[c2.m.length-1];if(u&&u.r==="u"&&J&&typeof J.fix==="string"&&J.fix.trim()&&norm(J.fix)!==norm(u.t)){u.fix=J.fix.trim().slice(0,600);u.why=String(J.why||"").trim().slice(0,400)}
+      c2.m.push({r:"a",t:ru.slice(0,1200)});c2.m=c2.m.slice(-60);store.set("ai:chat",c2)})
+    .catch(e=>toast(aiErr(e),"alert")).finally(()=>{CHAT_BUSY=0;if(VIEW==="chat"){chatRender();const i=$("#chin");if(i&&DEV!=="phone")i.focus({preventScroll:true})}})}
 /* ---------- 8.52: kategoria „Gry” w Nauce – wszystkie gry bez końca w jednym miejscu ---------- */
 const GRY=[["pisanie","Gra: Cyrylica","Pisanie na klawiaturze","keyboard","#30B0C7"],["odmiana","Gra: Odmiana","Przypadki","words","#5E5CE6"],
-  ["imgra","Gra: Imiesłowy","Причастия","book","#FF2D55"],["rzgra","Gra: Rozkaz","Tryb rozkazujący","alert","#E07000"]];
+  ["imgra","Gra: Imiesłowy","Причастия","book","#FF2D55"],["rzgra","Gra: Rozkaz","Tryb rozkazujący","alert","#E07000"],["rozmowa","Rozmowa","Po rosyjsku z AI","chat","#34C759"]];
 function gryView(){closeOverlays(true);VIEW="gry";T=null;saveLast();const anim=enterClass(1);document.title="Gry · Slovo";document.body.classList.add("nonav");
   $("#app").innerHTML=`<div class="screen scr-gram ${anim}">
     <header class="appbar"><div class="appbar-in"><button class="backbtn" id="back" aria-label="Wstecz – Nauka">${icon("back")}<span>Nauka</span></button>
@@ -4075,7 +4180,7 @@ const GQ={
 const GQ_SUB={ty:()=>"Utwórz tryb rozkazujący – forma na „ты”.",vy:()=>"Utwórz tryb rozkazujący – forma na „вы”.",asp:()=>"Wybierz aspekt w trybie rozkazującym.",dav:()=>"Wstaw давай / давайте / пусть albo właściwą formę czasownika.",
   krot:()=>"Forma pełna czy krótka? Przekształć słowo z nawiasu.",strb:()=>"Strona bierna – wstaw właściwą formę.",mix:()=>"Wstaw imiesłów w przypadku, liczbie i rodzaju rzeczownika."};
 function gqCfg(kind){const G=GQ[kind],c=store.get("gq:"+kind+":cfg",{});
-  return {cats:Array.isArray(c.cats)&&c.cats.length?c.cats:G.cats.map(x=>x[0]),types:Array.isArray(c.types)&&c.types.length?c.types:G.types.map(x=>x[0]),mode:c.mode==="type"?"type":c.mode==="click"?"click":(S.ansMode==="type"?"type":"click")}}
+  return {cats:Array.isArray(c.cats)&&c.cats.length?c.cats:G.cats.map(x=>x[0]),types:Array.isArray(c.types)&&c.types.length?c.types:G.types.map(x=>x[0]),mode:c.mode==="type"?"type":c.mode==="click"?"click":(S.ansMode==="type"?"type":"click"),ai:!!c.ai}}
 function gqPool(kind,cfg){const G=GQ[kind],out=[];
   G.src.forEach(([id,si,cat,ty])=>{const t=findTopic(id),set=t&&t.exsets&&t.exsets[si];if(!set||!cfg.cats.includes(cat))return;const rules=((window.ROSYJSKI_REGULY||{})[id]||{}).sets||[];
     set.items.forEach((g,i)=>{const type=typeof ty==="function"?ty(g.q):ty;if(!cfg.types.includes(type))return;
@@ -4112,12 +4217,14 @@ function gqMenu(el,kind){const G=GQ[kind],c=gqCfg(kind),n=gqPool(kind,c).length,
     <h3 class="ios-h">Rodzaje zadań</h3>${chips("cats",G.cats)}
     <h3 class="ios-h">Zakres</h3>${chips("types",G.types)}
     <h3 class="ios-h">Odpowiadanie</h3><div class="iseg">${segHTML("gq-mode",[["click","Klikam"],["type","Wpisuję"]],c.mode,"full")}</div>
+    ${aiOn()?`<h3 class="ios-h">AI${infoBtn("Co kilka zadań – zdanie ułożone przez AI z wybranego zakresu. • AI przygotowuje zapas z wyprzedzeniem, więc grasz bez czekania. • Zadania od AI mogą zawierać błędy – są oznaczone.","Wyjaśnienie: AI")}</h3><div class="chips gqc"><button type="button" class="chip" id="gqai" aria-pressed="${c.ai}">Zadania od AI</button></div>`:""}
     <p class="lsub">Zadania generowane bez końca${n?` + ${n} z kart z zajęć`:""}. Ustawienia zostają zapamiętane.${ses&&ses.n?` • Ostatnia gra: ${ses.n} ${plural(ses.n,"zadanie","zadania","zadań")}, ${ses.ok} dobrze.`:""}${ex?` • Ostatni egzamin: <b>${ex.p}%</b>.`:""}</p>
     <div class="acts gqacts"><button type="button" class="btn" id="gqexam">${icon("check")}<span>Egzamin – 20 zadań</span></button><button type="button" class="btn primary" id="gqgo">${icon("play")}<span>Graj</span></button></div>
     ${gqStatsHTML(kind)}${Object.keys(gqStat(kind)).length?`<div class="acts" style="justify-content:center"><button type="button" class="btn text small" id="gqreset">Wyzeruj wyniki</button></div>`:""}`;
   el.onclick=e=>{const b=e.target.closest("button");if(!b||b.disabled)return;const cf=gqCfg(kind),re=()=>{store.set("gq:"+kind+":cfg",cf);store.del("gq:"+kind+":ses");buzz(6);const y=scrollY;gqMenu(el,kind);scrollTo(0,y)};
     if(b.dataset.f){const f=b.dataset.f,v=b.dataset.v,on=cf[f].includes(v);if(on&&cf[f].length<2){toast("Zostaw co najmniej jedno","info");return}cf[f]=on?cf[f].filter(x=>x!==v):[...cf[f],v];re();return}
     if(b.closest("#gq-mode")&&b.dataset.v){cf.mode=b.dataset.v;re();return}
+    if(b.id==="gqai"){cf.ai=!cf.ai;re();if(cf.ai)aiqFill(kind,cf);return}
     if(b.id==="gqreset"){confirmSheet("Wyzerować wyniki gry?","Statystyki tej gry zaczną się od zera.","Wyzeruj",()=>{store.del("gq:"+kind+":stat");store.del("gq:"+kind+":exam");gqMenu(el,kind)},true);return}
     if(b.id==="gqgo"){buzz(8);hpush((kind==="im"?"imgra":"rzgra")+"/gra");route();return}
     if(b.id==="gqexam"){buzz(8);hpush((kind==="im"?"imgra":"rzgra")+"/egzamin");route()}}}
@@ -4130,9 +4237,10 @@ function gqRun(el,kind,exam){const cfg=gqCfg(kind),pool=gqPool(kind,cfg),klik=cf
   const examSet=()=>{const out=[],seen=new Set,cards=klShuf(pool,klRng(Date.now()));let ci=0,g=0;
     while(out.length<20&&g++<400){const gen=canGen&&(!cards.length||Math.random()<.75),it=gen?gqGen(kind,cfg):cards[ci++];if(!it){if(!gen)break;continue}if(seen.has(it.key))continue;seen.add(it.key);out.push(it)}return out};
   const X=exam?{items:examSet(),i:0,res:[]}:null;
-  let cur=null,done=false,seed=Date.now();
+  let cur=null,done=false,seed=Date.now();if(cfg.ai&&!exam)aiqFill(kind,cfg);
   const pick=()=>{if(X)return X.items[X.i];const due=ses.pend.find(p=>p.d<=ses.n&&p.it);if(due){ses.pend=ses.pend.filter(p=>p!==due);return Object.assign({},due.it,{rep:1})}
     const rec=new Set(ses.recent);
+    if(cfg.ai&&aiOn()&&Math.random()<.35){const it=aiqTake(kind,cfg);if(it&&!rec.has(it.key))return it}
     if(canGen&&(!pool.length||Math.random()<.75))for(let i=0;i<8;i++){const it=gqGen(kind,cfg);if(it&&!rec.has(it.key))return it}
     const fresh=pool.filter(x=>!rec.has(x.key)),L=fresh.length?fresh:pool;return L.length?L[Math.floor(Math.random()*L.length)]:gqGen(kind,cfg)};
   const stat=(it,ok)=>{const st=gqStat(kind),x=st[it.type]||[0,0];x[1]++;if(ok)x[0]++;st[it.type]=x;store.set("gq:"+kind+":stat",st)};
@@ -4153,7 +4261,7 @@ function gqRun(el,kind,exam){const cfg=gqCfg(kind),pool=gqPool(kind,cfg),klik=cf
     const corr=K.m&&K.m.mode==="tiles"||/[a-ząćęłńóśźż]/i.test(K.k)?klMain(K):K.k;
     fb.hidden=false;fb.className="fb "+(ok?"ok":"bad");
     fb.innerHTML=ok?`${icon("check")}<span><b>Dobrze!</b>${K.k&&K.k!==firstAlt(K.a[0])?` <span class="ans" lang="ru">${ruH(K.k)}</span>`:""}${K.pl?`<span class="tr">${esc(K.pl)}</span>`:""}</span>`
-      :`${icon("close")}<span>${give?"":`Twoja odpowiedź: <span lang="ru">${esc(v)}</span><br>`}Poprawnie: <span class="ans" lang="ru">${give?ruH(corr):klDiff(v,corr)}</span>${K.pl?`<span class="tr">${esc(K.pl)}</span>`:""}${gqWhy(K)}<small class="gqback">Wróci za kilka zadań.</small></span>`;
+      :`${icon("close")}<span>${give?"":`Twoja odpowiedź: <span lang="ru">${esc(v)}</span><br>`}Poprawnie: <span class="ans" lang="ru">${give?ruH(corr):klDiff(v,corr)}</span>${K.pl?`<span class="tr">${esc(K.pl)}</span>`:""}${gqWhy(K)}${aiWhyBtn(give?"":v,corr)}<small class="gqback">Wróci za kilka zadań.</small></span>`;
     $("#gqnx").hidden=false;$("#gqnext").focus({preventScroll:true});
     const sb=el.querySelector(".oxst");if(sb)sb.outerHTML=head()};
   const gonext=()=>{buzz(6);draw();scrollTo(0,0)};
@@ -4161,7 +4269,7 @@ function gqRun(el,kind,exam){const cfg=gqCfg(kind),pool=gqPool(kind,cfg),klik=cf
     try{if(S.celebrate!==false&&p>=90)confetti(p===100)}catch(e){}
     el.innerHTML=sechead("Wynik egzaminu")+`<div class="examres"><p class="big"><b>${p}%</b></p><p>${ok} z ${n} dobrze · ocena: <b>${p>=91?"5":p>=81?"4+":p>=71?"4":p>=61?"3+":p>=51?"3":"2"}</b></p></div>`+
       (bad.length?`<h3 class="exbadh">Do poprawy (${bad.length})</h3>`+bad.map(x=>{const K=x.it.K,corr=K.m&&K.m.mode==="tiles"||/[a-ząćęłńóśźż]/i.test(K.k)?klMain(K):K.k;return `<div class="ex bad">${x.it.sub?`<p class="gqsub">${esc(x.it.sub)}</p>`:""}<p class="q" lang="ru">${ruH(x.it.q)}</p>
-        <div class="fb bad">${icon("close")}<span>Twoja odpowiedź: <span lang="ru">${esc(x.v)}</span><br>Poprawnie: <span class="ans" lang="ru">${klDiff(x.v,corr)}</span>${K.pl?`<span class="tr">${esc(K.pl)}</span>`:""}${gqWhy(K)}</span></div></div>`}).join(""):`<p class="note">Bez błędów!</p>`)+
+        <div class="fb bad">${icon("close")}<span>Twoja odpowiedź: <span lang="ru">${esc(x.v)}</span><br>Poprawnie: <span class="ans" lang="ru">${klDiff(x.v,corr)}</span>${K.pl?`<span class="tr">${esc(K.pl)}</span>`:""}${gqWhy(K)}${aiWhyBtn(x.v==="—"?"":x.v,corr)}</span></div></div>`}).join(""):`<p class="note">Bez błędów!</p>`)+
       `<div class="acts examacts"><button type="button" class="btn primary" id="gqagain">${icon("reset")}<span>Nowy egzamin</span></button><button type="button" class="btn" id="gqmenu">Ustawienia gry</button></div>`;
     $("#gqagain").onclick=()=>{X.items=examSet();X.i=0;X.res=[];draw();scrollTo(0,0)};$("#gqmenu").onclick=goBack;scrollTo(0,0)};
   el.onclick=e=>{const b=e.target.closest("button");if(!b||b.disabled)return;const box=$("#gqx");
@@ -4237,6 +4345,7 @@ function route(){setTimeout(()=>{try{tipize($("#app"))}catch(e){}},60);
   if(id==="odmiana"){odxView(sub);return}
   if(id==="imgra"||id==="rzgra"){gqView(id==="imgra"?"im":"rz",sub);return}
   if(id==="gry"){gryView();return}
+  if(id==="rozmowa"){chatView();return}
   if(id==="pliki"){if(VIEW!=="pliki")plikiView(sub);else plikiRender(sub);scrollTo(0,0);return}
   if(!t)return home(0);
   if(!(VIEW==="topic"&&T===t)){topicView(t,sub==="full"?"fiszki":PENDING_TAB||(TOPIC_FROM?"__first":null));PENDING_TAB=null;TOPIC_FROM=false}

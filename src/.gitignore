@@ -5,7 +5,7 @@ signing/
 HASLO*.txt
 # wyniki budowania i narzędzia
 build/
-.tools/
+.tools
 android/assets/www/
 node_modules/
 native/out/

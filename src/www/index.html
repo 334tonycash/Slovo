@@ -1784,6 +1784,30 @@ html.smscroll::-webkit-scrollbar{width:0;height:0}
 .gqex .kopt.right{background:var(--ok-soft);color:var(--ok);box-shadow:inset 0 0 0 2px var(--okf)}
 .gqex .kopt.wrong{background:var(--bad-soft);color:var(--bad);box-shadow:inset 0 0 0 2px var(--badf)}
 .gqback{display:block;color:var(--muted);margin-top:4px}
+.aiwhy{display:inline-flex;align-items:center;gap:6px;margin-top:8px;color:var(--accent)}
+.aiwhy .ic,.aibox .ic{width:18px;height:18px;flex:0 0 auto}
+.aibox{display:block;margin-top:8px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,#5E5CE6 13%,transparent);color:var(--ink);font-size:.9375rem;line-height:1.45;font-weight:400}
+.aibox .aih{display:flex;align-items:center;gap:6px;margin-bottom:4px;color:#5E5CE6}
+.aiload{opacity:.75;animation:aipulse 1.2s ease-in-out infinite}
+@keyframes aipulse{50%{opacity:.3}}
+.aierr{color:var(--bad)}
+.aifld .aiin{flex:1;min-width:0;margin-left:12px;font:inherit;color:var(--ink);background:transparent;border:0;text-align:right;outline:none;padding:6px 0}
+.aifld .lb{flex:0 0 auto}
+.clog{display:flex;flex-direction:column;gap:10px;margin:14px 0 18px}
+.cmsg{max-width:86%;padding:10px 14px;border-radius:18px;line-height:1.45;font-size:1.0625rem}
+.cmsg p{margin:0}
+.cmsg.u{align-self:flex-end;background:var(--accent);color:var(--on-accent);border-bottom-right-radius:6px}
+.cmsg.a{align-self:flex-start;background:var(--surface);color:var(--ink);border-bottom-left-radius:6px;box-shadow:var(--shadow)}
+.cfix{display:flex;gap:8px;margin-top:8px;padding-top:8px;border-top:1px solid color-mix(in srgb,currentColor 30%,transparent);font-size:.9375rem}
+.cfix .ic{width:16px;height:16px;flex:0 0 auto;margin-top:3px}
+.cfix small{display:block;margin-top:2px;opacity:.9}
+.cfix mark{color:var(--ink)}
+.cact{display:flex;gap:2px;margin:4px -10px -6px}
+.cact .ic{width:18px;height:18px}
+.ctr{display:block;margin-top:6px;color:var(--muted);font-size:.9375rem}
+.cin{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom));display:flex;gap:8px;align-items:center}
+.cin input{flex:1;min-width:0;font:inherit;font-size:1.0625rem;padding:12px 16px;border-radius:24px;border:1px solid var(--line);background:var(--surface);color:var(--ink);outline:none}
+.cin .btn{flex:0 0 auto;width:48px;height:48px;min-height:48px;padding:0;border-radius:50%;justify-content:center}
 .gqwhy{display:block;margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--fill);color:var(--ink);font-size:.9375rem;line-height:1.45}
 .gqwhy ol{margin:6px 0 0;padding-left:1.25em;display:grid;gap:6px}
 .gqwhy b[lang="ru"]{color:var(--accent)}
