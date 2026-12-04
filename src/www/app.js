@@ -352,7 +352,7 @@ function goBack(){history.length>1?history.back():(location.hash="")}
    EKRAN TEMATÓW – tylko tematy (postęp/numery do włączenia w Ustawieniach)
    ====================================================================== */
 const GROUPS=["Studia eurazjatyckie","Rosjoznawstwo","Gramatyka"];
-const VERSION="8.55";
+const VERSION="8.56";
 function greeting(){const h=new Date().getHours();return h>=5&&h<18?"Добрый день":"Добрый вечер"}
 /* ---------- Menu główne: kółka na orbicie ----------
    poziom 0: „Начать”; 1: Studia / Nauka / Moje pliki (#o); 2: sekcja (#o/S, #o/N); 3: tematy kierunku (#o/<nr>); 4: podgrupa (#o/<nr>/<nr>). */

@@ -32,7 +32,9 @@ async function download(v,onp){if(DL)throw new Error("busy");DL={v};const need=[
     if(!have().includes("v:"+v)){need.push({k:"v:"+v,url:vUrl(v),kb:VOICE_KB});need.push({k:"vc:"+v,url:vUrl(v)+".json",kb:5})}
     const all=need.reduce((s,x)=>s+x.kb,0)*1024;let done=0;
     for(const n of need){const b=await fetchBlob(n.url,g=>onp&&onp(Math.min(all,done+g),all));if(b.size<1000&&!/^vc:/.test(n.k))throw new Error("short");await put(n.k,b);done+=n.kb*1024}
-    const h=have();if(!h.includes("rt"))h.push("rt");h.push("v:"+v);setHave(h)}
+    const h=have();if(!h.includes("rt"))h.push("rt");h.push("v:"+v);setHave(h)
+    /* Safari (iPhone) może kasować dane nieużywanych stron – prośba o trwałe przechowanie pobranych głosów */
+    try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}catch(e){}}
   finally{DL=null}}
 async function remove(v){const h=have().filter(x=>x!=="v:"+v);await del("v:"+v).catch(()=>{});await del("vc:"+v).catch(()=>{});
   if(!h.some(x=>/^v:/.test(x))){for(const [k] of RT)await del("rt:"+k).catch(()=>{});setHave([])}else setHave(h);if(W&&W.v===v)kill()}
@@ -70,7 +72,8 @@ async function synth(v,text,ls){const key=v+"|"+ls+"|"+text;if(CACHE.has(key))re
   if(text.length<=80){CACHE.set(key,r);if(CACHE.size>150)CACHE.delete(CACHE.keys().next().value)}return r}
 /* ---------- odtwarzanie ---------- */
 let AC=null,PLAY=null;
-const ctx=()=>{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume().catch(()=>{});return AC};
+/* iPhone: bez tego przełącznik wyciszenia wycisza też lektora (Web Audio = dźwięk „otoczenia”) */
+const ctx=()=>{try{if(navigator.audioSession&&navigator.audioSession.type!=="playback")navigator.audioSession.type="playback"}catch(e){}if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume().catch(()=>{});return AC};
 const chunks=t=>String(t).replace(/\s+/g," ").trim().split(/(?<=[.!?…;])\s+/).flatMap(s=>{if(s.length<=220)return [s];const out=[];let cur="";s.split(/(?<=,)\s+/).forEach(p=>{if(cur&&cur.length+p.length>200){out.push(cur);cur=p}else cur=cur?cur+" "+p:p});if(cur)out.push(cur);return out}).filter(s=>/[0-9A-Za-zА-Яа-яЁё]/.test(s));
 function stop(){if(PLAY){PLAY.dead=true;try{PLAY.src&&PLAY.src.stop()}catch(e){}PLAY=null}}
 /* say: czyta cały tekst; done() po końcu; fail(err) gdy silnik nie działa (wtedy aplikacja użyje głosu telefonu) */

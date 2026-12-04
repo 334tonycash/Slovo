@@ -18,6 +18,8 @@ Historia zmian: `BUILD.md` (jedna linia na wersję).
 - **Klikanie zamiast pisania** tam, gdzie się da (z opcją wpisywania).
 - Podpowiedzi w ustawieniach: pod ikoną ⓘ jako krótkie punkty (`hi:` w grupach `SETPAGES`), nigdy luźny tekst.
 - Ustawienia ogólne – tylko spod ikony koła zębatego.
+- **GitHub – tylko najnowsza wersja:** każdą nową wersję wysyłamy **prosto na `main`** (bez PR, bez innych gałęzi). Na `main` zostają wyłącznie pliki najnowszej wersji: katalog główny = zawartość `build/pwa` (stare pliki PWA usuwamy), `src/` = źródła. Historia gita zostaje. Robocze gałęzie po scaleniu usuwamy.
+- Wersja z GitHuba ma działać także na **iPhonie** (Safari → „Do ekranu początkowego”): bez mostków `window.Android*` wszystko musi mieć ścieżkę webową.
 - Żadnych „meta” komentarzy w aplikacji (np. o materiałach, o tym co dodano) – takie uwagi tylko w rozmowie.
 
 ## Struktura
