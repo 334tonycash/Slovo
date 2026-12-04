@@ -259,6 +259,10 @@ button.wmain:active{background:var(--accent-soft)}
 .kset{border-bottom:1px solid var(--line)}
 .kset .seg{margin:0}
 .kstrip{flex:0 0 auto;max-height:42vh;overflow:auto;border-bottom:1px solid var(--line)}
+.kply{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:6px;padding:6px 12px;border-bottom:1px solid var(--line);background:var(--bar-bg)}
+.kply .kpp{background:var(--accent);color:#fff}
+.kply .kpp.on{background:color-mix(in srgb,var(--accent) 70%,#000)}
+.kply .kpn{min-width:52px;text-align:center;color:var(--muted);font-variant-numeric:tabular-nums;font-size:.9375rem}
 .khead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px}
 .khead .seg{margin:0}
 .khead .seg button{min-height:36px;font-size:.8125rem;padding:0 10px}
@@ -1056,6 +1060,7 @@ body{font-family:var(--sans);font-size:1.0625rem;letter-spacing:-.01em;-webkit-f
 .dwid.wide{grid-column:1/-1;min-height:84px;padding-right:64px}
 .dwid.wide .ic{left:auto;right:18px;top:50%;transform:translateY(-50%)}
 .ios-list{background:var(--surface);border-radius:12px;overflow:hidden;margin-top:8px}
+.devcode{font-size:2rem;font-weight:700;letter-spacing:.12em;text-align:center;margin:10px 0 4px;font-variant-numeric:tabular-nums;user-select:all;-webkit-user-select:all}
 .setsearch{display:flex;align-items:center;gap:10px;background:var(--surface);border-radius:12px;padding:0 14px;min-height:46px;margin:4px 0 6px;color:var(--muted)}
 .setsearch .ic{width:20px;height:20px;flex:none}
 .setsearch input{flex:1;min-width:0;border:0;background:none;color:var(--ink);font:inherit;font-size:1.0625rem;padding:11px 0;outline:none}

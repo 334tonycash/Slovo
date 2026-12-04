@@ -355,7 +355,7 @@ function goBack(){history.length>1?history.back():(location.hash="")}
    EKRAN TEMATÓW – tylko tematy (postęp/numery do włączenia w Ustawieniach)
    ====================================================================== */
 const GROUPS=["Studia eurazjatyckie","Rosjoznawstwo","Gramatyka"];
-const VERSION="8.57";
+const VERSION="8.58";
 function greeting(){const h=new Date().getHours();return h>=5&&h<18?"Добрый день":"Добрый вечер"}
 /* ---------- Menu główne: kółka na orbicie ----------
    poziom 0: „Начать”; 1: Studia / Nauka / Moje pliki (#o); 2: sekcja (#o/S, #o/N); 3: tematy kierunku (#o/<nr>); 4: podgrupa (#o/<nr>/<nr>). */
@@ -936,8 +936,8 @@ const SETPAGES={
     {h:"Źródła",items:[{s:"srcSwoboda",l:"Radio Swoboda"},{s:"srcMeduza",l:"Meduza"}]}]},
   dzs:{t:"Słuchanie dnia",ic:"headphones",c:"#34C759",up:"",groups:[
     {h:"Notatka",items:[{r:"slMode",o:[["pen","Rysikiem na kartce A4","Kartka otwiera się od razu po wejściu w news – piszesz rysikiem, lektor czyta (🔊 na kartce). • „Rozpoznaj pismo” – odczytuje AI (gdy jest klucz AI) albo rozpoznawanie pisma Google. • Odczytany tekst możesz poprawić, potem porównanie z oryginałem. • Kartka zapisuje się w historii dnia."],["kbd","W aplikacji","Notatka w aplikacji. • Po pokazaniu oryginału zaznaczy słowa, które trafiłeś."],["paper","Na kartce"]]}]},
-    {h:"Ile dziennie do zaliczenia",hi:"Te same co w Newsach dnia. • Bez limitu – pod listą jest „Więcej newsów” i słuchasz, ile chcesz; dodatkowe nie są potrzebne do zaliczenia dnia.",items:[{r:"newsN",o:[["1","1 news"],["3","3 newsy"],["5","5 newsów"]]}]},
-    {items:[{s:"slLimit",l:"Limit newsów",d:"Włączony – tylko tyle newsów, ile do zaliczenia, bez „Więcej newsów”."}]}]},
+    {h:"Ile dziennie",hi:"Te same co w Newsach dnia.",items:[{r:"newsN",o:[["1","1 news"],["3","3 newsy"],["5","5 newsów"]]}]},
+    {items:[{s:"slCut",l:"Krótsze newsy",d:"Lektor czyta tylko początek artykułu – ok. 650 znaków (mniej więcej minuta). • Wyłączone – czyta cały news. • Działa od kolejnych newsów."}]}]},
   przyp:{t:"Przypomnienia",ic:"bell",c:"#FF3B30",up:"",when:()=>!!window.AndroidNotif,groups:[
     {items:[{s:"notif",l:"Przypomnienia o nauce",ic:["bell","#FF3B30"]}],f:()=>ntPermNote()},
     {h:"Godziny",hi:"Stuknij godzinę, żeby ją zmienić. • Przychodzi tylko, gdy coś zostało z zadań dnia. • Android może je przesunąć o kilka minut, żeby oszczędzać baterię.",items:[{html:()=>[1,2,3].map(ntRow).join("")}]},
@@ -1015,7 +1015,7 @@ const SETPAGES={
     bind:app=>{app.querySelectorAll("input.aiin").forEach(i=>{i.onclick=e=>e.stopPropagation();i.onchange=i.onblur=()=>{aiSaveIn();const f=$("#aist");if(f)f.textContent=aiSt()}})}},
   sync:{t:"Synchronizacja",ic:"share",c:"#5AC8FA",up:"",groups:[
     {h:"Google Drive",hi:"Ten sam postęp i te same zadania dnia na telefonie, tablecie i w wersji z GitHuba. • Dane są w ukrytym folderze aplikacji na Twoim Dysku Google – Slovo nie widzi innych plików. • Synchronizuje się przy starcie, po zmianach i przy wyjściu. • Ustawienia przenosi się osobno (Zaawansowane).",
-      items:[{html:()=>`<div class="irow static"><span class="lb"><small>${syncStatus()}</small></span></div>`+(syncOn()?`<button type="button" class="irow hasic" data-act="now">${sq("reset","#34C759")}<span class="lb">Synchronizuj teraz</span>${icon("chev","chv")}</button><button type="button" class="irow" data-act="off"><span class="lb" style="color:var(--bad)">Rozłącz to urządzenie</span></button>`
+      items:[{html:()=>`<div class="irow static"><span class="lb"><small>${syncStatus()}</small></span></div>`+(syncOn()?`<button type="button" class="irow hasic" data-act="now">${sq("reset","#34C759")}<span class="lb">Synchronizuj teraz</span>${icon("chev","chv")}</button>${SY.err==="auth"&&(SYNC_DEV()||window.AndroidSync)?`<button type="button" class="irow hasic" data-act="on">${sq("share","#5AC8FA")}<span class="lb">Połącz ponownie</span>${icon("chev","chv")}</button>`:""}<button type="button" class="irow" data-act="off"><span class="lb" style="color:var(--bad)">Rozłącz to urządzenie</span></button>`
         :syncCfgOk()?`<button type="button" class="irow hasic" data-act="on">${sq("share","#5AC8FA")}<span class="lb">Połącz z Google Drive</span>${icon("chev","chv")}</button>`:"")}]}],
     acts:{on:()=>syncConnect(),now:async()=>{if(!window.AndroidSync&&!SY.tok&&!await syncToken(true)){toast("Nie udało się zalogować","alert");return}const f=$("#syncst");SY.busy=true;if(f)f.textContent="Synchronizuję…";SY.busy=false;const ok=await syncNow();toast(ok?"Zsynchronizowano":"Nie udało się zsynchronizować",ok?"":"alert")},
       off:()=>confirmSheet("Rozłączyć synchronizację?","To urządzenie przestanie się synchronizować. • Postęp w nim zostaje. • Dane na Dysku Google zostają dla innych urządzeń.","Rozłącz",()=>syncDisconnect(),true)}},
@@ -1092,14 +1092,19 @@ function backupIn(){const AP=!!(window.AndroidPick&&AndroidPick.pickFile);
    która pierwsza trafiła do chmury, chyba że na tym urządzeniu jest już w niej więcej zrobione.
    Ustawienia się nie synchronizują (do tego jest plik w Zaawansowanych).
    ====================================================================== */
-const SYNC_CFG=Object.assign({web:"90239952781-6kenpgoae42sderhj51j1phbc27ug1vg.apps.googleusercontent.com",android:"90239952781-q80rim470ev75to4fa4jkbf0uv6eb9i9.apps.googleusercontent.com",androidSecret:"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"},window.SLOVO_SYNC_CFG||{});
+const SYNC_CFG=Object.assign({web:"90239952781-6kenpgoae42sderhj51j1phbc27ug1vg.apps.googleusercontent.com",android:"90239952781-q80rim470ev75to4fa4jkbf0uv6eb9i9.apps.googleusercontent.com",androidSecret:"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",tv:"",tvSecret:""},window.SLOVO_SYNC_CFG||{});
+/* 8.58: logowanie kodem (OAuth dla urządzeń: klient „TVs and Limited Input devices”) – to samo na Androidzie, iPhonie i w przeglądarce, bez okienek i przekierowań */
+const SYNC_DEV=()=>!!(SYNC_CFG.tv&&SYNC_CFG.tvSecret);
+const OA_TOKEN="https://oauth2.googleapis.com/token";
 const SYNC_FILE="slovo-sync.json",SYNC_SCOPE="https://www.googleapis.com/auth/drive.appdata",DRV="https://www.googleapis.com";
-const syncCfgOk=()=>window.AndroidSync?!!(SYNC_CFG.android&&SYNC_CFG.androidSecret):!!SYNC_CFG.web;
+const syncCfgOk=()=>SYNC_DEV()?true:window.AndroidSync?!!(SYNC_CFG.android&&SYNC_CFG.androidSecret):!!SYNC_CFG.web;
 const syncOn=()=>store.get("sync:on",false)===true;
 let SY={busy:false,again:false,timer:0,fileId:null,tok:null,tokExp:0,applying:false,err:""};
+{const t=store.get("sync:tok",null);if(t&&t.tok&&t.exp>Date.now()+120e3){SY.tok=t.tok;SY.tokExp=t.exp}}
+const syncTokSave=()=>store.set("sync:tok",SY.tok?{tok:SY.tok,exp:SY.tokExp}:null);
 let SMT=null;const smt=()=>SMT||(SMT=store.get("sync:mt",{}));
 let SMT_T=0;const smtSave=()=>{clearTimeout(SMT_T);SMT_T=setTimeout(()=>{try{localStorage.setItem("sync:mt",JSON.stringify(smt()))}catch(e){}},400)};
-SYNC_HOOK=k=>{if(SY.applying||notProgress(k))return;smt()[k]=Date.now();smtSave();if(syncOn())syncSoon(15000)};
+SYNC_HOOK=k=>{if(SY.applying||notProgress(k))return;smt()[k]=Date.now();smtSave();if(syncOn())syncSoon(5000)};
 function syncSoon(ms){clearTimeout(SY.timer);SY.timer=setTimeout(()=>syncNow(),ms)}
 /* --- połączenie z Drive: Android (natywnie, z tokenem odświeżania) albo przeglądarka (Google Identity Services) --- */
 function andCall(start){return new Promise(res=>{const A=window.AndroidSync;try{start(A)}catch(e){res(null);return}
@@ -1108,12 +1113,17 @@ let GIS=null;
 function gisLoad(){return new Promise(res=>{if(window.google&&google.accounts&&google.accounts.oauth2){res(true);return}
   const s=document.createElement("script");s.src="https://accounts.google.com/gsi/client";s.onload=()=>res(true);s.onerror=()=>res(false);document.head.appendChild(s)})}
 /* interactive=true tylko po stuknięciu (przeglądarka otwiera okno logowania) */
-async function syncToken(interactive){if(window.AndroidSync)return "android";
+async function syncToken(interactive){if(SYNC_DEV())return devToken();if(window.AndroidSync)return "android";
   if(SY.tok&&Date.now()<SY.tokExp-60e3)return SY.tok;if(!interactive)return null;if(!await gisLoad())return null;
   return new Promise(res=>{try{if(!GIS)GIS=google.accounts.oauth2.initTokenClient({client_id:SYNC_CFG.web,scope:SYNC_SCOPE,callback:()=>{}});
-    GIS.callback=r=>{if(r&&r.access_token){SY.tok=r.access_token;SY.tokExp=Date.now()+(+r.expires_in||3600)*1e3;res(SY.tok)}else res(null)};
+    GIS.callback=r=>{if(r&&r.access_token){SY.tok=r.access_token;SY.tokExp=Date.now()+(+r.expires_in||3600)*1e3;syncTokSave();res(SY.tok)}else res(null)};
     GIS.error_callback=()=>res(null);GIS.requestAccessToken({prompt:store.get("sync:on",false)?"":"consent"})}catch(e){res(null)}})}
-async function drv(method,url,body,ctype){if(window.AndroidSync){const r=await andCall(A=>A.req(method,url,body||"",ctype||""));if(!r)return {s:0,t:""};try{return JSON.parse(r)}catch(e){return {s:0,t:""}}}
+/* ważny token z tokenu odświeżania (logowanie kodem) */
+async function devToken(){if(SY.tok&&Date.now()<SY.tokExp-60e3)return SY.tok;const rt=store.get("sync:rt","");if(!rt)return null;
+  try{const r=await fetch(OA_TOKEN,{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams({client_id:SYNC_CFG.tv,client_secret:SYNC_CFG.tvSecret,refresh_token:rt,grant_type:"refresh_token"})});
+    const j=await r.json();if(j.access_token){SY.tok=j.access_token;SY.tokExp=Date.now()+(+j.expires_in||3600)*1e3;syncTokSave();return SY.tok}
+    if(j.error==="invalid_grant"||j.error==="invalid_client"){store.del("sync:rt");SY.err="auth"}return null}catch(e){return null}}
+async function drv(method,url,body,ctype){if(window.AndroidSync&&!SYNC_DEV()){const r=await andCall(A=>A.req(method,url,body||"",ctype||""));if(!r)return {s:0,t:""};try{return JSON.parse(r)}catch(e){return {s:0,t:""}}}
   const tok=await syncToken(false);if(!tok)return {s:401,t:""};
   try{const h={Authorization:"Bearer "+tok};if(ctype)h["Content-Type"]=ctype;const r=await fetch(url,{method,headers:h,body:body||undefined});return {s:r.status,t:await r.text()}}catch(e){return {s:0,t:""}}}
 async function drvFind(){if(SY.fileId)return SY.fileId;const r=await drv("GET",DRV+"/drive/v3/files?spaces=appDataFolder&fields=files(id,name)&q="+encodeURIComponent("name='"+SYNC_FILE+"'"));
@@ -1129,7 +1139,7 @@ function syncLocal(){const keys={},m=smt();try{for(let i=0;i<localStorage.length
 const jp=v=>{try{return JSON.parse(v)}catch(e){return null}};
 const isObj=o=>o&&typeof o==="object"&&!Array.isArray(o);
 /* l, r = [wartość, czas]; zwraca wartość po połączeniu (tekst JSON albo null) */
-function syncMergeVal(k,l,r){const newer=l[1]>r[1]?l:r;/* remis (np. stare dane bez czasu) – wygrywa chmura */if(l[0]==null||r[0]==null)return newer[0];
+function syncMergeVal(k,l,r,first){const newer=first?r:l[1]>r[1]?l:r;/* remis (np. stare dane bez czasu) – wygrywa chmura */if(l[0]==null||r[0]==null)return newer[0];
   const a=jp(l[0]),b=jp(r[0]),J=x=>JSON.stringify(x);if(a==null||b==null)return newer[0];
   if(k==="streakdays"&&isObj(a)&&isObj(b))return J(Object.assign({},a,b));
   if((k==="st6"||k==="type:miss")&&isObj(a)&&isObj(b)){const o=Object.assign({},b,a);Object.keys(b).forEach(x=>{if(typeof a[x]==="number"&&typeof b[x]==="number")o[x]=Math.max(a[x],b[x])});return J(o)}
@@ -1148,11 +1158,11 @@ function syncMergeVal(k,l,r){const newer=l[1]>r[1]?l:r;/* remis (np. stare dane 
     if(a.lv===b.lv&&J((a.items||[]).map(x=>x.uk))===J((b.items||[]).map(x=>x.uk)))return J(Object.assign({},b,{a:Object.assign({},b.a,a.a)}));return J(na>nb?a:b)}
   if((k==="nd:today"||k==="sl:today")&&isObj(a)&&isObj(b)){if(a.day!==b.day)return J(a.day>b.day?a:b);return J(b)}
   return newer[0]}
-function syncMerge(L,R){const out={},loc=[];let up=false;R=R||{};
+function syncMerge(L,R,first){const out={},loc=[];let up=false;R=R||{};
   new Set([...Object.keys(L),...Object.keys(R)]).forEach(k=>{if(notProgress(k))return;const l=L[k],r=R[k];
     if(!r){out[k]=l;up=true;return}if(!l){out[k]=r;loc.push([k,r[0],r[1]]);return}
     if(l[0]===r[0]){out[k]=[l[0],Math.max(l[1],r[1])];if(l[1]>r[1])up=true;return}
-    const v=syncMergeVal(k,l,r),t=Math.max(l[1],r[1]);out[k]=[v,t];if(v!==l[0])loc.push([k,v,t]);if(v!==r[0]||l[1]>r[1])up=true});
+    const v=syncMergeVal(k,l,r,first),t=Math.max(l[1],r[1]);out[k]=[v,t];if(v!==l[0])loc.push([k,v,t]);if(v!==r[0]||l[1]>r[1])up=true});
   return {out,loc,up}}
 /* zastosowanie zmian z chmury; otwarty temat dostaje świeże fiszki od razu */
 function syncApply(loc){if(!loc.length)return;SY.applying=true;const m=smt();
@@ -1166,15 +1176,15 @@ function syncHist(remote,cb){histAll(loc=>{const L={};loc.forEach(r=>{L[r.day]=r
 /* jedna runda: pobierz → połącz → zapisz lokalnie → wyślij, jeśli coś się zmieniło */
 async function syncNow(opt){opt=opt||{};if(!syncOn()||!syncCfgOk()||!isOnline())return false;if(SY.busy){SY.again=true;return false}
   SY.busy=true;let ok=false;
-  try{const id=await drvFind(),R=id?await drvGet(id):null;const m=syncMerge(syncLocal(),R&&R.keys);syncApply(m.loc);
+  try{const id=await drvFind(),R=id?await drvGet(id):null;const m=syncMerge(syncLocal(),R&&R.keys,!store.get("sync:last",0)&&!!R);syncApply(m.loc);
     await new Promise(res=>syncHist(R&&R.hist,(hist,hup)=>{m.hist=hist;m.hup=hup;res()}));
     if(!R||m.up||m.hup)await drvPut(SY.fileId,{v:1,at:Date.now(),keys:m.out,hist:m.hist});
     store.set("sync:last",Date.now());SY.err="";ok=true}
-  catch(e){SY.err=e===401||e===403?"auth":String(e||"błąd");if(SY.err==="auth"){SY.tok=null}}
+  catch(e){SY.err=e===401||e===403?"auth":String(e||"błąd");if(SY.err==="auth"){SY.tok=null;syncTokSave()}}
   finally{SY.busy=false;const f=$("#syncst");if(f)f.outerHTML=syncStatus();if(SY.again){SY.again=false;syncSoon(1500)}}
   return ok}
 /* przy starcie: najpierw synchronizacja (najwyżej 5 s), potem treści dnia – dzięki temu wszystkie urządzenia mają te same */
-function syncStart(done){if(!syncOn()||!syncCfgOk()||!isOnline()||(!window.AndroidSync&&!SY.tok)){done();return}let fin=false;const end=()=>{if(!fin){fin=true;done()}};setTimeout(end,5000);syncNow().then(end,end)}
+function syncStart(done){syncRelink();if(!syncOn()||!syncCfgOk()||!isOnline()||(!SYNC_DEV()&&!window.AndroidSync&&!SY.tok)){done();return}let fin=false;const end=()=>{if(!fin){fin=true;done()}};setTimeout(end,5000);syncNow().then(end,end)}
 /* 8.57: raz na urządzeniu bez synchronizacji – prośba o połączenie z Google Drive (w automatycznych testach pomijana) */
 function syncAsk(){if(syncOn()||!syncCfgOk()||store.get("sync:ask",false)||navigator.webdriver||!isOnline())return;
   if(VIEW!=="home"||$(".ovl:not(.closing)")||document.getElementById("splash")){setTimeout(syncAsk,4000);return}
@@ -1182,17 +1192,38 @@ function syncAsk(){if(syncOn()||!syncCfgOk()||store.get("sync:ask",false)||navig
   const o=sheet(`<div class="alert-ic">${icon("share")}</div><h2>Włączyć synchronizację?</h2><p>Ten sam postęp, zadania dnia i klucz AI na telefonie, tablecie i w wersji z GitHuba. • Dane są w ukrytym folderze aplikacji na Twoim Dysku Google.</p>
     <div class="acts"><button type="button" class="btn" data-close>Nie teraz</button><button type="button" class="btn primary" id="syyes">Połącz z Google</button></div>`,"Synchronizacja",true);
   o.querySelector("#syyes").onclick=()=>{closeLocal();setTimeout(()=>syncConnect(),300)}}
+/* Android: logowanie w przeglądarce mogło skończyć się w innym oknie aplikacji – token jest zapisany natywnie, więc włącz synchronizację */
+function syncRelink(){try{if(!SYNC_DEV()&&window.AndroidSync&&AndroidSync.linked()&&!syncOn()&&store.get("sync:pend",false)){store.set("sync:on",true);store.del("sync:pend")}}catch(e){}}
+/* logowanie kodem: aplikacja pokazuje kod, wpisujesz go na google.com/device (na dowolnym urządzeniu), aplikacja sama czeka na zgodę */
+function devLogin(){return new Promise(async res=>{let d=null;
+  try{const r=await fetch("https://oauth2.googleapis.com/device/code",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams({client_id:SYNC_CFG.tv,scope:SYNC_SCOPE})});d=await r.json()}catch(e){}
+  if(!d||!d.device_code){res(false);return}
+  const url=d.verification_url||d.verification_uri||"https://www.google.com/device";let over=false,iv=Math.max(5,+d.interval||5)*1e3;const end=ok=>{if(over)return;over=true;clearTimeout(pt);if(o&&o.isConnected)closeLocal();res(ok)};
+  const o=sheet(`<div class="alert-ic">${icon("share")}</div><h2>Połącz z Google</h2><p>1. Otwórz <b>${esc(url.replace(/^https?:\/\//,""))}</b> (tu albo na innym urządzeniu) i zaloguj się.<br>2. Wpisz kod:</p>
+    <p class="devcode" lang="en">${esc(d.user_code)}</p><p class="note" id="devst">Czekam na potwierdzenie w Google…</p>
+    <div class="acts"><button type="button" class="btn" id="devcp">Skopiuj kod</button><button type="button" class="btn primary" id="devgo">Otwórz stronę Google</button></div>`,"Połącz z Google",true);
+  o.querySelector("#devgo").onclick=()=>{try{navigator.clipboard&&navigator.clipboard.writeText(d.user_code)}catch(e){}openExt(url)};
+  o.querySelector("#devcp").onclick=()=>{try{navigator.clipboard.writeText(d.user_code);toast("Skopiowano kod","info")}catch(e){toast("Przepisz kod ręcznie","info")}};
+  const t0=Date.now(),ttl=(+d.expires_in||1800)*1e3;let pt=0;
+  const poll=async()=>{if(over)return;if(!o.isConnected||o.classList.contains("closing")){end(false);return}if(Date.now()-t0>ttl){const s=document.getElementById("devst");if(s)s.textContent="Kod wygasł – zamknij i spróbuj jeszcze raz.";return}
+    let j=null;try{const r=await fetch(OA_TOKEN,{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams({client_id:SYNC_CFG.tv,client_secret:SYNC_CFG.tvSecret,device_code:d.device_code,grant_type:"urn:ietf:params:oauth:grant-type:device_code"})});j=await r.json()}catch(e){}
+    if(j&&j.access_token){if(j.refresh_token)store.set("sync:rt",j.refresh_token);SY.tok=j.access_token;SY.tokExp=Date.now()+(+j.expires_in||3600)*1e3;syncTokSave();end(true);return}
+    if(j&&(j.error==="access_denied"||j.error==="expired_token"||j.error==="invalid_client")){const s=document.getElementById("devst");if(s)s.textContent=j.error==="access_denied"?"Odmówiono dostępu w Google.":"Nie udało się – spróbuj jeszcze raz.";return}
+    if(j&&j.error==="slow_down")iv+=5e3;pt=setTimeout(poll,iv)};
+  const chk=()=>{if(over)return;if(!o.isConnected||o.classList.contains("closing"))end(false);else setTimeout(chk,500)};
+  pt=setTimeout(poll,iv);setTimeout(chk,500)})}
 async function syncConnect(){if(!syncCfgOk()){toast("Synchronizacja nie jest jeszcze skonfigurowana","alert");return}
-  if(window.AndroidSync){toast("Otwieram logowanie Google w przeglądarce…","info");const r=await andCall(A=>A.login(SYNC_CFG.android,SYNC_CFG.androidSecret));if(r!=="ok"){toast("Nie udało się zalogować"+(SY.err?" ("+SY.err+")":""),"alert");return}}
+  if(SYNC_DEV()){if(!isOnline()){toast("Do połączenia potrzebny jest internet","alert");return}if(!await devLogin()){toast("Nie połączono z Google","alert");return}}
+  else if(window.AndroidSync){store.set("sync:pend",true);toast("Otwieram logowanie Google w przeglądarce…","info");const r=await andCall(A=>A.login(SYNC_CFG.android,SYNC_CFG.androidSecret));if(r!=="ok"){toast("Nie udało się zalogować"+(SY.err?" ("+SY.err+")":""),"alert");return}}
   else if(!await syncToken(true)){toast("Nie udało się zalogować","alert");return}
-  store.set("sync:on",true);toast("Połączono z Google Drive – synchronizuję…","info");const ok=await syncNow();toast(ok?"Zsynchronizowano":"Nie udało się zsynchronizować",ok?"":"alert");
+  store.del("sync:pend");store.del("sync:last");store.set("sync:on",true);toast("Połączono z Google Drive – synchronizuję…","info");const ok=await syncNow();toast(ok?"Zsynchronizowano":"Nie udało się zsynchronizować",ok?"":"alert");
   if(VIEW==="settings"&&SET_PG==="sync")settingsView("sync")}
-function syncDisconnect(){store.set("sync:on",false);SY.tok=null;SY.fileId=null;try{if(window.AndroidSync)AndroidSync.logout()}catch(e){}toast("Rozłączono – dane w tym urządzeniu zostają");settingsView("sync")}
+function syncDisconnect(){store.set("sync:on",false);SY.tok=null;SY.fileId=null;store.del("sync:tok");store.del("sync:rt");try{if(window.AndroidSync)AndroidSync.logout()}catch(e){}toast("Rozłączono – dane w tym urządzeniu zostają");settingsView("sync")}
 /* wyjście z aplikacji – od razu; powrót po dłuższej chwili – pobierz zmiany z innych urządzeń */
-document.addEventListener("visibilitychange",()=>{if(!syncOn())return;if(document.hidden)syncNow();else if(Date.now()-store.get("sync:last",0)>60e3)syncNow()});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)syncRelink();if(!syncOn())return;if(document.hidden)syncNow();else if(Date.now()-store.get("sync:last",0)>60e3)syncNow()});
 setInterval(()=>{if(syncOn()&&!document.hidden)syncNow()},5*60e3);
 function syncStatus(){const last=+store.get("sync:last",0),ago=last?Math.round((Date.now()-last)/6e4):-1;
-  const txt=!syncCfgOk()?"Czeka na konfigurację logowania Google.":!syncOn()?"Wyłączona – postęp jest tylko w tym urządzeniu.":SY.busy?"Synchronizuję…":SY.err==="auth"?(window.AndroidSync?"Logowanie wygasło – połącz ponownie.":"Stuknij „Synchronizuj teraz”, żeby zalogować się ponownie."):SY.err?"Ostatnia próba się nie udała – spróbuję znowu.":last?"Zsynchronizowano "+(ago<1?"przed chwilą":ago<60?ago+" min temu":new Date(last).toLocaleString("pl-PL",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}))+".":"Jeszcze nie synchronizowano.";
+  const txt=!syncCfgOk()?"Czeka na konfigurację logowania Google.":!syncOn()?"Wyłączona – postęp jest tylko w tym urządzeniu.":SY.busy?"Synchronizuję…":SY.err==="auth"?(SYNC_DEV()||window.AndroidSync?"Logowanie wygasło – połącz ponownie.":"Stuknij „Synchronizuj teraz”, żeby zalogować się ponownie."):SY.err?"Ostatnia próba się nie udała – spróbuję znowu.":last?"Zsynchronizowano "+(ago<1?"przed chwilą":ago<60?ago+" min temu":new Date(last).toLocaleString("pl-PL",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}))+".":"Jeszcze nie synchronizowano.";
   return `<span id="syncst">${esc(txt)}</span>`}
 /* ---------- 8.28: przenoszenie samych ustawień (plik .json) – postęp zostaje ---------- */
 const SET_TAG="SLOVO-USTAWIENIA",SET_KEYS=["settings","hide","fdir","ford","recent:hide","bg:photo"];
@@ -2462,7 +2493,7 @@ function closeFull(silent){
 let TY=null;
 function typing(){return TY||(TY=window.RosyjskiTyping({$,$$,esc,store,icon,toast,buzz,goBack,segHTML,segPress,chipsHTML,reduceMotion,plural,TOPICS,speak,ttsTap,ttsAvailable,accentsOn:()=>!!S.accents,act:k=>act(k)}))}
 let PIS=null;
-window.__pis=()=>pismo();function pismo(){return PIS||(PIS=window.RosyjskiPismo({$,esc,store,icon,toast,buzz,TOPICS,speak:ttsAvailable()?(t=>ttsTap(t,t,document.activeElement&&document.activeElement.closest?document.activeElement.closest("button"):null)):null,S:()=>S,act:k=>act(k),go:sub=>{location.hash="pismo"+(sub?"/"+sub:"")},back:goBack,slInk:(id,pages)=>slInkSet(id,pages),
+window.__pis=()=>pismo();function pismo(){return PIS||(PIS=window.RosyjskiPismo({$,esc,store,icon,toast,buzz,TOPICS,speak:ttsAvailable()?(t=>ttsTap(t,t,document.activeElement&&document.activeElement.closest?document.activeElement.closest("button"):null)):null,sayRaw:ttsAvailable()?((t,done)=>sayRaw(t,done)):null,stopSay:()=>stopSpeak(),S:()=>S,act:k=>act(k),go:sub=>{location.hash="pismo"+(sub?"/"+sub:"")},back:goBack,slInk:(id,pages)=>slInkSet(id,pages),
   news:{load:cb=>loadSlownik(cb),lookup:w=>dictLookup(w),known:w=>{const r=dictLookup(w);return !!r&&(r.from==="app"||r.from==="news")},pop:(w,s,a)=>newsWordPop(w,s,a),
     distract:n=>{const v=[...new Set([...appVocab().values()].map(x=>String(x.pl).split(/[;,(]/)[0].trim()).filter(x=>x&&x.length<40&&!/[←→]/.test(x)))];return shuffle(v).slice(0,n)},
     add:list=>{const l=newsDeck();list.forEach(x=>{if(!l.some(y=>lowE(y.ru)===lowE(x.ru)))l.unshift({ru:x.ru,pl:String(x.pl).slice(0,120),s:String(x.s||"").slice(0,300),t:x.t||"",d:DAY()})});store.set("newsdeck",l)},
@@ -2737,7 +2768,7 @@ function ndFromPool(cb){poolTake(ndN(),pick=>{if(!pick.length){cb(false);return}
   store.set("nd:today",{day:DAY(),list,t:Date.now(),mem:true});
   const arch=ndArchive().filter(x=>!list.some(y=>y.id===x.id));arch.unshift(...list);store.set("nd:arch",arch.slice(0,12));cb(true)})}
 function slFromPool(cb){poolTake(ndN()*2,pick=>{const out=[];
-  pick.forEach(a=>{if(out.length>=ndN())return;const t=slShort(a.paras||[],260,650);if(t)out.push({id:a.id,src:a.src,link:a.link,title:a.title,pd:a.pd,text:t,mem:a.got})});
+  pick.forEach(a=>{if(out.length>=ndN())return;const t=slText(a.paras||[]);if(t)out.push({id:a.id,src:a.src,link:a.link,title:a.title,pd:a.pd,text:t,mem:a.got})});
   if(!out.length){cb(false);return}
   store.set("sl:today",{day:DAY(),list:out,t:Date.now(),mem:true});
   store.set("sl:seen",[...out.map(a=>a.id),...(store.get("sl:seen",[])||[])].slice(0,150));cb(true)})}
@@ -2773,23 +2804,24 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout
 /* --- Słuchanie dnia (5.18): 3 krótkie newsy dziennie, lektor czyta całość, Ty zapisujesz notatkę --- */
 function stopSpeak(){try{if(LK())LK().stop()}catch(e){}try{if(window.AndroidApp)AndroidApp.stop();else if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}}
 const SL_SKIP=/^(Читайте|Смотрите|Подписывайтесь|Фото:|Видео:|Обновлено|Материал дополн)/;
+/* 8.58: cały news (najwyżej ~8000 znaków); krótszy tylko po włączeniu „Krótsze newsy” */
+const slText=paras=>S.slCut?slShort(paras,260,650):slShort(paras,8000,8000);
 function slShort(paras,min,max){const out=[];let len=0;
   for(const p of paras){if(SL_SKIP.test(p))continue;for(const s of p.split(/(?<=[.!?…])\s+(?=[«„"А-ЯЁ0-9—–-])/)){if(len>=min)break;if(len+s.length>max&&len)break;out.push(s);len+=s.length+1}if(len>=min)break}
   const t=out.join(" ").trim();return t.length>=120&&(t.match(TW_RE)||[]).length>=15?t:""}
-const slBase=t=>t?t.list.filter(a=>!a.x):[];/* 8.57: newsy z „Więcej newsów” (x:1) nie liczą się do zaliczenia dnia */
 function slToday(){const t=store.get("sl:today",null);return t&&t.day===DAY()&&Array.isArray(t.list)?t:null}
 function slNotes(){const n=store.get("sl:notes",{});return n&&typeof n==="object"?n:{}}
 function slSaveNote(id,patch){const n=slNotes();n[id]=Object.assign({},n[id]||{},patch,{t:Date.now()});
   const ks=Object.keys(n).sort((a,b)=>(n[b].t||0)-(n[a].t||0));ks.slice(60).forEach(k=>delete n[k]);store.set("sl:notes",n)}
-function slFetchNet(done,tok,keep,more){keep=keep||[];
-  const used=new Set([...(store.get("sl:seen",[])||[]),...ndArchive().map(a=>a.id),...keep.map(a=>a.id)]),got={},srcs=ndSrcs();let left=srcs.length,okAny=false;const NS=more||Math.max(1,ndN()-keep.length);
+function slFetchNet(done,tok,keep){keep=keep||[];
+  const used=new Set([...(store.get("sl:seen",[])||[]),...ndArchive().map(a=>a.id),...keep.map(a=>a.id)]),got={},srcs=ndSrcs();let left=srcs.length,okAny=false;const NS=Math.max(1,ndN()-keep.length);
   srcs.forEach(src=>ndFetchFeed(src,list=>{if(list)okAny=true;
     got[src]=ndStable((list||[]).filter(a=>!used.has(a.id)&&(a.src!=="Meduza"||/\/news\//.test(a.link))));if(!--left)pick()}));
   function pick(){const ord=srcs.slice();if(DAY()%2)ord.reverse();const order=[];
     for(let i=0;i<40;i++)ord.forEach(s=>{const a=(got[s]||[])[i];if(a)order.push(a)});
     const out=[];let i=0;
     const next=()=>{if(out.length>=NS||i>=order.length||i>=14+NS*3){fin();return}const a=order[i++];
-      const use=paras=>{const t=slShort(paras,260,650);if(t&&!out.some(o=>o.text.slice(0,80)===t.slice(0,80)))out.push(Object.assign({id:a.id,src:a.src,link:a.link,title:a.title,pd:a.pd,text:t},more?{x:1}:{}));next()};
+      const use=paras=>{const t=slText(paras);if(t&&!out.some(o=>o.text.slice(0,80)===t.slice(0,80)))out.push({id:a.id,src:a.src,link:a.link,title:a.title,pd:a.pd,text:t});next()};
       if(a.paras&&a.paras.length)use(a.paras);
       else if(a.lead&&a.lead.length>=200)use([a.lead]);
       else ndFetchBody(Object.assign({},a),r=>r?use(r.paras):next())};
@@ -2799,12 +2831,11 @@ function slFetchNet(done,tok,keep,more){keep=keep||[];
     next()}}
 function dySluch(el){const t=slToday(),notes=slNotes();el.onclick=null;
   const list=t?t.list:[];
-  el.innerHTML=`<p class="note">• Lektor czyta krótki news – słuchasz, ile razy chcesz. • Zapisujesz po rosyjsku, co zrozumiałeś. • Potem porównujesz z oryginałem. • 💾 na górze – zapis w Moich plikach.</p>
+  el.innerHTML=`<p class="note">• Lektor czyta cały news – słuchasz, ile razy chcesz. • Zapisujesz po rosyjsku, co zrozumiałeś. • Potem porównujesz z oryginałem. • 💾 na górze – zapis w Moich plikach.</p>
     ${t&&t.mem?offBanner("Wiadomości do słuchania"):""}
-    <div class="dkstat"><span id="slst">${t?`${slBase(t).filter(a=>notes[a.id]&&notes[a.id].r).length} z ${slBase(t).length} zrobionych`:"Pobieram…"}</span></div>
-    <div class="dyarts">${list.map((a,k)=>{const n=notes[a.id];return `<button type="button" class="dyart" data-s="${k}"><span class="s">News ${k+1} · ${esc(a.src)} · ok. ${Math.max(20,Math.round(String(a.text||"").length/13/10)*10)} s${memChip(a)}</span><b>${n&&n.r?`<span lang="ru">${esc(a.title)}</span>`:n&&n.note?"Dokończ notatkę":"Posłuchaj i zapisz"}</b><span class="slst ${n&&n.r?"done":n&&n.note?"half":""}">${n&&n.r?icon("check"):icon("play")}</span></button>`}).join("")}</div>
-    ${t&&!S.slLimit?`<div class="acts"><button type="button" class="btn" id="slmore">${icon("plus")}<span>Więcej newsów</span></button></div>`:""}${histCalBtn()}`;
-  el.onclick=e=>{if(e.target.closest("#slmore")){slMore(el,e.target.closest("#slmore"));return}const b=e.target.closest("[data-s]");if(b)location.hash="nadzis/s"+b.dataset.s};
+    <div class="dkstat"><span id="slst">${t?`${list.filter(a=>notes[a.id]&&notes[a.id].r).length} z ${list.length} zrobionych`:"Pobieram…"}</span></div>
+    <div class="dyarts">${list.map((a,k)=>{const n=notes[a.id];return `<button type="button" class="dyart" data-s="${k}"><span class="s">News ${k+1} · ${esc(a.src)} · ok. ${Math.max(20,Math.round(String(a.text||"").length/13/10)*10)} s${memChip(a)}</span><b>${n&&n.r?`<span lang="ru">${esc(a.title)}</span>`:n&&n.note?"Dokończ notatkę":"Posłuchaj i zapisz"}</b><span class="slst ${n&&n.r?"done":n&&n.note?"half":""}">${n&&n.r?icon("check"):icon("play")}</span></button>`}).join("")}</div>${histCalBtn()}`;
+  el.onclick=e=>{const b=e.target.closest("[data-s]");if(b)location.hash="nadzis/s"+b.dataset.s};
   if(!t)slRefresh(r=>{if(VIEW!=="daily"||DY.sub!=="sluch")return;
     if(r===null){const s=$("#slst");if(s)s.textContent=isOnline()?"Nie udało się pobrać":"Brak internetu";
       if(offOk()){toast("Zapas w pamięci jest pusty. Wiadomości pojawią się, gdy telefon połączy się z siecią.","alert");return}
@@ -2812,11 +2843,6 @@ function dySluch(el){const t=slToday(),notes=slNotes();el.onclick=null;
     if(r==="none"){const s=$("#slst");if(s)s.textContent="Brak nowych wiadomości – spróbuj później";return}
     dySluch(el)});
   else if(t.mem&&isOnline())freshen(ch=>{if(ch&&VIEW==="daily"&&DY.sub==="sluch")dySluch(el)})}
-/* 8.57: bez limitu – kolejne newsy do słuchania (nie liczą się do zaliczenia dnia) */
-function slMore(el,b){if(!isOnline()){toast("Do pobrania kolejnych newsów potrzebny jest internet","alert");return}
-  const t=slToday();if(!t)return;b.disabled=true;b.querySelector("span").textContent="Pobieram…";const n=t.list.length;
-  slFetchNet(r=>{if(VIEW!=="daily"||DY.sub!=="sluch")return;if(r==="new"){dySluch(el);const x=document.querySelectorAll(".dyart")[n];if(x)x.scrollIntoView({block:"center",behavior:"smooth"});return}
-    b.disabled=false;b.querySelector("span").textContent="Więcej newsów";toast(r==="none"?"Na razie nie ma więcej nowych wiadomości":"Nie udało się pobrać – spróbuj jeszcze raz","info")},null,t.list,Math.max(1,Math.min(3,ndN())))}
 /* notatka ze Słuchania na pełnym ekranie (klawiatura) */
 function slFull(a,n){const o=document.createElement("div");o.className="slfull";o.setAttribute("role","dialog");
   o.innerHTML=`<div class="kbar"><button type="button" class="kb kr" id="sfx" aria-label="Zamknij">${icon("close")}</button><span class="kt">${esc(a.title)}</span><button type="button" class="kb kr" id="sfp" aria-label="Posłuchaj">${icon("speaker")}</button></div>
@@ -3082,7 +3108,7 @@ const DT={ru:{h:"Сего́дня",wd:["воскресе́нье","понеде�
 function dayWord(d,L){return d<=20?L.o[d-1]:d%10?L.t[(d/10|0)-2]+" "+L.o[d%10-1]:L.t0[(d/10|0)-2]}
 function todayHead(){const ru=S.dateLang!=="pl",L=DT[ru?"ru":"pl"],n=new Date(),d=n.getDate(),mo=L.mo[n.getMonth()],a=x=>ru&&!S.accents?noAcc(x):x,lang=ru?' lang="ru"':"";
   return `<div class="sechead"><h2${lang}>${esc(a(L.h))}</h2></div><p class="lsub"${lang}>${esc(a(L.wd[n.getDay()]+", "+d+" "+mo))}</p>${S.dateNum==="digits"?"":`<p class="lsub2"${lang}>${esc(a(dayWord(d,L)+" "+mo))}</p>`}`}
-function dyHome(el){try{checkDay()}catch(e){}const set=dailySet(),n=set.done.length,tot=set.cards.length,nt=ndToday(),sl=slToday(),sn=slNotes(),sd=slBase(sl).filter(a=>sn[a.id]&&sn[a.id].r).length;
+function dyHome(el){try{checkDay()}catch(e){}const set=dailySet(),n=set.done.length,tot=set.cards.length,nt=ndToday(),sl=slToday(),sn=slNotes(),sd=sl?sl.list.filter(a=>sn[a.id]&&sn[a.id].r).length:0;
   const sk=streak6(),a=actDay(),nd=newsDeck().length,dt=dayTasks(),dn=k=>dt.items.some(x=>x.k===k&&x.done)?`<span class="dwok">${icon("check")}</span>`:"",wd=tot?wordPick(set.cards,DAY()):null;
   const t=DAY(),mon=t-((t+3)%7),L=["P","W","Ś","C","P","S","N"];
   el.innerHTML=`${todayHead()}
@@ -3090,7 +3116,7 @@ function dyHome(el){try{checkDay()}catch(e){}const set=dailySet(),n=set.done.len
     <div class="dygrid">
       <button type="button" class="dwid wide" data-go="fiszki" style="--oc:var(--c-dzis)">${dn("fiszki")}${icon("cards")}<b>Fiszki dnia</b><small>${tot?`${n} z ${tot} umiesz`:"Brak słówek"}</small><span class="dwbar"><i style="width:${tot?Math.round(n/tot*100):0}%"></i></span></button>
       <button type="button" class="dwid" data-go="newsy" style="--oc:var(--c-news)">${dn("newsy")}${icon("text")}<b>Newsy dnia</b><small>${nt?`${nt.list.length} ${plural(nt.list.length,"artykuł","artykuły","artykułów")}`:"Do przeczytania"}</small></button>
-      <button type="button" class="dwid" data-go="sluch" style="--oc:var(--c-sluch)">${dn("sluch")}${icon("headphones")}<b>Słuchanie</b><small>${sl?`${sd} z ${slBase(sl).length} zrobione`:"Do wysłuchania"}</small></button>
+      <button type="button" class="dwid" data-go="sluch" style="--oc:var(--c-sluch)">${dn("sluch")}${icon("headphones")}<b>Słuchanie</b><small>${sl?`${sd} z ${sl.list.length} zrobione`:"Do wysłuchania"}</small></button>
       <button type="button" class="dwid" data-go="odm" style="--oc:var(--c-gram)">${dn("odm")}${icon("ex")}<b>Odmiana dnia</b><small>${(()=>{const o=store.get("odm",null),t=o&&o.day===DAY(),k=t?Object.keys(o.a).length:0,n=t&&o.items?o.items.length:10;return k?`${k} z ${n} zdań`:odTrain()?"Trening przypadków":"10 zdań do odmiany"})()}</small></button>
       <button type="button" class="dwid" data-go="pismo" style="--oc:var(--c-pis)">${icon("pen")}<b>Pisanie</b><small>Klawiatura i rysik</small></button>
       <button type="button" class="dwid wide" data-go="slowa" style="--oc:var(--c-pliki)">${icon("words")}<b>Moje słowa</b><small>${nd} ${plural(nd,"słowo","słowa","słów")} z newsów</small></button>
@@ -3325,7 +3351,7 @@ function dayTasks(){const d=DAY(),out=[];
   const ds=store.get("daily:set",null);if(S.streakFisz!==false)out.push({k:"fiszki",l:"Fiszki dnia",done:!!(ds&&ds.day===d&&Array.isArray(ds.keys)&&ds.keys.length&&Array.isArray(ds.done)&&ds.done.length>=ds.keys.length)});
   const od=store.get("odm",null);if(S.streakOdm!==false)out.push({k:"odm",l:"Odmiana dnia",done:!!(od&&od.day===d&&odmDone(od))});
   const nt=ndToday();if(S.streakNews!==false&&nt&&nt.list.length){const rd=store.get("nd:read",null),ids=rd&&rd.day===d?rd.ids:[],nf=nfDone(d);out.push({k:"newsy",l:"Newsy dnia",done:nf===null?nt.list.every(a=>ids.includes(a.id)):nf})}
-  const sl=slToday();if(S.streakSluch&&sl&&sl.list.length){const sn=slNotes();out.push({k:"sluch",l:"Słuchanie dnia",done:slBase(sl).every(a=>sn[a.id]&&sn[a.id].r)})}
+  const sl=slToday();if(S.streakSluch&&sl&&sl.list.length){const sn=slNotes();out.push({k:"sluch",l:"Słuchanie dnia",done:sl.list.every(a=>sn[a.id]&&sn[a.id].r)})}
   return {items:out,n:out.filter(x=>x.done).length,all:out.length>0&&out.every(x=>x.done)}}
 function checkDay(){try{histSave()}catch(e){}const t=dayTasks();if(!t.all)return;ntSync(true);const d=DAY(),h=store.get("streakdays",{});if(h[d])return;h[d]=1;store.set("streakdays",h);
   setTimeout(()=>{sfx("gold");confetti(true);toast("Wszystkie zadania dnia zrobione – seria 🔥 "+streak6().n,"info")},600)}
@@ -3542,7 +3568,7 @@ function histDelBefore(day,cb){histTx("readwrite",(os,ls)=>{if(os)return os.dele
 function histSnap(){const d=DAY(),dt=dayTasks(),sk=streak6(),rd=store.get("nd:read",null),rids=rd&&rd.day===d?rd.ids:[],nt=ndToday(),sl=slToday(),sn=slNotes();
   const rec={day:d,at:Date.now(),tasks:dt.items.map(x=>({k:x.k,l:x.l,done:!!x.done})),all:!!dt.all,streak:sk.n,act:actDay(d)};
   rec.news=(nt?nt.list:[]).map(a=>({id:a.id,src:a.src,title:a.title,pd:a.pd,link:a.link,paras:a.paras,read:rids.includes(a.id),mem:a.mem||0}));
-  rec.sl=(sl?sl.list:[]).map(a=>({x:a.x||undefined,id:a.id,src:a.src,title:a.title,pd:a.pd,link:a.link,text:a.text,r:(sn[a.id]||{}).r||"",note:(sn[a.id]||{}).note||"",ink:slInks()[a.id]||null,ai:(sn[a.id]||{}).ai||""}));
+  rec.sl=(sl?sl.list:[]).map(a=>({id:a.id,src:a.src,title:a.title,pd:a.pd,link:a.link,text:a.text,r:(sn[a.id]||{}).r||"",note:(sn[a.id]||{}).note||"",ink:slInks()[a.id]||null,ai:(sn[a.id]||{}).ai||""}));
   try{dailySet()}catch(e){}try{odmState()}catch(e){}
   try{const ds=store.get("daily:set",null);if(ds&&ds.day===d){const set=dailySet(),done=new Set(set.done||[]);rec.cards=set.cards.map(c=>({ru:c.ru,pl:c.pl,done:done.has(ckey(c))}))}}catch(e){}
   const od=store.get("odm",null);if(od&&od.day===d&&Array.isArray(od.items))rec.odm=od.items.map((it,i)=>({tpl:it.tpl,ans:it.ans,nom:it.nom,plw:it.plw,c:it.c,pl:it.pl,pltr:it.pltr,forms:it.forms,a:od.a[i]||null}));
@@ -3640,7 +3666,7 @@ function lateDone(r,k){const L=r.late||{};
   if(k==="fiszki"){const c=r.cards||[];return c.length>0&&c.every(x=>x.done||(L.cards||{})[x.ru])}
   if(k==="odm"){const o=r.odm||[];return o.length>0&&o.every((x,i)=>x.a||(L.odm||{})[i])}
   if(k==="newsy"){if(L.nf||nfDone(r.day))return true;const n=r.news||[];return nfDone(r.day)===null&&n.length>0&&n.every(x=>x.read||(L.news||{})[x.id])}
-  if(k==="sluch"){const n=(r.sl||[]).filter(x=>!x.x);return n.length>0&&n.every(x=>x.r||(L.sl||{})[x.id])}
+  if(k==="sluch"){const n=r.sl||[];return n.length>0&&n.every(x=>x.r||(L.sl||{})[x.id])}
   return false}
 const odNorm=x=>stripAcc(String(x||"")).toLowerCase().replace(/ё/g,"е").replace(/\s+/g," ").trim();
 function histLoad(day,cb){if(day===DAY()){const r=histSnap();HIST_MEM[day]=r;cb(r);return}if(HIST_MEM[day]){cb(HIST_MEM[day]);return}histGet(day,r=>{if(r)HIST_MEM[day]=r;cb(r)})}

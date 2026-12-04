@@ -323,7 +323,6 @@ function kMount(){kUnmount();K.on=true;K.min=!!store.get("hw:kmin",false);const 
   o.innerHTML=`<div class="kbar">
       <button type="button" class="kb kr" id="kx" aria-label="Zamknij kartkę">${icon("close")}</button>
       <span class="kt">${esc(d.t)}</span>
-      ${d.say&&api.speak?`<button type="button" class="kb kr" id="kplay" aria-label="Posłuchaj jeszcze raz">${icon("speaker")}</button>`:""}
       <button type="button" class="kb kr" id="kundo" aria-label="Cofnij">${icon("undo")}</button>
       ${fold?`<button type="button" class="kb kr kfold${K.min?" on":""}" id="kfold" aria-label="${K.min?"Pokaż tekst":"Schowaj tekst"}">${icon("chev")}</button>`:""}
       <button type="button" class="kb kr" id="kmore" aria-label="Więcej">${icon("more")}</button>
@@ -332,13 +331,15 @@ function kMount(){kUnmount();K.on=true;K.min=!!store.get("hw:kmin",false);const 
         <button type="button" class="kmi" id="kimg"><span>Zapisz jako obrazek</span>${icon("download")}</button>
         <button type="button" class="kmi red" id="kclr"><span>Wyczyść stronę</span>${icon("trash")}</button></div></div>
     <div class="kset" id="ksetp" hidden><div class="seg" id="kpaper">${PAPERS.map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${paperOf(d.pages[K.pi])===v}">${l}</button>`).join("")}</div></div>
+    ${d.say&&api.sayRaw?`<div class="kply" id="kply"><button type="button" class="kb" id="kp0" aria-label="Od początku">${icon("reset")}</button><button type="button" class="kb" id="kpb" aria-label="Poprzednie zdanie">${icon("left")}</button><button type="button" class="kb kpp" id="kpp" aria-label="Odsłuchaj">${icon("play")}</button><button type="button" class="kb" id="kpf" aria-label="Następne zdanie">${icon("right")}</button><span class="kpn" id="kpi"></span></div>`:""}
     ${d.sents.length||d.pages.some(p=>p.elem)?`<div class="kstrip" id="kstrip"></div>`:""}
     <div class="kpage" id="kpage"><canvas id="kcv"></canvas></div>
     <div class="kpager" id="kpager"><button type="button" class="kb" id="kprev" aria-label="Poprzednia strona">${icon("back")}</button><span class="kpn" id="kpn"></span><button type="button" class="kb" id="knext" aria-label="Następna strona">${icon("chev")}</button><button type="button" class="kb" id="kadd2" aria-label="Nowa strona">${icon("plus")}</button></div>
     <div class="kscroll" id="kscroll" hidden><button type="button" class="kb" id="kup" aria-label="Przewiń w górę">${icon("up")}</button><button type="button" class="kb" id="kdown" aria-label="Przewiń w dół">${icon("down")}</button></div>`;
+  if(d.say&&api.sayRaw){const ss=String(d.say).split(/(?<=[.!?…])\s+/).filter(Boolean);if(KP.sents.join(" ")!==ss.join(" ")){KP.sents=ss;KP.i=0;KP.on=false}kPlayLbl()}
   o.onclick=e=>{const b=e.target.closest("button");if(!b)return;
     if(b.id==="kmore"){o.classList.toggle("more");return}
-    if(b.id==="kplay"){api.speak(d.say);return}
+    if(/^kp[0bpf]$/.test(b.id)){kPlay(b.id);return}
     if(b.id==="kadd2"){d.pages.push(newPage());K.pi=d.pages.length-1;kSize();saveDoc();return}
     if(b.closest("#kextra"))setTimeout(()=>o.classList.remove("more"),0);else if(b.id!=="kmore")o.classList.remove("more");
     if(b.id==="kup"||b.id==="kdown"){const pg=$("#kpage");pg.scrollBy({top:(b.id==="kup"?-1:1)*pg.clientHeight*.7,behavior:"smooth"});return}
@@ -358,7 +359,19 @@ function kMount(){kUnmount();K.on=true;K.min=!!store.get("hw:kmin",false);const 
   K.cv=$("#kcv");bindK(K.cv);if(isElemDoc())eStrip();if(d.sents.length){kStrip();if(api.news&&api.news.load)api.news.load(()=>{if(K.on)kStrip()})}
   if(!kMount.rs){kMount.rs=true;addEventListener("resize",()=>{if(K.on)kSize()})}
   requestAnimationFrame(kSize)}
-function kUnmount(){const o=$("#kart");if(o){o.remove();document.body.classList.remove("locked")}K.on=false;K.ctx=null;if(K.doc)saveDoc(true)}
+/* 8.58: odtwarzacz na kartce – zdanie po zdaniu: start/pauza, od początku, zdanie wstecz/dalej; słuchasz, ile chcesz */
+const KP={i:0,on:false,tok:0,sents:[]};
+function kPlayLbl(){const p=$("#kpp"),n=$("#kpi");if(!p)return;p.innerHTML=icon(KP.on?"pause":"play");p.setAttribute("aria-label",KP.on?"Pauza":"Odsłuchaj");p.classList.toggle("on",KP.on);
+  if(n)n.textContent=KP.sents.length?`${Math.min(KP.i+1,KP.sents.length)} / ${KP.sents.length}`:""}
+function kPlayGo(){const tok=++KP.tok;KP.on=true;kPlayLbl();
+  const next=()=>{if(tok!==KP.tok||!KP.on)return;if(!$("#kply")){KP.on=false;return}if(KP.i>=KP.sents.length){KP.on=false;KP.i=0;kPlayLbl();return}
+    kPlayLbl();api.sayRaw(KP.sents[KP.i],()=>{if(tok!==KP.tok||!KP.on)return;KP.i++;next()})};next()}
+function kPlayStop(){KP.on=false;KP.tok++;if(api.stopSay)api.stopSay()}
+function kPlay(id){const d=K.doc;if(!d||!d.say)return;const ss=String(d.say).split(/(?<=[.!?…])\s+/).filter(Boolean);if(KP.sents.join(" ")!==ss.join(" ")){kPlayStop();KP.sents=ss;KP.i=0}
+  if(id==="kpp"){if(KP.on){kPlayStop();kPlayLbl()}else kPlayGo();return}
+  const was=KP.on;kPlayStop();if(id==="kp0")KP.i=0;else if(id==="kpb")KP.i=Math.max(0,KP.i-1);else KP.i=Math.min(KP.sents.length-1,KP.i+1);
+  if(buzz)buzz(6);if(was||id!=="kp0")kPlayGo();else kPlayLbl()}
+function kUnmount(){if(KP.on)kPlayStop();const o=$("#kart");if(o){o.remove();document.body.classList.remove("locked")}K.on=false;K.ctx=null;if(K.doc)saveDoc(true)}
 function kSize(cb){if(!K.on)return;const pg=$("#kpage");if(!pg)return;const r=pg.getBoundingClientRect(),aw=r.width-16,ah=window.innerHeight-r.top-80;
   /* tablet poziomo: strona na szerokość ekranu, przewijana (U1) */
   const wide=aw>ah/1.4142*1.3;pg.classList.toggle("wide",wide);

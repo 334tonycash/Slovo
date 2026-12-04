@@ -28,7 +28,7 @@ await go(p,'ustawienia/adv',400);ok("Zaawansowane bez Wymowy",await p.evaluate((
 /* --- wyszukiwarka --- */
 await go(p,'ustawienia');
 const srch=async q=>{await p.fill('#setq',q);await p.waitForTimeout(150);return p.evaluate(()=>[...document.querySelectorAll('#setres [data-sgo]')].map(x=>x.querySelector('.lb').firstChild.textContent+" @ "+x.querySelector('small').textContent))};
-let r=await srch("limit");ok("Szukaj „limit” → Limit newsów (Słuchanie dnia)",r.some(x=>/^Limit newsów @ Na dziś › Słuchanie dnia/.test(x)),r.slice(0,3).join(" ; "));
+let r=await srch("krotsze");ok("Szukaj „krotsze” → Krótsze newsy (Słuchanie dnia)",r.some(x=>/^Krótsze newsy @ Na dziś › Słuchanie dnia/.test(x)),r.slice(0,3).join(" ; "));
 ok("Lista działów ukryta podczas szukania",await p.evaluate(()=>document.getElementById('setbody').hidden));
 await shot(p,"szukaj");
 r=await srch("dzwieki");ok("Bez polskich znaków: „dzwieki” → Dźwięki",r.some(x=>/^Dźwięki/.test(x)),r.join(" ; "));
@@ -36,7 +36,7 @@ r=await srch("trening");ok("Opcje z podstron: „trening” → Odmiana dnia",r.
 r=await srch("akcenty");ok("„akcenty” → Motyw",r.some(x=>/^Akcenty @ .*Motyw/.test(x)),r.join(" ; "));
 r=await srch("klucz gemini");ok("„klucz gemini” → Asystent AI",r.some(x=>/Asystent AI/.test(x)),r.join(" ; "));
 r=await srch("qqqzz");ok("Brak wyników – komunikat",r.length===0&&/Nic nie znaleziono/.test(await p.textContent('#setres')));
-await srch("limit");await p.click('#setres [data-sgo]');await p.waitForTimeout(400);
+await srch("krotsze");await p.click('#setres [data-sgo]');await p.waitForTimeout(400);
 ok("Stuknięcie wyniku → podstrona i podświetlenie",await p.evaluate(()=>location.hash==="#ustawienia/dzs"&&!!document.querySelector('.sethl')));
 await shot(p,"podswietlenie");
 await go(p,'ustawienia');await srch("wibracje");await p.press('#setq','Enter');await p.waitForTimeout(300);
@@ -83,20 +83,16 @@ await p.ctx.close();
 
 /* --- Słuchanie: kartka od razu, bez limitu, zaliczenie bez dodatkowych --- */
 const art=(id,x)=>Object.assign({id,src:"Meduza",link:"https://meduza.io/news/"+id,title:"Новость "+id,pd:Date.now(),text:"Сегодня в Москве прошёл большой митинг. Тысячи людей вышли на улицы города. Полиция задержала несколько человек. Организаторы заявили, что акция была мирной. Власти пока не прокомментировали события."},x?{x:1}:{});
-p=await page(null,{"sl:today":{day:DAY,list:[art("a1"),art("a2",1)],t:Date.now()},"sl:notes":{a1:{r:"3",t:Date.now()}}});
+p=await page(null,{"sl:today":{day:DAY,list:[art("a1"),art("a2")],t:Date.now()},"sl:notes":{a1:{r:"3",t:Date.now()}}});
 await go(p,'nadzis/sluch',600);
-ok("Przycisk „Więcej newsów”",await p.evaluate(()=>!!document.getElementById('slmore')));
-ok("Dodatkowy news nie liczy się do zaliczenia: 1 z 1",/1 z 1 zrobionych/.test(await p.textContent('#slst')),await p.textContent('#slst'));
+ok("Lista: 1 z 2 zrobionych, bez „Więcej newsów”",/1 z 2 zrobionych/.test(await p.textContent('#slst'))&&!await p.$('#slmore'),await p.textContent('#slst'));
 await shot(p,"sluch");
-await p.ctx.setOffline(true);await p.click('#slmore');await p.waitForTimeout(400);ok("Offline – komunikat zamiast pobierania",/internet/.test(await p.evaluate(()=>document.body.textContent)));await p.ctx.setOffline(false);
-await go(p,'nadzis',600);ok("Na dziś: Słuchanie 1 z 1 zrobione",/1 z 1 zrobione/.test(await p.textContent('[data-go="sluch"]')));
+await go(p,'nadzis',600);ok("Na dziś: Słuchanie 1 z 2 zrobione",/1 z 2 zrobione/.test(await p.textContent('[data-go="sluch"]')));
 await go(p,'nadzis/s1',300);await p.waitForFunction(()=>!!document.getElementById('kart'),null,{timeout:5000}).catch(()=>{});
 ok("Domyślnie kartka A4 od razu (nowy news)",await p.evaluate(()=>!!document.getElementById('kart')),await p.evaluate(()=>location.hash));
 await p.click('#kx');await p.waitForTimeout(900);ok("Po zamknięciu – ekran newsa",await p.evaluate(()=>location.hash==="#nadzis/s1"&&!document.getElementById('kart')));
 await p.waitForTimeout(500);ok("…i kartka nie otwiera się ponownie",await p.evaluate(()=>!document.getElementById('kart')));
 await p.ctx.close();
-p=await page({slLimit:true},{"sl:today":{day:DAY,list:[art("a1")],t:Date.now()}});await go(p,'nadzis/sluch',600);
-ok("Z limitem – bez „Więcej newsów”",await p.evaluate(()=>!document.getElementById('slmore')));await p.ctx.close();
 
 /* --- prośba o synchronizację --- */
 const nowd=()=>{Object.defineProperty(Navigator.prototype,'webdriver',{get:()=>false})};
