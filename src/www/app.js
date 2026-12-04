@@ -50,13 +50,15 @@ function highlight(text,q){
 
 /* ---------- Ustawienia ---------- */
 /* domyślne ustawienia po instalacji (8.42: zestaw Oskara z 28.11.2026, bez zdjęcia tła) */
-const DEFAULTS={"voice":"piper","pvoice":"dmitri","aiTr":true,"aiWhy":true,"nfDone":"ok","odmKind":"std","odmSteps":"case","odmCases":"all","odmC1":true,"odmC2":true,"odmC3":true,"odmC4":true,"odmC5":true,"ntSound":"dzwonek","ntProv":true,"ntFact":true,"ntAkt":true,"homeChrome":"faint","resPlain":true,"dateLang":"ru","dateNum":"both","loadWait":"limit","loadSkip":true,"hz":"max","bg":"none","bgBlobs":false,"bgMove":true,"bgAll":true,"bgDim":"h","bgBlur":"s","orbStyle":"tint","histDays":"30","calDays":"30","notif":true,"ntOn1":true,"ntOn2":true,"ntOn3":true,"ntT1":"08:00","ntT2":"14:00","ntT3":"20:00","ntWeather":true,"ntWord":true,"start":"menu","flip":"flip","cardTag":"hide","homeProgress":false,"fsSwipe":"judge","counter":"split","theme":"dark","textSize":"s","accents":true,"ttsRate":"n","exKbd":true,"fquiz":false,"gearPos":"top","orbPos":"center","ansMode":"click","pickMode":"form","showTyping":true,"showDykt":true,"showDaily":true,"groupCount":false,"selfDot":false,"tab_teoria":true,"tab_slowka":true,"tab_teksty":true,"tab_czasowniki":true,"tab_cwiczenia":true,"tab_fiszki":true,"umiem":false,"games":false,"txTasks":false,"ctxCard":false,"exam":false,"examLen":"30","exLevels":true,"exSort":"level","exRule":true,"exSelf":true,"drillOn":true,"optCount":"6","tileFakes":true,"slMode":"kbd","hwStyle":"adult","hwTrace":true,"hwCopy":true,"hwMem":true,"hwAnim":true,"hwScore":"hist","hwPen":"auto","hwSize":"m","hwGuides":true,"hwPaper":"lines","hwNewsMode":"trace","hwNewHi":true,"hwTapWord":true,"hwQuiz":false,"hwSave":true,"hwKSize":"m","accentC":"purple","sound":true,"haptics":true,"celebrate":true,"showStreak":true,"odmMode":"click","odmLevel":"hard","streakFisz":true,"streakOdm":true,"streakNews":true,"streakSluch":false,"wChips":false,"deckBar":false,"fsBtn":false,"exNav":false,"v60":true,"dailyN":"25","newsN":"3","srcMeduza":true,"srcSwoboda":true,"showFiles":true,"showStudia":true,"showNauka":true,"showGram":true,"offDays":"7","devMode":"auto","showBadges":true,"goalC":"20","goalR":"1","goalW":"1","v29":true,"v31":true,"v41":true,"v51":true,"v511":true,"order1":["files","sec:N","sec:S"],"v612":true,"v616":true};
+const DEFAULTS={"voice":"piper","pvoice":"dmitri","aiTr":true,"aiWhy":true,"nfDone":"ok","odmKind":"std","odmSteps":"case","odmCases":"all","odmC1":true,"odmC2":true,"odmC3":true,"odmC4":true,"odmC5":true,"ntSound":"dzwonek","ntProv":true,"ntFact":true,"ntAkt":true,"homeChrome":"faint","resPlain":true,"dateLang":"ru","dateNum":"both","loadWait":"limit","loadSkip":true,"hz":"max","bg":"none","bgBlobs":false,"bgMove":true,"bgAll":true,"bgDim":"h","bgBlur":"s","orbStyle":"tint","histDays":"30","calDays":"30","notif":true,"ntOn1":true,"ntOn2":true,"ntOn3":true,"ntT1":"08:00","ntT2":"14:00","ntT3":"20:00","ntWeather":true,"ntWord":true,"start":"menu","flip":"flip","cardTag":"hide","homeProgress":false,"fsSwipe":"judge","counter":"split","theme":"dark","textSize":"s","accents":true,"ttsRate":"n","exKbd":true,"fquiz":false,"gearPos":"top","orbPos":"center","ansMode":"click","pickMode":"form","showTyping":true,"showDykt":true,"showDaily":true,"groupCount":false,"selfDot":false,"tab_teoria":true,"tab_slowka":true,"tab_teksty":true,"tab_czasowniki":true,"tab_cwiczenia":true,"tab_fiszki":true,"umiem":false,"games":false,"txTasks":false,"ctxCard":false,"exam":false,"examLen":"30","exLevels":true,"exSort":"level","exRule":true,"exSelf":true,"drillOn":true,"optCount":"6","tileFakes":true,"slMode":"pen","hwStyle":"adult","hwTrace":true,"hwCopy":true,"hwMem":true,"hwAnim":true,"hwScore":"hist","hwPen":"auto","hwSize":"m","hwGuides":true,"hwPaper":"lines","hwNewsMode":"trace","hwNewHi":true,"hwTapWord":true,"hwQuiz":false,"hwSave":true,"hwKSize":"m","accentC":"purple","sound":true,"haptics":true,"celebrate":true,"showStreak":true,"odmMode":"click","odmLevel":"hard","streakFisz":true,"streakOdm":true,"streakNews":true,"streakSluch":false,"wChips":false,"deckBar":false,"fsBtn":false,"exNav":false,"v60":true,"dailyN":"25","newsN":"3","srcMeduza":true,"srcSwoboda":true,"showFiles":true,"showStudia":true,"showNauka":true,"showGram":true,"offDays":"7","devMode":"auto","showBadges":true,"goalC":"20","goalR":"1","goalW":"1","v29":true,"v31":true,"v41":true,"v51":true,"v511":true,"order1":["files","sec:N","sec:S"],"v612":true,"v616":true};
 let S=Object.assign({},DEFAULTS,store.get("settings",{}));
 /* migracje z wersji 2.9–5.27 usunięte w 7.6 – wszystkie urządzenia je przeszły */
 /* 6.0: czysty wygląd z projektu także w zainstalowanej aplikacji (postęp i pozostałe ustawienia zostają) */
 if(!S.v60){Object.assign(S,{exLevels:false,cardTag:"hide",counter:"split",groupCount:false,homeProgress:false,selfDot:false,umiem:false,games:false,txTasks:false,wChips:false,deckBar:false,fsBtn:false,exNav:false,gearPos:"top",orbPos:"center",v60:true});store.set("settings",S)}
 /* 6.16: Słuchanie dnia nie jest potrzebne do serii */
 if(!S.v616){S.streakSluch=false;S.v616=true;store.set("settings",S)}
+/* 8.57: Słuchanie dnia – notatka rysikiem na kartce A4 jako domyślna */
+if(!S.v857){S.slMode="pen";S.v857=true;store.set("settings",S)}
 /* 6.12: trudniejsza Odmiana dnia jako domyślna */
 if(!S.v612){S.odmLevel="hard";S.v612=true;store.set("settings",S)}
 const TEXT_SCALE={s:.9,m:1,l:1.12,xl:1.25,xxl:1.45};
@@ -237,6 +239,7 @@ addEventListener("hashchange",()=>{if(TTSC&&TTSC.on)ttsReset()});
 
 /* ---------- Ikony (proste, z podpisem obok – bez „hamburgera” i ukrytych znaczeń) ---------- */
 const I={
+  key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/>',
   spark:'<path d="M11 3.5l1.9 5.1 5.1 1.9-5.1 1.9L11 17.5l-1.9-5.1L4 10.5l5.1-1.9z"/><path d="M18 15l.8 2.2 2.2.8-2.2.8L18 21l-.8-2.2-2.2-.8 2.2-.8z"/>',
   chat:'<path d="M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v8.5A1.5 1.5 0 0 1 19 17H10l-4.5 3.5V17H5a1.5 1.5 0 0 1-1.5-1.5V7A1.5 1.5 0 0 1 5 5.5z"/>',
   image:'<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M4 17.5l5-4.5 4 3.5 2.5-2 5 4"/>',
@@ -352,7 +355,7 @@ function goBack(){history.length>1?history.back():(location.hash="")}
    EKRAN TEMATÓW – tylko tematy (postęp/numery do włączenia w Ustawieniach)
    ====================================================================== */
 const GROUPS=["Studia eurazjatyckie","Rosjoznawstwo","Gramatyka"];
-const VERSION="8.56";
+const VERSION="8.57";
 function greeting(){const h=new Date().getHours();return h>=5&&h<18?"Добрый день":"Добрый вечер"}
 /* ---------- Menu główne: kółka na orbicie ----------
    poziom 0: „Начать”; 1: Studia / Nauka / Moje pliki (#o); 2: sekcja (#o/S, #o/N); 3: tematy kierunku (#o/<nr>); 4: podgrupa (#o/<nr>/<nr>). */
@@ -773,7 +776,7 @@ function splash(){
 /* ======================================================================
    USTAWIENIA – pogrupowane; każda opcja mówi, co się stanie
    ====================================================================== */
-let SET_PG=null;
+let SET_PG=null,SET_HL="";
 function settingsView(page){
   SET_PG=page||"";
   page=page||"";
@@ -799,12 +802,13 @@ function settingsView(page){
     <header class="appbar"><div class="appbar-in">
       <button class="backbtn" id="back" aria-label="Wstecz">${icon("back")}<span>${page?esc(SETPAGES[parent].t):"Menu"}</span></button>
       <div class="appbar-title"><b>${esc(P.t)}</b></div></div></header>
-    <main class="wrap section setpage">${sechead(esc(P.t),"")}${body}
-      ${page===""?`<p class="about"><span>Slovo ${VERSION}</span><span>Made by Tony Cash</span></p>`:""}</main></div>`;
+    <main class="wrap section setpage">${sechead(esc(P.t),"")}${page===""?`<label class="setsearch">${icon("search")}<input id="setq" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Szukaj w ustawieniach" aria-label="Szukaj w ustawieniach"></label><div id="setres" hidden></div>`:""}<div id="setbody">${body}
+      ${page===""?`<p class="about"><span>Slovo ${VERSION}</span><span>Made by Tony Cash</span></p>`:""}</div></main></div>`;
   $("#back").onclick=goBack;
   const app=$(".screen.settings");
   const setV=(k,v)=>{if(k==="typeStrict"){typing().setStrict(v==="1")}else{S[k]=v;saveSettings();applyLook();applyAccent()}buzz(6);if(P.after)P.after(k)};
   app.onclick=e=>{if(e.target.closest("[data-info]"))return;
+    const sr=e.target.closest("[data-sgo]");if(sr){SET_HL=sr.dataset.hl;const pg=sr.dataset.sgo;if(pg)location.hash="ustawienia/"+pg;else{$("#setq").value="";setSearch("");setHilite(app)}return}
     const g=e.target.closest("[data-go]");if(g){location.hash="ustawienia/"+g.dataset.go;return}
     const sw=e.target.closest("[data-sw]")||(e.target.closest(".irow.static")&&e.target.closest(".irow.static").querySelector("[data-sw]"));
     if(sw){const k=sw.dataset.sw,on=!S[k];S[k]=on;sw.setAttribute("aria-checked",on);saveSettings();applyLook();buzz(6);if(P.after)P.after(k);return}
@@ -815,7 +819,31 @@ function settingsView(page){
   if(P.bind)P.bind(app);
   infoize(app);
   scrollTo(0,0);
+  if(page===""){const q=$("#setq");q.oninput=()=>setSearch(q.value);q.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();const f=$("#setres [data-sgo]");if(f)f.click()}}}
+  if(SET_HL)setHilite(app);
 }
+/* 8.57: wyszukiwarka ustawień – każda opcja, też w podstronach; stuknięcie prowadzi do niej i ją podświetla */
+const setNorm=t=>String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ł/g,"l");
+function setIndex(){const out=[],seen=new Set(),tx=x=>typeof x==="string"?x:"";
+  const walk=(key,path)=>{if(seen.has(key))return;seen.add(key);const P=SETPAGES[key];if(!P||(P.when&&!P.when()))return;
+    P.groups.forEach(g=>{if(g.when&&!g.when())return;const gp=g.h&&key?[...path,g.h]:g.h?[g.h]:path;
+      const add=(l,kw,pg,pth)=>out.push({l,p:pth.join(" › ")||"Ustawienia",pg,kw:setNorm(l+" "+kw+" "+pth.join(" "))});
+      if(g.h&&key)add(g.h,tx(g.hi)+" "+tx(g.f)+" "+g.items.map(it=>it.r||it.seg?it.o.map(o=>o[1]+" "+(o[2]||"")).join(" "):"").join(" "),key,path);
+      g.items.forEach(it=>{if(it.go){const pg=SETPAGES[it.go];if(!pg||(pg.when&&!pg.when()))return;add(pg.t,"",it.go,gp);walk(it.go,gp[gp.length-1]===pg.t?gp:[...gp,pg.t])}
+        else if(it.s)add(it.l,tx(it.d),key,gp);
+        else if(it.r&&!g.h)it.o.forEach(o=>add(o[1],tx(o[2]),key,gp));
+        else if(it.html&&it.l)add(it.l,"",key,gp)})})};
+  walk("",[]);return out}
+function setSearch(q){const box=$("#setres"),body=$("#setbody");if(!box)return;const w=setNorm(q).split(/\s+/).filter(Boolean);
+  box.hidden=!w.length;body.hidden=!!w.length;if(!w.length){box.innerHTML="";return}
+  const ql=setNorm(q.trim()),hits=setIndex().map((x,i)=>({x,i,sc:setNorm(x.l).startsWith(ql)?0:setNorm(x.l).includes(ql)?1:2})).filter(o=>w.every(v=>o.x.kw.includes(v)))
+    .sort((a,b)=>a.sc-b.sc||a.i-b.i).slice(0,40);
+  box.innerHTML=hits.length?`<div class="ios-list">${hits.map(({x})=>`<button type="button" class="irow" data-sgo="${esc(x.pg)}" data-hl="${esc(x.l)}"><span class="lb">${esc(x.l)}<small>${esc(x.p)}</small></span>${icon("chev","chv")}</button>`).join("")}</div>`
+    :`<p class="ios-f">Nic nie znaleziono. Spróbuj innego słowa.</p>`}
+function setHilite(app){const t=SET_HL;SET_HL="";if(!t)return;
+  const el=[...app.querySelectorAll("#setbody h3.ios-h,.setpage>h3.ios-h,.irow .lb")].find(x=>x.firstChild&&String(x.firstChild.textContent).trim()===t);if(!el)return;
+  const row=el.matches("h3")?el.nextElementSibling:el.closest(".irow");if(!row)return;
+  setTimeout(()=>{row.scrollIntoView({block:"center",behavior:reduceMotion()?"auto":"smooth"});row.classList.add("sethl");setTimeout(()=>row.classList.remove("sethl"),2400)},80)}
 function lkRows(){const L=LK(),busy=L.busy(),mb=v=>Math.round((L.hasRt()?L.VOICE_KB:L.VOICE_KB+L.RT_KB)/1024);
   return L.VOICES.map(([v,n,d])=>{const has=L.hasVoice(v);return `<button type="button" class="irow" data-act="lkpick" data-v="${v}" aria-pressed="${has&&S.pvoice===v}"><span class="lb">${esc(n)}<small id="lkp-${v}">${esc(d)} · ${has?"pobrany":busy===v?"pobieram…":`do pobrania – ok. ${mb(v)} MB`}</small></span>${has?(S.pvoice===v?icon("check","tick"):""):icon("download","chv")}</button>`}).join("")+
     (L.have().some(x=>/^v:/.test(x))?`<button type="button" class="irow" data-act="lkdel"><span class="lb" style="color:var(--bad)">Usuń pobrane głosy</span></button>`:"")}
@@ -833,14 +861,21 @@ function lkPick(v){const L=LK(),V=L.VOICES.find(x=>x[0]===v),re=()=>{if(VIEW==="
 const sq=(ic,c)=>`<span class="sq" style="background:${c}">${icon(ic)}</span>`;
 const SETPAGES={
   "":{t:"Ustawienia",groups:[
-    {items:[{go:"wyglad",val:()=>({system:"Automatyczny",light:"Jasny",dark:"Ciemny"})[S.theme]||"Automatyczny"},{go:"tlo",val:()=>(BGS.find(x=>x[0]===S.bg)||BGS[0])[1]},
-      {html:()=>`<div class="irow static hasic">${sq("palette","#FF2D55")}<span class="lb">Kolor</span><span class="swl" role="radiogroup" aria-label="Kolor akcentu">${ACCENTS.slice(0,6).map(a=>`<button type="button" class="swatch sm" data-act="acc" data-v="${a[0]}" style="--sw:${a[2]}" aria-pressed="${(S.accentC||"blue")===a[0]}" aria-label="${a[1]}"></button>`).join("")}</span></div>`},
-      {s:"sound",l:"Dźwięki",ic:["sound","#FF3B30"]},{s:"haptics",l:"Wibracje",ic:["vib","#FF9500"]}]},
-    {items:[{go:"menu"},{go:"fisz"},{go:"cw"},{go:"pisz"},{go:"dzis"},{go:"przyp",val:()=>S.notif&&ntSlots().length?ntSlots().length+"× dziennie":"Wyłączone"}]},
-    {items:[{go:"ai",val:()=>aiOn()?"Włączony":"Wyłączony"},{go:"sync",val:()=>syncOn()?"Włączona":"Wyłączona"},{go:"adv"},{go:"bk"}]}],
+    {h:"Konto i synchronizacja",items:[{go:"sync",val:()=>syncOn()?"Włączona":"Wyłączona"}]},
+    {h:"Wygląd",items:[{go:"wyglad",val:()=>({system:"Automatyczny",light:"Jasny",dark:"Ciemny"})[S.theme]||"Automatyczny"},{go:"tlo",val:()=>(BGS.find(x=>x[0]===S.bg)||BGS[0])[1]},
+      {html:()=>`<div class="irow static hasic">${sq("palette","#FF2D55")}<span class="lb">Kolor</span><span class="swl" role="radiogroup" aria-label="Kolor akcentu">${ACCENTS.slice(0,6).map(a=>`<button type="button" class="swatch sm" data-act="acc" data-v="${a[0]}" style="--sw:${a[2]}" aria-pressed="${(S.accentC||"blue")===a[0]}" aria-label="${a[1]}"></button>`).join("")}</span></div>`,l:"Kolor"},
+      {go:"menu"}]},
+    {h:"Na dziś",items:[{go:"dzf",val:()=>S.dailyN+" słówek"},{go:"dzo",val:()=>S.odmKind==="train"?"Trening":"Zwykła"},{go:"dzn",val:()=>S.newsN+" dziennie"},{go:"dzs",val:()=>({pen:"Kartka A4",kbd:"W aplikacji",paper:"Na kartce"})[S.slMode]||""},{go:"motyw"},{go:"dzadv",val:()=>histDays()+" dni"}]},
+    {h:"Nauka",items:[{go:"fisz"},{go:"cw"},{go:"gry"}]},
+    {h:"Pisanie",items:[{go:"typ"},{go:"pismo"}]},
+    {h:"Głos i wymowa",items:[{go:"tts",val:()=>S.voice==="piper"&&lkOn()?"Naturalny":"Syntezator"},{s:"sound",l:"Dźwięki",ic:["sound","#FF3B30"]},{s:"haptics",l:"Wibracje",ic:["vib","#FF9500"]}]},
+    {h:"Asystent AI",items:[{go:"ai",val:()=>aiOn()?"Włączony":"Wyłączony"}]},
+    {h:"Przypomnienia",when:()=>!!window.AndroidNotif,items:[{go:"przyp",val:()=>S.notif&&ntSlots().length?ntSlots().length+"× dziennie":"Wyłączone"}]},
+    {h:"Kopia i zaawansowane",items:[{go:"bk"},{go:"adv"}]}],
     acts:{acc:b=>{S.accentC=b.dataset.v;saveSettings();applyAccent();$$(".swatch").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v===b.dataset.v));buzz(6);sfx("ok")}}},
   wyglad:{t:"Motyw",ic:"moon",c:"#5856D6",up:"",groups:[
     {items:[{r:"theme",o:[["system","Automatyczny","Jasny albo ciemny – jak w telefonie."],["light","Jasny"],["dark","Ciemny"]]}]},
+    {h:"Data na górze",items:[{seg:"dateLang",o:[["ru","Po rosyjsku"],["pl","Po polsku"]]},{seg:"dateNum",o:[["both","Cyframi i słownie"],["digits","Tylko cyframi"]]}],hi:"Data i napis „Dziś” na ekranie Na dziś. • Słownie: pod datą, np. „двадцать восьмое ноября”. • Kreski akcentu – gdy włączone Akcenty."},
     {h:"Układ",items:[{r:"devMode",o:[["auto","Automatyczny","Aplikacja sama rozpoznaje, czy to telefon, tablet czy komputer."],["phone","Telefon"],["tablet","Tablet"],["desktop","Komputer"]]}],f:()=>`Teraz: ${({phone:"telefon",tablet:"tablet",desktop:"komputer"})[detectDevice()]} (rozpoznany automatycznie).`},
     {items:[{go:"tekst",val:()=>({s:"Mały",m:"Standard",l:"Duży",xl:"Bardzo duży",xxl:"Ogromny"})[S.textSize]||"Standard"},
       {s:"accents",l:"Akcenty",ic:["text","#FF9500"],d:"Kreska nad akcentem, np. тво́рчество. • Przy wpisywaniu akcentów się nie pisze."}]}]},
@@ -859,11 +894,10 @@ const SETPAGES={
         if(v==="photo"&&!bgPhoto()){bgPick(re);return}
         S.bg=v;saveSettings();applyBg();buzz(6);re()},
       bgsave:()=>bgSave(),photo:()=>bgPick(()=>{const y=scrollY;settingsView("tlo");scrollTo(0,y)})}},
-  pisz:{t:"Pisanie",ic:"pen",c:"#AF52DE",up:"",groups:[{items:[{go:"typ"},{go:"pismo"}]}]},
   tekst:{t:"Rozmiar tekstu",ic:"textsize",c:"#007AFF",up:"wyglad",groups:[
     {items:[{r:"textSize",o:[["s","Mały"],["m","Standard"],["l","Duży"],["xl","Bardzo duży"],["xxl","Ogromny"]]}]},
     {h:"Podgląd",items:[{html:()=>`<div class="irow static"><span class="lb"><span lang="ru" class="ru" style="font-weight:600">${ruH("суд приговорил обвиняемого")}</span><small>sąd skazał oskarżonego</small></span></div>`}]}]},
-  motyw:{t:"Motywacja",ic:"star",c:"#FFCC00",up:"dzis",groups:[
+  motyw:{t:"Seria i motywacja",ic:"star",c:"#FFCC00",up:"",groups:[
     {items:[{s:"celebrate",l:"Konfetti po zestawie",d:"Podsumowanie z konfetti po talii lub zestawie. • Złote – bez błędu."},
       {s:"showStreak",l:"Seria dni 🔥",d:"Licznik dni z rzędu w menu i w „Na dziś”. • 1 opuszczony dzień w tygodniu nie przerywa serii."}]},
     {h:"Do serii trzeba zrobić",items:[{s:"streakFisz",l:"Fiszki dnia"},{s:"streakOdm",l:"Odmianę dnia"},{s:"streakNews",l:"Newsy dnia"},{s:"streakSluch",l:"Słuchanie dnia"}],f:"Dzień liczy się do serii, gdy zrobisz wszystkie zaznaczone."}]},
@@ -886,21 +920,24 @@ const SETPAGES={
     {h:"Pomoce",items:[{s:"tileFakes",l:"Fałszywe kafelki",d:"Wśród kafelków są podobne formy-pułapki."},{s:"exRule",l:"Reguła przy błędzie"},{s:"exSelf",l:"„Umiałem / Nie umiałem”",d:"Po „Pokaż odpowiedź” sam oceniasz, czy umiałeś."},{s:"drillOn",l:"Trening losowy"},{s:"exKbd",l:"Rosyjska klawiatura w aplikacji",d:"Klawiatura ЙЦУКЕН w aplikacji – bez instalowania rosyjskiej w telefonie."}]},
     {h:"Kolejność zestawów",items:[{r:"exSort",o:[["level","Od najłatwiejszych"],["cards","Jak w materiałach"]]}]},
     {h:"Sprawdzian",items:[{s:"exam",l:"Sprawdzian",d:"Losowe zadania bez podpowiedzi, wynik na końcu. • Karta na początku Ćwiczeń."},{r:"examLen",o:[["10","10 zadań"],["20","20 zadań"],["30","30 zadań"]]}]}]},
-  dzis:{t:"Dziś",ic:"calendar",c:"#FF9500",up:"",groups:[
-    {items:[{go:"motyw"},{go:"dzadv",val:()=>histDays()+" dni"}]},
-    {h:"Data na górze",items:[{seg:"dateLang",o:[["ru","Po rosyjsku"],["pl","Po polsku"]]},{seg:"dateNum",o:[["both","Cyframi i słownie"],["digits","Tylko cyframi"]]}],hi:"Data i napis „Dziś” na ekranie Na dziś. • Słownie: pod datą, np. „двадцать восьмое ноября”. • Kreski akcentu – gdy włączone Akcenty."},
-    {h:"Newsy dnia – zaliczenie",hi:"Gdy oznaczysz ☆ słowa w newsach, robią się z nich Fiszki z newsów dnia (na dole Newsów dnia). • Ich zrobienie zalicza Newsy dnia. • Bez oznaczonych słów zalicza przeczytanie wszystkich artykułów.",items:[{r:"nfDone",o:[["ok","Wszystkie na „Umiem”","Karty „Nie umiem” wracają, aż każdą będziesz umieć."],["seen","Każda karta raz","Wystarczy ocenić każdą kartę raz – „Umiem” albo „Nie umiem”."]]}]},
-    {h:"Fiszki dnia",items:[{r:"dailyN",o:[["10","10 słówek"],["25","25 słówek"],["40","40 słówek"]]}],f:"Zmiana działa od jutra."},
+  dzf:{t:"Fiszki dnia",ic:"cards",c:"#FF9500",up:"",groups:[
+    {h:"Fiszki dnia",items:[{r:"dailyN",o:[["10","10 słówek"],["25","25 słówek"],["40","40 słówek"]]}],f:"Zmiana działa od jutra."}]},
+  dzo:{t:"Odmiana dnia",ic:"words",c:"#5E5CE6",up:"",after:k=>{if(k==="odmKind"||k==="odmCases"){const y=scrollY;settingsView("dzo");scrollTo(0,y)}},groups:[
     {h:"Odmiana dnia – tryb",hi:"Zwykła – jak dotąd: 10 zdań, odmieniasz rzeczownik z przymiotnikiem. • Trening przypadków – najpierw rozpoznajesz przypadek (i powód), potem odmieniasz; błędy wracają jeszcze tego dnia i po 1, 3, 7 dniach; pod zadaniem statystyki przypadków. • Zmiana trybu przed pierwszą odpowiedzią = nowe zdania na dziś.",
       items:[{r:"odmKind",o:[["std","Zwykła"],["train","Trening przypadków"]]}]},
     {h:"Trening – kroki w zdaniu",when:()=>S.odmKind==="train",items:[{r:"odmSteps",o:[["case","Przypadek, potem forma","Stukasz przypadek, widzisz powód, potem odmieniasz."],["reason","Przypadek, powód i forma","Do tego wskazujesz powód: przyimek, czasownik, нет, przynależność."],["form","Tylko forma","Odmieniasz od razu, po odpowiedzi widzisz przypadek i powód."]]}]},
     {h:"Trening – przypadki",when:()=>S.odmKind==="train",items:[{r:"odmCases",o:[["all","Wszystkie wymieszane"],["pick","Wybrane"],["auto","Więcej tych, w których się mylisz","Liczone ze statystyk pod Odmianą dnia."]]}]},
     {h:"Trening – wybrane przypadki",when:()=>S.odmKind==="train"&&S.odmCases==="pick",hi:"Zaznacz co najmniej jeden. • Mianownika nie ma – to forma podstawowa.",items:["Dopełniacz","Celownik","Biernik","Narzędnik","Miejscownik"].map((l,i)=>({s:"odmC"+(i+1),l}))},
     {h:"Odmiana dnia – poziom",items:[{r:"odmLevel",o:[["easy","Łatwiejszy","Krótkie zdania, tylko liczba pojedyncza."],["hard","Trudniejszy","Dłuższe zdania, rzadsze przyimki (без, благодаря, на фоне…), liczba mnoga."]]}],f:"Zmiana poziomu = nowe zdania na dziś."},
-    {h:"Odmiana dnia – odpowiadanie",items:[{r:"odmMode",o:[["click","Klikam formę","Wybierasz poprawną formę spośród kilku."],["type","Wpisuję końcówki","Dopisujesz końcówki przymiotnika i rzeczownika."]]}]},
-    {h:"Newsy i słuchanie – ile dziennie",items:[{r:"newsN",o:[["1","1"],["3","3"],["5","5"]]}]},
-    {h:"Źródła",items:[{s:"srcSwoboda",l:"Radio Swoboda"},{s:"srcMeduza",l:"Meduza"}]},
-    {h:"Słuchanie – notatka",items:[{r:"slMode",o:[["kbd","W aplikacji","Notatka w aplikacji. • Po pokazaniu oryginału zaznaczy słowa, które trafiłeś."],["pen","Rysikiem na kartce A4","Piszesz rysikiem na kartce w aplikacji. • „Rozpoznaj pismo” – odczytuje AI (z serwerem AI) albo rozpoznawanie pisma Google. • Odczytany tekst możesz poprawić, potem porównanie z oryginałem. • Kartka zapisuje się w historii dnia."],["paper","Na kartce"]]}]}]},
+    {h:"Odmiana dnia – odpowiadanie",items:[{r:"odmMode",o:[["click","Klikam formę","Wybierasz poprawną formę spośród kilku."],["type","Wpisuję końcówki","Dopisujesz końcówki przymiotnika i rzeczownika."]]}]}]},
+  dzn:{t:"Newsy dnia",ic:"text",c:"#FF3B30",up:"",groups:[
+    {h:"Ile dziennie",items:[{r:"newsN",o:[["1","1"],["3","3"],["5","5"]]}],hi:"Tyle newsów do przeczytania (Newsy dnia) i do wysłuchania (Słuchanie dnia), żeby zaliczyć dzień."},
+    {h:"Zaliczenie",hi:"Gdy oznaczysz ☆ słowa w newsach, robią się z nich Fiszki z newsów dnia (na dole Newsów dnia). • Ich zrobienie zalicza Newsy dnia. • Bez oznaczonych słów zalicza przeczytanie wszystkich artykułów.",items:[{r:"nfDone",o:[["ok","Wszystkie na „Umiem”","Karty „Nie umiem” wracają, aż każdą będziesz umieć."],["seen","Każda karta raz","Wystarczy ocenić każdą kartę raz – „Umiem” albo „Nie umiem”."]]}]},
+    {h:"Źródła",items:[{s:"srcSwoboda",l:"Radio Swoboda"},{s:"srcMeduza",l:"Meduza"}]}]},
+  dzs:{t:"Słuchanie dnia",ic:"headphones",c:"#34C759",up:"",groups:[
+    {h:"Notatka",items:[{r:"slMode",o:[["pen","Rysikiem na kartce A4","Kartka otwiera się od razu po wejściu w news – piszesz rysikiem, lektor czyta (🔊 na kartce). • „Rozpoznaj pismo” – odczytuje AI (gdy jest klucz AI) albo rozpoznawanie pisma Google. • Odczytany tekst możesz poprawić, potem porównanie z oryginałem. • Kartka zapisuje się w historii dnia."],["kbd","W aplikacji","Notatka w aplikacji. • Po pokazaniu oryginału zaznaczy słowa, które trafiłeś."],["paper","Na kartce"]]}]},
+    {h:"Ile dziennie do zaliczenia",hi:"Te same co w Newsach dnia. • Bez limitu – pod listą jest „Więcej newsów” i słuchasz, ile chcesz; dodatkowe nie są potrzebne do zaliczenia dnia.",items:[{r:"newsN",o:[["1","1 news"],["3","3 newsy"],["5","5 newsów"]]}]},
+    {items:[{s:"slLimit",l:"Limit newsów",d:"Włączony – tylko tyle newsów, ile do zaliczenia, bez „Więcej newsów”."}]}]},
   przyp:{t:"Przypomnienia",ic:"bell",c:"#FF3B30",up:"",when:()=>!!window.AndroidNotif,groups:[
     {items:[{s:"notif",l:"Przypomnienia o nauce",ic:["bell","#FF3B30"]}],f:()=>ntPermNote()},
     {h:"Godziny",hi:"Stuknij godzinę, żeby ją zmienić. • Przychodzi tylko, gdy coś zostało z zadań dnia. • Android może je przesunąć o kilka minut, żeby oszczędzać baterię.",items:[{html:()=>[1,2,3].map(ntRow).join("")}]},
@@ -916,14 +953,18 @@ const SETPAGES={
     acts:{test:()=>loadNt(()=>{const m=ntSample();try{if(AndroidNotif.setSound)AndroidNotif.setSound(ntSnd());AndroidNotif.test(m.ti,m.b)}catch(e){}toast("Wysłane – zobacz u góry ekranu","info")}),perm:()=>ntAsk(true)},
     bind:app=>{app.querySelectorAll("input.ntime").forEach(inp=>{inp.onclick=e=>e.stopPropagation();
       inp.onchange=()=>{if(!/^\d\d?:\d\d$/.test(inp.value))return;const i=inp.dataset.i;S["ntT"+i]=inp.value;saveSettings();const l=inp.closest(".irow").querySelector(".lb");if(l)l.textContent=ntPhaseName(inp.value);buzz(6);ntSync(true)}})}},
-  dzadv:{t:"Dzienne zadania – zaawansowane",ic:"sliders",c:"#8E8E93",up:"dzis",groups:[
+  dzadv:{t:"Historia i zapas offline",ic:"calendar",c:"#8E8E93",up:"",groups:[
     {h:"Zapas newsów na offline",hi:"Z internetem zawsze najświeższe newsy. • Zapas przydaje się bez sieci – aplikacja wtedy zapyta. • Co dzień przy starcie najstarsze wymieniają się na nowe.",items:[{r:"offDays",o:[["7","7 dni"],["14","14 dni"],["30","30 dni"]]}],f:()=>{setTimeout(()=>{poolFill(true);poolInfo(i=>{const p=document.getElementById("poolst");if(p)p.textContent=poolText(i)+(i.n?` (ok. ${i.kb<1024?i.kb+" KB":(i.kb/1024).toFixed(1).replace(".",",")+" MB"}).`:"")})},0);
       return `<span id="poolst"></span>`}},
     {h:"Historia dni",items:[{r:"histDays",o:[["7","7 dni"],["14","14 dni"],["30","30 dni"],["60","60 dni"]]}],f:"Ile dni pamiętać zadania, newsy, słuchanie, fiszki i odmianę z wynikami. • Starsze usuwa przy starcie. • Moje pliki nie znikają nigdy."},
     {h:"Kalendarz – jak daleko wstecz",items:[{r:"calDays",o:[["7","7 dni"],["14","14 dni"],["30","30 dni"],["60","60 dni"]]}],hi:"📅 w karcie serii w „Na dziś” i na dole Newsów, Słuchania i Odmiany. • Nie dalej niż przechowywana historia.",f:()=>calDays()<(+S.calDays||30)?`Teraz najwyżej ${calDays()} dni.`:""}]},
-  typ:{t:"Klawiatura",ic:"keyboard",c:"#30B0C7",up:"pisz",groups:[
+  gry:{t:"Gry",ic:"play",c:"#FF2D55",up:"",groups:[
+    {h:"Gra: Imiesłowy",items:[{html:()=>gqSetRows("im")}]},
+    {h:"Gra: Rozkaz",items:[{html:()=>gqSetRows("rz")}],hi:"Zakres zadań wybierasz na ekranie gry. • Zadania od AI – gdy jest klucz AI (Asystent AI)."}],
+    acts:{gqs:b=>{const k=b.dataset.k,c=store.get("gq:"+k+":cfg",{})||{};if(b.dataset.f==="ai")c.ai=!gqCfg(k).ai;else c.mode=b.dataset.v;store.set("gq:"+k+":cfg",c);buzz(6);const y=scrollY;settingsView("gry");scrollTo(0,y)}}},
+  typ:{t:"Klawiatura",ic:"keyboard",c:"#30B0C7",up:"",groups:[
     {h:"Sprawdzanie",items:[{r:"typeStrict",o:[["0","Pobłażliwe","ё = е, wielkość liter bez znaczenia, interpunkcja wpisuje się sama."],["1","Ścisłe","Każdy znak musi się zgadzać."]]}]}]},
-  pismo:{t:"Pismo ręczne",ic:"pen",c:"#AF52DE",up:"pisz",groups:[
+  pismo:{t:"Pismo ręczne",ic:"pen",c:"#AF52DE",up:"",groups:[
     {h:"Wzór pisma",items:[{r:"hwStyle",o:[["school","Szkolne (прописи)"],["adult","Dorosłe","Swobodniejsze i mniej pochylone."]]}]},
     {h:"Tryby",items:[{s:"hwTrace",l:"Po wzorze"},{s:"hwCopy",l:"Obok wzoru"},{s:"hwMem",l:"Z pamięci"},{s:"hwAnim",l:"Pokaz, jak pisać"},{s:"hwGuides",l:"Ukośne linie pomocnicze"}]},
     {h:"Ocena",items:[{r:"hwScore",o:[["pct","Procent i kolory"],["view","Tylko porównanie"],["hist","Procent i historia"]]}]},
@@ -933,7 +974,7 @@ const SETPAGES={
     {h:"Przepisywanie newsów",items:[{r:"hwNewsMode",o:[["trace","Po szarym wzorze"],["under","Pod tekstem"],["free","Swobodnie, bez oceny"]]},
       {s:"hwNewHi",l:"Nowe słowa wyróżnione"},{s:"hwTapWord",l:"Stuknij słowo – tłumaczenie"},{s:"hwQuiz",l:"Szybki test po zdaniu"},
       {s:"hwSave",l:"Zapisuj kartki w Moich plikach",d:"Kartka trafia do Moich plików. • Możesz do niej wrócić albo zapisać jako obrazek."}]}]},
-  tts:{t:"Wymowa",ic:"speaker",c:"#5856D6",up:"adv",groups:[
+  tts:{t:"Lektor",ic:"speaker",c:"#5856D6",up:"",groups:[
     {h:"Głos lektora",hi:"Naturalny – sieć neuronowa w telefonie, brzmi jak człowiek i działa bez internetu. • Pobierasz raz: silnik ok. 29 MB i głos ok. 63 MB – najlepiej przez Wi-Fi. • Pierwsze czytanie po uruchomieniu aplikacji trwa chwilę dłużej. • Syntezator telefonu – głos systemowy, jak dotąd.",
       items:[{r:"voice",o:[["piper","Naturalny (w telefonie)"],["sys","Syntezator telefonu"]]}]},
     {h:"Naturalny głos",when:()=>S.voice==="piper"&&!!LK(),items:[{html:()=>lkRows()}],f:()=>LK_FAIL?"Naturalny głos nie uruchomił się na tym urządzeniu – czyta syntezator telefonu.":LK().hasVoice(S.pvoice)?"":"Wybierz głos, żeby go pobrać. Do tego czasu czyta syntezator telefonu."},
@@ -942,7 +983,6 @@ const SETPAGES={
     after:k=>{if(k==="voice"){const y=scrollY;settingsView("tts");scrollTo(0,y)}},
     acts:{tts:b=>ttsTap("test","Добрый день",b),lkpick:b=>lkPick(b.dataset.v),lkdel:()=>confirmSheet("Usunąć pobrane głosy?","Zwolni to ok. "+Math.round((LK().RT_KB+LK().VOICE_KB*LK().have().filter(x=>/^v:/.test(x)).length)/1024)+" MB. • Czytać będzie syntezator telefonu.","Usuń",async()=>{for(const x of LK().have())if(/^v:/.test(x))await LK().remove(x.slice(2));const y=scrollY;settingsView("tts");scrollTo(0,y)},true)}},
   adv:{t:"Zaawansowane",ic:"sliders",c:"#8E8E93",up:"",after:k=>{if(k==="hz")setTimeout(()=>{if(VIEW==="settings"&&SET_PG==="adv"){const y=scrollY;settingsView("adv");scrollTo(0,y)}},600)},groups:[
-    {items:[{go:"tts"}]},
     {h:"Wygląd ekranów",items:[{s:"deckBar",l:"Karta talii nad fiszkami",d:"Talia, kierunek i liczniki nad kartą. • Talię zmienisz też w menu ⋯."},{s:"fsBtn",l:"Przycisk „Pełny ekran” pod fiszkami",d:"Pełny ekran jest też w menu ⋯."},{s:"wChips",l:"Filtry działów w Słówkach",d:"Bez nich dział wybierasz w menu ⋯."},{s:"exNav",l:"Spis zestawów w Ćwiczeniach"},{s:"exLevels",l:"Poziomy trudności nad zestawami"}]},
     {h:"Sekcje tematu",items:[{s:"tab_teoria",l:"Teoria"},{s:"tab_slowka",l:"Słówka"},{s:"tab_teksty",l:"Teksty"},{s:"tab_czasowniki",l:"Czasowniki"},{s:"tab_cwiczenia",l:"Ćwiczenia"},{s:"tab_fiszki",l:"Fiszki"}],f:"Ukryte sekcje znikają z dolnego paska tematów."},
     {h:"Dodatki",items:[{s:"games",l:"Gry ze słówek",d:"„Który nie pasuje?” i „Do której grupy?” w Słówkach."},{s:"txTasks",l:"Zadania do tekstów",d:"Ogólny sens, prawda / fałsz i „Znajdź w tekście” pod tekstami."},{s:"umiem",l:"„Już umiem” i samoocena"}]},
@@ -955,17 +995,24 @@ const SETPAGES={
     {h:"Informacje",items:[{html:()=>`<div class="irow static"><span class="lb"><small>Słownik w newsach: Wikisłownik (pl.wiktionary.org), CC BY-SA 4.0. Tłumaczenie z internetu: MyMemory (maszynowe). Artykuły pobierają się z Radia Swoboda i Meduzy tylko na tym urządzeniu. Wzory pisma: Marck Script (Denis Masharov) i Bad Script, SIL Open Font License 1.1. Czcionka PT Sans (ParaType), OFL.</small></span></div>`}]}],
     acts:{setout:()=>setOut(),setin:()=>setIn(),setundo:()=>confirmSheet("Cofnąć wczytanie ustawień?","Wrócą ustawienia sprzed ostatniego wczytania pliku.","Cofnij",()=>{const p=store.get("setbk:prev",null);if(p&&setApply(p,false)){store.del("setbk:prev");setDone("Przywrócono poprzednie ustawienia")}},true),reset:()=>confirmSheet("Przywrócić ustawienia domyślne?","Ustawienia wrócą do stanu z pierwszego uruchomienia. • Postęp, fiszki i wyniki zostają.","Przywróć",()=>{S=Object.assign({},DEFAULTS,{v29:true,v31:true,v41:true,v51:true,v511:true});saveSettings();applyLook();applyAccent();try{typing().setStrict(true)}catch(e){}toast("Przywrócono ustawienia domyślne");setTimeout(()=>settingsView("adv"),250)},true)}},
   ai:{t:"Asystent AI",ic:"spark",c:"#5E5CE6",up:"",groups:[
-    {h:"Serwer",hi:"Twój serwer FreeLLMAPI (albo inny zgodny z OpenAI). • Adres, np. https://slovo-ai.onrender.com. • Klucz – „unified API key” z panelu serwera. • Adres i klucz przechodzą na inne urządzenia z synchronizacją.",
+    {h:"Klucz Gemini",when:()=>aiCfg().prov==="gemini",hi:"Darmowy klucz od Google – AI działa prosto z telefonu, bez serwera. • Jak zdobyć: „Otwórz Google AI Studio” → zaloguj się kontem Google → „Create API key” → skopiuj klucz i wklej tutaj. • Darmowy limit wystarcza do nauki; gdy się wyczerpie, AI wraca po chwili. • Klucz zostaje w Twoim telefonie i przechodzi na inne urządzenia z synchronizacją.",
+      items:[{html:()=>`<div class="irow static aifld"><label class="lb" for="aigkey">Klucz</label><input id="aigkey" class="aiin" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="AIza…" value="${esc(aiCfg().gkey)}"></div>
+        <button type="button" class="irow hasic" data-act="aistudio">${sq("key","#4285F4")}<span class="lb">Otwórz Google AI Studio</span>${icon("chev","chv")}</button>
+        <button type="button" class="irow hasic" data-act="aitest">${sq("check","#34C759")}<span class="lb">Sprawdź klucz</span>${icon("chev","chv")}</button>`}],f:()=>`<span id="aist">${aiSt()}</span>`},
+    {h:"Własny serwer",when:()=>aiCfg().prov==="server",hi:"Serwer FreeLLMAPI albo inny zgodny z OpenAI. • Adres, np. https://slovo-ai.onrender.com. • Klucz – „unified API key” z panelu serwera. • Adres i klucz przechodzą na inne urządzenia z synchronizacją.",
       items:[{html:()=>{const c=aiCfg();return `<div class="irow static aifld"><label class="lb" for="aiurl">Adres</label><input id="aiurl" class="aiin" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://…" value="${esc(c.url)}"></div>
         <div class="irow static aifld"><label class="lb" for="aikey">Klucz</label><input id="aikey" class="aiin" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="klucz API" value="${esc(c.key)}"></div>
-        <button type="button" class="irow hasic" data-act="aitest">${sq("check","#34C759")}<span class="lb">Sprawdź połączenie</span>${icon("chev","chv")}</button>`}}],f:()=>`<span id="aist">${aiOn()?"Serwer ustawiony.":"Bez serwera aplikacja działa jak dotąd."}</span>`},
-    {h:"Gdzie pomaga AI",hi:"Rozmowa po rosyjsku – w Nauka → Gry. • Zadania od AI – przełącznik w ustawieniach Gry: Imiesłowy i Gry: Rozkaz. • Treści od AI mogą zawierać błędy.",
-      items:[{s:"aiTr",l:"Tłumaczenia",d:"Słowa i zdania spoza słownika (Newsy, Słuchanie) tłumaczy AI. • Gdy serwer nie odpowie – zwykły tłumacz z internetu."},
-        {s:"aiWhy",l:"„Wyjaśnij” przy błędzie",d:"Przycisk pod złą odpowiedzią w ćwiczeniach, sprawdzianach i grach. • AI tłumaczy po polsku, dlaczego jest źle, i daje podobny przykład."}]}],
-    acts:{aitest:async b=>{aiSaveIn();const f=$("#aist");if(!aiOn()){toast("Wpisz adres (https://…) i klucz","info");return}b.disabled=true;if(f)f.textContent="Sprawdzam…";
-      try{const t=await aiAsk([{role:"user",content:"Ответь одним словом: привет"}],{max:20,timeout:30000});if(f)f.textContent="Działa. Odpowiedź serwera: "+t.slice(0,60);toast("Serwer AI działa","")}
+        <button type="button" class="irow hasic" data-act="aitest">${sq("check","#34C759")}<span class="lb">Sprawdź połączenie</span>${icon("chev","chv")}</button>`}}],f:()=>`<span id="aist">${aiSt()}</span>`},
+    {h:"Gdzie pomaga AI",hi:"Rozmowa po rosyjsku – w Nauka → Gry. • Zadania od AI – przełącznik w ustawieniach Gry: Imiesłowy i Gry: Rozkaz. • Odczyt pisma w Słuchaniu dnia. • Treści od AI mogą zawierać błędy.",
+      items:[{s:"aiTr",l:"Tłumaczenia",d:"Słowa i zdania spoza słownika (Newsy, Słuchanie) tłumaczy AI. • Gdy AI nie odpowie – zwykły tłumacz z internetu."},
+        {s:"aiWhy",l:"„Wyjaśnij” przy błędzie",d:"Przycisk pod złą odpowiedzią w ćwiczeniach, sprawdzianach i grach. • AI tłumaczy po polsku, dlaczego jest źle, i daje podobny przykład."}]},
+    {h:"Dostawca",items:[{html:()=>{const p=aiCfg().prov;return [["gemini","Google Gemini – mój klucz"],["server","Własny serwer (FreeLLMAPI)"]].map(([v,l])=>`<div class="irow" role="radio" tabindex="0" data-act="aiprov" data-v="${v}" aria-checked="${p===v}"><span class="lb">${l}</span>${icon("check","tick")}</div>`).join("")}}]}],
+    acts:{aistudio:()=>openExt("https://aistudio.google.com/apikey"),
+      aiprov:b=>{aiSaveIn();const c=store.get("ai:cfg",{})||{};c.prov=b.dataset.v;store.set("ai:cfg",c);buzz(6);const y=scrollY;settingsView("ai");scrollTo(0,y)},
+      aitest:async b=>{aiSaveIn();const f=$("#aist");if(!aiOn()){toast(aiCfg().prov==="gemini"?"Wklej klucz z Google AI Studio":"Wpisz adres (https://…) i klucz","info");return}b.disabled=true;if(f)f.textContent="Sprawdzam…";
+      try{const t=await aiAsk([{role:"user",content:"Ответь одним словом: привет"}],{max:20,timeout:30000});if(f)f.textContent="Działa. Odpowiedź AI: "+t.slice(0,60);toast("AI działa","")}
       catch(e){if(f)f.textContent=aiErr(e);toast(aiErr(e),"alert")}b.disabled=false}},
-    bind:app=>{app.querySelectorAll("input.aiin").forEach(i=>{i.onclick=e=>e.stopPropagation();i.onchange=i.onblur=()=>{aiSaveIn();const f=$("#aist");if(f)f.textContent=aiOn()?"Serwer ustawiony.":"Bez serwera aplikacja działa jak dotąd."}})}},
+    bind:app=>{app.querySelectorAll("input.aiin").forEach(i=>{i.onclick=e=>e.stopPropagation();i.onchange=i.onblur=()=>{aiSaveIn();const f=$("#aist");if(f)f.textContent=aiSt()}})}},
   sync:{t:"Synchronizacja",ic:"share",c:"#5AC8FA",up:"",groups:[
     {h:"Google Drive",hi:"Ten sam postęp i te same zadania dnia na telefonie, tablecie i w wersji z GitHuba. • Dane są w ukrytym folderze aplikacji na Twoim Dysku Google – Slovo nie widzi innych plików. • Synchronizuje się przy starcie, po zmianach i przy wyjściu. • Ustawienia przenosi się osobno (Zaawansowane).",
       items:[{html:()=>`<div class="irow static"><span class="lb"><small>${syncStatus()}</small></span></div>`+(syncOn()?`<button type="button" class="irow hasic" data-act="now">${sq("reset","#34C759")}<span class="lb">Synchronizuj teraz</span>${icon("chev","chv")}</button><button type="button" class="irow" data-act="off"><span class="lb" style="color:var(--bad)">Rozłącz to urządzenie</span></button>`
@@ -977,6 +1024,10 @@ const SETPAGES={
       hi:"Postęp jest tylko w tym urządzeniu. • Kopia przenosi cały postęp: fiszki, ćwiczenia, Moje pliki, słowa z newsów, newsy i słuchanie, serię i kalendarz. • Zapisz ją do pliku (np. na Dysk Google) i wczytaj na nowym telefonie. • Ustawienia przenosi się osobno: Zaawansowane › Przenoszenie ustawień.",h:"Kopia"}],
     acts:{out:()=>backupOut(),in:()=>{location.hash="ustawienia/kopia"},undo:()=>confirmSheet("Przywrócić postęp sprzed wczytania kopii?","Wróci stan z chwili przed ostatnim wczytaniem kopii.","Przywróć",()=>{const p=store.get("backup:prev",null);if(p&&p.data&&restoreData(p.data,false))histReplace(p.hist,()=>{toast("Przywrócono");setTimeout(()=>{location.hash="";location.reload()},700)})},true)}}
 };
+/* 8.57: ustawienia gier (te same co na ekranie gry) */
+function gqSetRows(k){const c=gqCfg(k);
+  return [["click","Klikam odpowiedź"],["type","Wpisuję odpowiedź"]].map(([v,l])=>`<div class="irow" role="radio" tabindex="0" data-act="gqs" data-k="${k}" data-v="${v}" aria-checked="${c.mode===v}"><span class="lb">${l}</span>${icon("check","tick")}</div>`).join("")+
+    `<div class="irow static" data-act="gqs" data-k="${k}" data-f="ai"><span class="lb">Zadania od AI</span><span class="switch" role="switch" tabindex="0" aria-checked="${c.ai}" aria-label="Zadania od AI"><span class="tr"></span></span></div>`}
 /* kolejność i widoczność kółek */
 function ordRows(k,names){const o=menuOrder(k,true);
   return o.map((x,i)=>`<div class="irow static"><span class="ord"><button type="button" data-act="up" data-k="${k}" data-x="${esc(x)}" aria-label="Wyżej: ${esc(names[x])}"${i===0?" disabled":""}>${icon("up")}</button><button type="button" data-act="down" data-k="${k}" data-x="${esc(x)}" aria-label="Niżej: ${esc(names[x])}"${i===o.length-1?" disabled":""}>${icon("down")}</button></span>
@@ -1124,6 +1175,13 @@ async function syncNow(opt){opt=opt||{};if(!syncOn()||!syncCfgOk()||!isOnline())
   return ok}
 /* przy starcie: najpierw synchronizacja (najwyżej 5 s), potem treści dnia – dzięki temu wszystkie urządzenia mają te same */
 function syncStart(done){if(!syncOn()||!syncCfgOk()||!isOnline()||(!window.AndroidSync&&!SY.tok)){done();return}let fin=false;const end=()=>{if(!fin){fin=true;done()}};setTimeout(end,5000);syncNow().then(end,end)}
+/* 8.57: raz na urządzeniu bez synchronizacji – prośba o połączenie z Google Drive (w automatycznych testach pomijana) */
+function syncAsk(){if(syncOn()||!syncCfgOk()||store.get("sync:ask",false)||navigator.webdriver||!isOnline())return;
+  if(VIEW!=="home"||$(".ovl:not(.closing)")||document.getElementById("splash")){setTimeout(syncAsk,4000);return}
+  store.set("sync:ask",true);
+  const o=sheet(`<div class="alert-ic">${icon("share")}</div><h2>Włączyć synchronizację?</h2><p>Ten sam postęp, zadania dnia i klucz AI na telefonie, tablecie i w wersji z GitHuba. • Dane są w ukrytym folderze aplikacji na Twoim Dysku Google.</p>
+    <div class="acts"><button type="button" class="btn" data-close>Nie teraz</button><button type="button" class="btn primary" id="syyes">Połącz z Google</button></div>`,"Synchronizacja",true);
+  o.querySelector("#syyes").onclick=()=>{closeLocal();setTimeout(()=>syncConnect(),300)}}
 async function syncConnect(){if(!syncCfgOk()){toast("Synchronizacja nie jest jeszcze skonfigurowana","alert");return}
   if(window.AndroidSync){toast("Otwieram logowanie Google w przeglądarce…","info");const r=await andCall(A=>A.login(SYNC_CFG.android,SYNC_CFG.androidSecret));if(r!=="ok"){toast("Nie udało się zalogować"+(SY.err?" ("+SY.err+")":""),"alert");return}}
   else if(!await syncToken(true)){toast("Nie udało się zalogować","alert");return}
@@ -2718,19 +2776,20 @@ const SL_SKIP=/^(Читайте|Смотрите|Подписывайтесь|Ф
 function slShort(paras,min,max){const out=[];let len=0;
   for(const p of paras){if(SL_SKIP.test(p))continue;for(const s of p.split(/(?<=[.!?…])\s+(?=[«„"А-ЯЁ0-9—–-])/)){if(len>=min)break;if(len+s.length>max&&len)break;out.push(s);len+=s.length+1}if(len>=min)break}
   const t=out.join(" ").trim();return t.length>=120&&(t.match(TW_RE)||[]).length>=15?t:""}
+const slBase=t=>t?t.list.filter(a=>!a.x):[];/* 8.57: newsy z „Więcej newsów” (x:1) nie liczą się do zaliczenia dnia */
 function slToday(){const t=store.get("sl:today",null);return t&&t.day===DAY()&&Array.isArray(t.list)?t:null}
 function slNotes(){const n=store.get("sl:notes",{});return n&&typeof n==="object"?n:{}}
 function slSaveNote(id,patch){const n=slNotes();n[id]=Object.assign({},n[id]||{},patch,{t:Date.now()});
   const ks=Object.keys(n).sort((a,b)=>(n[b].t||0)-(n[a].t||0));ks.slice(60).forEach(k=>delete n[k]);store.set("sl:notes",n)}
-function slFetchNet(done,tok,keep){keep=keep||[];
-  const used=new Set([...(store.get("sl:seen",[])||[]),...ndArchive().map(a=>a.id),...keep.map(a=>a.id)]),got={},srcs=ndSrcs();let left=srcs.length,okAny=false;const NS=Math.max(1,ndN()-keep.length);
+function slFetchNet(done,tok,keep,more){keep=keep||[];
+  const used=new Set([...(store.get("sl:seen",[])||[]),...ndArchive().map(a=>a.id),...keep.map(a=>a.id)]),got={},srcs=ndSrcs();let left=srcs.length,okAny=false;const NS=more||Math.max(1,ndN()-keep.length);
   srcs.forEach(src=>ndFetchFeed(src,list=>{if(list)okAny=true;
     got[src]=ndStable((list||[]).filter(a=>!used.has(a.id)&&(a.src!=="Meduza"||/\/news\//.test(a.link))));if(!--left)pick()}));
   function pick(){const ord=srcs.slice();if(DAY()%2)ord.reverse();const order=[];
     for(let i=0;i<40;i++)ord.forEach(s=>{const a=(got[s]||[])[i];if(a)order.push(a)});
     const out=[];let i=0;
-    const next=()=>{if(out.length>=NS||i>=order.length||i>=14+ndN()*3){fin();return}const a=order[i++];
-      const use=paras=>{const t=slShort(paras,260,650);if(t&&!out.some(o=>o.text.slice(0,80)===t.slice(0,80)))out.push({id:a.id,src:a.src,link:a.link,title:a.title,pd:a.pd,text:t});next()};
+    const next=()=>{if(out.length>=NS||i>=order.length||i>=14+NS*3){fin();return}const a=order[i++];
+      const use=paras=>{const t=slShort(paras,260,650);if(t&&!out.some(o=>o.text.slice(0,80)===t.slice(0,80)))out.push(Object.assign({id:a.id,src:a.src,link:a.link,title:a.title,pd:a.pd,text:t},more?{x:1}:{}));next()};
       if(a.paras&&a.paras.length)use(a.paras);
       else if(a.lead&&a.lead.length>=200)use([a.lead]);
       else ndFetchBody(Object.assign({},a),r=>r?use(r.paras):next())};
@@ -2742,9 +2801,10 @@ function dySluch(el){const t=slToday(),notes=slNotes();el.onclick=null;
   const list=t?t.list:[];
   el.innerHTML=`<p class="note">• Lektor czyta krótki news – słuchasz, ile razy chcesz. • Zapisujesz po rosyjsku, co zrozumiałeś. • Potem porównujesz z oryginałem. • 💾 na górze – zapis w Moich plikach.</p>
     ${t&&t.mem?offBanner("Wiadomości do słuchania"):""}
-    <div class="dkstat"><span id="slst">${t?`${list.filter(a=>notes[a.id]&&notes[a.id].r).length} z ${list.length} zrobionych`:"Pobieram…"}</span></div>
-    <div class="dyarts">${list.map((a,k)=>{const n=notes[a.id];return `<button type="button" class="dyart" data-s="${k}"><span class="s">News ${k+1} · ${esc(a.src)} · ok. ${Math.max(20,Math.round(String(a.text||"").length/13/10)*10)} s${memChip(a)}</span><b>${n&&n.r?`<span lang="ru">${esc(a.title)}</span>`:n&&n.note?"Dokończ notatkę":"Posłuchaj i zapisz"}</b><span class="slst ${n&&n.r?"done":n&&n.note?"half":""}">${n&&n.r?icon("check"):icon("play")}</span></button>`}).join("")}</div>${histCalBtn()}`;
-  el.onclick=e=>{const b=e.target.closest("[data-s]");if(b)location.hash="nadzis/s"+b.dataset.s};
+    <div class="dkstat"><span id="slst">${t?`${slBase(t).filter(a=>notes[a.id]&&notes[a.id].r).length} z ${slBase(t).length} zrobionych`:"Pobieram…"}</span></div>
+    <div class="dyarts">${list.map((a,k)=>{const n=notes[a.id];return `<button type="button" class="dyart" data-s="${k}"><span class="s">News ${k+1} · ${esc(a.src)} · ok. ${Math.max(20,Math.round(String(a.text||"").length/13/10)*10)} s${memChip(a)}</span><b>${n&&n.r?`<span lang="ru">${esc(a.title)}</span>`:n&&n.note?"Dokończ notatkę":"Posłuchaj i zapisz"}</b><span class="slst ${n&&n.r?"done":n&&n.note?"half":""}">${n&&n.r?icon("check"):icon("play")}</span></button>`}).join("")}</div>
+    ${t&&!S.slLimit?`<div class="acts"><button type="button" class="btn" id="slmore">${icon("plus")}<span>Więcej newsów</span></button></div>`:""}${histCalBtn()}`;
+  el.onclick=e=>{if(e.target.closest("#slmore")){slMore(el,e.target.closest("#slmore"));return}const b=e.target.closest("[data-s]");if(b)location.hash="nadzis/s"+b.dataset.s};
   if(!t)slRefresh(r=>{if(VIEW!=="daily"||DY.sub!=="sluch")return;
     if(r===null){const s=$("#slst");if(s)s.textContent=isOnline()?"Nie udało się pobrać":"Brak internetu";
       if(offOk()){toast("Zapas w pamięci jest pusty. Wiadomości pojawią się, gdy telefon połączy się z siecią.","alert");return}
@@ -2752,6 +2812,11 @@ function dySluch(el){const t=slToday(),notes=slNotes();el.onclick=null;
     if(r==="none"){const s=$("#slst");if(s)s.textContent="Brak nowych wiadomości – spróbuj później";return}
     dySluch(el)});
   else if(t.mem&&isOnline())freshen(ch=>{if(ch&&VIEW==="daily"&&DY.sub==="sluch")dySluch(el)})}
+/* 8.57: bez limitu – kolejne newsy do słuchania (nie liczą się do zaliczenia dnia) */
+function slMore(el,b){if(!isOnline()){toast("Do pobrania kolejnych newsów potrzebny jest internet","alert");return}
+  const t=slToday();if(!t)return;b.disabled=true;b.querySelector("span").textContent="Pobieram…";const n=t.list.length;
+  slFetchNet(r=>{if(VIEW!=="daily"||DY.sub!=="sluch")return;if(r==="new"){dySluch(el);const x=document.querySelectorAll(".dyart")[n];if(x)x.scrollIntoView({block:"center",behavior:"smooth"});return}
+    b.disabled=false;b.querySelector("span").textContent="Więcej newsów";toast(r==="none"?"Na razie nie ma więcej nowych wiadomości":"Nie udało się pobrać – spróbuj jeszcze raz","info")},null,t.list,Math.max(1,Math.min(3,ndN())))}
 /* notatka ze Słuchania na pełnym ekranie (klawiatura) */
 function slFull(a,n){const o=document.createElement("div");o.className="slfull";o.setAttribute("role","dialog");
   o.innerHTML=`<div class="kbar"><button type="button" class="kb kr" id="sfx" aria-label="Zamknij">${icon("close")}</button><span class="kt">${esc(a.title)}</span><button type="button" class="kb kr" id="sfp" aria-label="Posłuchaj">${icon("speaker")}</button></div>
@@ -2760,7 +2825,7 @@ function slFull(a,n){const o=document.createElement("div");o.className="slfull";
   ta.oninput=()=>slSaveNote(a.id,{note:ta.value});
   o.onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.id==="sfp")ttsTap("sf"+a.id,a.text,b);
     if(b.id==="sfx"){o.remove();document.body.classList.remove("locked");const t=$("#slnote");if(t)t.value=ta.value}}}
-let SLPCUR=null;
+let SLPCUR=null;const SL_AUTO=new Set();
 /* jedno zdanie lektorem i wywołanie done po zakończeniu (Android: sprawdzanie isSpeaking, przeglądarka: onend) */
 function sayRaw(text,done){text=stripAcc(String(text));if(lkOn()){lkSay(text,done,()=>sayRawSys(text,done));return}sayRawSys(text,done)}
 function sayRawSys(text,done){const rate=TTS_RATE[S.ttsRate]||.9;
@@ -2833,6 +2898,8 @@ function dySluchOne(el,k){const t=slToday(),a=t&&t.list[k];el.onclick=null;
   if(shown)showOrig();
   if(cmp&&$("#slnote"))$("#slnote").addEventListener("input",e=>slSaveNote(a.id,{note:e.target.value}));
   const slKart=()=>{pismo().startKartka(null,null,{t:a.title,say:a.text,src:a.src,sl:a.id,ink:slInks()[a.id]});location.hash="pismo/kartka"};
+  /* 8.57: rysikiem – kartka A4 otwiera się od razu przy pierwszym wejściu w news (po powrocie zostaje ekran newsa) */
+  if(pen&&!shown&&!SL_AUTO.has(a.id)){SL_AUTO.add(a.id);setTimeout(()=>{if(location.hash==="#nadzis/s"+k&&VIEW==="daily")slKart()},200)}
   el.onclick=e=>{const b=e.target.closest("button");
     if(b&&b.id==="slp"){const now=Date.now();SLP.taps=SLP.taps.filter(t=>now-t<800);SLP.taps.push(now);
       if(SLP.taps.length>=3){SLP.taps=[];slpReset();buzz([8,40,8]);toast("Od początku","info");return}
@@ -2999,7 +3066,7 @@ function dailySub(sub){if(!$("#nadzis"))return;closeSheet(true);{const sv=$("#ap
   if(st)st.textContent=sub&&/^a\d+$/.test(sub)?"Newsy dnia":sub&&/^s\d$/.test(sub)?"Słuchanie dnia":tt[sub||""]||"Na dziś";
   if(/^h\d+$/.test(sub||"")){try{dyHist(el,+sub.slice(1))}catch(e){el.innerHTML=`<p class="note msg">Coś poszło nie tak.</p>`}infoize($("#app"));scrollTo(0,0);return}
   {const m=/^h(\d+)([as])(\d+)$/.exec(sub||"");if(m){try{dyHistArt(el,+m[1],m[2]==="s"?"sl":"news",+m[3])}catch(e){}scrollTo(0,0);return}}
-  try{if(!sub)dyHome(el);else if(sub==="fiszki")dyCards(el);else if(sub==="newsy")dyNews(el);else if(/^a\d+$/.test(sub))dyArticle(el,+sub.slice(1));else if(sub==="talia"){history.replaceState(null,"","#pliki");route();return}else if(sub==="sluch")dySluch(el);else if(sub==="odm")dyOdm(el);else if(/^s\d$/.test(sub))dySluchOne(el,+sub.slice(1));else dyHome(el)}
+  try{if(!sub)dyHome(el);else if(sub==="fiszki")dyCards(el);else if(sub==="newsy")dyNews(el);else if(/^a\d+$/.test(sub))dyArticle(el,+sub.slice(1));else if(sub==="talia"){history.replaceState(null,"","#pliki");route();return}else if(sub==="sluch")dySluch(el);else if(sub==="odm")dyOdm(el);else if(/^s\d+$/.test(sub))dySluchOne(el,+sub.slice(1));else dyHome(el)}
   catch(e){el.innerHTML=`<p class="note msg">Coś poszło nie tak. Wróć i spróbuj jeszcze raz.</p>`}
   infoize($("#app"));scrollTo(0,0)}
 function actOnce(key,k,st){const d=DAY();let o=store.get("act1",null);if(!o||o.day!==d)o={day:d,k:[]};if(o.k.includes(key))return;o.k.push(key);store.set("act1",o);if(st)stat6(st);act(k)}
@@ -3015,7 +3082,7 @@ const DT={ru:{h:"Сего́дня",wd:["воскресе́нье","понеде�
 function dayWord(d,L){return d<=20?L.o[d-1]:d%10?L.t[(d/10|0)-2]+" "+L.o[d%10-1]:L.t0[(d/10|0)-2]}
 function todayHead(){const ru=S.dateLang!=="pl",L=DT[ru?"ru":"pl"],n=new Date(),d=n.getDate(),mo=L.mo[n.getMonth()],a=x=>ru&&!S.accents?noAcc(x):x,lang=ru?' lang="ru"':"";
   return `<div class="sechead"><h2${lang}>${esc(a(L.h))}</h2></div><p class="lsub"${lang}>${esc(a(L.wd[n.getDay()]+", "+d+" "+mo))}</p>${S.dateNum==="digits"?"":`<p class="lsub2"${lang}>${esc(a(dayWord(d,L)+" "+mo))}</p>`}`}
-function dyHome(el){try{checkDay()}catch(e){}const set=dailySet(),n=set.done.length,tot=set.cards.length,nt=ndToday(),sl=slToday(),sn=slNotes(),sd=sl?sl.list.filter(a=>sn[a.id]&&sn[a.id].r).length:0;
+function dyHome(el){try{checkDay()}catch(e){}const set=dailySet(),n=set.done.length,tot=set.cards.length,nt=ndToday(),sl=slToday(),sn=slNotes(),sd=slBase(sl).filter(a=>sn[a.id]&&sn[a.id].r).length;
   const sk=streak6(),a=actDay(),nd=newsDeck().length,dt=dayTasks(),dn=k=>dt.items.some(x=>x.k===k&&x.done)?`<span class="dwok">${icon("check")}</span>`:"",wd=tot?wordPick(set.cards,DAY()):null;
   const t=DAY(),mon=t-((t+3)%7),L=["P","W","Ś","C","P","S","N"];
   el.innerHTML=`${todayHead()}
@@ -3023,13 +3090,13 @@ function dyHome(el){try{checkDay()}catch(e){}const set=dailySet(),n=set.done.len
     <div class="dygrid">
       <button type="button" class="dwid wide" data-go="fiszki" style="--oc:var(--c-dzis)">${dn("fiszki")}${icon("cards")}<b>Fiszki dnia</b><small>${tot?`${n} z ${tot} umiesz`:"Brak słówek"}</small><span class="dwbar"><i style="width:${tot?Math.round(n/tot*100):0}%"></i></span></button>
       <button type="button" class="dwid" data-go="newsy" style="--oc:var(--c-news)">${dn("newsy")}${icon("text")}<b>Newsy dnia</b><small>${nt?`${nt.list.length} ${plural(nt.list.length,"artykuł","artykuły","artykułów")}`:"Do przeczytania"}</small></button>
-      <button type="button" class="dwid" data-go="sluch" style="--oc:var(--c-sluch)">${dn("sluch")}${icon("headphones")}<b>Słuchanie</b><small>${sl?`${sd} z ${sl.list.length} zrobione`:"Do wysłuchania"}</small></button>
+      <button type="button" class="dwid" data-go="sluch" style="--oc:var(--c-sluch)">${dn("sluch")}${icon("headphones")}<b>Słuchanie</b><small>${sl?`${sd} z ${slBase(sl).length} zrobione`:"Do wysłuchania"}</small></button>
       <button type="button" class="dwid" data-go="odm" style="--oc:var(--c-gram)">${dn("odm")}${icon("ex")}<b>Odmiana dnia</b><small>${(()=>{const o=store.get("odm",null),t=o&&o.day===DAY(),k=t?Object.keys(o.a).length:0,n=t&&o.items?o.items.length:10;return k?`${k} z ${n} zdań`:odTrain()?"Trening przypadków":"10 zdań do odmiany"})()}</small></button>
       <button type="button" class="dwid" data-go="pismo" style="--oc:var(--c-pis)">${icon("pen")}<b>Pisanie</b><small>Klawiatura i rysik</small></button>
       <button type="button" class="dwid wide" data-go="slowa" style="--oc:var(--c-pliki)">${icon("words")}<b>Moje słowa</b><small>${nd} ${plural(nd,"słowo","słowa","słów")} z newsów</small></button>
     </div>
     <div class="daycard">
-      ${S.showStreak===false?"":`<div class="dch"><span class="fire${sk.n?"":" cold"}">🔥</span><span class="dcn"><b>${sk.n}</b> ${plural(sk.n,"dzień","dni","dni")} z rzędu</span>${infoBtn("• Dzień się liczy, gdy zrobisz wszystkie zadania dnia (wybierasz je w Ustawienia → Dziś → Motywacja). • 1 opuszczony dzień w tygodniu nie przerywa serii (niebieska kropka). • 📅 w rogu – poprzednie dni (do "+calDays()+").","Jak działa seria")}</div>
+      ${S.showStreak===false?"":`<div class="dch"><span class="fire${sk.n?"":" cold"}">🔥</span><span class="dcn"><b>${sk.n}</b> ${plural(sk.n,"dzień","dni","dni")} z rzędu</span>${infoBtn("• Dzień się liczy, gdy zrobisz wszystkie zadania dnia (wybierasz je w Ustawienia → Na dziś → Seria i motywacja). • 1 opuszczony dzień w tygodniu nie przerywa serii (niebieska kropka). • 📅 w rogu – poprzednie dni (do "+calDays()+").","Jak działa seria")}</div>
       <p class="dcs">${sk.today?"Dziś zaliczone – wróć jutro":`Zadania dnia: ${dt.n} z ${dt.items.length} – zrób wszystkie, żeby zaliczyć dzień`}</p>
       <div class="dweek" aria-label="Ten tydzień">${L.map((l,i)=>{const d=mon+i,on=sk.on(d),fr=sk.frozen.has(d);return `<span class="${on?"on":fr?"fr":""}${d===t?" td":""}${d>t?" fut":""}" aria-label="${l}${on?" – zaliczony":fr?" – zamrożony":""}"><i>${on?icon("check"):fr?"❄":""}</i><em>${l}</em></span>`}).join("")}</div>`}
       <div class="dcstats"><span><b>${a.c}</b> ${plural(a.c,"odpowiedź","odpowiedzi","odpowiedzi")}</span><span><b>${a.r}</b> czytanie i słuchanie</span><span><b>${a.w}</b> pisanie</span><button type="button" class="dcal" id="dcal" aria-label="Kalendarz – poprzednie dni" title="Poprzednie dni">${icon("calendar")}</button></div>
@@ -3258,7 +3325,7 @@ function dayTasks(){const d=DAY(),out=[];
   const ds=store.get("daily:set",null);if(S.streakFisz!==false)out.push({k:"fiszki",l:"Fiszki dnia",done:!!(ds&&ds.day===d&&Array.isArray(ds.keys)&&ds.keys.length&&Array.isArray(ds.done)&&ds.done.length>=ds.keys.length)});
   const od=store.get("odm",null);if(S.streakOdm!==false)out.push({k:"odm",l:"Odmiana dnia",done:!!(od&&od.day===d&&odmDone(od))});
   const nt=ndToday();if(S.streakNews!==false&&nt&&nt.list.length){const rd=store.get("nd:read",null),ids=rd&&rd.day===d?rd.ids:[],nf=nfDone(d);out.push({k:"newsy",l:"Newsy dnia",done:nf===null?nt.list.every(a=>ids.includes(a.id)):nf})}
-  const sl=slToday();if(S.streakSluch&&sl&&sl.list.length){const sn=slNotes();out.push({k:"sluch",l:"Słuchanie dnia",done:sl.list.every(a=>sn[a.id]&&sn[a.id].r)})}
+  const sl=slToday();if(S.streakSluch&&sl&&sl.list.length){const sn=slNotes();out.push({k:"sluch",l:"Słuchanie dnia",done:slBase(sl).every(a=>sn[a.id]&&sn[a.id].r)})}
   return {items:out,n:out.filter(x=>x.done).length,all:out.length>0&&out.every(x=>x.done)}}
 function checkDay(){try{histSave()}catch(e){}const t=dayTasks();if(!t.all)return;ntSync(true);const d=DAY(),h=store.get("streakdays",{});if(h[d])return;h[d]=1;store.set("streakdays",h);
   setTimeout(()=>{sfx("gold");confetti(true);toast("Wszystkie zadania dnia zrobione – seria 🔥 "+streak6().n,"info")},600)}
@@ -3475,7 +3542,7 @@ function histDelBefore(day,cb){histTx("readwrite",(os,ls)=>{if(os)return os.dele
 function histSnap(){const d=DAY(),dt=dayTasks(),sk=streak6(),rd=store.get("nd:read",null),rids=rd&&rd.day===d?rd.ids:[],nt=ndToday(),sl=slToday(),sn=slNotes();
   const rec={day:d,at:Date.now(),tasks:dt.items.map(x=>({k:x.k,l:x.l,done:!!x.done})),all:!!dt.all,streak:sk.n,act:actDay(d)};
   rec.news=(nt?nt.list:[]).map(a=>({id:a.id,src:a.src,title:a.title,pd:a.pd,link:a.link,paras:a.paras,read:rids.includes(a.id),mem:a.mem||0}));
-  rec.sl=(sl?sl.list:[]).map(a=>({id:a.id,src:a.src,title:a.title,pd:a.pd,link:a.link,text:a.text,r:(sn[a.id]||{}).r||"",note:(sn[a.id]||{}).note||"",ink:slInks()[a.id]||null,ai:(sn[a.id]||{}).ai||""}));
+  rec.sl=(sl?sl.list:[]).map(a=>({x:a.x||undefined,id:a.id,src:a.src,title:a.title,pd:a.pd,link:a.link,text:a.text,r:(sn[a.id]||{}).r||"",note:(sn[a.id]||{}).note||"",ink:slInks()[a.id]||null,ai:(sn[a.id]||{}).ai||""}));
   try{dailySet()}catch(e){}try{odmState()}catch(e){}
   try{const ds=store.get("daily:set",null);if(ds&&ds.day===d){const set=dailySet(),done=new Set(set.done||[]);rec.cards=set.cards.map(c=>({ru:c.ru,pl:c.pl,done:done.has(ckey(c))}))}}catch(e){}
   const od=store.get("odm",null);if(od&&od.day===d&&Array.isArray(od.items))rec.odm=od.items.map((it,i)=>({tpl:it.tpl,ans:it.ans,nom:it.nom,plw:it.plw,c:it.c,pl:it.pl,pltr:it.pltr,forms:it.forms,a:od.a[i]||null}));
@@ -3573,7 +3640,7 @@ function lateDone(r,k){const L=r.late||{};
   if(k==="fiszki"){const c=r.cards||[];return c.length>0&&c.every(x=>x.done||(L.cards||{})[x.ru])}
   if(k==="odm"){const o=r.odm||[];return o.length>0&&o.every((x,i)=>x.a||(L.odm||{})[i])}
   if(k==="newsy"){if(L.nf||nfDone(r.day))return true;const n=r.news||[];return nfDone(r.day)===null&&n.length>0&&n.every(x=>x.read||(L.news||{})[x.id])}
-  if(k==="sluch"){const n=r.sl||[];return n.length>0&&n.every(x=>x.r||(L.sl||{})[x.id])}
+  if(k==="sluch"){const n=(r.sl||[]).filter(x=>!x.x);return n.length>0&&n.every(x=>x.r||(L.sl||{})[x.id])}
   return false}
 const odNorm=x=>stripAcc(String(x||"")).toLowerCase().replace(/ё/g,"е").replace(/\s+/g," ").trim();
 function histLoad(day,cb){if(day===DAY()){const r=histSnap();HIST_MEM[day]=r;cb(r);return}if(HIST_MEM[day]){cb(HIST_MEM[day]);return}histGet(day,r=>{if(r)HIST_MEM[day]=r;cb(r)})}
@@ -4125,22 +4192,36 @@ function gqGen(kind,cfg,r){r=r||Math.random;const cats=cfg.cats.filter(c=>c==="f
   for(let i=0;i<6;i++){const c=pick1(cats,r),t=kind==="im"?(c==="forma"?genPtForm(cfg.types,r):genPtSent(cfg.types,r)):(c==="forma"?genRzForm(cfg.types,r):genRzSent(cfg.types,r));if(t)return t}
   return null}
 /* ======================================================================
-   8.54: Asystent AI – własny serwer FreeLLMAPI (albo inny zgodny z OpenAI: POST /v1/chat/completions)
-   Adres i klucz: Ustawienia → Asystent AI (klucz „ai:cfg” synchronizuje się jak postęp). Bez serwera wszystko działa jak dotąd.
+   Asystent AI: Gemini (klucz użytkownika, 8.57) albo własny serwer FreeLLMAPI / zgodny z OpenAI (POST /v1/chat/completions, 8.54)
+   Ustawienia → Asystent AI (klucz „ai:cfg” synchronizuje się jak postęp). Bez klucza wszystko działa jak dotąd.
    ====================================================================== */
-const aiSaveIn=()=>{const u=$("#aiurl"),k=$("#aikey");if(!u||!k)return;let url=u.value.trim();if(url&&!/^https?:\/\//i.test(url))url="https://"+url;u.value=url;store.set("ai:cfg",{url,key:k.value.trim()})};
-const aiCfg=()=>{const c=store.get("ai:cfg",{})||{};return {url:String(c.url||"").trim().replace(/\/+$/,""),key:String(c.key||"").trim()}};
-const aiOn=()=>{const c=aiCfg();return /^https?:\/\/\S+$/i.test(c.url)&&!!c.key};
+/* 8.57: dostawca „gemini” (klucz z Google AI Studio, wołany prosto z telefonu) albo „server” (FreeLLMAPI / zgodny z OpenAI) */
+const aiSaveIn=()=>{const c=aiCfg(),u=$("#aiurl"),k=$("#aikey"),g=$("#aigkey");
+  if(u){let url=u.value.trim();if(url&&!/^https?:\/\//i.test(url))url="https://"+url;u.value=url;c.url=url}if(k)c.key=k.value.trim();if(g)c.gkey=g.value.trim();store.set("ai:cfg",c)};
+const aiCfg=()=>{const c=store.get("ai:cfg",{})||{};const url=String(c.url||"").trim().replace(/\/+$/,"");
+  return {prov:c.prov==="server"||c.prov==="gemini"?c.prov:(url&&!c.gkey?"server":"gemini"),url,key:String(c.key||"").trim(),gkey:String(c.gkey||"").trim()}};
+const aiSt=()=>aiOn()?(aiCfg().prov==="gemini"?"Klucz zapisany.":"Serwer ustawiony."):"Bez klucza AI aplikacja działa jak dotąd.";
+const aiOn=()=>{const c=aiCfg();return c.prov==="gemini"?c.gkey.length>=20:/^https?:\/\/\S+$/i.test(c.url)&&!!c.key};
 const aiBase=u=>/\/v1$/.test(u)?u:u+"/v1";
+const GEM_URL="https://generativelanguage.googleapis.com/v1beta/models/",GEM_MODELS=["gemini-flash-latest","gemini-2.5-flash","gemini-2.0-flash"];let GEM_M=0;
+/* wiadomości w stylu OpenAI → Gemini (system → systemInstruction, obrazki data: → inlineData) */
+function gemBody(msgs,o){const sys=[],contents=[];
+  msgs.forEach(m=>{const parts=(Array.isArray(m.content)?m.content:[{type:"text",text:m.content}]).map(x=>{if(x.type==="image_url"){const u=(x.image_url&&x.image_url.url)||"",mm=u.match(/^data:([^;]+);base64,(.*)$/);return mm?{inlineData:{mimeType:mm[1],data:mm[2]}}:null}return {text:String(x.text||"")}}).filter(Boolean);
+    if(m.role==="system")sys.push(...parts);else{const role=m.role==="assistant"?"model":"user",l=contents[contents.length-1];if(l&&l.role===role)l.parts.push(...parts);else contents.push({role,parts})}});
+  const b={contents,generationConfig:{temperature:o.temp==null?.4:o.temp}};if(sys.length)b.systemInstruction={parts:sys};return b}
 async function aiAsk(msgs,o){o=o||{};const c=aiCfg();if(!aiOn())throw new Error("cfg");if(!isOnline())throw new Error("offline");
-  const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),o.timeout||45000);
-  try{const r=await fetch(aiBase(c.url)+"/chat/completions",{method:"POST",signal:ctl.signal,headers:{"Content-Type":"application/json",Authorization:"Bearer "+c.key},
-      body:JSON.stringify({model:"auto",messages:msgs,temperature:o.temp==null?.4:o.temp,max_tokens:o.max||700})});
-    if(r.status===401||r.status===403)throw new Error("auth");if(!r.ok)throw new Error("http");
-    const j=await r.json(),t=j&&j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content;
-    const out=String(t||"").replace(/<think>[\s\S]*?<\/think>/g,"").trim();if(!out)throw new Error("empty");return out}
+  const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),o.timeout||45000),chk=r=>{if(r.status===401||r.status===403)throw new Error("auth");if(r.status===429)throw new Error("limit")};
+  try{let out="";
+    if(c.prov==="gemini"){for(let i=0;;i++){const r=await fetch(GEM_URL+GEM_MODELS[GEM_M]+":generateContent",{method:"POST",signal:ctl.signal,headers:{"Content-Type":"application/json","x-goog-api-key":c.gkey},body:JSON.stringify(gemBody(msgs,o))});
+        if(r.status===404&&GEM_M<GEM_MODELS.length-1&&i<GEM_MODELS.length){GEM_M++;continue}
+        if(r.status===400){const t=await r.text();if(/API_KEY|api key/i.test(t))throw new Error("auth");throw new Error("http")}chk(r);if(!r.ok)throw new Error("http");
+        const j=await r.json(),cd=j&&j.candidates&&j.candidates[0];out=((cd&&cd.content&&cd.content.parts)||[]).filter(x=>!x.thought).map(x=>x.text||"").join("");break}}
+    else{const r=await fetch(aiBase(c.url)+"/chat/completions",{method:"POST",signal:ctl.signal,headers:{"Content-Type":"application/json",Authorization:"Bearer "+c.key},
+        body:JSON.stringify({model:"auto",messages:msgs,temperature:o.temp==null?.4:o.temp,max_tokens:o.max||700})});
+      chk(r);if(!r.ok)throw new Error("http");const j=await r.json();out=(j&&j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content)||""}
+    out=String(out).replace(/<think>[\s\S]*?<\/think>/g,"").trim();if(!out)throw new Error("empty");return out}
   finally{clearTimeout(tm)}}
-const aiErr=e=>{const m=e&&e.message;return m==="cfg"?"Najpierw ustaw serwer AI (Ustawienia → Asystent AI).":m==="offline"?"Brak internetu.":m==="auth"?"Serwer AI odrzucił klucz – sprawdź go w ustawieniach.":e&&e.name==="AbortError"?"Serwer AI nie odpowiedział na czas.":"Nie udało się połączyć z serwerem AI."};
+const aiErr=e=>{const m=e&&e.message;return m==="cfg"?"Najpierw wklej klucz AI (Ustawienia → Asystent AI).":m==="offline"?"Brak internetu.":m==="auth"?"Klucz AI nie działa – sprawdź go w ustawieniach.":m==="limit"?"Na teraz wyczerpany darmowy limit AI – spróbuj za chwilę.":e&&e.name==="AbortError"?"AI nie odpowiedziało na czas.":"Nie udało się połączyć z AI."};
 /* JSON z odpowiedzi modelu (bywa w ```json … ``` albo z tekstem wokół) */
 function aiJSON(t){const s=String(t||"").replace(/```(?:json)?/gi,""),a=s.indexOf("["),b=s.indexOf("{"),i=a<0?b:b<0?a:Math.min(a,b);if(i<0)return null;
   try{return JSON.parse(s.slice(i,(s[i]==="["?s.lastIndexOf("]"):s.lastIndexOf("}"))+1))}catch(e){return null}}
@@ -4168,7 +4249,7 @@ function aiqFill(kind,cfg){if(AIQ_BUSY[kind]||!aiOn()||!isOnline())return;AIQ_BU
   const what=kind==="im"?"imiesłowy (причастия i деепричастия)":"tryb rozkazujący (повелительное наклонение)";
   aiAsk([{role:"system",content:AI_SYS+" Odpowiadasz wyłącznie poprawnym JSON-em."},{role:"user",content:`Ułóż 6 zadań na ${what}, zakres: „${pick[1]}”. Każde zadanie to naturalne rosyjskie zdanie z luką ___ na jedno słowo (albo krótką formę), a tuż przed luką w nawiasie forma wyjściowa do przekształcenia, np. „(написать) ___”. Zwróć tablicę JSON obiektów: {"q":"zdanie z (forma) ___","a":"poprawna forma","bad":["3 błędne, ale podobne formy"],"pl":"tłumaczenie całego zdania na polski","why":"jedno zdanie po polsku: jak powstaje ta forma"}. Bez akcentów. Formy muszą być w 100% poprawne.`}],{temp:.7,max:1600,timeout:60000})
     .then(t=>{const J=aiJSON(t),cyr=/^[а-яё\s-]+$/i;if(!Array.isArray(J))return;const L=store.get("gq:"+kind+":aiq",[]);
-      J.forEach(x=>{if(!x||typeof x.q!=="string"||typeof x.a!=="string"||!/___/.test(x.q))return;const a=x.a.trim().toLowerCase();if(!cyr.test(a))return;
+      J.forEach(x=>{if(!x||typeof x.q!=="string"||typeof x.a!=="string"||!/\([^)]+\)\s*___/.test(x.q))return;const a=x.a.trim().toLowerCase();if(!cyr.test(a))return;
         const bad=(Array.isArray(x.bad)?x.bad:[]).map(s=>String(s).trim().toLowerCase()).filter(s=>s&&s!==a&&cyr.test(s));
         L.push({key:"ai|"+kind+"|"+a+"|"+x.q.slice(0,40),type:pick[0],cat:"ai",ai:1,q:x.q.trim(),sub:"Zadanie od AI · "+pick[1]+".",K:{a:[a],k:a,pl:String(x.pl||"").slice(0,300),opts:[...new Set([a,...bad])].slice(0,6),why:x.why?[esc(String(x.why).slice(0,400))]:[]}})});
       store.set("gq:"+kind+":aiq",L.slice(-40))},()=>{}).finally(()=>{AIQ_BUSY[kind]=0})}
@@ -4184,7 +4265,7 @@ function chatView(){closeOverlays(true);VIEW="chat";T=null;saveLast();const anim
     <main class="wrap section" id="chat"></main></div>`;
   $("#back").onclick=()=>{if(!navLocked())goBack()};chatRender();scrollTo(0,0)}
 function chatRender(){const el=$("#chat");if(!el)return;
-  if(!aiOn()){el.innerHTML=sechead("Rozmowa po rosyjsku","")+emptyBox("spark","Potrzebny serwer AI","Rozmowa działa z Twoim serwerem FreeLLMAPI. • Ustawisz go w Ustawienia → Asystent AI.","Ustaw serwer",'id="chset"');
+  if(!aiOn()){el.innerHTML=sechead("Rozmowa po rosyjsku","")+emptyBox("spark","Potrzebny klucz AI","Rozmowa działa z AI. • Darmowy klucz Gemini wkleisz w Ustawienia → Asystent AI.","Ustaw AI",'id="chset"');
     el.onclick=e=>{if(e.target.closest("#chset"))location.hash="ustawienia/ai"};return}
   const c=chatGet(),busy=!!CHAT_BUSY;
   const msg=(m,i)=>m.r==="u"?`<div class="cmsg u"><p lang="ru">${esc(m.t)}</p>${m.fix?`<div class="cfix">${icon("pen")}<span><span class="ans" lang="ru">${klDiff(m.t,m.fix)}</span>${m.why?`<small>${esc(m.why)}</small>`:""}</span></div>`:""}</div>`
@@ -4432,6 +4513,7 @@ window.Rosyjski={
     try{localStorage.removeItem("intro:done")}catch(e){}
     ldAfter(()=>setTimeout(()=>{try{ntInit()}catch(e){}},1000));
     ldAfter(()=>setTimeout(loadAcc,30));
+    ldAfter(()=>setTimeout(syncAsk,2500));
     try{smInit()}catch(e){}
     ldStep(.08);
     setTimeout(()=>{try{startupDaily(ldStep,()=>LD.end())}catch(e){LD.end()}},60);

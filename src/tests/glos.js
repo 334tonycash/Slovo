@@ -43,12 +43,12 @@ const srv=http.createServer((q,r)=>{const H={'Access-Control-Allow-Origin':'*','
 for(const withAI of [true,false]){const ls=Object.assign({},LS);if(!withAI)delete ls["ai:cfg"];const p=await page({slMode:"pen"},ls);
   let gReq=null;await p.route('https://inputtools.google.com/**',async rt=>{gReq=JSON.parse(rt.request().postData());await rt.fulfill({status:200,headers:{'Access-Control-Allow-Origin':'*','Content-Type':'application/json'},body:JSON.stringify(["SUCCESS",gReq.requests.map((x,i)=>["id"+i,["строка "+(i+1)]])])})});
   await go(p,'nadzis/s0',1500);
-  ok((withAI?"[AI] ":"[Google] ")+"Słuchanie w trybie rysika: przycisk „Pisz na kartce A4”",await p.evaluate(()=>!!document.getElementById('slkart2')));
-  await p.click('#slkart2');await p.waitForTimeout(1200);
-  ok("Otwiera się kartka A4",await p.evaluate(()=>!!document.getElementById('kart')));
+  await p.waitForFunction(()=>!!document.getElementById('kart'),null,{timeout:5000}).catch(()=>{});
+  ok((withAI?"[AI] ":"[Google] ")+"Słuchanie w trybie rysika: kartka A4 otwiera się od razu",await p.evaluate(()=>!!document.getElementById('kart')&&location.hash==="#pismo/kartka"));
   const cv=await p.$('#kcv'),bb=await cv.boundingBox();
   for(let line=0;line<2;line++)for(let w=0;w<3;w++){const y=bb.y+90+line*45,x=bb.x+40+w*90;await p.mouse.move(x,y);await p.mouse.down();for(let i=1;i<=8;i++)await p.mouse.move(x+i*7,y+(i%2?-10:6));await p.mouse.up()}
   await p.waitForTimeout(900);await shot(p,"kartka");await p.click('#kx');await p.waitForTimeout(1300);
+  ok("Po zamknięciu kartki – ekran newsa (bez ponownego otwierania)",await p.evaluate(()=>location.hash==="#nadzis/s0"&&!document.getElementById('kart')&&!!document.getElementById('slkart2')));
   ok("Tusz zapisany w sl:ink, nie w Kartkach A4",await p.evaluate(()=>{const o=JSON.parse(localStorage['sl:ink']||'{}');return !!(o.t1&&o.t1[0].st.length===6)&&!(JSON.parse(localStorage['hw:notes']||'[]')).length}));
   ok("Miniatura kartki i „Rozpoznaj pismo”",await p.evaluate(()=>!!document.querySelector('#slkart img')&&!!document.getElementById('slocr')));
   await p.click('#slocr');await p.waitForFunction(()=>!document.getElementById('slnote').hidden&&document.getElementById('slnote').value,null,{timeout:15000}).catch(()=>{});

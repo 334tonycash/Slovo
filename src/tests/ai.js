@@ -20,10 +20,10 @@ const page=async(cfg)=>{const ctx=await b.newContext({viewport:{width:430,height
 const go=async(p,h,w=900)=>{await p.evaluate(h=>{location.hash=h},h);await p.waitForTimeout(w)};
 try{
 {const p=await page(null);await go(p,'ustawienia');ok("Ustawienia: pozycja „Asystent AI – Wyłączony”",await p.evaluate(()=>/Asystent AI\s*Wyłączony/.test(document.querySelector('[data-go="ai"]').textContent)));
-  await go(p,'ustawienia/ai');await p.fill('#aiurl','localhost:8799');await p.fill('#aikey','zly');await p.click('[data-act="aitest"]');await p.waitForTimeout(300);
+  await go(p,'ustawienia/ai');await p.click('[data-act="aiprov"][data-v="server"]');await p.waitForTimeout(300);await p.fill('#aiurl','localhost:8799');await p.fill('#aikey','zly');await p.click('[data-act="aitest"]');await p.waitForTimeout(300);
   ok("Adres bez https:// – dopisuje schemat",await p.inputValue('#aiurl')==='https://localhost:8799');
   await p.fill('#aiurl','http://localhost:8799');await p.click('[data-act="aitest"]');await p.waitForTimeout(1200);
-  ok("Zły klucz – komunikat o kluczu",/odrzucił klucz/.test(await p.textContent('#aist')),await p.textContent('#aist'));
+  ok("Zły klucz – komunikat o kluczu",/Klucz AI nie działa/.test(await p.textContent('#aist')),await p.textContent('#aist'));
   await p.fill('#aiurl','http://localhost:8799');await p.fill('#aikey',KEY);await p.click('[data-act="aitest"]');await p.waitForTimeout(1200);
   ok("Dobry klucz – „Działa”",/Działa/.test(await p.textContent('#aist')),await p.textContent('#aist'));await shot(p,"settings");
   ok("Konfiguracja zapisana w ai:cfg",await p.evaluate(()=>JSON.parse(localStorage['ai:cfg']).key==='test-key'));
