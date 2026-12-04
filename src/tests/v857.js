@@ -86,8 +86,8 @@ ok("Lista: 1 z 2 zrobionych, bez „Więcej newsów”",/1 z 2 zrobionych/.test(
 await shot(p,"sluch");
 await go(p,'nadzis',600);ok("Na dziś: Słuchanie 1 z 2 zrobione",/1 z 2 zrobione/.test(await p.textContent('[data-go="sluch"]')));
 await go(p,'nadzis/s1',300);await p.waitForFunction(()=>!!document.getElementById('kart'),null,{timeout:5000}).catch(()=>{});
-ok("Domyślnie kartka A4 od razu (nowy news)",await p.evaluate(()=>!!document.getElementById('kart')),await p.evaluate(()=>location.hash));
-await p.click('#kx');await p.waitForTimeout(900);ok("Po zamknięciu – ekran newsa",await p.evaluate(()=>location.hash==="#nadzis/s1"&&!document.getElementById('kart')));
+ok("Domyślnie rysik, ale news w zwykłym widoku (bez kartki)",await p.evaluate(()=>!document.getElementById('kart')&&!!document.getElementById('slkart2')),await p.evaluate(()=>location.hash));
+await p.click('#slkart2');await p.waitForTimeout(700);await p.click('#kx');await p.waitForTimeout(900);ok("Po zamknięciu – ekran newsa",await p.evaluate(()=>location.hash==="#nadzis/s1"&&!document.getElementById('kart')));
 await p.waitForTimeout(500);ok("…i kartka nie otwiera się ponownie",await p.evaluate(()=>!document.getElementById('kart')));
 await p.ctx.close();
 

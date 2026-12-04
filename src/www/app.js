@@ -184,7 +184,8 @@ const TTS_RATE={s:.7,n:.9,f:1.05};
 /* 8.55: naturalny głos (Piper, lektor.js) – gdy pobrany i wybrany; gdy silnik nie ruszy, do końca sesji czyta syntezator telefonu */
 const LK=()=>window.SlovoLektor;let LK_FAIL=false;
 const lkOn=()=>S.voice==="piper"&&!LK_FAIL&&!!LK()&&LK().hasVoice(S.pvoice);
-function lkSay(text,done,fallback){LK().say(text,{voice:S.pvoice,ls:.9/(TTS_RATE[S.ttsRate]||.9)},done,e=>{if(e&&e.message==="stop")return;LK_FAIL=true;toast("Naturalny głos nie działa na tym urządzeniu – czyta syntezator telefonu","alert");fallback()})}
+const lkLs=()=>.9/(TTS_RATE[S.ttsRate]||.9);
+function lkSay(text,done,fallback){LK().say(text,{voice:S.pvoice,ls:lkLs()},done,e=>{if(e&&e.message==="stop")return;LK_FAIL=true;toast("Naturalny głos nie działa na tym urządzeniu – czyta syntezator telefonu","alert");fallback()})}
 /* rosyjski głos: najpierw zapisany w urządzeniu (działa bez internetu) */
 function ruVoice(ss){const v=(ss||window.speechSynthesis).getVoices().filter(x=>/^ru/i.test(x.lang));return v.find(x=>x.localService)||v[0]}
 function ttsOfflineNote(){if(lkOn()){const v=LK().VOICES.find(x=>x[0]===S.pvoice);return `✓ Naturalny głos „${esc(v?v[1]:S.pvoice)}” – działa bez internetu.`}try{const A=window.AndroidApp;
@@ -355,7 +356,7 @@ function goBack(){history.length>1?history.back():(location.hash="")}
    EKRAN TEMATÓW – tylko tematy (postęp/numery do włączenia w Ustawieniach)
    ====================================================================== */
 const GROUPS=["Studia eurazjatyckie","Rosjoznawstwo","Gramatyka"];
-const VERSION="8.60";
+const VERSION="8.61";
 function greeting(){const h=new Date().getHours();return h>=5&&h<18?"Добрый день":"Добрый вечер"}
 /* ---------- Menu główne: kółka na orbicie ----------
    poziom 0: „Начать”; 1: Studia / Nauka / Moje pliki (#o); 2: sekcja (#o/S, #o/N); 3: tematy kierunku (#o/<nr>); 4: podgrupa (#o/<nr>/<nr>). */
@@ -935,7 +936,7 @@ const SETPAGES={
     {h:"Zaliczenie",hi:"Gdy oznaczysz ☆ słowa w newsach, robią się z nich Fiszki z newsów dnia (na dole Newsów dnia). • Ich zrobienie zalicza Newsy dnia. • Bez oznaczonych słów zalicza przeczytanie wszystkich artykułów.",items:[{r:"nfDone",o:[["ok","Wszystkie na „Umiem”","Karty „Nie umiem” wracają, aż każdą będziesz umieć."],["seen","Każda karta raz","Wystarczy ocenić każdą kartę raz – „Umiem” albo „Nie umiem”."]]}]},
     {h:"Źródła",items:[{s:"srcSwoboda",l:"Radio Swoboda"},{s:"srcMeduza",l:"Meduza"}]}]},
   dzs:{t:"Słuchanie dnia",ic:"headphones",c:"#34C759",up:"",groups:[
-    {h:"Notatka",items:[{r:"slMode",o:[["pen","Rysikiem na kartce A4","Kartka otwiera się od razu po wejściu w news – piszesz rysikiem, lektor czyta (🔊 na kartce). • „Rozpoznaj pismo” – odczytuje AI (gdy jest klucz AI) albo rozpoznawanie pisma Google. • Odczytany tekst możesz poprawić, potem porównanie z oryginałem. • Kartka zapisuje się w historii dnia."],["kbd","W aplikacji","Notatka w aplikacji. • Po pokazaniu oryginału zaznaczy słowa, które trafiłeś."],["paper","Na kartce"]]}]},
+    {h:"Notatka",items:[{r:"slMode",o:[["pen","Rysikiem na kartce A4","„Pisz na kartce A4” pod odtwarzaczem – piszesz rysikiem, lektor czyta (odtwarzacz na kartce). • „Rozpoznaj pismo” – odczytuje AI (gdy jest klucz AI) albo rozpoznawanie pisma Google. • Odczytany tekst możesz poprawić, potem porównanie z oryginałem. • Kartka zapisuje się w historii dnia."],["kbd","W aplikacji","Notatka w aplikacji. • Po pokazaniu oryginału zaznaczy słowa, które trafiłeś."],["paper","Na kartce"]]}]},
     {h:"Ile dziennie",hi:"Te same co w Newsach dnia.",items:[{r:"newsN",o:[["1","1 news"],["3","3 newsy"],["5","5 newsów"]]}]},
     {items:[{s:"slCut",l:"Krótsze newsy",d:"Lektor czyta tylko początek artykułu – ok. 650 znaków (mniej więcej minuta). • Wyłączone – czyta cały news. • Działa od kolejnych newsów."}]}]},
   przyp:{t:"Przypomnienia",ic:"bell",c:"#FF3B30",up:"",when:()=>!!window.AndroidNotif,groups:[
@@ -2487,7 +2488,7 @@ function closeFull(silent){
 let TY=null;
 function typing(){return TY||(TY=window.RosyjskiTyping({$,$$,esc,store,icon,toast,buzz,goBack,segHTML,segPress,chipsHTML,reduceMotion,plural,TOPICS,speak,ttsTap,ttsAvailable,accentsOn:()=>!!S.accents,act:k=>act(k)}))}
 let PIS=null;
-window.__pis=()=>pismo();function pismo(){return PIS||(PIS=window.RosyjskiPismo({$,esc,store,icon,toast,buzz,TOPICS,speak:ttsAvailable()?(t=>ttsTap(t,t,document.activeElement&&document.activeElement.closest?document.activeElement.closest("button"):null)):null,sayRaw:ttsAvailable()?((t,done,nx)=>sayRaw(t,done,nx)):null,stopSay:()=>stopSpeak(),S:()=>S,act:k=>act(k),go:sub=>{location.hash="pismo"+(sub?"/"+sub:"")},back:goBack,slInk:(id,pages)=>slInkSet(id,pages),
+window.__pis=()=>pismo();function pismo(){return PIS||(PIS=window.RosyjskiPismo({$,esc,store,icon,toast,buzz,TOPICS,speak:ttsAvailable()?(t=>ttsTap(t,t,document.activeElement&&document.activeElement.closest?document.activeElement.closest("button"):null)):null,sayLong:ttsAvailable()?((ss,f,on,d)=>sayLong(ss,f,on,d)):null,stopSay:()=>stopSpeak(),S:()=>S,act:k=>act(k),go:sub=>{location.hash="pismo"+(sub?"/"+sub:"")},back:goBack,slInk:(id,pages)=>slInkSet(id,pages),
   news:{load:cb=>loadSlownik(cb),lookup:w=>dictLookup(w),known:w=>{const r=dictLookup(w);return !!r&&(r.from==="app"||r.from==="news")},pop:(w,s,a)=>newsWordPop(w,s,a),
     distract:n=>{const v=[...new Set([...appVocab().values()].map(x=>String(x.pl).split(/[;,(]/)[0].trim()).filter(x=>x&&x.length<40&&!/[←→]/.test(x)))];return shuffle(v).slice(0,n)},
     add:list=>{const l=newsDeck();list.forEach(x=>{if(!l.some(y=>lowE(y.ru)===lowE(x.ru)))l.unshift({ru:x.ru,pl:String(x.pl).slice(0,120),s:String(x.s||"").slice(0,300),t:x.t||"",d:DAY()})});store.set("newsdeck",l)},
@@ -2777,7 +2778,7 @@ function ndRefresh(force,done,allowPool){if(allowPool===undefined)allowPool=offO
     ndFromPool(ok=>done&&done(ok?"mem":r))};
   const tm=setTimeout(()=>fin(null),isOnline()?9000:0);
   if(isOnline())ndFetchNet(force,fin,tok)}
-function slRefresh(done,allowPool){if(allowPool===undefined)allowPool=offOk();
+function slRefresh(done0,allowPool){if(allowPool===undefined)allowPool=offOk();const done=r=>{if(r)setTimeout(()=>slPreload(),300);done0&&done0(r)};
   if(slToday()){done&&done("cached");return}
   const tok={};let over=false;
   const fin=r=>{if(over)return;over=true;tok.dead=r!=="new";clearTimeout(tm);
@@ -2792,11 +2793,11 @@ const offBanner=what=>`<div class="offban">${icon("cloudoff")}<span><b>${isOnlin
 addEventListener("online",()=>poolFill(true));
 setTimeout(()=>poolFill(false),5000);
 /* naturalny głos: silnik ładuje się w tle, żeby pierwsze 🔊 nie czekało */
-setTimeout(()=>{if(lkOn())LK().warm(S.pvoice)},6000);
+setTimeout(()=>{if(lkOn())LK().warm(S.pvoice).then(ok=>{if(ok)slPreload()})},1500);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(()=>poolFill(false),3000)});
 
 /* --- Słuchanie dnia (5.18): 3 krótkie newsy dziennie, lektor czyta całość, Ty zapisujesz notatkę --- */
-function stopSpeak(){try{if(LK())LK().stop()}catch(e){}try{if(window.AndroidApp)AndroidApp.stop();else if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}}
+function stopSpeak(){SYS_TOK++;try{if(LK())LK().stop()}catch(e){}try{if(window.AndroidApp)AndroidApp.stop();else if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}}
 const SL_SKIP=/^(Читайте|Смотрите|Подписывайтесь|Фото:|Видео:|Обновлено|Материал дополн)/;
 /* 8.58: cały news (najwyżej ~8000 znaków); krótszy tylko po włączeniu „Krótsze newsy” */
 const slText=paras=>S.slCut?slShort(paras,260,650):slShort(paras,8000,8000);
@@ -2850,9 +2851,26 @@ function slFull(a,n,lbl){const o=document.createElement("div");o.className="slfu
   ta.oninput=()=>slSaveNote(a.id,{note:ta.value});
   o.onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.id==="sfp")ttsTap("sf"+a.id,a.text,b);
     if(b.id==="sfx"){o.remove();document.body.classList.remove("locked");const t=$("#slnote");if(t)t.value=ta.value}}}
-let SLPCUR=null;const SL_AUTO=new Set(),SL_UP=new Set();
+let SLPCUR=null;const SL_UP=new Set();
 /* jedno zdanie lektorem i wywołanie done po zakończeniu (Android: sprawdzanie isSpeaking, przeglądarka: onend) */
-function sayRaw(text,done,nxt){text=stripAcc(String(text));if(lkOn()){lkSay(text,done,()=>sayRawSys(text,done));if(nxt)try{LK().pre(stripAcc(String(nxt)),{voice:S.pvoice,ls:.9/(TTS_RATE[S.ttsRate]||.9)})}catch(e){}return}sayRawSys(text,done)}
+function sayRaw(text,done){text=stripAcc(String(text));if(lkOn()){lkSay(text,done,()=>sayRawSys(text,done));return}sayRawSys(text,done)}
+/* 8.61: cały tekst jednym ciągiem od zdania „from”; onIdx(i) – które zdanie teraz czyta.
+   Naturalny głos: nagrania przygotowane przy starcie (slPreload), fragmenty jeden za drugim bez przerw.
+   Głos telefonu: duże bloki zdań (Android do 3000 znaków), bieżące zdanie liczone z czasu */
+let SYS_TOK=0;
+function sayLong(sents,from,onIdx,done){const ps=sents.slice(from).map(x=>stripAcc(String(x)));
+  if(lkOn()){LK().say("",{voice:S.pvoice,ls:lkLs(),parts:ps,onPart:k=>onIdx(from+k)},done,e=>{if(e&&e.message==="stop")return;LK_FAIL=true;toast("Naturalny głos nie działa na tym urządzeniu – czyta syntezator telefonu","alert");sysLong(sents,from,onIdx,done)});return}
+  sysLong(sents,from,onIdx,done)}
+function sysLong(sents,from,onIdx,done){const tok=++SYS_TOK,max=window.AndroidApp?3000:900,cps=14*(TTS_RATE[S.ttsRate]||.9)/.9;let i=from;
+  const step=()=>{if(tok!==SYS_TOK)return;if(i>=sents.length){done();return}const b0=i,ends=[];let txt="";
+    while(i<sents.length&&(!txt||txt.length+sents[i].length<max)){txt+=(txt?" ":"")+stripAcc(String(sents[i]));ends.push(txt.length);i++}
+    onIdx(b0);const t0=Date.now(),iv=setInterval(()=>{if(tok!==SYS_TOK){clearInterval(iv);return}const c=(Date.now()-t0)/1000*cps;let j=0;while(j<ends.length-1&&ends[j]<c)j++;onIdx(b0+j)},400);
+    sayRawSys(txt,()=>{clearInterval(iv);step()})};step()}
+/* nagrania newsów dnia przygotowane zawczasu (najpierw otwarty, potem niezrobione) */
+const slSents=t=>String(t||"").split(/(?<=[.!?…])\s+/).filter(Boolean);
+function slPreload(first){try{if(!lkOn())return;const t=slToday();if(!t)return;const n=slNotes();let L=t.list.filter(a=>!(n[a.id]&&n[a.id].r));
+  const a=first!=null&&t.list[first];if(a)L=[a,...L.filter(x=>x!==a)];if(!L.length)return;
+  LK().preload(L.map(x=>slSents(x.text).map(stripAcc)),{voice:S.pvoice,ls:lkLs()})}catch(e){}}
 function sayRawSys(text,done){const rate=TTS_RATE[S.ttsRate]||.9;
   try{const A=window.AndroidApp;
     if(A){if(A.ttsStatus()!==1){speak(text);return}A.speak(text,rate);const t0=Date.now(),est=Math.max(1200,text.length*75/rate);
@@ -2915,19 +2933,18 @@ function dySluchOne(el,k){const t=slToday(),a=t&&t.list[k];el.onclick=null;
       <h3 class="dyh">Ile zrozumiałeś?</h3><div class="seg full" id="slr">${SL_R.map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${n.r===v}">${l}</button>`).join("")}</div>
       <p class="note tip">Stuknij słowo, żeby zobaczyć tłumaczenie i dodać je do talii „Z newsów”.</p></div>`;applyMarks(box,a.id);tipize(box);
     $("#slshow").classList.remove("primary");$("#slshow").querySelector("span").textContent="Oryginał poniżej"};
-  /* odtwarzacz zdanie po zdaniu: 1× – start, 2× – pauza (wznawia od bieżącego zdania), 3× szybko – stop i od początku */
+  /* odtwarzacz (8.61: czyta jednym ciągiem): 1× – start, 2× – pauza (wznawia od bieżącego zdania), 3× szybko – stop i od początku */
   const SLP={i:0,on:false,taps:[],tok:0,sents:a.text.split(/(?<=[.!?…])\s+/).filter(Boolean)};SLPCUR=SLP;
+  slPreload(k);
   const lbl=()=>{const bt=$("#slp");if(!bt)return;bt.querySelector(".ico").innerHTML=icon(SLP.on?"pause":"play");bt.setAttribute("aria-label",SLP.on?"Pauza":SLP.started?"Wznów":"Odsłuchaj");bt.classList.toggle("on",SLP.on);bt.classList.toggle("started",!!SLP.started);
     bt.style.setProperty("--p",SLP.started?Math.round(Math.min(SLP.i,SLP.sents.length)/SLP.sents.length*100):0);
     const c=$("#slcnt");if(c&&SLP.started)c.textContent=`Zdanie ${Math.min(SLP.i+1,SLP.sents.length)} z ${SLP.sents.length} · odsłuchano ${plays}×`};
-  const next=tok=>{if(tok!==SLP.tok||!SLP.on)return;if(!$("#slp")){SLP.on=false;stopSpeak();return}if(SLP.i>=SLP.sents.length){SLP.on=false;SLP.started=false;SLP.i=0;lbl();const c=$("#slcnt");if(c)c.textContent=`Odsłuchano: ${plays}×`;return}
-    lbl();sayRaw(SLP.sents[SLP.i],()=>{if(tok!==SLP.tok||!SLP.on)return;SLP.i++;next(tok)},SLP.sents[SLP.i+1])};
-  const slpPlay=()=>{SLP.on=true;SLP.started=true;SLP.tok++;next(SLP.tok)},slpPause=()=>{SLP.on=false;SLP.tok++;stopSpeak();lbl()},slpReset=()=>{SLP.on=false;SLP.started=false;SLP.tok++;SLP.i=0;stopSpeak();lbl();const c=$("#slcnt");if(c)c.textContent=`Odsłuchano: ${plays}×`};
+  const fin=()=>{SLP.on=false;SLP.started=false;SLP.i=0;lbl();const c=$("#slcnt");if(c)c.textContent=`Odsłuchano: ${plays}×`};
+  const slpPlay=()=>{SLP.on=true;SLP.started=true;const tok=++SLP.tok;lbl();
+    sayLong(SLP.sents,SLP.i,i=>{if(tok!==SLP.tok)return;if(!$("#slp")){SLP.on=false;SLP.tok++;stopSpeak();return}SLP.i=i;lbl()},()=>{if(tok===SLP.tok&&SLP.on)fin()})},slpPause=()=>{SLP.on=false;SLP.tok++;stopSpeak();lbl()},slpReset=()=>{SLP.on=false;SLP.started=false;SLP.tok++;SLP.i=0;stopSpeak();lbl();const c=$("#slcnt");if(c)c.textContent=`Odsłuchano: ${plays}×`};
   if(shown)showOrig();
   if(cmp&&$("#slnote"))$("#slnote").addEventListener("input",e=>slSaveNote(a.id,{note:e.target.value}));
   const slKart=()=>{pismo().startKartka(null,null,{t:slLbl,say:a.text,src:a.src,sl:a.id,ink:slInks()[a.id]});location.hash="pismo/kartka"};
-  /* 8.57: rysikiem – kartka A4 otwiera się od razu przy pierwszym wejściu w news (po powrocie zostaje ekran newsa) */
-  if(pen&&!shown&&!SL_AUTO.has(a.id)){SL_AUTO.add(a.id);setTimeout(()=>{if(location.hash==="#nadzis/s"+k&&VIEW==="daily")slKart()},200)}
   el.onclick=e=>{const b=e.target.closest("button");
     if(b&&b.id==="slp"){const now=Date.now();SLP.taps=SLP.taps.filter(t=>now-t<800);SLP.taps.push(now);
       if(SLP.taps.length>=3){SLP.taps=[];slpReset();buzz([8,40,8]);toast("Od początku","info");return}

@@ -1,6 +1,6 @@
 /* Slovo 8.55 – naturalny głos lektora bez internetu (Piper: sieć neuronowa ONNX + fonetyzacja espeak-ng).
    Pliki pobierane raz (silnik ~29 MB z jsDelivr, głos ~63 MB z Hugging Face) i trzymane w IndexedDB „slovo-glos”.
-   Synteza w Web Workerze, żeby aplikacja nie zamierała. Odtwarzanie zdanie po zdaniu przez Web Audio. */
+   Synteza w Web Workerze, żeby aplikacja nie zamierała. Odtwarzanie przez Web Audio – fragmenty jeden za drugim, bez przerw. */
 (function(){
 "use strict";
 const ORT="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.17.3/dist/",PH="https://cdn.jsdelivr.net/npm/@diffusionstudio/piper-wasm@1.0.0/build/";
@@ -67,29 +67,48 @@ function boot(v){if(W&&W.v===v)return W.ready;kill();
   me.ready.catch(()=>{if(W===me)kill()});return me.ready}
 /* pamięć podręczna krótkich nagrań (słówka) */
 const CACHE=new Map();
-async function synth(v,text,ls){const key=v+"|"+ls+"|"+text;if(CACHE.has(key))return CACHE.get(key);await boot(v);const me=W;if(!me)throw new Error("stop");
+const INF=new Map;/* synteza w toku – to samo zdanie nie liczy się dwa razy */
+function synth(v,text,ls){const key=v+"|"+ls+"|"+text;if(CACHE.has(key))return Promise.resolve(CACHE.get(key));if(INF.has(key))return INF.get(key);
+  const pr=synth0(v,text,ls,key);INF.set(key,pr);const off=()=>INF.delete(key);pr.then(off,off);return pr}
+async function synth0(v,text,ls,key){await boot(v);const me=W;if(!me)throw new Error("stop");
   const r=await new Promise((res,rej)=>{const id=++me.id;me.cb.set(id,{res,rej});me.w.postMessage({t:"syn",id,text,ls})});
   if(text.length<=80){CACHE.set(key,r);if(CACHE.size>150)CACHE.delete(CACHE.keys().next().value)}return r}
-/* kolejne zdanie przygotowane zawczasu (bez przerwy między zdaniami); trzymamy kilka ostatnich */
-const PRE=new Map;
-function synthP(v,text,ls){const key=v+"|"+ls+"|"+text;if(PRE.has(key))return PRE.get(key);return synth(v,text,ls)}
-function pre(text,o){const v=o.voice,ls=o.ls||1;chunks(text).forEach(c=>{const key=v+"|"+ls+"|"+c;if(PRE.has(key)||CACHE.has(key))return;
-  const pr=synth(v,c,ls);pr.catch(()=>PRE.delete(key));PRE.set(key,pr);if(PRE.size>8)PRE.delete(PRE.keys().next().value)})}
+/* 8.61: całe teksty (newsy dnia) przygotowane zawczasu, zaraz po starcie aplikacji – potem czytanie bez przerw.
+   Gotowe nagrania trzymane w pamięci jako 16-bitowe (połowa miejsca), kolejno po jednym fragmencie, żeby nie blokować bieżącego czytania */
+const PRE=new Map;let PL=null;
+const pack=r=>{const a=r.pcm,o=new Int16Array(a.length);for(let i=0;i<a.length;i++){const x=a[i];o[i]=(x>1?1:x<-1?-1:x)*32767}return {i16:o,sr:r.sr}};
+const unpack=q=>{const o=new Float32Array(q.i16.length);for(let i=0;i<o.length;i++)o[i]=q.i16[i]/32767;return {pcm:o,sr:q.sr}};
+function synthP(v,text,ls){const q=PRE.get(v+"|"+ls+"|"+text);return q?Promise.resolve(unpack(q)):synth(v,text,ls)}
+function preload(texts,o,onp){const v=o.voice,ls=o.ls||1,keys=[];texts.forEach(ps=>ps.forEach(p=>chunks(p).forEach(c=>keys.push(c))));
+  const me={want:new Set(keys.map(c=>v+"|"+ls+"|"+c))};PL=me;[...PRE.keys()].forEach(k=>{if(!me.want.has(k))PRE.delete(k)});
+  (async()=>{let n=0;for(const c of keys){if(PL!==me)return;const key=v+"|"+ls+"|"+c;
+      if(!PRE.has(key)){try{const r=await synth(v,c,ls);if(PL===me||PL.want.has(key))PRE.set(key,pack(r))}catch(e){return}await new Promise(x=>setTimeout(x,20))}
+      n++;onp&&onp(n,keys.length)}})()}
+function ready(parts,o){const v=o.voice,ls=o.ls||1,ks=parts.flatMap(p=>chunks(p));return ks.length?ks.filter(c=>PRE.has(v+"|"+ls+"|"+c)).length/ks.length:1}
 /* ---------- odtwarzanie ---------- */
 let AC=null,PLAY=null;
 /* iPhone: bez tego przełącznik wyciszenia wycisza też lektora (Web Audio = dźwięk „otoczenia”) */
 const ctx=()=>{try{if(navigator.audioSession&&navigator.audioSession.type!=="playback")navigator.audioSession.type="playback"}catch(e){}if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume().catch(()=>{});return AC};
 const chunks=t=>String(t).replace(/\s+/g," ").trim().split(/(?<=[.!?…;])\s+/).flatMap(s=>{if(s.length<=220)return [s];const out=[];let cur="";s.split(/(?<=,)\s+/).forEach(p=>{if(cur&&cur.length+p.length>200){out.push(cur);cur=p}else cur=cur?cur+" "+p:p});if(cur)out.push(cur);return out}).filter(s=>/[0-9A-Za-zА-Яа-яЁё]/.test(s));
-function stop(){if(PLAY){PLAY.dead=true;try{PLAY.src&&PLAY.src.stop()}catch(e){}PLAY=null}}
-/* say: czyta cały tekst; done() po końcu; fail(err) gdy silnik nie działa (wtedy aplikacja użyje głosu telefonu) */
-function say(text,o,done,fail){stop();const v=o.voice,ls=o.ls||1,parts=chunks(text),me={dead:false,src:null};PLAY=me;const ac=ctx();
-  if(!parts.length){done&&done();return}
-  const jobs=parts.map(()=>null),job=i=>jobs[i]||(jobs[i]=synthP(v,parts[i],ls));
-  (async()=>{try{for(let i=0;i<parts.length;i++){const r=await job(i);if(me.dead)return;if(i+1<parts.length)job(i+1).catch(()=>{});
+function stop(){if(PLAY){const p=PLAY;p.dead=true;p.srcs.forEach(s=>{try{s.stop()}catch(e){}});p.tm.forEach(clearTimeout);PLAY=null}}
+/* say: czyta cały tekst bez przerw (fragmenty ustawione jeden za drugim w Web Audio); done() po końcu; fail(err) gdy silnik nie działa.
+   o.parts – lista zdań zamiast tekstu, o.onPart(k) – gdy zaczyna się zdanie k */
+function say(text,o,done,fail){stop();const v=o.voice,ls=o.ls||1,me={dead:false,srcs:[],tm:[]};PLAY=me;const ac=ctx();
+  const segs=(o.parts||[text]).flatMap((t,k)=>chunks(t).map(c=>({c,k})));
+  if(!segs.length){done&&done();return}
+  const jobs=[],job=i=>jobs[i]||(jobs[i]=synthP(v,segs[i].c,ls)),sleep=ms=>new Promise(res=>me.tm.push(setTimeout(res,ms)));
+  (async()=>{try{let t=0,last=-1;
+      for(let i=0;i<segs.length;i++){const r=await job(i);if(me.dead)return;if(i+1<segs.length)job(i+1).catch(()=>{});
+        const now=ac.currentTime;if(t<now+.03)t=now+.03;
         if(r.pcm.length){const b=ac.createBuffer(1,r.pcm.length,r.sr);b.copyToChannel?b.copyToChannel(r.pcm,0):b.getChannelData(0).set(r.pcm);
-          const s=ac.createBufferSource();s.buffer=b;s.connect(ac.destination);me.src=s;await new Promise(res=>{s.onended=res;s.start()});if(me.dead)return}}
+          const s=ac.createBufferSource();s.buffer=b;s.connect(ac.destination);s.start(t);me.srcs.push(s);s.onended=()=>{const q=me.srcs.indexOf(s);if(q>=0)me.srcs.splice(q,1)};
+          const k=segs[i].k;if(o.onPart&&k!==last){last=k;me.tm.push(setTimeout(()=>{if(!me.dead)o.onPart(k)},Math.max(0,(t-now)*1000)))}
+          t+=b.duration}
+        /* do ~15 s naprzód – czyta dalej także przy wygaszonym ekranie */
+        const w=(t-ac.currentTime-15)*1000;if(w>0)await sleep(w);if(me.dead)return}
+      const w=(t-ac.currentTime)*1000;if(w>0)await sleep(w);if(me.dead)return;
       if(PLAY===me)PLAY=null;done&&done()}
     catch(e){if(me.dead)return;if(PLAY===me)PLAY=null;fail?fail(e):done&&done()}})()}
-window.SlovoLektor={VOICES,RT_KB,VOICE_KB,have,hasRt,hasVoice,download,remove,say,pre,stop,warm:v=>boot(v).then(()=>true,()=>false),
+window.SlovoLektor={VOICES,RT_KB,VOICE_KB,have,hasRt,hasVoice,download,remove,say,preload,ready,stop,warm:v=>boot(v).then(()=>true,()=>false),
   busy:()=>DL?DL.v:null,playing:()=>!!PLAY,unlock:()=>{try{ctx()}catch(e){}}};
 })();

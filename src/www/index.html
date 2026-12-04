@@ -1513,7 +1513,6 @@ body::before{animation:none}
 .slbig .fg{opacity:0;stroke:var(--accent);stroke-linecap:round;stroke-dasharray:calc(var(--p,0)*1) 100;transition:stroke-dasharray .65s var(--ease-out)}
 .slbig .ico{display:grid;place-items:center}
 .slbig .ico .ic{width:38px;height:38px}
-.slbig.on{animation:ttsp 1.6s ease-in-out infinite}
 .slbig.started .fg{opacity:1}
 .emptybox a.btn{text-decoration:none}
 .slside{width:52px;height:52px;border-radius:50%;border:0;display:grid;place-items:center;background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--accent);cursor:pointer}
@@ -1541,7 +1540,7 @@ body::before{animation:none}
 100%{background-size:3px 55%,3px 75%,3px 30%}
 }
 @media (prefers-reduced-motion:reduce){
-.plus1,.tix.playing .n::before,.slbig.on{animation:none}
+.plus1,.tix.playing .n::before{animation:none}
 }
 #fiszki:not([hidden]){display:flex;flex-direction:column;min-height:calc(100dvh - var(--bar-h) - var(--nav-h) - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 72px)}
 #fiszki .card{flex:1 1 auto;min-height:min(34vh,320px)}
