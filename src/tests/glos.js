@@ -1,0 +1,68 @@
+// 8.55: naturalny głos (Piper) i notatka rysikiem w Słuchaniu dnia – OK / BŁĄD
+// Pliki silnika i głosu z lokalnego serwera: GLOS_DIR (ort.wasm.min.js, ort-wasm-simd.wasm, piper_phonemize.*, voice.onnx, voice.onnx.json) na porcie 8811
+const {chromium}=require('playwright');const http=require('http');
+const U=process.env.GLOS_URL||'http://localhost:8790/index.html',G='http://localhost:8811/',fs=require('fs'),path=require('path'),GD=process.env.GLOS_DIR||'/tmp/slovo-glos';
+const gs=http.createServer((q,r)=>{const f=path.join(GD,path.basename(q.url.split('?')[0]));if(!fs.existsSync(f)){r.writeHead(404);r.end();return}
+  r.writeHead(200,{'Access-Control-Allow-Origin':'*','Content-Length':fs.statSync(f).size});fs.createReadStream(f).pipe(r)}).listen(8811);
+(async()=>{const b=await chromium.launch({args:["--autoplay-policy=no-user-gesture-required"]});const errs=[];
+const ok=(n,c,info)=>console.log((c?"OK   ":"BŁĄD ")+n+(info?" – "+info:""));
+const shot=(p,n)=>p.screenshot({path:(process.env.QA_OUT||'/tmp/slovo-qa')+'/glos_'+n+'.png'});
+const page=async(set,ls)=>{const ctx=await b.newContext({viewport:{width:430,height:900},colorScheme:'dark',hasTouch:true});const p=await ctx.newPage();p.on('pageerror',e=>errs.push(e.message));
+  await p.addInitScript(([s,ls,G])=>{window.SLOVO_LEKTOR={rt:G,voice:()=>G+"voice.onnx"};localStorage.setItem('intro:done','true');if(s)localStorage.setItem('settings',JSON.stringify(s));Object.entries(ls||{}).forEach(([k,v])=>localStorage.setItem(k,typeof v==="string"?v:JSON.stringify(v)))},[set,ls,G]);
+  await p.goto(U);await p.waitForFunction(()=>!document.getElementById('splash'),null,{timeout:25000});await p.waitForTimeout(400);p.ctx=ctx;return p};
+const go=async(p,h,w=900)=>{await p.evaluate(h=>{location.hash=h},h);await p.waitForTimeout(w)};
+try{
+/* --- głos --- */
+{const p=await page({});await go(p,'ustawienia/tts');
+  ok("Wymowa: wybór głosu i lista głosów naturalnych",await p.evaluate(()=>!!document.querySelector('[data-r="voice"][data-v="piper"]')&&document.querySelectorAll('[data-act="lkpick"]').length===4));
+  ok("Przed pobraniem – informacja o rozmiarze",/do pobrania – ok\. 9\d MB/.test(await p.textContent('[data-act="lkpick"][data-v="dmitri"]')));
+  await p.click('[data-act="lkpick"][data-v="dmitri"]');await p.waitForTimeout(400);await shot(p,"confirm");
+  await p.click('#lkyes');
+  await p.waitForFunction(()=>window.SlovoLektor.hasVoice("dmitri"),null,{timeout:60000}).catch(()=>{});
+  ok("Głos pobrany i zapisany",await p.evaluate(()=>window.SlovoLektor.hasVoice("dmitri")));
+  await p.waitForTimeout(6000);
+  ok("Po pobraniu: wybrany, z ✓",await p.evaluate(()=>document.querySelector('[data-act="lkpick"][data-v="dmitri"]').getAttribute('aria-pressed')==="true"));
+  ok("Informacja: działa bez internetu",/Naturalny głos „Dmitri”/.test(await p.textContent('main')));
+  await shot(p,"settings");
+  await p.evaluate(()=>{window.__ac=0;const o=AudioBufferSourceNode.prototype.start;AudioBufferSourceNode.prototype.start=function(){window.__ac++;return o.apply(this,arguments)}});
+  await p.click('[data-act="tts"]');await p.waitForFunction(()=>window.__ac>0,null,{timeout:20000}).catch(()=>{});
+  ok("„Posłuchaj” czyta naturalnym głosem",await p.evaluate(()=>window.__ac>0));
+  await go(p,'ekonomia',1500);await p.evaluate(()=>{window.__ac=0});const sb=await p.$('[data-say]');
+  if(sb){await sb.click();await p.waitForFunction(()=>window.__ac>0,null,{timeout:20000}).catch(()=>{})}
+  ok("🔊 przy słówku też naturalnym głosem",await p.evaluate(()=>window.__ac>0));
+  await go(p,'ustawienia/tts');await p.click('[data-act="lkdel"]');await p.waitForTimeout(300);await p.click('#cyes');await p.waitForTimeout(800);
+  ok("Usuń pobrane głosy",await p.evaluate(()=>!window.SlovoLektor.hasVoice("dmitri")&&window.SlovoLektor.have().length===0));
+  await p.ctx.close()}
+/* --- Słuchanie: kartka rysikiem --- */
+const DAY=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
+const art={id:"t1",src:"Meduza",link:"https://meduza.io/news/x",title:"Тестовая новость",pd:Date.now(),text:"Сегодня в Москве прошёл большой митинг. Тысячи людей вышли на улицы города. Полиция задержала несколько человек."};
+const LS={"sl:today":{day:DAY,list:[art],t:Date.now()},"ai:cfg":{url:"http://localhost:8799",key:"k"}};
+const srv=http.createServer((q,r)=>{const H={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'authorization,content-type','Content-Type':'application/json'};if(q.method==='OPTIONS'){r.writeHead(204,H);r.end();return}
+  let bd='';q.on('data',d=>bd+=d);q.on('end',()=>{const j=JSON.parse(bd),u=j.messages[j.messages.length-1].content,img=Array.isArray(u)&&u.some(x=>x.type==="image_url"&&/^data:image\/jpeg;base64,/.test(x.image_url.url));
+    const out=img?"В Москве был митинг. Тысячи людей вышли на улицу.":/Oryginał:/.test(u)?"**Dobrze:** митинг w Moskwie.\n- Pominąłeś: zatrzymania.":"ok";r.writeHead(200,H);r.end(JSON.stringify({choices:[{message:{content:out}}]}))})}).listen(8799);
+for(const withAI of [true,false]){const ls=Object.assign({},LS);if(!withAI)delete ls["ai:cfg"];const p=await page({slMode:"pen"},ls);
+  let gReq=null;await p.route('https://inputtools.google.com/**',async rt=>{gReq=JSON.parse(rt.request().postData());await rt.fulfill({status:200,headers:{'Access-Control-Allow-Origin':'*','Content-Type':'application/json'},body:JSON.stringify(["SUCCESS",gReq.requests.map((x,i)=>["id"+i,["строка "+(i+1)]])])})});
+  await go(p,'nadzis/s0',1500);
+  ok((withAI?"[AI] ":"[Google] ")+"Słuchanie w trybie rysika: przycisk „Pisz na kartce A4”",await p.evaluate(()=>!!document.getElementById('slkart2')));
+  await p.click('#slkart2');await p.waitForTimeout(1200);
+  ok("Otwiera się kartka A4",await p.evaluate(()=>!!document.getElementById('kart')));
+  const cv=await p.$('#kcv'),bb=await cv.boundingBox();
+  for(let line=0;line<2;line++)for(let w=0;w<3;w++){const y=bb.y+90+line*45,x=bb.x+40+w*90;await p.mouse.move(x,y);await p.mouse.down();for(let i=1;i<=8;i++)await p.mouse.move(x+i*7,y+(i%2?-10:6));await p.mouse.up()}
+  await p.waitForTimeout(900);await shot(p,"kartka");await p.click('#kx');await p.waitForTimeout(1300);
+  ok("Tusz zapisany w sl:ink, nie w Kartkach A4",await p.evaluate(()=>{const o=JSON.parse(localStorage['sl:ink']||'{}');return !!(o.t1&&o.t1[0].st.length===6)&&!(JSON.parse(localStorage['hw:notes']||'[]')).length}));
+  ok("Miniatura kartki i „Rozpoznaj pismo”",await p.evaluate(()=>!!document.querySelector('#slkart img')&&!!document.getElementById('slocr')));
+  await p.click('#slocr');await p.waitForFunction(()=>!document.getElementById('slnote').hidden&&document.getElementById('slnote').value,null,{timeout:15000}).catch(()=>{});
+  const txt=await p.inputValue('#slnote');
+  if(withAI)ok("AI odczytuje pismo z obrazu kartki",/митинг/.test(txt),txt);
+  else{ok("Bez AI: rozpoznawanie Google z ruchów rysika, 2 linie",gReq&&gReq.requests.length===2&&/строка 1\nстрока 2/.test(txt),gReq?gReq.requests.length+" / "+JSON.stringify(txt):"brak zapytania");
+    ok("Google: kreski w formacie [[x…],[y…]]",gReq&&gReq.requests[0].ink.length===3&&gReq.requests[0].ink[0].length===2&&gReq.requests[0].language==="ru")}
+  await p.click('#slshow');await p.waitForTimeout(800);
+  ok("Porównanie z oryginałem (podkreślone słowa)",await p.evaluate(()=>!!document.querySelector('.slorig .slhit')),await p.evaluate(()=>(document.querySelector('.slhit')||{}).textContent));
+  if(withAI){ok("Przycisk „Ocena AI”",await p.evaluate(()=>!!document.getElementById('slai')));await p.click('#slai');await p.waitForTimeout(1200);
+    ok("Ocena AI się pokazuje i zapisuje",await p.evaluate(()=>/Pominąłeś/.test(document.getElementById('slaibox').textContent)&&/Pominąłeś/.test(JSON.parse(localStorage['sl:notes']).t1.ai)));await shot(p,"ocena")}
+  await p.evaluate(()=>{history.back()});await p.waitForTimeout(600);
+  await p.ctx.close()}
+srv.close();
+}catch(e){console.log("BŁĄD wyjątek: "+e.message)}
+ok(errs.length?"Błędy JS":"Brak błędów JS",!errs.length,errs.slice(0,5).join(" | "));
+gs.close();await b.close()})();

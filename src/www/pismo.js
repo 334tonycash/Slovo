@@ -269,8 +269,10 @@ function newDoc(src){return {id:Date.now().toString(36),t:src?src.title:"Kartka"
   pages:[{st:[],bl:[],next:0,paper:S().hwPaper||"lines"}],paper:S().hwPaper||"lines",mode:src?nmode():"free",d:Date.now()}}
 function notes(){const n=store.get("hw:notes",[]);return Array.isArray(n)?n:[]}
 let saveT=0,saveWarn=false;
-function saveDoc(now){if(S().hwSave===false||!K.doc)return;clearTimeout(saveT);const go=()=>{const d=K.doc;d.d=Date.now();
+function saveDoc(now){if(!K.doc||S().hwSave===false&&!K.doc.sl)return;clearTimeout(saveT);const go=()=>{const d=K.doc;d.d=Date.now();
     const q=x=>Math.round(x*2500)/2500,pack=Object.assign({},d,{pages:d.pages.map(p=>Object.assign({},p,{st:p.st.map(s=>s.map(([x,y])=>[q(x),q(y)]))}))});
+    /* 8.55: notatka ze Słuchania dnia – tusz wraca do Słuchania (historia dnia), nie do „Kartek A4” */
+    if(d.sl){if(api.slInk)api.slInk(d.sl,pack.pages.map(p=>({st:p.st,paper:p.paper})));return}
     if(!d.pages.some(p=>p.st.length)&&!notes().some(n=>n.id===d.id))return;
     const l=notes().filter(n=>n.id!==d.id);l.unshift(pack);
     for(let k=l.length;k>=1;k--){try{store.set("hw:notes",l.slice(0,Math.min(k,30)));if(store.get("hw:notes",[]).length)return}catch(e){}}
@@ -433,7 +435,17 @@ function kImage(){const d=K.doc,p=d.pages[K.pi],W=1240,c=document.createElement(
   c.toBlob(bl=>{try{const f=new File([bl],name,{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:name}).catch(()=>{});return}}catch(e){}
     const a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=name;document.body.appendChild(a);a.click();a.remove();toast("Zapisano obrazek")},"image/png")}
 function kartka(){if(!K.doc)K.doc=newDoc(null);if(!K.on)kMount()}
-function startKartka(src,mode,opt){K.doc=newDoc(src);if(mode)K.doc.mode=mode;if(opt){if(opt.t)K.doc.t=opt.t;if(opt.say)K.doc.say=opt.say;if(opt.src)K.doc.src=opt.src}K.pi=0;K.quizDone=false}
+function startKartka(src,mode,opt){K.doc=newDoc(src);if(mode)K.doc.mode=mode;if(opt){if(opt.t)K.doc.t=opt.t;if(opt.say)K.doc.say=opt.say;if(opt.src)K.doc.src=opt.src;
+    if(opt.sl){K.doc.sl=opt.sl;if(Array.isArray(opt.ink)&&opt.ink.length)K.doc.pages=opt.ink.map(p=>({st:p.st.map(x=>x.slice()),bl:[],next:0,paper:p.paper||K.doc.paper}))}}K.pi=0;K.quizDone=false}
+/* 8.55: tusz kartki do rozpoznawania pisma – obrazy stron (przycięte do zapisanego miejsca) i linie kresek */
+const inkBox=st=>{let a=1e9,b=1e9,c=-1e9,d=-1e9;st.forEach(s=>s.forEach(([x,y])=>{if(x<a)a=x;if(y<b)b=y;if(x>c)c=x;if(y>d)d=y}));return {x0:a,y0:b,x1:c,y1:d}};
+function inkImages(pages,w){return (pages||[]).filter(p=>p.st&&p.st.length).map(p=>{const B=inkBox(p.st),m=.03,x0=Math.max(0,B.x0-m),y0=Math.max(0,B.y0-m),x1=Math.min(1,B.x1+m),y1=Math.min(1.4142,B.y1+m),
+    W=w||1200,sc=W/(x1-x0),c=document.createElement("canvas");c.width=W;c.height=Math.max(60,Math.round((y1-y0)*sc));const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);
+    p.st.forEach(st=>stroke(x,st.map(([a,b])=>[(a-x0)*sc,(b-y0)*sc]),"#14306e",Math.max(2,W/420)));return c.toDataURL("image/jpeg",.86)})}
+function inkLines(pages){const out=[];(pages||[]).forEach(p=>{if(!p.st||!p.st.length)return;const g=kGeo(p),per=g.lines.map(()=>[]);
+    p.st.forEach(st=>{const ys=st.map(q=>q[1]).sort((a,b)=>a-b),my=ys[ys.length>>1];let bi=0,bd=1e9;g.lines.forEach((b,i)=>{const dd=Math.abs(b-g.H/2-my);if(dd<bd){bd=dd;bi=i}});per[bi].push(st)});
+    per.forEach(L=>{if(!L.length)return;const B=inkBox(L),sc=1000;out.push({w:Math.round((B.x1-B.x0)*sc)+20,h:Math.round((B.y1-B.y0)*sc)+20,ink:L.map(st=>[st.map(q=>Math.round((q[0]-B.x0)*sc)+10),st.map(q=>Math.round((q[1]-B.y0)*sc)+10)])})})});
+  return out}
 function openNote(id){const n=notes().find(x=>x.id===id);if(!n)return false;K.doc=JSON.parse(JSON.stringify(n));K.pi=0;return true}
 function delNote(id){store.set("hw:notes",notes().filter(n=>n.id!==id))}
 
@@ -547,5 +559,5 @@ function skeletonPaths(tpl){const K=2,H=LY.H,pad=Math.ceil(H*.4),c=document.crea
     const seen=new Set;px.sort((a,b)=>a%W-b%W).forEach(s=>{if(seen.has(s))return;const p=[s];seen.add(s);let cur=s;for(;;){const n=nb(cur,inB).filter(j=>!seen.has(j));if(!n.length)break;cur=n[0];seen.add(cur);p.push(cur)}if(p.length>(bx.wb?0:2))paths.push(p.length===1?[p[0],p[0]]:p)})});
   return paths.map(p=>p.filter((_,i)=>i%2===0||i===p.length-1).map(toPt))}
 
-return {render,exercise,open,kartka,startKartka,notes,openNote,delNote,kclose(){if(K.on)kUnmount()},reset(){P.item=null},_dbg:{kdoc:()=>K.doc,sk:()=>LY.zones.map(z=>z.tpl.elem?elemPaths(z.tpl):skeletonPaths(z.tpl)),put:st=>{P.strokes=st;draw()},check:()=>check(true),ly:()=>LY}};
+return {render,exercise,open,kartka,startKartka,inkImages,inkLines,notes,openNote,delNote,kclose(){if(K.on)kUnmount()},reset(){P.item=null},_dbg:{kdoc:()=>K.doc,sk:()=>LY.zones.map(z=>z.tpl.elem?elemPaths(z.tpl):skeletonPaths(z.tpl)),put:st=>{P.strokes=st;draw()},check:()=>check(true),ly:()=>LY}};
 };

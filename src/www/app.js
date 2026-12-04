@@ -50,7 +50,7 @@ function highlight(text,q){
 
 /* ---------- Ustawienia ---------- */
 /* domyślne ustawienia po instalacji (8.42: zestaw Oskara z 28.11.2026, bez zdjęcia tła) */
-const DEFAULTS={"aiTr":true,"aiWhy":true,"nfDone":"ok","odmKind":"std","odmSteps":"case","odmCases":"all","odmC1":true,"odmC2":true,"odmC3":true,"odmC4":true,"odmC5":true,"ntSound":"dzwonek","ntProv":true,"ntFact":true,"ntAkt":true,"homeChrome":"faint","resPlain":true,"dateLang":"ru","dateNum":"both","loadWait":"limit","loadSkip":true,"hz":"max","bg":"none","bgBlobs":false,"bgMove":true,"bgAll":true,"bgDim":"h","bgBlur":"s","orbStyle":"tint","histDays":"30","calDays":"30","notif":true,"ntOn1":true,"ntOn2":true,"ntOn3":true,"ntT1":"08:00","ntT2":"14:00","ntT3":"20:00","ntWeather":true,"ntWord":true,"start":"menu","flip":"flip","cardTag":"hide","homeProgress":false,"fsSwipe":"judge","counter":"split","theme":"dark","textSize":"s","accents":true,"ttsRate":"n","exKbd":true,"fquiz":false,"gearPos":"top","orbPos":"center","ansMode":"click","pickMode":"form","showTyping":true,"showDykt":true,"showDaily":true,"groupCount":false,"selfDot":false,"tab_teoria":true,"tab_slowka":true,"tab_teksty":true,"tab_czasowniki":true,"tab_cwiczenia":true,"tab_fiszki":true,"umiem":false,"games":false,"txTasks":false,"ctxCard":false,"exam":false,"examLen":"30","exLevels":true,"exSort":"level","exRule":true,"exSelf":true,"drillOn":true,"optCount":"6","tileFakes":true,"slMode":"kbd","hwStyle":"adult","hwTrace":true,"hwCopy":true,"hwMem":true,"hwAnim":true,"hwScore":"hist","hwPen":"auto","hwSize":"m","hwGuides":true,"hwPaper":"lines","hwNewsMode":"trace","hwNewHi":true,"hwTapWord":true,"hwQuiz":false,"hwSave":true,"hwKSize":"m","accentC":"purple","sound":true,"haptics":true,"celebrate":true,"showStreak":true,"odmMode":"click","odmLevel":"hard","streakFisz":true,"streakOdm":true,"streakNews":true,"streakSluch":false,"wChips":false,"deckBar":false,"fsBtn":false,"exNav":false,"v60":true,"dailyN":"25","newsN":"3","srcMeduza":true,"srcSwoboda":true,"showFiles":true,"showStudia":true,"showNauka":true,"showGram":true,"offDays":"7","devMode":"auto","showBadges":true,"goalC":"20","goalR":"1","goalW":"1","v29":true,"v31":true,"v41":true,"v51":true,"v511":true,"order1":["files","sec:N","sec:S"],"v612":true,"v616":true};
+const DEFAULTS={"voice":"piper","pvoice":"dmitri","aiTr":true,"aiWhy":true,"nfDone":"ok","odmKind":"std","odmSteps":"case","odmCases":"all","odmC1":true,"odmC2":true,"odmC3":true,"odmC4":true,"odmC5":true,"ntSound":"dzwonek","ntProv":true,"ntFact":true,"ntAkt":true,"homeChrome":"faint","resPlain":true,"dateLang":"ru","dateNum":"both","loadWait":"limit","loadSkip":true,"hz":"max","bg":"none","bgBlobs":false,"bgMove":true,"bgAll":true,"bgDim":"h","bgBlur":"s","orbStyle":"tint","histDays":"30","calDays":"30","notif":true,"ntOn1":true,"ntOn2":true,"ntOn3":true,"ntT1":"08:00","ntT2":"14:00","ntT3":"20:00","ntWeather":true,"ntWord":true,"start":"menu","flip":"flip","cardTag":"hide","homeProgress":false,"fsSwipe":"judge","counter":"split","theme":"dark","textSize":"s","accents":true,"ttsRate":"n","exKbd":true,"fquiz":false,"gearPos":"top","orbPos":"center","ansMode":"click","pickMode":"form","showTyping":true,"showDykt":true,"showDaily":true,"groupCount":false,"selfDot":false,"tab_teoria":true,"tab_slowka":true,"tab_teksty":true,"tab_czasowniki":true,"tab_cwiczenia":true,"tab_fiszki":true,"umiem":false,"games":false,"txTasks":false,"ctxCard":false,"exam":false,"examLen":"30","exLevels":true,"exSort":"level","exRule":true,"exSelf":true,"drillOn":true,"optCount":"6","tileFakes":true,"slMode":"kbd","hwStyle":"adult","hwTrace":true,"hwCopy":true,"hwMem":true,"hwAnim":true,"hwScore":"hist","hwPen":"auto","hwSize":"m","hwGuides":true,"hwPaper":"lines","hwNewsMode":"trace","hwNewHi":true,"hwTapWord":true,"hwQuiz":false,"hwSave":true,"hwKSize":"m","accentC":"purple","sound":true,"haptics":true,"celebrate":true,"showStreak":true,"odmMode":"click","odmLevel":"hard","streakFisz":true,"streakOdm":true,"streakNews":true,"streakSluch":false,"wChips":false,"deckBar":false,"fsBtn":false,"exNav":false,"v60":true,"dailyN":"25","newsN":"3","srcMeduza":true,"srcSwoboda":true,"showFiles":true,"showStudia":true,"showNauka":true,"showGram":true,"offDays":"7","devMode":"auto","showBadges":true,"goalC":"20","goalR":"1","goalW":"1","v29":true,"v31":true,"v41":true,"v51":true,"v511":true,"order1":["files","sec:N","sec:S"],"v612":true,"v616":true};
 let S=Object.assign({},DEFAULTS,store.get("settings",{}));
 /* migracje z wersji 2.9–5.27 usunięte w 7.6 – wszystkie urządzenia je przeszły */
 /* 6.0: czysty wygląd z projektu także w zainstalowanej aplikacji (postęp i pozostałe ustawienia zostają) */
@@ -179,9 +179,13 @@ const ruH=s=>esc(accent(s));
 
 /* ---------- Wymowa: Android → syntezator telefonu przez most AndroidApp; iPad/przeglądarka → speechSynthesis ---------- */
 const TTS_RATE={s:.7,n:.9,f:1.05};
+/* 8.55: naturalny głos (Piper, lektor.js) – gdy pobrany i wybrany; gdy silnik nie ruszy, do końca sesji czyta syntezator telefonu */
+const LK=()=>window.SlovoLektor;let LK_FAIL=false;
+const lkOn=()=>S.voice==="piper"&&!LK_FAIL&&!!LK()&&LK().hasVoice(S.pvoice);
+function lkSay(text,done,fallback){LK().say(text,{voice:S.pvoice,ls:.9/(TTS_RATE[S.ttsRate]||.9)},done,e=>{if(e&&e.message==="stop")return;LK_FAIL=true;toast("Naturalny głos nie działa na tym urządzeniu – czyta syntezator telefonu","alert");fallback()})}
 /* rosyjski głos: najpierw zapisany w urządzeniu (działa bez internetu) */
 function ruVoice(ss){const v=(ss||window.speechSynthesis).getVoices().filter(x=>/^ru/i.test(x.lang));return v.find(x=>x.localService)||v[0]}
-function ttsOfflineNote(){try{const A=window.AndroidApp;
+function ttsOfflineNote(){if(lkOn()){const v=LK().VOICES.find(x=>x[0]===S.pvoice);return `✓ Naturalny głos „${esc(v?v[1]:S.pvoice)}” – działa bez internetu.`}try{const A=window.AndroidApp;
     if(A){const v=A.voiceOffline?A.voiceOffline():-1;
       if(v===1)return "✓ Rosyjski głos jest w telefonie – czytanie działa bez internetu.";
       if(v===0)return "Głos potrzebuje internetu. Offline: Ustawienia telefonu → Zamiana tekstu na mowę → Google → Zainstaluj dane głosowe → rosyjski.";
@@ -189,9 +193,11 @@ function ttsOfflineNote(){try{const A=window.AndroidApp;
     if(!window.speechSynthesis)return "Wymowa nie jest dostępna w tej przeglądarce.";
     const vs=speechSynthesis.getVoices().filter(x=>/^ru/i.test(x.lang));if(!vs.length)return "Nie widzę rosyjskiego głosu w tym urządzeniu – dodaj go w ustawieniach systemu (Dostępność → Mowa).";
     const l=vs.find(x=>x.localService);return l?`✓ Głos „${esc(l.name)}” jest w urządzeniu – czytanie działa bez internetu.`:"Rosyjski głos w tej przeglądarce korzysta z internetu."}catch(e){return ""}}
-function ttsAvailable(){return !!(window.AndroidApp||window.speechSynthesis)}
+function ttsAvailable(){return !!(window.AndroidApp||window.speechSynthesis)||lkOn()}
 function speak(text){
   text=stripAcc(firstAlt(String(text))).replace(/\s+\/\s+/g,", ");
+  if(lkOn()){lkSay(text,null,()=>speakSys(text));return}speakSys(text)}
+function speakSys(text){
   const rate=TTS_RATE[S.ttsRate]||.9;
   try{
     if(window.AndroidApp){let st=AndroidApp.ttsStatus();if(st===2&&AndroidApp.recheck)st=AndroidApp.recheck();
@@ -346,7 +352,7 @@ function goBack(){history.length>1?history.back():(location.hash="")}
    EKRAN TEMATÓW – tylko tematy (postęp/numery do włączenia w Ustawieniach)
    ====================================================================== */
 const GROUPS=["Studia eurazjatyckie","Rosjoznawstwo","Gramatyka"];
-const VERSION="8.54";
+const VERSION="8.55";
 function greeting(){const h=new Date().getHours();return h>=5&&h<18?"Добрый день":"Добрый вечер"}
 /* ---------- Menu główne: kółka na orbicie ----------
    poziom 0: „Начать”; 1: Studia / Nauka / Moje pliki (#o); 2: sekcja (#o/S, #o/N); 3: tematy kierunku (#o/<nr>); 4: podgrupa (#o/<nr>/<nr>). */
@@ -810,6 +816,20 @@ function settingsView(page){
   infoize(app);
   scrollTo(0,0);
 }
+function lkRows(){const L=LK(),busy=L.busy(),mb=v=>Math.round((L.hasRt()?L.VOICE_KB:L.VOICE_KB+L.RT_KB)/1024);
+  return L.VOICES.map(([v,n,d])=>{const has=L.hasVoice(v);return `<button type="button" class="irow" data-act="lkpick" data-v="${v}" aria-pressed="${has&&S.pvoice===v}"><span class="lb">${esc(n)}<small id="lkp-${v}">${esc(d)} · ${has?"pobrany":busy===v?"pobieram…":`do pobrania – ok. ${mb(v)} MB`}</small></span>${has?(S.pvoice===v?icon("check","tick"):""):icon("download","chv")}</button>`}).join("")+
+    (L.have().some(x=>/^v:/.test(x))?`<button type="button" class="irow" data-act="lkdel"><span class="lb" style="color:var(--bad)">Usuń pobrane głosy</span></button>`:"")}
+function lkPick(v){const L=LK(),V=L.VOICES.find(x=>x[0]===v),re=()=>{if(VIEW==="settings"&&SET_PG==="tts"){const y=scrollY;settingsView("tts");scrollTo(0,y)}};if(!V)return;
+  if(L.hasVoice(v)){S.pvoice=v;saveSettings();LK_FAIL=false;buzz(6);re();L.warm(v).then(ok=>{if(ok&&S.pvoice===v)sayRaw("Добрый день! Это мой голос.",()=>{})});return}
+  if(L.busy()){toast("Trwa pobieranie innego głosu","info");return}
+  if(!isOnline()){toast("Do pobrania głosu potrzebny jest internet","alert");return}
+  const mb=Math.round((L.hasRt()?L.VOICE_KB:L.VOICE_KB+L.RT_KB)/1024);
+  const o=sheet(`<div class="alert-ic">${icon("download")}</div><h2>Pobrać głos „${esc(V[1])}”?</h2><p>Ok. ${mb} MB – najlepiej przez Wi-Fi. Potem czyta bez internetu.</p>
+    <div class="acts"><button type="button" class="btn" data-close>Anuluj</button><button type="button" class="btn primary" id="lkyes">Pobierz</button></div>`,"Pobieranie głosu",true);
+  o.querySelector("#lkyes").onclick=()=>{closeLocal();re();
+    L.download(v,(g,t)=>{const e=document.getElementById("lkp-"+v);if(e)e.textContent=`${V[2]} · pobieram… ${t?Math.round(g/t*100):0}%`})
+      .then(()=>{S.pvoice=v;S.voice="piper";saveSettings();LK_FAIL=false;toast(`Głos „${V[1]}” gotowy`);re();L.warm(v).then(ok=>{if(ok&&S.pvoice===v&&VIEW==="settings")sayRaw("Добрый день! Это мой голос.",()=>{})})})
+      .catch(()=>{toast("Nie udało się pobrać głosu – spróbuj jeszcze raz","alert");re()})}}
 const sq=(ic,c)=>`<span class="sq" style="background:${c}">${icon(ic)}</span>`;
 const SETPAGES={
   "":{t:"Ustawienia",groups:[
@@ -880,7 +900,7 @@ const SETPAGES={
     {h:"Odmiana dnia – odpowiadanie",items:[{r:"odmMode",o:[["click","Klikam formę","Wybierasz poprawną formę spośród kilku."],["type","Wpisuję końcówki","Dopisujesz końcówki przymiotnika i rzeczownika."]]}]},
     {h:"Newsy i słuchanie – ile dziennie",items:[{r:"newsN",o:[["1","1"],["3","3"],["5","5"]]}]},
     {h:"Źródła",items:[{s:"srcSwoboda",l:"Radio Swoboda"},{s:"srcMeduza",l:"Meduza"}]},
-    {h:"Słuchanie – notatka",items:[{r:"slMode",o:[["kbd","W aplikacji","Notatka w aplikacji. • Po pokazaniu oryginału zaznaczy słowa, które trafiłeś."],["paper","Na kartce"]]}]}]},
+    {h:"Słuchanie – notatka",items:[{r:"slMode",o:[["kbd","W aplikacji","Notatka w aplikacji. • Po pokazaniu oryginału zaznaczy słowa, które trafiłeś."],["pen","Rysikiem na kartce A4","Piszesz rysikiem na kartce w aplikacji. • „Rozpoznaj pismo” – odczytuje AI (z serwerem AI) albo rozpoznawanie pisma Google. • Odczytany tekst możesz poprawić, potem porównanie z oryginałem. • Kartka zapisuje się w historii dnia."],["paper","Na kartce"]]}]}]},
   przyp:{t:"Przypomnienia",ic:"bell",c:"#FF3B30",up:"",when:()=>!!window.AndroidNotif,groups:[
     {items:[{s:"notif",l:"Przypomnienia o nauce",ic:["bell","#FF3B30"]}],f:()=>ntPermNote()},
     {h:"Godziny",hi:"Stuknij godzinę, żeby ją zmienić. • Przychodzi tylko, gdy coś zostało z zadań dnia. • Android może je przesunąć o kilka minut, żeby oszczędzać baterię.",items:[{html:()=>[1,2,3].map(ntRow).join("")}]},
@@ -914,9 +934,13 @@ const SETPAGES={
       {s:"hwNewHi",l:"Nowe słowa wyróżnione"},{s:"hwTapWord",l:"Stuknij słowo – tłumaczenie"},{s:"hwQuiz",l:"Szybki test po zdaniu"},
       {s:"hwSave",l:"Zapisuj kartki w Moich plikach",d:"Kartka trafia do Moich plików. • Możesz do niej wrócić albo zapisać jako obrazek."}]}]},
   tts:{t:"Wymowa",ic:"speaker",c:"#5856D6",up:"adv",groups:[
+    {h:"Głos lektora",hi:"Naturalny – sieć neuronowa w telefonie, brzmi jak człowiek i działa bez internetu. • Pobierasz raz: silnik ok. 29 MB i głos ok. 63 MB – najlepiej przez Wi-Fi. • Pierwsze czytanie po uruchomieniu aplikacji trwa chwilę dłużej. • Syntezator telefonu – głos systemowy, jak dotąd.",
+      items:[{r:"voice",o:[["piper","Naturalny (w telefonie)"],["sys","Syntezator telefonu"]]}]},
+    {h:"Naturalny głos",when:()=>S.voice==="piper"&&!!LK(),items:[{html:()=>lkRows()}],f:()=>LK_FAIL?"Naturalny głos nie uruchomił się na tym urządzeniu – czyta syntezator telefonu.":LK().hasVoice(S.pvoice)?"":"Wybierz głos, żeby go pobrać. Do tego czasu czyta syntezator telefonu."},
     {h:"Tempo lektora",items:[{r:"ttsRate",o:[["s","Wolno"],["n","Normalnie"],["f","Szybko"]]}]},
     {items:[{html:()=>`<button type="button" class="irow" data-act="tts"><span class="lb" style="color:var(--accent)">Posłuchaj: <span lang="ru">Добрый день</span></span>${icon("speaker","chv")}</button>`}],f:()=>ttsOfflineNote()}],
-    acts:{tts:b=>ttsTap("test","Добрый день",b)}},
+    after:k=>{if(k==="voice"){const y=scrollY;settingsView("tts");scrollTo(0,y)}},
+    acts:{tts:b=>ttsTap("test","Добрый день",b),lkpick:b=>lkPick(b.dataset.v),lkdel:()=>confirmSheet("Usunąć pobrane głosy?","Zwolni to ok. "+Math.round((LK().RT_KB+LK().VOICE_KB*LK().have().filter(x=>/^v:/.test(x)).length)/1024)+" MB. • Czytać będzie syntezator telefonu.","Usuń",async()=>{for(const x of LK().have())if(/^v:/.test(x))await LK().remove(x.slice(2));const y=scrollY;settingsView("tts");scrollTo(0,y)},true)}},
   adv:{t:"Zaawansowane",ic:"sliders",c:"#8E8E93",up:"",after:k=>{if(k==="hz")setTimeout(()=>{if(VIEW==="settings"&&SET_PG==="adv"){const y=scrollY;settingsView("adv");scrollTo(0,y)}},600)},groups:[
     {items:[{go:"tts"}]},
     {h:"Wygląd ekranów",items:[{s:"deckBar",l:"Karta talii nad fiszkami",d:"Talia, kierunek i liczniki nad kartą. • Talię zmienisz też w menu ⋯."},{s:"fsBtn",l:"Przycisk „Pełny ekran” pod fiszkami",d:"Pełny ekran jest też w menu ⋯."},{s:"wChips",l:"Filtry działów w Słówkach",d:"Bez nich dział wybierasz w menu ⋯."},{s:"exNav",l:"Spis zestawów w Ćwiczeniach"},{s:"exLevels",l:"Poziomy trudności nad zestawami"}]},
@@ -964,7 +988,7 @@ function ordMove(b,d){const k=b.dataset.k,x=b.dataset.x,o=menuOrder(k,true),i=o.
 const BK_TAG="ROSYJSKI-KOPIA";
 /* 8.32: kopia = cały postęp: fiszki, ćwiczenia, Moje pliki (zapisane, kartki, zestawy), słowa z newsów, newsy i słuchanie, seria i kalendarz (IndexedDB).
    Poza kopią: ustawienia (i zdjęcie tła), podpowiedzi, pamięć podręczna (zapas artykułów offline, pogoda) i zapasowe kopie */
-const BK_SKIP=/^(backup:prev|setbk:prev|pool:.*|wx|proxy|sync:.*|nt:test)$/;
+const BK_SKIP=/^(backup:prev|setbk:prev|pool:.*|wx|proxy|sync:.*|nt:test|sl:ink|glos:ok)$/;
 const notProgress=k=>BK_SKIP.test(k)||SET_KEYS.includes(k)||k.startsWith("hint:");
 function backupObj(){const data={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!notProgress(k))data[k]=localStorage.getItem(k)}}catch(e){}return data}
 function backupFull(cb){histAll(h=>cb({app:BK_TAG,v:2,date:new Date().toISOString(),data:backupObj(),hist:h}))}
@@ -2380,7 +2404,7 @@ function closeFull(silent){
 let TY=null;
 function typing(){return TY||(TY=window.RosyjskiTyping({$,$$,esc,store,icon,toast,buzz,goBack,segHTML,segPress,chipsHTML,reduceMotion,plural,TOPICS,speak,ttsTap,ttsAvailable,accentsOn:()=>!!S.accents,act:k=>act(k)}))}
 let PIS=null;
-window.__pis=()=>pismo();function pismo(){return PIS||(PIS=window.RosyjskiPismo({$,esc,store,icon,toast,buzz,TOPICS,speak:ttsAvailable()?(t=>ttsTap(t,t,document.activeElement&&document.activeElement.closest?document.activeElement.closest("button"):null)):null,S:()=>S,act:k=>act(k),go:sub=>{location.hash="pismo"+(sub?"/"+sub:"")},back:goBack,
+window.__pis=()=>pismo();function pismo(){return PIS||(PIS=window.RosyjskiPismo({$,esc,store,icon,toast,buzz,TOPICS,speak:ttsAvailable()?(t=>ttsTap(t,t,document.activeElement&&document.activeElement.closest?document.activeElement.closest("button"):null)):null,S:()=>S,act:k=>act(k),go:sub=>{location.hash="pismo"+(sub?"/"+sub:"")},back:goBack,slInk:(id,pages)=>slInkSet(id,pages),
   news:{load:cb=>loadSlownik(cb),lookup:w=>dictLookup(w),known:w=>{const r=dictLookup(w);return !!r&&(r.from==="app"||r.from==="news")},pop:(w,s,a)=>newsWordPop(w,s,a),
     distract:n=>{const v=[...new Set([...appVocab().values()].map(x=>String(x.pl).split(/[;,(]/)[0].trim()).filter(x=>x&&x.length<40&&!/[←→]/.test(x)))];return shuffle(v).slice(0,n)},
     add:list=>{const l=newsDeck();list.forEach(x=>{if(!l.some(y=>lowE(y.ru)===lowE(x.ru)))l.unshift({ru:x.ru,pl:String(x.pl).slice(0,120),s:String(x.s||"").slice(0,300),t:x.t||"",d:DAY()})});store.set("newsdeck",l)},
@@ -2684,10 +2708,12 @@ const memChip=a=>a&&a.mem?`<span class="memchip">Z pamięci · ${new Date(a.mem)
 const offBanner=what=>`<div class="offban">${icon("cloudoff")}<span><b>${isOnline()?"Brak połączenia z serwerem.":"Jesteś offline."}</b> ${what} pochodzą z zapasu w pamięci telefonu.</span></div>`;
 addEventListener("online",()=>poolFill(true));
 setTimeout(()=>poolFill(false),5000);
+/* naturalny głos: silnik ładuje się w tle, żeby pierwsze 🔊 nie czekało */
+setTimeout(()=>{if(lkOn())LK().warm(S.pvoice)},6000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(()=>poolFill(false),3000)});
 
 /* --- Słuchanie dnia (5.18): 3 krótkie newsy dziennie, lektor czyta całość, Ty zapisujesz notatkę --- */
-function stopSpeak(){try{if(window.AndroidApp)AndroidApp.stop();else if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}}
+function stopSpeak(){try{if(LK())LK().stop()}catch(e){}try{if(window.AndroidApp)AndroidApp.stop();else if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}}
 const SL_SKIP=/^(Читайте|Смотрите|Подписывайтесь|Фото:|Видео:|Обновлено|Материал дополн)/;
 function slShort(paras,min,max){const out=[];let len=0;
   for(const p of paras){if(SL_SKIP.test(p))continue;for(const s of p.split(/(?<=[.!?…])\s+(?=[«„"А-ЯЁ0-9—–-])/)){if(len>=min)break;if(len+s.length>max&&len)break;out.push(s);len+=s.length+1}if(len>=min)break}
@@ -2736,7 +2762,8 @@ function slFull(a,n){const o=document.createElement("div");o.className="slfull";
     if(b.id==="sfx"){o.remove();document.body.classList.remove("locked");const t=$("#slnote");if(t)t.value=ta.value}}}
 let SLPCUR=null;
 /* jedno zdanie lektorem i wywołanie done po zakończeniu (Android: sprawdzanie isSpeaking, przeglądarka: onend) */
-function sayRaw(text,done){text=stripAcc(String(text));const rate=TTS_RATE[S.ttsRate]||.9;
+function sayRaw(text,done){text=stripAcc(String(text));if(lkOn()){lkSay(text,done,()=>sayRawSys(text,done));return}sayRawSys(text,done)}
+function sayRawSys(text,done){const rate=TTS_RATE[S.ttsRate]||.9;
   try{const A=window.AndroidApp;
     if(A){if(A.ttsStatus()!==1){speak(text);return}A.speak(text,rate);const t0=Date.now(),est=Math.max(1200,text.length*75/rate);
       const poll=()=>{let sp=true;try{sp=A.isSpeaking?A.isSpeaking():Date.now()-t0<est}catch(e){sp=Date.now()-t0<est}
@@ -2744,10 +2771,32 @@ function sayRaw(text,done){text=stripAcc(String(text));const rate=TTS_RATE[S.tts
     if(window.speechSynthesis){const ss=speechSynthesis,v=ruVoice(ss);ss.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="ru-RU";if(v)u.voice=v;u.rate=rate;
       let fired=false;u.onend=u.onerror=()=>{if(!fired){fired=true;done()}};ss.speak(u);return}}catch(e){}
   speak(text)}
+/* 8.55: notatka rysikiem – tusz dzisiejszych newsów (sl:ink, bez synchronizacji) trafia do historii dnia; rozpoznawanie pisma */
+const slInks=()=>{const o=store.get("sl:ink",{});return o&&typeof o==="object"?o:{}};
+function slInkSet(id,pages){const o=slInks(),ids=new Set(((slToday()||{}).list||[]).map(x=>x.id));Object.keys(o).forEach(k=>{if(!ids.has(k)&&k!==id)delete o[k]});
+  if(pages.some(p=>p.st&&p.st.length))o[id]=pages;else delete o[id];try{store.set("sl:ink",o)}catch(e){toast("Brak miejsca na zapis kartki","alert")}try{histSave()}catch(e){}}
+const slAiHTML=t=>`<div class="aibox"><b class="aih">${icon("spark")} Ocena AI</b><span>${aiHTML(t)}</span></div>`;
+function slPenHTML(a,n){const ink=slInks()[a.id],th=ink?pismo().inkImages(ink.slice(0,1),700)[0]:"";
+  return `${th?`<button type="button" class="slthumb" id="slkart" aria-label="Wróć do kartki"><img src="${th}" alt="Twoja kartka"></button>`:""}
+    <div class="acts"><button type="button" class="btn${ink?"":" primary"}" id="slkart2">${icon("pen")}<span>${ink?"Pisz dalej":"Pisz na kartce A4"}</span></button>${ink?`<button type="button" class="btn primary" id="slocr">${icon("text")}<span>Rozpoznaj pismo</span></button>`:""}</div>
+    <p class="note slocrst" id="slocrst"${n.note?"":" hidden"}>${n.note?(n.by==="ai"?"Odczytała AI":n.by==="g"?"Odczytane z ruchów rysika":"Twoja notatka")+" – popraw, jeśli coś się nie zgadza.":""}</p>
+    <textarea id="slnote" class="slnote" rows="6" lang="ru" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false" placeholder="Tu pojawi się odczytany tekst…"${n.note?"":" hidden"}>${esc(n.note||"")}</textarea>`}
+/* pismo: najpierw AI (obraz kartki), potem rozpoznawanie pisma Google (ruchy rysika, linia po linii) */
+const HW_URL="https://inputtools.google.com/request?ime=handwriting&app=mobilesearch&cs=1&oe=UTF-8";
+function hwGoogle(lines){return new Promise(res=>{if(!lines.length||!isOnline()){res(null);return}
+  try{const x=new XMLHttpRequest();x.open("POST",HW_URL,true);x.setRequestHeader("Content-Type","application/json");x.timeout=30000;
+    x.onload=()=>{try{const j=JSON.parse(x.responseText);if(j[0]!=="SUCCESS"||!Array.isArray(j[1])){res(null);return}const t=j[1].map(r=>r&&r[1]&&r[1][0]||"").filter(Boolean).join("\n").trim();res(t||null)}catch(e){res(null)}};
+    x.onerror=x.ontimeout=()=>res(null);
+    x.send(JSON.stringify({options:"enable_pre_space",requests:lines.map(l=>({writing_guide:{writing_area_width:l.w,writing_area_height:l.h},ink:l.ink,language:"ru"}))}))}catch(e){res(null)}})}
+async function hwAI(pages){const imgs=pismo().inkImages(pages);if(!imgs.length)return null;
+  const t=await aiAsk([{role:"system",content:"Odczytujesz odręczne pismo po rosyjsku (cyrylica, także pisana kursywą)."},{role:"user",content:[{type:"text",text:"Przepisz dokładnie tekst z obrazka – słowo w słowo, razem z błędami, bez poprawiania i bez komentarzy. Zachowaj podział na linijki. Słowo, którego nie da się odczytać, zapisz jako [?]."},...imgs.map(u=>({type:"image_url",image_url:{url:u}}))]}],{temp:0,max:1500,timeout:90000});
+  return t.replace(/^```[a-z]*\n?|\n?```$/g,"").trim()||null}
+async function slRecognize(pages){if(aiOn()){try{const t=await hwAI(pages);if(t)return {t,by:"ai"}}catch(e){}}
+  const t=await hwGoogle(pismo().inkLines(pages));return t?{t,by:"g"}:null}
 const SL_R=[["4","Wszystko"],["3","Większość"],["2","Połowę"],["1","Mało"]];
 function dySluchOne(el,k){const t=slToday(),a=t&&t.list[k];el.onclick=null;
   if(!a){el.innerHTML=`<p class="note msg">Nie ma tej wiadomości. Wróć do listy.</p>`;return}
-  const n=slNotes()[a.id]||{},kbd=S.slMode!=="paper";let plays=n.plays||0,shown=!!n.r;setTimeout(()=>saveBtn(a,"sl"),0);
+  const n=slNotes()[a.id]||{},pen=S.slMode==="pen",kbd=!pen&&S.slMode!=="paper",cmp=kbd||pen;let plays=n.plays||0,shown=!!n.r;setTimeout(()=>saveBtn(a,"sl"),0);
   el.innerHTML=`<p class="s slhead">News ${k+1} z ${t.list.length} · ${esc(a.src)}</p>
     <div class="slplay2"><button type="button" class="slside" id="sls" aria-label="Od początku">${icon("reset")}</button>
       <button type="button" class="slbig" id="slp" aria-label="Odsłuchaj" style="--p:0"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" class="bg"/><circle cx="50" cy="50" r="46" class="fg" pathLength="100"/></svg><span class="ico">${icon("play")}</span></button>
@@ -2755,17 +2804,19 @@ function dySluchOne(el,k){const t=slToday(),a=t&&t.list[k];el.onclick=null;
     <p class="count" id="slcnt">${plays?`Odsłuchano: ${plays}×`:"Najpierw posłuchaj całości."}</p>
     ${kbd?`<textarea id="slnote" class="slnote" rows="8" lang="ru" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false" placeholder="Twoja notatka po rosyjsku…">${esc(n.note||"")}</textarea>
       <p class="note slhint">Rysikiem: w klawiaturze włącz pismo ręczne i język rosyjski (Gboard – ikona pióra; klawiatura Samsunga – ikona pisma odręcznego).</p>`
+      :pen?`<div class="slpen" id="slpen">${slPenHTML(a,n)}</div>`
       :`<p class="note tip">Zapisz notatkę rysikiem w swoich notatkach albo na kartce. Gdy skończysz, stuknij „Pokaż oryginał” i porównaj sam.</p>`}
     <div class="acts"><button type="button" class="btn${shown?"":" primary"}" id="slshow">${icon("text")}<span>${shown?"Oryginał poniżej":"Pokaż oryginał"}</span></button></div>
     <div id="slorig"></div>`;
   const box=$("#slorig");
-  const showOrig=()=>{shown=true;const note=kbd?($("#slnote").value||n.note||""):"";
+  const showOrig=()=>{shown=true;const nn=slNotes()[a.id]||{},note=cmp?(($("#slnote")||{}).value||nn.note||""):"";
     const nt=(note.match(TW_RE)||[]).map(lowE),hitW=w=>{const x=lowE(w);if(x.length<4)return false;const p=x.slice(0,Math.max(4,Math.min(6,x.length-2)));return nt.some(y=>y.startsWith(p))};
-    let all=0,hit=0;const mark=s=>esc(s).replace(TW_RE,w=>{const imp=w.length>=5;if(imp)all++;const h=kbd&&imp&&hitW(w);if(h)hit++;return `<span class="tw${h?" hit":""}">${esc(w)}</span>`});
+    let all=0,hit=0;const mark=s=>esc(s).replace(TW_RE,w=>{const imp=w.length>=5;if(imp)all++;const h=cmp&&imp&&hitW(w);if(h)hit++;return `<span class="tw${h?" hit":""}">${esc(w)}</span>`});
     const sents=a.text.split(/(?<=[.!?…])\s+(?=[«„"А-ЯЁ0-9—–-])/);
     const body=sents.map(s=>`<span class="sn">${mark(s)}</span>`).join(" ");
     box.innerHTML=`<div class="slorig"><h3 lang="ru" class="dyt">${tokHTML(a.title)}</h3><p class="ru dybody" lang="ru">${body}</p>
-      ${kbd&&note.trim()?`<p class="slhit">${icon("check")}<span>W notatce masz ${hit} z ${all} dłuższych słów z oryginału – są podkreślone na zielono.</span></p>`:""}
+      ${cmp&&note.trim()?`<p class="slhit">${icon("check")}<span>W notatce masz ${hit} z ${all} dłuższych słów z oryginału – są podkreślone na zielono.</span></p>`:""}
+      ${cmp&&note.trim()&&aiOn()?`<div class="acts"><button type="button" class="btn small" id="slai">${icon("spark")}<span>${nn.ai?"Oceń jeszcze raz (AI)":"Ocena AI"}</span></button></div>`:""}<div id="slaibox">${cmp&&nn.ai?slAiHTML(nn.ai):""}</div>
       <div class="nwlinks"><button type="button" class="btn small" id="sltr"${isOnline()||trCached(a.text.split(/(?<=[.!?…])\s+/)[0].slice(0,480))?"":" disabled"}>Tłumaczenie (maszynowe)</button><button type="button" class="btn small" data-ext="${esc(a.link)}"${isOnline()?"":" disabled"}>Cały artykuł</button><button type="button" class="btn small" id="slcopy">Przepisz odręcznie</button></div>
       <div id="sltrpl" class="nwsent" hidden></div>
       <h3 class="dyh">Ile zrozumiałeś?</h3><div class="seg full" id="slr">${SL_R.map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${n.r===v}">${l}</button>`).join("")}</div>
@@ -2780,7 +2831,8 @@ function dySluchOne(el,k){const t=slToday(),a=t&&t.list[k];el.onclick=null;
     lbl();sayRaw(SLP.sents[SLP.i],()=>{if(tok!==SLP.tok||!SLP.on)return;SLP.i++;next(tok)})};
   const slpPlay=()=>{SLP.on=true;SLP.started=true;SLP.tok++;next(SLP.tok)},slpPause=()=>{SLP.on=false;SLP.tok++;stopSpeak();lbl()},slpReset=()=>{SLP.on=false;SLP.started=false;SLP.tok++;SLP.i=0;stopSpeak();lbl();const c=$("#slcnt");if(c)c.textContent=`Odsłuchano: ${plays}×`};
   if(shown)showOrig();
-  if(kbd)$("#slnote").addEventListener("input",e=>slSaveNote(a.id,{note:e.target.value}));
+  if(cmp&&$("#slnote"))$("#slnote").addEventListener("input",e=>slSaveNote(a.id,{note:e.target.value}));
+  const slKart=()=>{pismo().startKartka(null,null,{t:a.title,say:a.text,src:a.src,sl:a.id,ink:slInks()[a.id]});location.hash="pismo/kartka"};
   el.onclick=e=>{const b=e.target.closest("button");
     if(b&&b.id==="slp"){const now=Date.now();SLP.taps=SLP.taps.filter(t=>now-t<800);SLP.taps.push(now);
       if(SLP.taps.length>=3){SLP.taps=[];slpReset();buzz([8,40,8]);toast("Od początku","info");return}
@@ -2789,8 +2841,16 @@ function dySluchOne(el,k){const t=slToday(),a=t&&t.list[k];el.onclick=null;
       slpPlay();return}
     if(b&&b.id==="sls"){slpReset();return}
     if(b&&b.id==="slfs"){const kart=()=>{pismo().startKartka(null,null,{t:a.title,say:a.text,src:a.src});location.hash="pismo/kartka"};
-      if(!kbd){kart();return}
+      if(pen){slKart();return}if(!kbd){kart();return}
       menuPop(b,[{l:"Rysikiem – kartka A4",ic:"pen",f:kart},{l:"Na klawiaturze",ic:"keyboard",f:()=>slFull(a,n)}]);return}
+    if(b&&(b.id==="slkart"||b.id==="slkart2")){slKart();return}
+    if(b&&b.id==="slocr"){const ink=slInks()[a.id];if(!ink)return;const st=$("#slocrst"),ta=$("#slnote");st.hidden=false;st.textContent=aiOn()?"AI czyta Twoje pismo…":"Rozpoznaję pismo…";b.disabled=true;buzz(6);
+      slRecognize(ink).then(r=>{b.disabled=false;ta.hidden=false;
+        if(!r){st.textContent=isOnline()?"Nie udało się odczytać pisma – napisz wyraźniej albo wpisz notatkę poniżej.":"Do rozpoznawania pisma potrzebny jest internet. Możesz wpisać notatkę poniżej.";return}
+        ta.value=r.t;slSaveNote(a.id,{note:r.t,by:r.by});st.textContent=(r.by==="ai"?"Odczytała AI":"Odczytane z ruchów rysika")+" – popraw, jeśli coś się nie zgadza.";if(shown)showOrig()});return}
+    if(b&&b.id==="slai"){const note=(($("#slnote")||{}).value||"").trim();const bx=$("#slaibox");if(!note)return;b.disabled=true;bx.innerHTML=`<div class="aibox"><span class="aiload">AI porównuje notatkę z oryginałem…</span></div>`;buzz(6);
+      aiAsk([{role:"system",content:AI_SYS},{role:"user",content:`Słuchałem rosyjskiej wiadomości i zapisałem po rosyjsku notatkę.\n\nOryginał:\n${a.text}\n\nMoja notatka:\n${note}\n\nOceń po polsku, krótko, w punktach: 1) co zrozumiałem dobrze, 2) co pominąłem albo zrozumiałem źle, 3) błędy ortograficzne i gramatyczne w notatce – z poprawną formą. Na końcu jedno zdanie: jaką część treści zrozumiałem.`}],{max:900,timeout:90000})
+        .then(t=>{slSaveNote(a.id,{ai:t.slice(0,4000)});bx.innerHTML=slAiHTML(t);b.disabled=false},e=>{bx.innerHTML=`<div class="aibox"><span class="aierr">${esc(aiErr(e))}</span></div>`;b.disabled=false});return}
     if(b&&b.id==="slshow"){if(!shown)showOrig();setTimeout(()=>box.scrollIntoView({behavior:reduceMotion()?"auto":"smooth",block:"start"}),50);return}
     if(b&&b.dataset.ext){openExt(b.dataset.ext);return}
     if(b&&b.id==="slcopy"){pismo().startKartka({title:a.title,src:a.src+" · Słuchanie dnia",text:a.text});location.hash="pismo/kartka";return}
@@ -3415,7 +3475,7 @@ function histDelBefore(day,cb){histTx("readwrite",(os,ls)=>{if(os)return os.dele
 function histSnap(){const d=DAY(),dt=dayTasks(),sk=streak6(),rd=store.get("nd:read",null),rids=rd&&rd.day===d?rd.ids:[],nt=ndToday(),sl=slToday(),sn=slNotes();
   const rec={day:d,at:Date.now(),tasks:dt.items.map(x=>({k:x.k,l:x.l,done:!!x.done})),all:!!dt.all,streak:sk.n,act:actDay(d)};
   rec.news=(nt?nt.list:[]).map(a=>({id:a.id,src:a.src,title:a.title,pd:a.pd,link:a.link,paras:a.paras,read:rids.includes(a.id),mem:a.mem||0}));
-  rec.sl=(sl?sl.list:[]).map(a=>({id:a.id,src:a.src,title:a.title,pd:a.pd,link:a.link,text:a.text,r:(sn[a.id]||{}).r||"",note:(sn[a.id]||{}).note||""}));
+  rec.sl=(sl?sl.list:[]).map(a=>({id:a.id,src:a.src,title:a.title,pd:a.pd,link:a.link,text:a.text,r:(sn[a.id]||{}).r||"",note:(sn[a.id]||{}).note||"",ink:slInks()[a.id]||null,ai:(sn[a.id]||{}).ai||""}));
   try{dailySet()}catch(e){}try{odmState()}catch(e){}
   try{const ds=store.get("daily:set",null);if(ds&&ds.day===d){const set=dailySet(),done=new Set(set.done||[]);rec.cards=set.cards.map(c=>({ru:c.ru,pl:c.pl,done:done.has(ckey(c))}))}}catch(e){}
   const od=store.get("odm",null);if(od&&od.day===d&&Array.isArray(od.items))rec.odm=od.items.map((it,i)=>({tpl:it.tpl,ans:it.ans,nom:it.nom,plw:it.plw,c:it.c,pl:it.pl,pltr:it.pltr,forms:it.forms,a:od.a[i]||null}));
@@ -3562,7 +3622,7 @@ function dyHistArt(el,day,kind,i){el.onclick=null;histLoad(day,r=>{const a=r&&(k
   const past=day<DAY(),L=r.late||{};
   if(past&&kind==="news"&&!a.read&&!(L.news||{})[a.id]){const sub=DY.sub;setTimeout(()=>{if(DY.sub===sub)histLate(day,LL=>{(LL.news=LL.news||{})[a.id]=1})},8000)}
   const lr=(L.sl||{})[a.id],rate=kind==="sl"&&past&&!a.r?`<div class="hnotebox hrate"><b>Ile zrozumiałeś?</b>${lr?`<small>Zaznaczone później: ${esc(Object.fromEntries(SL_R)[lr]||"")}</small>`:""}<div class="kopts">${SL_R.map(([k,l])=>`<button type="button" class="kopt${lr===k?" on":""}" data-hr="${k}">${esc(l)}</button>`).join("")}</div></div>`:"";
-  const extra=rate+(kind==="sl"&&(a.note||a.r)?`<div class="hnotebox"><b>Twoja notatka</b>${a.r?`<small>Zrozumiałeś: ${esc(Object.fromEntries(SL_R)[a.r]||"")}</small>`:""}${a.note?`<p lang="ru">${esc(a.note)}</p>`:""}</div>`:"");
+  const extra=rate+(kind==="sl"&&(a.note||a.r||a.ink)?`<div class="hnotebox"><b>Twoja notatka</b>${a.r?`<small>Zrozumiałeś: ${esc(Object.fromEntries(SL_R)[a.r]||"")}</small>`:""}${a.note?`<p lang="ru">${esc(a.note)}</p>`:""}${a.ink?pismo().inkImages(a.ink,700).map(u=>`<img class="slthumb" src="${u}" alt="Twoja kartka">`).join(""):""}${a.ai?slAiHTML(a.ai):""}</div>`:"");
   el.innerHTML=readerHTML(a,kind,extra);readerBind(el,a);saveBtn(a,kind);
   if(rate)el.addEventListener("click",e=>{const b=e.target.closest("[data-hr]");if(!b)return;const k=b.dataset.hr;buzz(8);histLate(day,LL=>{(LL.sl=LL.sl||{})[a.id]=k},()=>{el.querySelectorAll("[data-hr]").forEach(x=>x.classList.toggle("on",x.dataset.hr===k));toast("Zapisane jako nadrobione","info")})})})}
 /* fiszki z wybranego dnia jako temat (#hz-<dzień>) */
