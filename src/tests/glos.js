@@ -41,6 +41,10 @@ try{
   ok("Start od razu, wszystkie zdania ustawione jedno za drugim",await p.evaluate(()=>window.__st.length===3&&window.__st.every((x,i)=>!i||Math.abs(x[0]-(window.__st[i-1][0]+window.__st[i-1][1]))<.01)),(Date.now()-t0)+" ms, "+JSON.stringify(await p.evaluate(()=>window.__st.map(x=>x.map(y=>+y.toFixed(2))))));
   await p.waitForTimeout(3600);ok("Licznik zdań idzie dalej",/Zdanie [23] z 3/.test(await p.textContent('#slcnt')),await p.textContent('#slcnt'));
   await p.click('#slp');await p.waitForTimeout(300);ok("Pauza zatrzymuje",await p.evaluate(()=>!window.SlovoLektor.playing()));
+  /* 8.62: zdania, na których espeak padał („, —”, łacinka) – czyta wszystkie po kolei bez awarii */
+  const bad=await p.evaluate(async()=>{const L=window.SlovoLektor,out=[];for(const t of ["«Это не первый случай», — заявил он.","Это. — Тест.","Компания Apple и сервис YouTube, VPN.","Обычное предложение после них."])
+    out.push(await new Promise(res=>L.say(t,{voice:"dmitri",ls:1},()=>res("ok"),e=>res("FAIL "+(e&&e.message)))));return out});
+  ok("Myślniki i łacinka nie wywracają naturalnego głosu",bad.every(x=>x==="ok"),bad.join(" | "));
   await go(p,'ustawienia/tts');await p.click('[data-act="lkdel"]');await p.waitForTimeout(300);await p.click('#cyes');await p.waitForTimeout(800);
   ok("Usuń pobrane głosy",await p.evaluate(()=>!window.SlovoLektor.hasVoice("dmitri")&&window.SlovoLektor.have().length===0));
   await p.ctx.close()}

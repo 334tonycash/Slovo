@@ -20,7 +20,10 @@ const go=async(p,h,w)=>{await p.evaluate(h=>{location.hash=h},h);await p.waitFor
 try{
 /* klawiatura: news zapisany w skrócie → dociąga całość ze strony artykułu */
 let p=await page({"sl:today":{day:DAY,list:[short],t:Date.now()},settings:{slMode:"kbd",v857:true}});
+await p.waitForFunction(()=>JSON.parse(localStorage['sl:today']).list[0].full===1,null,{timeout:20000}).catch(()=>{});
+ok("Cały news pobrany już przy starcie aplikacji (przed wejściem w news)",await p.evaluate(()=>location.hash.indexOf("nadzis/s")<0&&JSON.parse(localStorage['sl:today']).list[0].full===1));
 await go(p,'nadzis/s0',1500);
+ok("Bez „Pobieram cały news…” po wejściu",await p.evaluate(()=>!/Pobieram cały news/.test(document.body.textContent)));
 const t=await p.evaluate(()=>JSON.parse(localStorage['sl:today']).list[0]);
 ok("Skrócony news uzupełniony całą treścią",t.full===1&&/Шестое предложение/.test(t.text)&&/Третье/.test(t.text),t.text.length+" zn.");
 ok("Nagłówek ukryty przed odsłuchaniem",await p.evaluate(T=>!document.body.textContent.includes(T),TITLE));

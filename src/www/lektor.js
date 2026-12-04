@@ -55,7 +55,7 @@ function workerMain(){let ort=null,mod=null,sess=null,cfg=null,outs=[];
         const pcm=new Float32Array(r.output.data);postMessage({t:"pcm",id:m.id,pcm,sr:cfg.audio&&cfg.audio.sample_rate||22050},[pcm.buffer])}
       catch(err){postMessage({t:"err",id:m.id,msg:String(err&&err.message||err)})}}}}
 let W=null;/* {w,v,ready:Promise,cb:Map} */
-function kill(){if(W){try{W.w.terminate()}catch(e){}W.cb.forEach(f=>f.rej(new Error("stop")));W=null}}
+function kill(why){if(W){try{W.w.terminate()}catch(e){}W.cb.forEach(f=>f.rej(new Error(why||"stop")));W=null}}
 function boot(v){if(W&&W.v===v)return W.ready;kill();
   const w=new Worker(URL.createObjectURL(new Blob(["("+workerMain.toString()+")()"],{type:"text/javascript"}))),me={w,v,cb:new Map(),id:0};W=me;
   me.ready=(async()=>{const f={};for(const [k] of RT){const b=await get("rt:"+k);if(!b)throw new Error("brak "+k);f[k]=await b.arrayBuffer()}
@@ -70,8 +70,10 @@ const CACHE=new Map();
 const INF=new Map;/* synteza w toku – to samo zdanie nie liczy się dwa razy */
 function synth(v,text,ls){const key=v+"|"+ls+"|"+text;if(CACHE.has(key))return Promise.resolve(CACHE.get(key));if(INF.has(key))return INF.get(key);
   const pr=synth0(v,text,ls,key);INF.set(key,pr);const off=()=>INF.delete(key);pr.then(off,off);return pr}
-async function synth0(v,text,ls,key){await boot(v);const me=W;if(!me)throw new Error("stop");
-  const r=await new Promise((res,rej)=>{const id=++me.id;me.cb.set(id,{res,rej});me.w.postMessage({t:"syn",id,text,ls})});
+/* 8.62: gdy silnik padnie (np. „Aborted(OOM)” w espeak) – nowy worker i jeszcze raz; drugi raz nie wyszło → fragment pominięty, czytanie idzie dalej */
+async function synth0(v,text,ls,key,again){await boot(v);const me=W;if(!me)throw new Error("stop");let r;
+  try{r=await new Promise((res,rej)=>{const id=++me.id;me.cb.set(id,{res,rej});me.w.postMessage({t:"syn",id,text,ls})})}
+  catch(e){if(e&&e.message==="stop")throw e;if(W===me)kill("restart");if(again)return {pcm:new Float32Array(0),sr:22050};return synth0(v,text,ls,key,true)}
   if(text.length<=80){CACHE.set(key,r);if(CACHE.size>150)CACHE.delete(CACHE.keys().next().value)}return r}
 /* 8.61: całe teksty (newsy dnia) przygotowane zawczasu, zaraz po starcie aplikacji – potem czytanie bez przerw.
    Gotowe nagrania trzymane w pamięci jako 16-bitowe (połowa miejsca), kolejno po jednym fragmencie, żeby nie blokować bieżącego czytania */
@@ -89,7 +91,18 @@ function ready(parts,o){const v=o.voice,ls=o.ls||1,ks=parts.flatMap(p=>chunks(p)
 let AC=null,PLAY=null;
 /* iPhone: bez tego przełącznik wyciszenia wycisza też lektora (Web Audio = dźwięk „otoczenia”) */
 const ctx=()=>{try{if(navigator.audioSession&&navigator.audioSession.type!=="playback")navigator.audioSession.type="playback"}catch(e){}if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume().catch(()=>{});return AC};
-const chunks=t=>String(t).replace(/\s+/g," ").trim().split(/(?<=[.!?…;])\s+/).flatMap(s=>{if(s.length<=220)return [s];const out=[];let cur="";s.split(/(?<=,)\s+/).forEach(p=>{if(cur&&cur.length+p.length>200){out.push(cur);cur=p}else cur=cur?cur+" "+p:p});if(cur)out.push(cur);return out}).filter(s=>/[0-9A-Za-zА-Яа-яЁё]/.test(s));
+/* 8.62: espeak-ng (wasm) zawiesza się po znaku interpunkcyjnym przed myślnikiem („, —”, „. —”, „: —” – typowe w newsach);
+   myślniki zamieniamy na przecinki i zbijamy powtórzone znaki – wymowa ta sama */
+const LN={a:"эй",b:"би",c:"си",d:"ди",e:"и",f:"эф",g:"джи",h:"эйч",i:"ай",j:"джей",k:"кей",l:"эл",m:"эм",n:"эн",o:"оу",p:"пи",q:"кью",r:"ар",s:"эс",t:"ти",u:"ю",v:"ви",w:"дабл ю",x:"экс",y:"уай",z:"зед"};
+const LD=[["you","ю"],["sch","ш"],["sh","ш"],["ch","ч"],["th","т"],["ph","ф"],["ck","к"],["qu","кв"],["oo","у"],["ee","и"],["ea","и"],["ou","ау"],["ow","оу"],["ai","эй"],["ay","эй"],["kh","х"],["zh","ж"],["ts","ц"],["ya","я"],["yu","ю"],["yo","ё"]];
+const LS1={a:"а",b:"б",c:"к",d:"д",e:"е",f:"ф",g:"г",h:"х",i:"и",j:"дж",k:"к",l:"л",m:"м",n:"н",o:"о",p:"п",q:"к",r:"р",s:"с",t:"т",u:"у",v:"в",w:"в",x:"кс",y:"и",z:"з"};
+/* łacinka w rosyjskim tekście (Apple, VPN) przełącza espeak na angielski i go wywraca – przepisujemy na cyrylicę; skróty literami */
+const latRu=w=>{if(w.length<=5&&w===w.toUpperCase()&&w.length>1)return w.toLowerCase().split("").map(c=>LN[c]||"").join("-");
+  let x=w.toLowerCase().replace(/['’]/g,""),o="";x=x.replace(/e$/,"")||x;
+  for(let i=0;i<x.length;){const d=LD.find(([k])=>x.startsWith(k,i));if(d){o+=d[1];i+=d[0].length;continue}const c=x[i];
+    o+=c==="c"&&/[eiy]/.test(x[i+1]||"")?"с":c==="y"&&i===x.length-1?"и":LS1[c]||"";i++}return o};
+const clean=t=>String(t).replace(/https?:\S+|www\.\S+/g,"").replace(/[A-Za-z][A-Za-z'’]*/g,latRu).replace(/[—–―]/g,",").replace(/\s*([,.:;!?…])(?:\s*,)+/g,"$1").replace(/^[\s,]+/,"").replace(/\s+/g," ").trim();
+const chunks=t=>clean(t).split(/(?<=[.!?…;])\s+/).flatMap(s=>{if(s.length<=220)return [s];const out=[];let cur="";s.split(/(?<=,)\s+/).forEach(p=>{if(cur&&cur.length+p.length>200){out.push(cur);cur=p}else cur=cur?cur+" "+p:p});if(cur)out.push(cur);return out}).filter(s=>/[0-9A-Za-zА-Яа-яЁё]/.test(s));
 function stop(){if(PLAY){const p=PLAY;p.dead=true;p.srcs.forEach(s=>{try{s.stop()}catch(e){}});p.tm.forEach(clearTimeout);PLAY=null}}
 /* say: czyta cały tekst bez przerw (fragmenty ustawione jeden za drugim w Web Audio); done() po końcu; fail(err) gdy silnik nie działa.
    o.parts – lista zdań zamiast tekstu, o.onPart(k) – gdy zaczyna się zdanie k */

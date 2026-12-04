@@ -356,7 +356,7 @@ function goBack(){history.length>1?history.back():(location.hash="")}
    EKRAN TEMATÓW – tylko tematy (postęp/numery do włączenia w Ustawieniach)
    ====================================================================== */
 const GROUPS=["Studia eurazjatyckie","Rosjoznawstwo","Gramatyka"];
-const VERSION="8.61";
+const VERSION="8.62";
 function greeting(){const h=new Date().getHours();return h>=5&&h<18?"Добрый день":"Добрый вечер"}
 /* ---------- Menu główne: kółka na orbicie ----------
    poziom 0: „Начать”; 1: Studia / Nauka / Moje pliki (#o); 2: sekcja (#o/S, #o/N); 3: tematy kierunku (#o/<nr>); 4: podgrupa (#o/<nr>/<nr>). */
@@ -2786,7 +2786,7 @@ function slRefresh(done0,allowPool){if(allowPool===undefined)allowPool=offOk();c
     if(slToday()){done&&done(r);return}
     if(!allowPool){done&&done(null);return}
     slFromPool(ok=>done&&done(ok?"mem":r))};
-  const tm=setTimeout(()=>fin(null),isOnline()?9000:0);
+  const tm=setTimeout(()=>fin(null),isOnline()?15000:0);
   if(isOnline())slFetchNet(fin,tok)}
 const memChip=a=>a&&a.mem?`<span class="memchip">Z pamięci · ${new Date(a.mem).toLocaleDateString("pl-PL",{day:"numeric",month:"short"})}</span>`:"";
 const offBanner=what=>`<div class="offban">${icon("cloudoff")}<span><b>${isOnline()?"Brak połączenia z serwerem.":"Jesteś offline."}</b> ${what} pochodzą z zapasu w pamięci telefonu.</span></div>`;
@@ -2810,6 +2810,10 @@ function slUpgrade(a,cb){if(a.full||S.slCut||!isOnline()){cb(false);return}
     const tx=paras?slText(paras):"",grow=tx.length>(x.text||"").length+40;if(grow)x.text=tx;store.set("sl:today",t);cb(grow)};
   if(a.src==="Meduza")ndFetchFeed("Meduza",list=>{const f=(list||[]).find(y=>y.id===a.id);fin(f&&f.paras)});
   else ndFetchBody({link:a.link,src:a.src},r=>fin(r&&r.paras))}
+/* 8.62: przy starcie aplikacji – wszystkie skrócone newsy dnia uzupełnione od razu (nie dopiero po stuknięciu) */
+function slUpgradeAll(cb){const t=slToday(),L=t&&!S.slCut&&isOnline()?t.list.filter(a=>!a.full):[];let i=0,over=false;
+  const end=()=>{if(over)return;over=true;clearTimeout(tm);if(L.length)slPreload();cb&&cb()},tm=setTimeout(end,15000);
+  const next=()=>{if(over)return;if(i>=L.length){end();return}const a=L[i++];SL_UP.add(a.id);slUpgrade(a,next)};next()}
 function slToday(){const t=store.get("sl:today",null);return t&&t.day===DAY()&&Array.isArray(t.list)?t:null}
 function slNotes(){const n=store.get("sl:notes",{});return n&&typeof n==="object"?n:{}}
 function slSaveNote(id,patch){const n=slNotes();n[id]=Object.assign({},n[id]||{},patch,{t:Date.now()});
@@ -3633,7 +3637,8 @@ function startupDaily(step,done){step=step||(()=>{});let cl=false,over=false;con
   if(!isOnline()){clean();return}
   const pool=()=>{step(.66,"Uzupełniam zapas na offline…");poolRotate(clean)};
   const fresh=()=>{step(.5);freshen(()=>pool())};
-  const sl=()=>{step(.35,"Pobieram słuchanie…");if(!slToday())slRefresh(()=>fresh(),false);else fresh()};
+  const full=()=>{step(.42,"Pobieram całe newsy…");slUpgradeAll(fresh)};
+  const sl=()=>{step(.35,"Pobieram słuchanie…");if(!slToday())slRefresh(()=>full(),false);else full()};
   const news=()=>{step(.15,"Pobieram newsy…");if(!ndToday())ndRefresh(false,()=>sl(),false);else sl()};
   if(syncOn()){step(.1,"Synchronizuję z Google Drive…");syncStart(news)}else news()}
 
