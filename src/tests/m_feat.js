@@ -15,30 +15,27 @@ const box=(p,q)=>p.evaluate(q=>{const e=document.querySelector(q);if(!e)return n
 const drag=async(p,a,c,n=10,up=true)=>{await p.mouse.move(a[0],a[1]);await p.mouse.down();await p.waitForTimeout(450);for(let i=1;i<=n;i++){await p.mouse.move(a[0]+(c[0]-a[0])*i/n,a[1]+(c[1]-a[1])*i/n);await p.waitForTimeout(16)}await p.waitForTimeout(150);if(up)await p.mouse.up()};
 try{
 // --- tła ---
-for(const bg of ["cyr","zorza","miasto","mgla","brzozy","mapa"]){const p=await page({bg,bgAll:false});
+for(const bg of ["tram","cyr","zorza","miasto","mgla","brzozy","mapa"]){const p=await page({bg,bgWhere:"start",v868:true});
   const st=await p.evaluate(()=>{const l=document.getElementById('bgl');if(!l)return null;const i=l.querySelector('.bgi');return {op:getComputedStyle(l).opacity,img:getComputedStyle(i).backgroundImage}});
   const loaded=st&&await p.evaluate(u=>new Promise(r=>{const m=new Image();m.onload=()=>r(m.naturalWidth);m.onerror=()=>r(0);m.src=u}),st.img.replace(/^url\("?|"?\)$/g,""));
   ok("Tło „"+bg+"” widoczne w menu i obraz się wczytuje",st&&st.op==="1"&&loaded>0,st?st.op+" / "+loaded+" px":"brak warstwy");
   await shot(p,"bg_"+bg);
-  await go(p,'ustawienia');ok("Tło „"+bg+"” ukryte poza menu (gdy „Tło na wszystkich ekranach” wyłączone)",await p.evaluate(()=>getComputedStyle(document.getElementById('bgl')).opacity)==="0");
+  await go(p,'ustawienia');ok("Tło „"+bg+"” ukryte poza menu (tło tylko na ekranie startowym)",await p.evaluate(()=>getComputedStyle(document.getElementById('bgl')).opacity)==="0");
   await p.ctx.close()}
-{const p=await page({bg:"mapa",bgAll:true});await go(p,'ustawienia');ok("„Tło na wszystkich ekranach” – widać w Ustawieniach",await p.evaluate(()=>getComputedStyle(document.getElementById('bgl')).opacity)==="1");await shot(p,"bgall_set");
+{const p=await page({bg:"mapa",bgWhere:"all",v868:true});await go(p,'ustawienia');ok("Tło „Wszędzie” – widać w Ustawieniach",await p.evaluate(()=>getComputedStyle(document.getElementById('bgl')).opacity)==="1");await shot(p,"bgall_set");
   await go(p,'ekonomia',1200);await shot(p,"bgall_topic");await p.ctx.close()}
-{const p=await page({bgBlobs:false});ok("„Kolorowe plamy” wyłączone – brak plam",await p.evaluate(()=>getComputedStyle(document.body,'::before').display)==="none");await p.ctx.close()}
 {const p=await page({bg:"zorza",bgMove:false});ok("„Ruch tła” wyłączony – tło stoi",await p.evaluate(()=>getComputedStyle(document.querySelector('#bgl .bgi')).animationName)==="none");await p.ctx.close()}
 {const p=await page({bg:"zorza"});ok("„Ruch tła” włączony – tło się porusza",/bgpan/.test(await p.evaluate(()=>getComputedStyle(document.querySelector('#bgl .bgi')).animationName)));await p.ctx.close()}
-// --- ustawienia Tło i kółka + własne zdjęcie ---
+// --- ustawienia Tło + własne zdjęcie ---
 {const p=await page({});await go(p,'ustawienia/tlo',1200);
-  ok("Ustawienia → Tło i kółka: 8 kafelków tła",await p.evaluate(()=>document.querySelectorAll('.bgt').length)===8);
+  ok("Ustawienia → Tło: 9 kafelków tła",await p.evaluate(()=>document.querySelectorAll(".bgt").length)===9);
   ok("Przyciemnienie ukryte przy „Brak”",await p.evaluate(()=>!document.getElementById('sg-bgDim')));
   await p.click('.bgt[data-v="miasto"]');await p.waitForTimeout(700);
   ok("Wybór „Miasto” zmienia tło i pokazuje przyciemnienie",await p.evaluate(()=>JSON.parse(localStorage.settings).bg==="miasto"&&!!document.getElementById('sg-bgDim')));
   const [fc]=await Promise.all([p.waitForEvent('filechooser'),p.click('.bgt[data-v="photo"]')]);await fc.setFiles(require('path').resolve(__dirname,'../www/bg/brzozy.webp'));await p.waitForTimeout(1500);
   ok("Moje zdjęcie: wczytuje się, zapisuje i pokazuje rozmycie",await p.evaluate(()=>JSON.parse(localStorage.settings).bg==="photo"&&(localStorage.getItem('bg:photo')||"").length>1000&&!!document.getElementById('sg-bgBlur')),await p.evaluate(()=>Math.round((localStorage.getItem('bg:photo')||"").length/1024)+" KB"));
   await shot(p,"set_tlo");
-  await p.click('[data-r="orbStyle"][data-v="tint"]');await go(p,'o',1400);ok("Kółka „Szkło w kolorze”",await p.evaluate(()=>document.documentElement.classList.contains('orb-tint')&&/blur/.test(getComputedStyle(document.querySelector('.orb.col')).backdropFilter)));await shot(p,"tint_photo");
   await p.ctx.close()}
-{const p=await page({bg:"cyr",orbStyle:"smoke",theme:"light"});await go(p,'o',1400);await shot(p,"smoke_light");ok("Przydymione szkło w jasnym motywie – czytelny napis",await p.evaluate(()=>{const e=document.querySelector('.orb.col b');return getComputedStyle(e).color!=="rgb(255, 255, 255)"}));await p.ctx.close()}
 // --- ekran ładowania ---
 {const ctx=await b.newContext({viewport:{width:393,height:852},colorScheme:'dark',hasTouch:true});const p=await ctx.newPage();p.on('pageerror',e=>errs.push(e.message));await p.addInitScript(()=>localStorage.setItem('intro:done','true'));
   const t0=Date.now();await p.goto(U,{waitUntil:'commit'});await p.waitForTimeout(200);

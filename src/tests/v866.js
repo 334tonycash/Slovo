@@ -22,7 +22,7 @@ ok("Ekran ładowania: znak С z klinem",await p.evaluate(()=>!!document.querySel
 await ready(p);await p.waitForTimeout(500);
 const st=await p.evaluate(()=>{const r=document.documentElement,cs=getComputedStyle(r);return {av:r.classList.contains('av'),uj:r.classList.contains('uj'),acc:r.dataset.acc,set:JSON.parse(localStorage.settings),
   bg:cs.getPropertyValue('--bg').trim(),red:cs.getPropertyValue('--red').trim(),sans:getComputedStyle(document.body).fontFamily,map:!!document.getElementById('ujmap')||!!window.EURAZJA}});
-ok("Po aktualizacji: Awangarda zamiast Uniwersyteckiego",st.av&&!st.uj&&st.acc==="av"&&st.set.design==="av"&&st.set.accentC==="av",JSON.stringify([st.acc,st.set.design]));
+ok("Po aktualizacji: Awangarda zamiast Uniwersyteckiego",st.av&&!st.uj&&st.acc==="av"&&!("design" in st.set)&&st.set.accentC==="av",JSON.stringify([st.acc,st.set.design]));
 ok("Ciemny: grafit i jedna czerwień",st.bg==="#141415"&&st.red==="#E5483B",st.bg+" "+st.red);
 ok("Bez mapy i medalionów UJ",!st.map);
 ok("Tekst w kroju Onest",/^"AV Sans"/.test(st.sans),st.sans);
@@ -50,13 +50,6 @@ ok("Ukończenie: pasek „Зачёт” z klinem i geometryczne konfetti",fx.st&
 await shot(p,"stamp");
 await p.waitForTimeout(3200);
 ok("Pasek i konfetti znikają same",await p.evaluate(()=>!document.querySelector('.avstamp')&&!document.querySelector('canvas.avconf')));
-/* Klasyczny – poprzedni wygląd */
-await go(p,'ustawienia/wyglad',900);
-ok("Ustawienia: Styl Awangarda / Klasyczny",await p.evaluate(()=>!!document.querySelector('#sg-design button[data-v="av"][aria-pressed="true"]')));
-await p.click('#sg-design button[data-v="classic"]');await p.waitForTimeout(600);
-const cl=await p.evaluate(()=>({av:document.documentElement.classList.contains('av'),d:JSON.parse(localStorage.settings).design,ff:getComputedStyle(document.body).fontFamily}));
-ok("„Klasyczny” przywraca poprzedni wygląd",!cl.av&&cl.d==="classic"&&!/AV Sans/.test(cl.ff),JSON.stringify(cl));
-await p.ctx.close();
 /* jasny: papier i czerwień z białym napisem */
 p=await page({settings:{theme:"light"}},'light');await ready(p);await p.waitForTimeout(500);
 const lt=await p.evaluate(()=>{const cs=getComputedStyle(document.documentElement),c=getComputedStyle(document.querySelector('.c-start'));return {bg:cs.getPropertyValue('--bg').trim(),acc:cs.getPropertyValue('--accent').trim(),on:cs.getPropertyValue('--on-accent').trim(),start:c.backgroundColor}});
@@ -87,10 +80,6 @@ await p.click('#ker');
 ok("Drugie stuknięcie wyłącza gumkę",await p.evaluate(()=>!document.getElementById('ker').classList.contains('on')));
 await line(40,240,240,240);
 ok("Po wyłączeniu gumki znów się rysuje",await n()===4,String(await n()));
-await p.ctx.close();
-/* klasyczny zostaje klasycznym */
-p=await page({settings:{design:"classic",accentC:"purple",v864:true,v866:true}});await p.waitForTimeout(600);
-ok("Klasyczny po restarcie – bez znaku Awangardy",await p.evaluate(()=>!document.documentElement.classList.contains('av')&&getComputedStyle(document.querySelector('#splash .avlogo')).display==="none"));
 await p.ctx.close();
 }catch(e){fails++;console.log("BŁĄD wyjątek: "+e.message)}
 ok("Brak błędów JS",errs.length===0,errs.slice(0,3).join(" | "));

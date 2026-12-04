@@ -50,7 +50,7 @@ function highlight(text,q){
 
 /* ---------- Ustawienia ---------- */
 /* domyślne ustawienia po instalacji (8.42: zestaw Oskara z 28.11.2026, bez zdjęcia tła) */
-const DEFAULTS={"voice":"piper","pvoice":"dmitri","aiTr":true,"aiWhy":true,"nfDone":"ok","odmKind":"std","odmSteps":"case","odmCases":"all","odmC1":true,"odmC2":true,"odmC3":true,"odmC4":true,"odmC5":true,"ntSound":"dzwonek","ntProv":true,"ntFact":true,"ntAkt":true,"homeChrome":"faint","resPlain":true,"dateLang":"ru","dateNum":"both","loadWait":"limit","loadSkip":true,"hz":"max","bg":"none","bgBlobs":false,"bgMove":true,"bgAll":true,"bgDim":"h","bgBlur":"s","orbStyle":"color","histDays":"30","calDays":"30","notif":true,"ntOn1":true,"ntOn2":true,"ntOn3":true,"ntT1":"08:00","ntT2":"14:00","ntT3":"20:00","ntWeather":true,"ntWord":true,"start":"menu","flip":"flip","cardTag":"hide","homeProgress":false,"fsSwipe":"judge","counter":"split","theme":"dark","textSize":"s","accents":true,"ttsRate":"n","exKbd":true,"fquiz":false,"gearPos":"top","orbPos":"center","ansMode":"click","pickMode":"form","showTyping":true,"showDykt":true,"showDaily":true,"groupCount":false,"selfDot":false,"tab_teoria":true,"tab_slowka":true,"tab_teksty":true,"tab_czasowniki":true,"tab_cwiczenia":true,"tab_fiszki":true,"umiem":false,"games":false,"txTasks":false,"ctxCard":false,"exam":false,"examLen":"30","exLevels":true,"exSort":"level","exRule":true,"exSelf":true,"drillOn":true,"optCount":"6","tileFakes":true,"slMode":"pen","hwStyle":"adult","hwTrace":true,"hwCopy":true,"hwMem":true,"hwAnim":true,"hwScore":"hist","hwPen":"auto","hwSize":"m","hwGuides":true,"hwPaper":"lines","hwNewsMode":"trace","hwNewHi":true,"hwTapWord":true,"hwQuiz":false,"hwSave":true,"hwKSize":"m","accentC":"av","design":"av","lkPrep":"topic","lkLong":"first","sound":true,"haptics":true,"celebrate":true,"showStreak":true,"odmMode":"click","odmLevel":"hard","streakFisz":true,"streakOdm":true,"streakNews":true,"streakSluch":false,"wChips":false,"deckBar":false,"fsBtn":false,"exNav":false,"v60":true,"dailyN":"25","newsN":"3","srcMeduza":true,"srcSwoboda":true,"showFiles":true,"showStudia":true,"showNauka":true,"showGram":true,"offDays":"7","devMode":"auto","showBadges":true,"goalC":"20","goalR":"1","goalW":"1","v29":true,"v31":true,"v41":true,"v51":true,"v511":true,"order1":["files","sec:N","sec:S"],"v612":true,"v616":true};
+const DEFAULTS={"voice":"piper","pvoice":"dmitri","aiTr":true,"aiWhy":true,"nfDone":"ok","odmKind":"std","odmSteps":"case","odmCases":"all","odmC1":true,"odmC2":true,"odmC3":true,"odmC4":true,"odmC5":true,"ntSound":"dzwonek","ntProv":true,"ntFact":true,"ntAkt":true,"homeChrome":"faint","resPlain":true,"dateLang":"ru","dateNum":"both","loadWait":"limit","loadSkip":true,"hz":"max","bg":"tram","bgWhere":"start","bgDark":"night","bgMove":true,"bgDim":"h","bgBlur":"s","histDays":"30","calDays":"30","notif":true,"ntOn1":true,"ntOn2":true,"ntOn3":true,"ntT1":"08:00","ntT2":"14:00","ntT3":"20:00","ntWeather":true,"ntWord":true,"start":"menu","flip":"flip","cardTag":"hide","homeProgress":false,"fsSwipe":"judge","counter":"split","theme":"dark","textSize":"s","accents":true,"ttsRate":"n","exKbd":true,"fquiz":false,"gearPos":"top","orbPos":"center","ansMode":"click","pickMode":"form","showTyping":true,"showDykt":true,"showDaily":true,"groupCount":false,"selfDot":false,"tab_teoria":true,"tab_slowka":true,"tab_teksty":true,"tab_czasowniki":true,"tab_cwiczenia":true,"tab_fiszki":true,"umiem":false,"games":false,"txTasks":false,"ctxCard":false,"exam":false,"examLen":"30","exLevels":true,"exSort":"level","exRule":true,"exSelf":true,"drillOn":true,"optCount":"6","tileFakes":true,"slMode":"pen","hwStyle":"adult","hwTrace":true,"hwCopy":true,"hwMem":true,"hwAnim":true,"hwScore":"hist","hwPen":"auto","hwSize":"m","hwGuides":true,"hwPaper":"lines","hwNewsMode":"trace","hwNewHi":true,"hwTapWord":true,"hwQuiz":false,"hwSave":true,"hwKSize":"m","accentC":"av","lkPrep":"topic","lkLong":"first","sound":true,"haptics":true,"celebrate":true,"showStreak":true,"odmMode":"click","odmLevel":"hard","streakFisz":true,"streakOdm":true,"streakNews":true,"streakSluch":false,"wChips":false,"deckBar":false,"fsBtn":false,"exNav":false,"v60":true,"dailyN":"25","newsN":"3","srcMeduza":true,"srcSwoboda":true,"showFiles":true,"showStudia":true,"showNauka":true,"showGram":true,"offDays":"7","devMode":"auto","showBadges":true,"goalC":"20","goalR":"1","goalW":"1","v29":true,"v31":true,"v41":true,"v51":true,"v511":true,"order1":["files","sec:N","sec:S"],"v612":true,"v616":true};
 let S=Object.assign({},DEFAULTS,store.get("settings",{}));
 /* migracje z wersji 2.9–5.27 usunięte w 7.6 – wszystkie urządzenia je przeszły */
 /* 6.0: czysty wygląd z projektu także w zainstalowanej aplikacji (postęp i pozostałe ustawienia zostają) */
@@ -59,9 +59,8 @@ if(!S.v60){Object.assign(S,{exLevels:false,cardTag:"hide",counter:"split",groupC
 if(!S.v616){S.streakSluch=false;S.v616=true;store.set("settings",S)}
 /* 8.57: Słuchanie dnia – notatka rysikiem na kartce A4 jako domyślna */
 if(!S.v857){S.slMode="pen";S.v857=true;store.set("settings",S)}
-if(!S.v863){S.bgBlobs=false;S.orbStyle="color";S.v863=true;store.set("settings",S)}
-/* 8.66: wygląd „Awangarda” (rosyjski konstruktywizm) zamiast „Uniwersyteckiego” */
-if(!S.v866){if(S.design!=="classic")S.design="av";if(!S.v864||!S.accentC||S.accentC==="uj")S.accentC="av";S.v864=S.v866=true;store.set("settings",S)}
+/* 8.68: Awangarda jedynym stylem, tło z tramwajem na ekranie startowym, akcent czerwony */
+if(!S.v868){if(!S.bg||S.bg==="none")S.bg="tram";S.bgWhere="start";S.accentC="av";["design","bgAll","bgBlobs","orbStyle","v863","v864","v866"].forEach(k=>delete S[k]);S.v868=true;store.set("settings",S)}
 /* 8.65: głos bez czekania – jednorazowo nagrywa się wszystko, potem otwarte tematy; długie teksty od pierwszego zdania */
 if(!S.v865){S.lkPrep="topic";S.lkLong="first";S.v865=true;store.set("settings",S)}
 /* 6.12: trudniejsza Odmiana dnia jako domyślna */
@@ -79,34 +78,35 @@ let DEV="phone";
 addEventListener("resize",()=>{const o=DEV;applyDevice();if(o!==DEV&&VIEW==="home"&&OL)orbit(OL.lv,OL.gi,OL.si)});
 /* 8.4: tło – obraz pod menu (albo na wszystkich ekranach), plamy, ruch, przyciemnienie; kółka szklane */
 const BG_DIR="bg/";
-const BGS=[["none","Brak"],["cyr","Cyrylica"],["zorza","Zorza"],["miasto","Miasto"],["mgla","Mgiełka"],["brzozy","Brzozy"],["mapa","Poziomice"],["photo","Moje zdjęcie"]];
-const BG_DIM={cyr:[.35,.55],zorza:[.1,.35],miasto:[.05,.3],mgla:[.05,.25],brzozy:[.45,.7],mapa:[.2,.4],photo:[.4,.62]};
+const BGS=[["none","Brak"],["tram","Tramwaj"],["cyr","Cyrylica"],["zorza","Zorza"],["miasto","Miasto"],["mgla","Mgiełka"],["brzozy","Brzozy"],["mapa","Poziomice"],["photo","Moje zdjęcie"]];
+const BG_DIM={tram:[0,0],cyr:[.35,.55],zorza:[.1,.35],miasto:[.05,.3],mgla:[.05,.25],brzozy:[.45,.7],mapa:[.2,.4],photo:[.4,.62]};
 const BG_ADD={l:-.12,m:0,h:.18},BG_BLUR={s:5,m:12,h:24};
 const bgPhoto=()=>{try{return localStorage.getItem("bg:photo")||""}catch(e){return ""}};
 let bgObs=null;
 function bgSync(){const a=document.getElementById("app");document.documentElement.classList.toggle("bghome",!!(a&&a.querySelector(":scope > .screen.home3")))}
 function applyBg(){
   const r=document.documentElement,b=document.body;if(!b)return;
-  r.classList.toggle("noblob",S.bgBlobs===false);
   r.classList.remove("hc-glass","hc-faint");if(S.homeChrome==="glass"||S.homeChrome==="faint")r.classList.add("hc-"+S.homeChrome);r.classList.toggle("res-plain",!!S.resPlain);
-  r.classList.remove("orb-tint","orb-smoke");if(S.orbStyle==="tint"||S.orbStyle==="smoke")r.classList.add("orb-"+S.orbStyle);
   let k=BG_DIM[S.bg]?S.bg:"none",src=k==="photo"?bgPhoto():k==="none"?"":BG_DIR+k+".webp";
+  /* tramwaj w ciemnym motywie: nocna wersja, jasna albo bez obrazu */
+  if(k==="tram"&&themeDark()){const v=S.bgDark||"night";if(v==="none")src="";else if(v==="night")src=BG_DIR+"tram-n.webp"}
   let L=document.getElementById("bgl");
   {const app=document.getElementById("app");if(!bgObs&&app){bgObs=new MutationObserver(bgSync);bgObs.observe(app,{childList:true})}bgSync()}
   if(!src){if(L)L.remove();r.classList.remove("hasbg");return}
   if(!L){L=document.createElement("div");L.id="bgl";L.setAttribute("aria-hidden","true");L.innerHTML='<div class="bgi"></div><div class="bgtw"></div><div class="bgdim"></div>';b.prepend(L)}
-  L.dataset.k=k;const d=BG_DIM[k],a=BG_ADD[S.bgDim]||0;
+  L.dataset.k=k;const d=BG_DIM[k],a=k==="tram"?0:BG_ADD[S.bgDim]||0;
   L.style.setProperty("--d1",Math.max(0,d[0]+a).toFixed(2));L.style.setProperty("--d2",Math.max(0,d[1]+a).toFixed(2));
   L.style.setProperty("--blur",k==="photo"?(BG_BLUR[S.bgBlur]||12)+"px":"0px");
   const bi=L.children[0];if(bi._src!==src){bi.style.backgroundImage=`url("${src}")`;bi._src=src}
   const tw=L.children[1];if(!tw.childElementCount){let h="";const R=Math.random;for(let i=0;i<36;i++)h+=`<i style="left:${(R()*100).toFixed(1)}%;top:${(R()*60).toFixed(1)}%;--t:${(3+R()*5).toFixed(1)}s;--dl:-${(R()*8).toFixed(1)}s;--s:${(.6+R()*.9).toFixed(2)}"></i>`;tw.innerHTML=h}
-  r.classList.add("hasbg");r.classList.toggle("bgmove",S.bgMove!==false);r.classList.toggle("bgall",!!S.bgAll);
+  r.classList.add("hasbg");r.classList.toggle("bgmove",S.bgMove!==false);const w=S.bgWhere||"start";r.classList.toggle("bgall",w!=="start");r.classList.toggle("bgsoft",w==="soft");
   bgSync()}
 /* Android: wybór zdjęcia/pliku albo „Zapisz jako” – start(A) otwiera okno systemu, cb(wynik) albo cb(null) po anulowaniu */
 function pickWait(start,cb){const A=window.AndroidPick;try{start(A)}catch(e){cb(null);return}
   const t=setInterval(()=>{let st=3;try{st=A.state()}catch(e){}if(st===1)return;clearInterval(t);let d=null;if(st===2)try{d=A.take()}catch(e){}cb(d)},300)}
 /* 8.28: obecne tło jako plik – [nazwa, adres obrazu] albo null, gdy tła nie ma */
 function bgCur(){const k=BG_DIM[S.bg]?S.bg:"none";if(k==="none")return null;
+  if(k==="tram"&&themeDark()&&(S.bgDark||"night")==="night")return ["slovo-tlo-tramwaj-noc.webp",BG_DIR+"tram-n.webp"];
   if(k==="photo"){const ph=bgPhoto();return ph?["slovo-tlo-moje-zdjecie.jpg",ph]:null}
   return ["slovo-tlo-"+k+".webp",BG_DIR+k+".webp"]}
 function bgSave(){const c=bgCur();if(!c)return;const [name,url]=c,mime=name.endsWith(".jpg")?"image/jpeg":"image/webp",ok=()=>toast("Zapisano tło: "+name);
@@ -158,13 +158,11 @@ function applyLook0(){
   r.setAttribute("data-theme",dark?"dark":"light");
   r.style.setProperty("--ts",TEXT_SCALE[S.textSize]||1);
   r.classList.toggle("isdark",dark);
-  r.classList.toggle("av",isAV());
   /* paski systemowe w kolorze tła aplikacji */
-  try{if(A&&A.setBars)A.setBars(dark?0xFF000000|0:0xFFF2F2F7|0,dark)}catch(e){}
+  try{if(A&&A.setBars)A.setBars(dark?0xFF141415|0:0xFFF4F1EA|0,dark)}catch(e){}
   try{applyBg()}catch(e){}
   try{const hm=S.hz!=="60";if(window.AndroidHz&&applyLook._hz!==hm){applyLook._hz=hm;AndroidHz.set(hm)}}catch(e){}
 }
-const isAV=()=>(S.design||"av")==="av";
 const hzMax=()=>{try{return window.AndroidHz?AndroidHz.max():60}catch(e){return 60}};
 try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{if(S.theme==="system")applyLook()})}catch(e){}
 window.__sysNight=()=>applyLook();
@@ -403,7 +401,7 @@ function goBack(){history.length>1?history.back():(location.hash="")}
    EKRAN TEMATÓW – tylko tematy (postęp/numery do włączenia w Ustawieniach)
    ====================================================================== */
 const GROUPS=["Studia eurazjatyckie","Rosjoznawstwo","Gramatyka"];
-const VERSION="8.67";
+const VERSION="8.68";
 function greeting(){const h=new Date().getHours();return h>=5&&h<18?"Добрый день":"Добрый вечер"}
 /* ---------- Menu główne: kółka na orbicie ----------
    poziom 0: „Начать”; 1: Studia / Nauka / Moje pliki (#o); 2: sekcja (#o/S, #o/N); 3: tematy kierunku (#o/<nr>); 4: podgrupa (#o/<nr>/<nr>). */
@@ -911,7 +909,6 @@ const SETPAGES={
   "":{t:"Ustawienia",groups:[
     {h:"Konto i synchronizacja",items:[{go:"sync",val:()=>syncOn()?"Włączona":"Wyłączona"}]},
     {h:"Wygląd",items:[{go:"wyglad",val:()=>({system:"Automatyczny",light:"Jasny",dark:"Ciemny"})[S.theme]||"Automatyczny"},{go:"tlo",val:()=>(BGS.find(x=>x[0]===S.bg)||BGS[0])[1]},
-      {html:()=>`<div class="irow static hasic">${sq("palette","#FF2D55")}<span class="lb">Kolor</span><span class="swl" role="radiogroup" aria-label="Kolor akcentu">${ACCENTS.slice(0,7).map(a=>`<button type="button" class="swatch sm" data-act="acc" data-v="${a[0]}" style="--sw:${a[2]}" aria-pressed="${(S.accentC||"blue")===a[0]}" aria-label="${a[1]}"></button>`).join("")}</span></div>`,l:"Kolor"},
       {go:"menu"}]},
     {h:"Na dziś",items:[{go:"dzf",val:()=>S.dailyN+" słówek"},{go:"dzo",val:()=>S.odmKind==="train"?"Trening":"Zwykła"},{go:"dzn",val:()=>S.newsN+" dziennie"},{go:"dzs",val:()=>({pen:"Kartka A4",kbd:"W aplikacji",paper:"Na kartce"})[S.slMode]||""},{go:"motyw"},{go:"dzadv",val:()=>histDays()+" dni"}]},
     {h:"Nauka",items:[{go:"fisz"},{go:"cw"},{go:"gry"}]},
@@ -919,25 +916,22 @@ const SETPAGES={
     {h:"Głos i wymowa",items:[{go:"tts",val:()=>S.voice==="piper"&&lkOn()?"Naturalny":"Syntezator"},{s:"sound",l:"Dźwięki",ic:["sound","#FF3B30"]},{s:"haptics",l:"Wibracje",ic:["vib","#FF9500"]}]},
     {h:"Asystent AI",items:[{go:"ai",val:()=>aiOn()?"Włączony":"Wyłączony"}]},
     {h:"Przypomnienia",when:()=>!!window.AndroidNotif,items:[{go:"przyp",val:()=>S.notif&&ntSlots().length?ntSlots().length+"× dziennie":"Wyłączone"}]},
-    {h:"Kopia i zaawansowane",items:[{go:"bk"},{go:"adv"}]}],
-    acts:{acc:b=>{S.accentC=b.dataset.v;saveSettings();applyAccent();$$(".swatch").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v===b.dataset.v));buzz(6);sfx("ok")}}},
+    {h:"Kopia i zaawansowane",items:[{go:"bk"},{go:"adv"}]}]},
   wyglad:{t:"Motyw",ic:"moon",c:"#A2845E",up:"",groups:[
-    {h:"Styl",items:[{seg:"design",o:[["av","Awangarda"],["classic","Klasyczny"]]}],hi:"Awangarda – w duchu rosyjskiego konstruktywizmu: papier i grafit, jedna czerwień, czerwony klin jako znak, kroje Unbounded i Onest. • Klasyczny – poprzedni wygląd z kolorowymi kółkami."},
     {items:[{r:"theme",o:[["system","Automatyczny","Jasny albo ciemny – jak w telefonie."],["light","Jasny"],["dark","Ciemny"]]}]},
     {h:"Data na górze",items:[{seg:"dateLang",o:[["ru","Po rosyjsku"],["pl","Po polsku"]]},{seg:"dateNum",o:[["both","Cyframi i słownie"],["digits","Tylko cyframi"]]}],hi:"Data i napis „Dziś” na ekranie Na dziś. • Słownie: pod datą, np. „двадцать восьмое ноября”. • Kreski akcentu – gdy włączone Akcenty."},
     {h:"Układ",items:[{r:"devMode",o:[["auto","Automatyczny","Aplikacja sama rozpoznaje, czy to telefon, tablet czy komputer."],["phone","Telefon"],["tablet","Tablet"],["desktop","Komputer"]]}],f:()=>`Teraz: ${({phone:"telefon",tablet:"tablet",desktop:"komputer"})[detectDevice()]} (rozpoznany automatycznie).`},
     {items:[{go:"tekst",val:()=>({s:"Mały",m:"Standard",l:"Duży",xl:"Bardzo duży",xxl:"Ogromny"})[S.textSize]||"Standard"},
       {s:"accents",l:"Akcenty",ic:["text","#FF9500"],d:"Kreska nad akcentem, np. тво́рчество. • Przy wpisywaniu akcentów się nie pisze."}]}]},
-  tlo:{t:"Tło i kółka",ic:"image",c:"#30B0C7",up:"",groups:[
+  tlo:{t:"Tło",ic:"image",c:"#30B0C7",up:"",groups:[
     {h:"Tło",hi:"Obraz pod menu z kółkami. • Zawsze przyciemniony, żeby kółka były czytelne. • „Moje zdjęcie” – dowolne zdjęcie z galerii. • „Pobierz obecne tło” zapisuje ustawiony obraz jako plik (własne zdjęcie – w wersji zmniejszonej, takiej jak w aplikacji).",items:[{html:()=>bgPicker()+(bgPhoto()?`<button type="button" class="irow" data-act="photo"><span class="lb" style="color:var(--accent)">Zmień moje zdjęcie</span>${icon("chev","chv")}</button>`:"")+(bgCur()?`<button type="button" class="irow" data-act="bgsave"><span class="lb" style="color:var(--accent)">Pobierz obecne tło</span>${icon("download","chv")}</button>`:"")}]},
-    {h:"Przyciemnienie",when:()=>S.bg&&S.bg!=="none",items:[{seg:"bgDim",o:[["l","Lżej"],["m","Średnio"],["h","Mocniej"]]}]},
+    {h:"Przyciemnienie",when:()=>S.bg&&S.bg!=="none"&&S.bg!=="tram",items:[{seg:"bgDim",o:[["l","Lżej"],["m","Średnio"],["h","Mocniej"]]}]},
     {h:"Rozmycie zdjęcia",when:()=>S.bg==="photo",items:[{seg:"bgBlur",o:[["s","Lekkie"],["m","Średnie"],["h","Mocne"]]}]},
-    {items:[{s:"bgBlobs",l:"Kolorowe plamy",d:"Rozmyte plamy w kolorach aplikacji. • Działają z tłem i bez."},
-      {s:"bgMove",l:"Ruch tła",d:"Tło bardzo wolno się przesuwa. • Zorza faluje, gwiazdy migoczą."},
-      {s:"bgAll",l:"Tło na wszystkich ekranach",d:"Poza menu tło jest mocniej przyciemnione."}]},
+    {h:"Gdzie tło",when:()=>S.bg&&S.bg!=="none",items:[{r:"bgWhere",o:[["start","Ekran startowy","Pełne tło pod kołem „Начать” i w menu z kółkami; na innych ekranach spokojny papier."],["soft","Start i delikatnie wszędzie","Na innych ekranach tło mocno przygaszone."],["all","Wszędzie","To samo tło pod każdym ekranem."]]}]},
+    {h:"Tramwaj w ciemnym motywie",when:()=>S.bg==="tram",items:[{seg:"bgDark",o:[["night","Nocny"],["light","Jasny"],["none","Bez obrazu"]]}],hi:"Nocny – ten sam obraz przyciemniony do grafitu, czerwień zostaje. • Jasny – obraz bez zmian. • Bez obrazu – sam grafit."},
+    {items:[{s:"bgMove",l:"Ruch tła",d:"Tło bardzo wolno się przesuwa. • Zorza faluje, gwiazdy migoczą. • Tramwaj stoi w miejscu."}]},
     {h:"Przyciski menu głównego",hi:"Zadania dnia, ustawienia, Kontynuuj, domek i kółko ze strzałką do cofania.",items:[{r:"homeChrome",o:[["glass","Matowe szkło","Półprzezroczyste, z rozmytym tłem pod spodem."],["faint","Prawie niewidoczne","Bardzo lekkie tło – widać głównie tekst i ikony."],["full","Pełne","Jednolite tło, jak w starszych wersjach."]]},
-      {s:"resPlain",l:"Wtopiona strzałka w „Kontynuuj”",d:"Strzałka w kolorze akcentu na przezroczystym tle zamiast kolorowego kwadratu."}]},
-    {h:"Kółka",items:[{r:"orbStyle",o:[["color","Spokojne","Płaskie kółka, kolor zostaje na ikonie."],["tint","Szkło w kolorze","Półprzezroczyste kółka z połyskiem – tło lekko prześwituje."],["smoke","Przydymione szkło","Ciemne szkło, kolor zostaje na ikonach."]]}]}],
+      {s:"resPlain",l:"Wtopiona strzałka w „Kontynuuj”",d:"Strzałka w kolorze akcentu na przezroczystym tle zamiast kolorowego kwadratu."}]}],
     after:()=>applyBg(),
     acts:{bg:b=>{const v=b.dataset.v,re=()=>{const y=scrollY;settingsView("tlo");scrollTo(0,y)};
         if(v==="photo"&&!bgPhoto()){bgPick(re);return}
@@ -1041,14 +1035,15 @@ const SETPAGES={
     {h:"Wygląd ekranów",items:[{s:"deckBar",l:"Karta talii nad fiszkami",d:"Talia, kierunek i liczniki nad kartą. • Talię zmienisz też w menu ⋯."},{s:"fsBtn",l:"Przycisk „Pełny ekran” pod fiszkami",d:"Pełny ekran jest też w menu ⋯."},{s:"wChips",l:"Filtry działów w Słówkach",d:"Bez nich dział wybierasz w menu ⋯."},{s:"exNav",l:"Spis zestawów w Ćwiczeniach"},{s:"exLevels",l:"Poziomy trudności nad zestawami"}]},
     {h:"Sekcje tematu",items:[{s:"tab_teoria",l:"Teoria"},{s:"tab_slowka",l:"Słówka"},{s:"tab_teksty",l:"Teksty"},{s:"tab_czasowniki",l:"Czasowniki"},{s:"tab_cwiczenia",l:"Ćwiczenia"},{s:"tab_fiszki",l:"Fiszki"}],f:"Ukryte sekcje znikają z dolnego paska tematów."},
     {h:"Dodatki",items:[{s:"games",l:"Gry ze słówek",d:"„Który nie pasuje?” i „Do której grupy?” w Słówkach."},{s:"txTasks",l:"Zadania do tekstów",d:"Ogólny sens, prawda / fałsz i „Znajdź w tekście” pod tekstami."},{s:"umiem",l:"„Już umiem” i samoocena"}]},
+    {h:"Kolor akcentu",items:[{html:()=>`<div class="irow static hasic">${sq("palette","#FF2D55")}<span class="lb">Kolor</span><span class="swl" role="radiogroup" aria-label="Kolor akcentu">${ACCENTS.slice(0,7).map(a=>`<button type="button" class="swatch sm" data-act="acc" data-v="${a[0]}" style="--sw:${a[2]}" aria-pressed="${(S.accentC||"av")===a[0]}" aria-label="${a[1]}"></button>`).join("")}</span></div>`,l:"Kolor"}],hi:"Czerwień Awangardy pasuje do tła i logo. • Inny kolor zmienia przyciski, zaznaczenia i paski postępu."},
     {h:"Przy uruchomieniu",items:[{r:"start",o:[["menu","Menu z kółkami"],["resume","Tam, gdzie skończyłem"]]}]},
     {h:"Płynność",when:()=>hzMax()>60,items:[{r:"hz",o:[["max","Najwyższa – "+hzMax()+" Hz","Animacje i przewijanie tak płynne, jak pozwala ekran. • Zużywa trochę więcej baterii."],["60","60 Hz","Oszczędza baterię."]]}],f:()=>{let n=0;try{n=AndroidHz.now()}catch(e){}return n?"Teraz: "+n+" Hz.":""}},
     {h:"Ekran ładowania",hi:"Przy starcie aplikacja pobiera newsy i słuchanie na dziś i uzupełnia zapas na offline. • Pasek pokazuje postęp.",items:[{r:"loadWait",o:[["limit","Najwyżej 4 sekundy","Potem menu – reszta pobiera się w tle."],["all","Aż wszystko się pobierze","Przy słabym internecie może potrwać dłużej."]]},
       {s:"loadSkip",l:"Pomijanie 3 stuknięciami",d:"Stuknij szybko 3 razy w ekran ładowania – od razu menu, reszta pobiera się w tle."}]},
     {h:"Przenoszenie ustawień",hi:"Zapisz ustawienia do pliku i wczytaj go w Slovo na innym urządzeniu. • Postęp (fiszki, wyniki) nie przechodzi – do tego jest Kopia postępu.",items:[{html:()=>`<button type="button" class="irow hasic" data-act="setout">${sq("share","#34C759")}<span class="lb">Zapisz ustawienia do pliku</span>${icon("chev","chv")}</button><button type="button" class="irow hasic" data-act="setin">${sq("download","#007AFF")}<span class="lb">Wczytaj ustawienia z pliku</span>${icon("chev","chv")}</button>${store.get("setbk:prev",null)?`<button type="button" class="irow hasic" data-act="setundo">${sq("reset","#FF9500")}<span class="lb">Cofnij wczytanie ustawień</span>${icon("undo","chv")}</button>`:""}`}]},
     {items:[{html:()=>`<button type="button" class="irow" data-act="reset"><span class="lb" style="color:var(--bad)">Przywróć ustawienia domyślne</span></button>`}]},
-    {h:"Informacje",items:[{html:()=>`<div class="irow static"><span class="lb"><small>Słownik w newsach: Wikisłownik (pl.wiktionary.org), CC BY-SA 4.0. Tłumaczenie z internetu: MyMemory (maszynowe). Artykuły pobierają się z Radia Swoboda i Meduzy tylko na tym urządzeniu. Wzory pisma: Marck Script (Denis Masharov) i Bad Script, SIL Open Font License 1.1. Czcionka PT Sans (ParaType), OFL.</small></span></div>`}]}],
-    acts:{setout:()=>setOut(),setin:()=>setIn(),setundo:()=>confirmSheet("Cofnąć wczytanie ustawień?","Wrócą ustawienia sprzed ostatniego wczytania pliku.","Cofnij",()=>{const p=store.get("setbk:prev",null);if(p&&setApply(p,false)){store.del("setbk:prev");setDone("Przywrócono poprzednie ustawienia")}},true),reset:()=>confirmSheet("Przywrócić ustawienia domyślne?","Ustawienia wrócą do stanu z pierwszego uruchomienia. • Postęp, fiszki i wyniki zostają.","Przywróć",()=>{S=Object.assign({},DEFAULTS,{v29:true,v31:true,v41:true,v51:true,v511:true});saveSettings();applyLook();applyAccent();try{typing().setStrict(true)}catch(e){}toast("Przywrócono ustawienia domyślne");setTimeout(()=>settingsView("adv"),250)},true)}},
+    {h:"Informacje",items:[{html:()=>`<div class="irow static"><span class="lb"><small>Słownik w newsach: Wikisłownik (pl.wiktionary.org), CC BY-SA 4.0. Tłumaczenie z internetu: Tłumacz Google (szybkie), MyMemory (zapas), z kluczem – Gemini. Artykuły pobierają się z Radia Swoboda i Meduzy tylko na tym urządzeniu. Wzory pisma: Marck Script (Denis Masharov) i Bad Script, SIL Open Font License 1.1. Czcionka PT Sans (ParaType), OFL.</small></span></div>`}]}],
+    acts:{acc:b=>{S.accentC=b.dataset.v;saveSettings();applyAccent();$$(".swatch").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v===b.dataset.v));buzz(6);sfx("ok")},setout:()=>setOut(),setin:()=>setIn(),setundo:()=>confirmSheet("Cofnąć wczytanie ustawień?","Wrócą ustawienia sprzed ostatniego wczytania pliku.","Cofnij",()=>{const p=store.get("setbk:prev",null);if(p&&setApply(p,false)){store.del("setbk:prev");setDone("Przywrócono poprzednie ustawienia")}},true),reset:()=>confirmSheet("Przywrócić ustawienia domyślne?","Ustawienia wrócą do stanu z pierwszego uruchomienia. • Postęp, fiszki i wyniki zostają.","Przywróć",()=>{S=Object.assign({},DEFAULTS,{v29:true,v31:true,v41:true,v51:true,v511:true});saveSettings();applyLook();applyAccent();try{typing().setStrict(true)}catch(e){}toast("Przywrócono ustawienia domyślne");setTimeout(()=>settingsView("adv"),250)},true)}},
   ai:{t:"Asystent AI",ic:"spark",c:"#AC8E68",up:"",groups:[
     {h:"Klucz Gemini",hi:"Darmowy klucz od Google – AI działa prosto z telefonu, bez serwera. • Jak zdobyć: „Otwórz Google AI Studio” → zaloguj się kontem Google → „Create API key” → skopiuj klucz i wklej tutaj. • Darmowy limit wystarcza do nauki; gdy się wyczerpie, AI wraca po chwili. • Klucz zostaje w Twoim telefonie i przechodzi na inne urządzenia z synchronizacją.",
       items:[{html:()=>`<div class="irow static aifld"><label class="lb" for="aigkey">Klucz</label><input id="aigkey" class="aiin" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="AIza…" value="${esc(aiCfg().gkey)}"></div>
@@ -3410,8 +3405,7 @@ function popBuf(c,back){const kk=typeof back==="number"?back:(back?.84:1),key="k
 function orbPop(k){if(S.sound===false)return;try{const c=actx();if(!c)return;const s=c.createBufferSource(),g=c.createGain();g.gain.value=.85;s.buffer=popBuf(c,k);s.connect(g);g.connect(bus(c));s.start(c.currentTime+.003)}catch(e){}}
 /* 8.7: szklana nuta zderzenia kółek – każde kółko inna nuta akordu (pentatonika), głośność od siły uderzenia */
 /* krótkie podświetlenie elementu – przez Web Animations, żeby nie restartować jego własnych animacji CSS */
-function flash(el){try{if(el._fl)el._fl.cancel();if(isAV()){el._fl=el.animate([{outline:"2px solid color-mix(in srgb,var(--red) 85%,transparent)",outlineOffset:"0px"},{outline:"1px solid color-mix(in srgb,var(--red) 0%,transparent)",outlineOffset:"14px"}],{duration:560,easing:"cubic-bezier(.2,.7,.3,1)"});return}el._fl=el.animate([{boxShadow:"0 0 0 0 color-mix(in srgb,var(--accent) 60%,transparent),0 0 22px 4px color-mix(in srgb,var(--accent) 45%,transparent)",filter:"brightness(1.2)"},
-  {boxShadow:"0 0 0 14px color-mix(in srgb,var(--accent) 0%,transparent),0 0 0 0 transparent",filter:"brightness(1)"}],{duration:550,easing:"ease-out",composite:"replace"})}catch(e){}}
+function flash(el){try{if(el._fl)el._fl.cancel();el._fl=el.animate([{outline:"2px solid color-mix(in srgb,var(--red) 85%,transparent)",outlineOffset:"0px"},{outline:"1px solid color-mix(in srgb,var(--red) 0%,transparent)",outlineOffset:"14px"}],{duration:560,easing:"cubic-bezier(.2,.7,.3,1)"})}catch(e){}}
 /* każdy poziom menu ma swoją melodię (pentatonika w innej tonacji) */
 const MELS=[[293.66,369.99,440,493.88,587.33,739.99,880,987.77],   /* start – D-dur (oktawę niżej, ciszej) */
   [523.25,659.26,783.99,880,1046.5,1174.66,1318.51,1567.98],             /* Studia / Nauka / Pliki – C-dur */
@@ -3876,23 +3870,26 @@ function avConf(gold){if(reduceMotion())return;const c=document.createElement("c
     P.forEach(p=>{p.vy+=.32*k*f;p.vx*=Math.pow(.985,f);p.x+=p.vx*f;p.y+=p.vy*f;p.r+=p.vr*f;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.globalAlpha=Math.max(0,Math.min(1,(2400-el)/600));x.fillStyle=p.c;
       if(p.t===0){x.beginPath();x.arc(0,0,p.s*.55,0,7);x.fill()}else if(p.t===1)x.fillRect(-p.s/2,-p.s/2,p.s,p.s);else if(p.t===2){x.beginPath();x.moveTo(-p.s,-p.s*.35);x.lineTo(p.s,0);x.lineTo(-p.s,p.s*.35);x.fill()}else x.fillRect(-p.s,-p.s*.16,p.s*2,p.s*.32);x.restore()});
     if(el<2400)requestAnimationFrame(step);else c.remove()};requestAnimationFrame(step)}
-function confetti(gold,stamp){if(isAV()){if(stamp)avStamp(stamp[0],stamp[1]);avConf(gold);return}if(reduceMotion())return;const c=document.createElement("canvas");c.className="confetti";document.body.appendChild(c);
-  const W=c.width=innerWidth*devicePixelRatio,H=c.height=innerHeight*devicePixelRatio,x=c.getContext("2d"),k=devicePixelRatio;
-  const cols=gold?["#FFD60A","#FFB800","#FFE680","#FF9F0A","#FFF4C2"]:["#FF3B30","#FF9500","#FFCC00","#34C759","#007AFF","#00A6A0","#FF2D55"];
-  const P=Array.from({length:gold?170:130},()=>({x:W/2+(Math.random()-.5)*W*.3,y:H*.35,vx:(Math.random()-.5)*16*k,vy:(-Math.random()*16-6)*k,r:(4+Math.random()*5)*k,c:cols[Math.random()*cols.length|0],a:Math.random()*6,va:(Math.random()-.5)*.3,s:Math.random()<.3}));
-  const t0=performance.now();let lt=t0;const step=t=>{const el=t-t0,f=Math.min(3,Math.max(0,(t-lt)/16.667));lt=t;x.clearRect(0,0,W,H);
-    P.forEach(p=>{p.vy+=.45*k*f;p.vx*=Math.pow(.99,f);p.x+=p.vx*f;p.y+=p.vy*f;p.a+=p.va*f;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.globalAlpha=Math.max(0,1-el/2600);x.fillStyle=p.c;
-      if(p.s){x.beginPath();x.arc(0,0,p.r*.6,0,7);x.fill()}else x.fillRect(-p.r,-p.r*.45,p.r*2,p.r*.9);x.restore()});
-    if(el<2600)requestAnimationFrame(step);else c.remove()};requestAnimationFrame(step)}
+/* 8.68: nowy ekran – karty i wiersze wchodzą po kolei (tylko te widoczne od razu) */
+const AV_ITEMS=".ios-list>.irow,.ios-list>button,.ios-list>div,.dgrid>*,.ggrid>*,.dycard,.dyart,.ex,.tytile,.hwtile,.emptybox,.wotd,.kopts>*,.gtile,.dwid,.card:not(.flipcard)";
+function avStagger(scr){if(reduceMotion()||!scr||scr.classList.contains("home3"))return;requestAnimationFrame(()=>{let i=0;const H=innerHeight;
+  for(const el of scr.querySelectorAll(AV_ITEMS)){if(i>=18)break;const r=el.getBoundingClientRect();if(!r.height||r.top>H||r.bottom<0)continue;
+    el.style.setProperty("--ai",i++);el.classList.add("avin");el.addEventListener("animationend",function f(e){if(e.target!==el)return;el.classList.remove("avin");el.style.removeProperty("--ai");el.removeEventListener("animationend",f)})}})}
+function avMotion(){const app=document.getElementById("app");if(!app||avMotion.o)return;avMotion.o=new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1&&n.classList.contains("screen"))avStagger(n)})));avMotion.o.observe(app,{childList:true})}
+/* liczby w podsumowaniu dobiegają do wyniku */
+function countUp(el,ms){const v=+el.textContent;if(!isFinite(v)||v<=0||reduceMotion())return;const t0=performance.now(),d=ms||700;el.textContent="0";
+  const st=t=>{const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);el.textContent=String(Math.round(v*e));if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)}
+function confetti(gold,stamp){if(stamp)avStamp(stamp[0],stamp[1]);avConf(gold)}
 
 /* --- świętowanie po skończonym zestawie --- */
 function celebrate(o){if(S.celebrate===false){sfx(o.perfect?"gold":"done");return}
   const dur=durTxt(o.ms!=null?o.ms:SESS.ms);
   if(o.perfect)stat6("perfect");
-  const sh=sheet(`<div class="celebr${o.perfect?" gold":""}">${isAV()?`<div class="medal avmedal"><b lang="ru">${o.perfect?"отлично":"зачёт"}</b></div>`:`<div class="medal">${o.perfect?"🏆":"⭐"}</div>`}<h2>${esc(o.title)}</h2>${o.sub?`<p class="sub">${esc(o.sub)}</p>`:""}
+  const sh=sheet(`<div class="celebr${o.perfect?" gold":""}"><div class="medal avmedal"><b lang="ru">${o.perfect?"отлично":"зачёт"}</b></div><h2>${esc(o.title)}</h2>${o.sub?`<p class="sub">${esc(o.sub)}</p>`:""}
     <div class="cstats"><div class="g"><b>${o.y}</b><small>${o.yl||"umiem"}</small></div><div class="r"><b>${o.n}</b><small>${o.nl||"do powtórki"}</small></div><div><b>${dur}</b><small>czas</small></div></div>
     <div class="acts col">${o.again?`<button type="button" class="btn primary block" id="cagain">${esc(o.again)}</button>`:""}<button type="button" class="btn ${o.again?"text":"primary"} block" data-close>Gotowe</button></div></div>`,o.title,true);
   const a=sh.querySelector("#cagain");if(a)a.onclick=()=>{closeLocal();setTimeout(o.onAgain,60)};
+  sh.querySelectorAll(".cstats b").forEach((b,i)=>setTimeout(()=>countUp(b,650),120+i*80));
   setTimeout(()=>{confetti(o.perfect);sfx(o.perfect?"gold":"done");buzz([12,60,18])},180)}
 
 
@@ -4666,6 +4663,7 @@ window.Rosyjski={
     ldAfter(()=>setTimeout(loadAcc,30));
     ldAfter(()=>setTimeout(syncAsk,2500));
     try{smInit()}catch(e){}
+    try{avMotion()}catch(e){}
     ldStep(.08);
     setTimeout(()=>{try{startupDaily(ldStep,()=>LD.end())}catch(e){LD.end()}},60);
   }
