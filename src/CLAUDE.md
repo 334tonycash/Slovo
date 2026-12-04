@@ -1,0 +1,56 @@
+# Slovo – aplikacja do nauki rosyjskiego
+
+Aplikacja Oskara Samusia (student UJ: rosjoznawstwo, studia eurazjatyckie) do nauki rosyjskiego z materiałów z zajęć.
+Działa jako **APK na Androida** (pakiet `pl.oskar.rosyjski`) i jako **PWA na GitHub Pages** (repozytorium `334tonycash/Slovo`, płaska struktura plików).
+Historia zmian: `BUILD.md` (jedna linia na wersję).
+
+## Zasady pracy (obowiązują zawsze)
+
+- Rozmawiamy **po polsku**.
+- Każda dostawa = **nowa wersja**: `VERSION` w `www/app.js`, `versionName` i `versionCode` (+1) w `android/apktool.yml`, linia w `BUILD.md`.
+- Dostarczamy **tylko dwa pliki**: `build/Slovo-Android-X.Y.apk` i `build/Slovo-GitHub.zip`.
+- **Po każdej zmianie**: przetestuj aplikację (to, co zmienione, i czy nic się nie zepsuło), przejrzyj kod – usuń nieużywane fragmenty, popraw źle napisane, trzymaj kod zoptymalizowany.
+- Gdy dodajesz funkcję, Oskar lubi najpierw odpowiedzieć na **pytania** (warianty do wyboru).
+- Tłumaczenia, ćwiczenia, zdania i wyjaśnienia napisane przez Claude – **mówimy wprost, że są nasze**.
+- **Nie dołączamy** tekstów chronionych prawem autorskim (np. artykułów prasowych) do aplikacji.
+- Źródła newsów i ciekawostek: **tylko niezależne** – nigdy media sponsorowane przez Moskwę ani nieobiektywne (żadnych TASS, RIA, Interfax). Obecnie: Meduza, Radio Swoboda.
+- Bez **automatycznego SRS** (Oskar sam decyduje, co powtarza).
+- **Klikanie zamiast pisania** tam, gdzie się da (z opcją wpisywania).
+- Podpowiedzi w ustawieniach: pod ikoną ⓘ jako krótkie punkty (`hi:` w grupach `SETPAGES`), nigdy luźny tekst.
+- Ustawienia ogólne – tylko spod ikony koła zębatego.
+- Żadnych „meta” komentarzy w aplikacji (np. o materiałach, o tym co dodano) – takie uwagi tylko w rozmowie.
+
+## Struktura
+
+- `www/` – cała aplikacja webowa (wspólna dla Androida i PWA)
+  - `app.js` – jeden IIFE; ustawienia w `SETPAGES`/`DEFAULTS`, `S` = scalone ustawienia, `store.get/set/del` (localStorage; `set/del` wołają `SYNC_HOOK` – synchronizacja z Google Drive)
+  - `index.html` – cały CSS (jedna reguła na linię) + kolejność skryptów
+  - `topics/*.js` – tematy (`Rosyjski.addTopic({...})`: `theory`, `words`, `exsets`, `drill`); Gramatyka: `gramatyka.js`, `imieslowy.js`, `krotka.js`, `rozkazujacy.js`…
+  - `data/` – słownik, powiadomienia (`powiadomienia.js`), itp.
+- `android/` – zdekompilowane APK (apktool + smali); `AndroidManifest.xml`, `res/`, `smali/`
+- `native/src/pl/oskar/rosyjski/*.java` – mostki JS↔Android (`AndroidPick`, `AndroidNotif`, `AndroidSync`, `AndroidApp`, `AndroidHz`); kompilowane do smali (niżej)
+- `pwa/` – ikony, strony prawne (polityka prywatności, warunki), szablon service workera
+- `tools/` – `setup.sh` (narzędzia), `lint.sh`, `minify.js`, `eslintrc.json`
+- `tests/` – testy Playwright (`tests/run.sh`)
+
+## Budowanie
+
+```sh
+tools/setup.sh          # raz: apktool 2.12.1, uber-apk-signer 1.3.0, r8, terser, eslint, playwright → .tools/
+./build.sh              # APK → build/Slovo-Android-X.Y.apk (wymaga signing/ – patrz niżej)
+./build-pwa.sh          # PWA → build/Slovo-GitHub.zip
+tools/lint.sh           # lint
+tests/run.sh            # m_func.js + m_feat.js (albo: tests/run.sh gq.js v849.js …)
+```
+
+- **Klucz podpisu NIE jest w repozytorium.** Umieść go w `signing/slovo-release.jks` (alias `slovo`), a hasło w `signing/HASLO.txt` w linii `hasło (magazyn i klucz): …`. Zawsze podpisuj tym samym kluczem – inaczej aktualizacja na telefonie się nie zainstaluje (i wraca problem z Play Protect).
+- targetSdk 35; `android:windowOptOutEdgeToEdgeEnforcement` w obu `styles.xml`. Bez uprawnień do dokładnych alarmów (przez nie Play Protect blokował aplikację).
+- Kod natywny: `javac -source 8 -target 8 -cp <stubs.jar> -sourcepath native/stubs …` → `java -cp .tools/r8.jar com.android.tools.r8.D8 --min-api 21` → `apktool d` → skopiuj potrzebne pliki `.smali` do `android/smali/pl/oskar/rosyjski/`.
+- Testy: serwery na porcie 8790 (`www/`) i 8771 (`android/assets/www/` – po `build.sh`). Zrzuty ekranu w `$QA_OUT` (domyślnie `/tmp/slovo-qa`).
+
+## Ważne mechanizmy (skrót)
+
+- Synchronizacja (Google Drive, `appDataFolder`, plik `slovo-sync.json`): `SYNC_CFG` w `app.js`; Android – `Sync.java` (OAuth z PKCE, serwer pętli zwrotnej 127.0.0.1), web – Google Identity Services. Scalanie: ostatni zapis wygrywa + reguły dla wybranych kluczy.
+- Treści dnia są deterministyczne (te same na telefonie, tablecie i w PWA): `klRng`, `ndStable` (newsy z poprzedniego dnia).
+- Gry (Nauka → Gry): Cyrylica, Odmiana, Imiesłowy, Rozkaz; generator zadań: `pDecl`, `genPtSent`, `genPtForm`, `genRzForm`, `genRzSent`, `gqGen`; wyjaśnienia krok po kroku `K.why`.
+- Newsy dnia: słowa oznaczone ☆ → Fiszki z newsów dnia (`nfd`, temat `nf-<dzień>`), ich zrobienie zalicza Newsy dnia (`S.nfDone`).

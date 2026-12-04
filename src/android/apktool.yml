@@ -1,0 +1,27 @@
+version: 2.9.3
+apkFileName: 6613c279-Slovo-Android-7.11.apk
+isFrameworkApk: false
+usesFramework:
+  ids:
+  - 1
+  tag: null
+sdkInfo:
+  minSdkVersion: 29
+  targetSdkVersion: 35
+packageInfo:
+  forcedPackageId: 127
+  renameManifestPackage: null
+versionInfo:
+  versionCode: 201
+  versionName: 8.53
+resourcesAreCompressed: false
+sharedLibrary: false
+sparseResources: false
+doNotCompress:
+- resources.arsc
+- png
+- mp3
+- assets/www/fonts/MarckScript-Regular.ttf
+- assets/www/fonts/PT_Sans-Web-Bold.ttf
+- assets/www/fonts/PT_Sans-Web-Regular.ttf
+- assets/www/fonts/BadScript-Regular.ttf

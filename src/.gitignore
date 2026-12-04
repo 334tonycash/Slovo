@@ -1,0 +1,12 @@
+# klucz podpisu i hasło – NIGDY do repozytorium
+signing/
+*.jks
+*.keystore
+HASLO*.txt
+# wyniki budowania i narzędzia
+build/
+.tools/
+android/assets/www/
+node_modules/
+native/out/
+/tmp/

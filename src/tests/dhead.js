@@ -1,0 +1,18 @@
+const {chromium}=require('playwright');let fails=0;const ok=(n,c,x)=>{console.log((c?"OK  ":"FAIL")+" "+n+(x?" – "+x:""));if(!c)fails++};
+(async()=>{const b=await chromium.launch();const errs=[];
+const run=async(set,shot,vp)=>{const ctx=await b.newContext({viewport:vp||{width:393,height:852},colorScheme:'dark'});const p=await ctx.newPage();p.on('pageerror',e=>errs.push(e.message));
+ await p.addInitScript(s=>{if(s)localStorage.setItem('settings',JSON.stringify(s))},set);await p.goto('http://localhost:8771/index.html');await p.waitForFunction(()=>!document.getElementById('splash'),null,{timeout:25000});
+ await p.evaluate(()=>{location.hash='nadzis'});await p.waitForTimeout(1200);
+ const r=await p.evaluate(()=>({h:document.querySelector('.sechead h2').textContent,s:(document.querySelector('.lsub')||{}).textContent,s2:(document.querySelector('.lsub2')||{}).textContent||null,glow:getComputedStyle(document.querySelector('.wotd')||document.body,'::before').content}));
+ if(shot)await p.screenshot({path:''+(process.env.QA_OUT||'/tmp/slovo-qa')+'/'+shot+'.png'});await ctx.close();return r};
+let r=await run(null,'dh_ru');ok("Domyślnie po rosyjsku z akcentem",r.h==="Сего́дня"&&/^[а-яё́]+, 28 ноября́$/.test(r.s),r.h+" | "+r.s);ok("Słownie pod spodem",r.s2==="два́дцать восьмо́е ноября́",r.s2);
+ok("Brak poświaty",r.glow==="none"||r.glow==="normal",r.glow);
+r=await run({accents:false});ok("Bez akcentów",r.h==="Сегодня"&&r.s2==="двадцать восьмое ноября",r.s2);
+r=await run({dateLang:"pl"},'dh_pl');ok("Po polsku",r.h==="Dziś"&&/listopada$/.test(r.s)&&r.s2==="dwudziesty ósmy listopada",r.s+" | "+r.s2);
+r=await run({dateNum:"digits"});ok("Tylko cyframi",r.s2===null);
+await run(null,'dh_tab',{width:820,height:1180});
+const ctx=await b.newContext({viewport:{width:393,height:852},colorScheme:'dark'});const p=await ctx.newPage();await p.goto('http://localhost:8771/index.html');await p.waitForFunction(()=>!document.getElementById('splash'),null,{timeout:25000});
+await p.evaluate(()=>{location.hash='ustawienia/dzis'});await p.waitForTimeout(800);await p.click('[data-act] >> text=Po polsku').catch(async()=>{await p.click('text=Po polsku')});await p.waitForTimeout(300);
+ok("Przełącznik zapisuje",await p.evaluate(()=>JSON.parse(localStorage.settings).dateLang==="pl"));await p.evaluate(()=>document.querySelector('[data-k="dateLang"], #dateLang, .seg')?.scrollIntoView({block:"center"}));await p.screenshot({path:''+(process.env.QA_OUT||'/tmp/slovo-qa')+'/dh_set.png'});
+await p.evaluate(()=>{location.hash='nadzis'});await p.waitForTimeout(1000);ok("Po zmianie ekran po polsku",(await p.$eval('.sechead h2',e=>e.textContent))==="Dziś");
+ok("Brak błędów JS",errs.length===0,errs.join("|"));await b.close();console.log(fails?fails+" FAIL":"WSZYSTKO OK")})();

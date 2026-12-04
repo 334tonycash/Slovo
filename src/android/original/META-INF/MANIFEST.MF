@@ -1,0 +1,170 @@
+Manifest-Version: 1.0
+
+Name: AndroidManifest.xml
+SHA-256-Digest: +VfwE6cpHuZCzmeki7ShTRtmhd/GAXDCiQdu2EcxGx0=
+
+Name: assets/www/app.js
+SHA-256-Digest: 3PB2SRnc5xz6Nv9AI95TYzsqNXt+IE07iDVNpqG19pY=
+
+Name: assets/www/audio/kultura/1-michael.mp3
+SHA-256-Digest: oE+/aNATFB0QvHnH1/t7LBIuLdpSBAET1HroQpMKBP0=
+
+Name: assets/www/audio/kultura/2-german.mp3
+SHA-256-Digest: yE7tu4/7nn9LZ312Ho2cUeCV/8bz5sfyCh6nead9NyM=
+
+Name: assets/www/audio/kultura/3-banderas.mp3
+SHA-256-Digest: 4qqeNbI6/I/vC/jD9F0OMjLiSMYqgZgbYtiG+LDGUOg=
+
+Name: assets/www/audio/kultura/4-warhol.mp3
+SHA-256-Digest: 8S+A0TaqF/a2W+976P5uXC8GKUheaWsCYVAqYB6ViEw=
+
+Name: assets/www/audio/kultura/5-banksy.mp3
+SHA-256-Digest: /RC9gALiCdghRVAaOOp4yNYQ1GLwW6zN0XVrjBni9yI=
+
+Name: assets/www/data/akcenty.js
+SHA-256-Digest: ICzgIqraXZ85dtnHl1A2XCZ8ivsu+QiM8E1bJTUXJPE=
+
+Name: assets/www/data/czeste.js
+SHA-256-Digest: /KBVoB6AIMPe18fi/hlLlUirC+WQzJAAFsi1b9A1usU=
+
+Name: assets/www/data/reguly.js
+SHA-256-Digest: t6BNChonM8LQGV8imyKuTVBKhqB177GO/nR0Xst4s8w=
+
+Name: assets/www/data/slownik.js
+SHA-256-Digest: PZCokjsJCs/gs0WxqBj4dTCJuArNN48Tau8jkdNaibs=
+
+Name: assets/www/data/umiem.js
+SHA-256-Digest: 9Th7FCWqp4+afdQGvvPenQjL+hOMpWpF/HE3O7HWIyU=
+
+Name: assets/www/data/zadania.js
+SHA-256-Digest: sB0lzwJZgzC9rL3h7mxP5raeTD2Rh5w1L6kl+D4Mwd8=
+
+Name: assets/www/fonts/BadScript-Regular.ttf
+SHA-256-Digest: QOxzfu5l7E77wkrmNvox19hNHMyoOrVM1VXttyyz6vA=
+
+Name: assets/www/fonts/MarckScript-Regular.ttf
+SHA-256-Digest: UE3ozG+RkWO8mvtnubwgjSWCMMXo0Ay4LsUkdPn6/Ds=
+
+Name: assets/www/fonts/OFL-BadScript.txt
+SHA-256-Digest: C3Qq1FwkZQK21WxiFGAR43CYl4uP61lw19oxNVPe3ZE=
+
+Name: assets/www/fonts/OFL-MarckScript.txt
+SHA-256-Digest: 8ior7qiNYxpiCxVoP9A+efE60yl62X+l5CKDwLGjoDg=
+
+Name: assets/www/fonts/OFL.txt
+SHA-256-Digest: 3fMRwo3fWlrZdHZJg3NGtnvtnTVnicMHK7J9vOSeUU0=
+
+Name: assets/www/fonts/PT_Sans-Web-Bold.ttf
+SHA-256-Digest: JI5M10iCg6lOyXQ+JYy/LarcKDb0W5lnT7A+s1G1FA8=
+
+Name: assets/www/fonts/PT_Sans-Web-Regular.ttf
+SHA-256-Digest: awrzoHNunDM7MU6q9NoXcKHj5FU9dEW28QW4EuVgSa8=
+
+Name: assets/www/index.html
+SHA-256-Digest: A6tPGg7kyJUNk9VP4E9Ze1mYGHYGbvV3BzpPqT4YszQ=
+
+Name: assets/www/pismo.js
+SHA-256-Digest: HzFqQ4GrsfrVPXBsctTiLfqZvKU27aWdNx1uxkdHrM8=
+
+Name: assets/www/topics/czasowniki.js
+SHA-256-Digest: ncbbYlBPBwJjoyq9+JCifi0576jFHmIW235cCQAUM4w=
+
+Name: assets/www/topics/dyktando.js
+SHA-256-Digest: xpsx9Ks30PNRhvr1Vn3ho/ey5hl8fPrAug+usmuCqmY=
+
+Name: assets/www/topics/ekonomia.js
+SHA-256-Digest: 2W3tjvdAnqKADB3mTikrAbGXe3lbAZtXWp0m+GUHU58=
+
+Name: assets/www/topics/gramatyka.js
+SHA-256-Digest: wIQyQ7k9qbzk9wodvFnn5JYYBYm2ZPPnO2BxfAnkiAQ=
+
+Name: assets/www/topics/imieslowy.js
+SHA-256-Digest: RAqQxTRGUr8guruKLJE929Ig8bzPlVPY2pR5l8WjGjY=
+
+Name: assets/www/topics/kleski.js
+SHA-256-Digest: uTia5gb78mja4u87nqLFOKFdUa3ko+rD180+HQ8DrKg=
+
+Name: assets/www/topics/krotka.js
+SHA-256-Digest: FWRaV5wlZA9kMAG5kiI7lxRD8nEa58+Sa/qz0loLDi8=
+
+Name: assets/www/topics/kultura.js
+SHA-256-Digest: sOe6Mmmg3MdXpaue1guUl4BJO1FY56Neu63fMM6+OOM=
+
+Name: assets/www/topics/liczebniki.js
+SHA-256-Digest: J7azuy0s5rCOnsGBo+hFWwSKCuqNb0ivSX41G2BNHfc=
+
+Name: assets/www/topics/przymiotniki.js
+SHA-256-Digest: GFZuWfR4mi62pakCRX/OISa72YTHeOgFGdAtDBfjmwI=
+
+Name: assets/www/topics/rzeczowniki.js
+SHA-256-Digest: 4VCCUqgZq83Vr/B6akuuD+eASAp3LbfNAiKtatRKmAk=
+
+Name: assets/www/topics/sad.js
+SHA-256-Digest: HFM5fvPDVmtIcr1H4lH26WLVV22Gl47kbtDZh8nTroY=
+
+Name: assets/www/topics/wybory.js
+SHA-256-Digest: iXAf3BXXak6atMQtWBNuwLSV7I8BA8b1xKADqx5nRH4=
+
+Name: assets/www/topics/zaimki.js
+SHA-256-Digest: qreoUZauk/22UqQ51RFtImTcvRdgDbRrekcYm8gyT+8=
+
+Name: assets/www/topics/zodiak.js
+SHA-256-Digest: r5a2YlQh5msZ8VyAKhGTgQbXXPAKoaVEwMcVuePLsGM=
+
+Name: assets/www/typing.js
+SHA-256-Digest: 415/0eJJZbnuFYeiC2NO3gJCxymLTN8G9iMdxJnRNow=
+
+Name: classes.dex
+SHA-256-Digest: U8Drlq94GGzFeSM9ySTC+SmewnvVdj+8h/IcD+aPtUY=
+
+Name: res/mipmap-anydpi-v26/ic_launcher.xml
+SHA-256-Digest: IRiNOt0hUiE2j1xr434MkNIOPNVtDs/k8bNOewCK4hE=
+
+Name: res/mipmap-hdpi/ic_launcher.png
+SHA-256-Digest: TMN+6hVgdd+izFmDNDfufVACnAHRXhThT5hrgt/s8W8=
+
+Name: res/mipmap-hdpi/ic_launcher_bg.png
+SHA-256-Digest: XuCEiXQj01IAxrc59RuwXwVUGSJhB3BR4gM9+v+hzsc=
+
+Name: res/mipmap-hdpi/ic_launcher_fg.png
+SHA-256-Digest: Yhs95YxM1CDtyoj2Izii9bu8LF4ySgKRzoMte3ZsJ2M=
+
+Name: res/mipmap-mdpi/ic_launcher.png
+SHA-256-Digest: 5okGvYc54Y2phk7IPUnFWEfqgBY/hcAX9F4mc5b94Xc=
+
+Name: res/mipmap-mdpi/ic_launcher_bg.png
+SHA-256-Digest: j8Yw4Cy7tfhbfMYegr8+LuC840k+6g9zUzKVlzrUSYM=
+
+Name: res/mipmap-mdpi/ic_launcher_fg.png
+SHA-256-Digest: /sMpGdMaY6oAPPyQdpSSNGt7ej4JX0/Yq3pH1GvjnJ0=
+
+Name: res/mipmap-xhdpi/ic_launcher.png
+SHA-256-Digest: TOcNExBUlmSgsb25WzQDswMqGNVxdT70c4AuarjwzfM=
+
+Name: res/mipmap-xhdpi/ic_launcher_bg.png
+SHA-256-Digest: jizde/jl3UVGJlSz2imnp4YhHUAw2NdrMoxm+SURO7A=
+
+Name: res/mipmap-xhdpi/ic_launcher_fg.png
+SHA-256-Digest: c2npSlSpCjIcMqi8xWXxCgA53sMYS52U0gIuh3Sx8Jk=
+
+Name: res/mipmap-xxhdpi/ic_launcher.png
+SHA-256-Digest: dz6BnFhSRW/YCpUM5Hu9GPWrtnEKLGyYZaZnC06qwe4=
+
+Name: res/mipmap-xxhdpi/ic_launcher_bg.png
+SHA-256-Digest: zvzBwMraWlOYLOEdq/BICLrVkMTcUG3jmPEe3YDDamM=
+
+Name: res/mipmap-xxhdpi/ic_launcher_fg.png
+SHA-256-Digest: SHCLWCTIl6e61SQ0UHE4NnYu1ZFfcQ+lO5rT9myumkQ=
+
+Name: res/mipmap-xxxhdpi/ic_launcher.png
+SHA-256-Digest: JKRDjLq8xHuJ8y7L3uXQOS7+liZqETPbfjOYPXneEbU=
+
+Name: res/mipmap-xxxhdpi/ic_launcher_bg.png
+SHA-256-Digest: rJzESg80nHnTi/kieCGKz+5tqTyf7hHkyHC20uDiCv0=
+
+Name: res/mipmap-xxxhdpi/ic_launcher_fg.png
+SHA-256-Digest: DHxyaOrM6TlFZmshLgnsd7I/iCPE+huIqZAtUeYf3DM=
+
+Name: resources.arsc
+SHA-256-Digest: uZ7Jp6tMwVHH+4ztmyWjFQpejGqGw7VLltyNtHmelzk=
+

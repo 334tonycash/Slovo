@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bar_top">#ffffffff</color>
+    <color name="ic_bg">#ff264a8c</color>
+    <color name="win_bg">#fff3f5f8</color>
+</resources>
