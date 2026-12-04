@@ -64,7 +64,7 @@ ok("Jasny: papier, czarne koło, czerwień z białym napisem",lt.bg==="#F4F1EA"&
 await shot(p,"home_light");
 /* gumka na kartce */
 await p.evaluate(()=>{__pis().startKartka(null,null,{t:"Notatka",say:"Тест."});location.hash="pismo/kartka"});await p.waitForTimeout(1200);
-ok("Kartka: przycisk gumki obok „Cofnij”",await p.evaluate(()=>{const u=document.getElementById('kundo'),e=document.getElementById('ker');return !!e&&u.nextElementSibling===e}));
+ok("Kartka: gumka na pasku narzędzi",await p.evaluate(()=>!!document.querySelector('#ktools #ker')&&!!document.querySelector('#ktools #kundo')));
 const box=await p.evaluate(()=>{const r=document.getElementById('kcv').getBoundingClientRect();return {x:r.left,y:r.top,w:r.width}});
 const line=async(x0,y0,x1,y1)=>{await p.mouse.move(box.x+x0,box.y+y0);await p.mouse.down();for(let i=1;i<=12;i++)await p.mouse.move(box.x+x0+(x1-x0)*i/12,box.y+y0+(y1-y0)*i/12);await p.mouse.up()};
 const n=()=>p.evaluate(()=>__pis()._dbg.kdoc().pages[0].st.length);
