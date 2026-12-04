@@ -1953,6 +1953,28 @@ html.orb-smoke:not(.isdark) .orb.col .ic{color:var(--oc)}
 .bgt[aria-checked="true"] .th{box-shadow:0 0 0 2.5px var(--accent),0 0 0 5px color-mix(in srgb,var(--accent) 25%,transparent)}
 .bgt[aria-checked="true"] .nm{color:var(--accent);font-weight:600}
 .bgt:active .th{transform:scale(.95)}
+/* 8.63 unslop: spokojne tło i karty, jeden akcent (z motywu); kolor kategorii tylko na ikonie – bez poświat, gradientów i pulsowania */
+.orb.col{background:color-mix(in srgb,var(--oc) 12%,var(--surface));color:var(--ink);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--oc) 30%,transparent)}
+.orb.col .ic{color:var(--oc)}
+.orb.col small,.orb.col em{color:var(--muted)!important}
+.orb.col b{font-weight:600}
+.c-start,.orb.col.c-start{background:var(--accent);color:var(--on-accent,#fff);box-shadow:none}
+.orb.col.c-start small{color:color-mix(in srgb,var(--on-accent,#fff) 82%,transparent)!important}
+.stage.on .c-start{animation:none}
+.c-back,.c-back.c-gram,.orb.c-gram,.gearbtn{box-shadow:inset 0 0 0 1px var(--line)}
+.b-topic{box-shadow:none}
+.dwid,.gtile,.ghero,.plcard,.hwtile.grad{background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.dwid .ic,.gtile .ic,.ghero .ic,.plcard .ic,.hwtile.grad .ic{color:var(--oc)}
+.dwid small,.gtile small,.plcard small,.hwtile.grad small{color:var(--muted);opacity:1}
+.dwid b,.gtile b{font-weight:600}
+.dwbar{background:var(--fill-2)}
+.dwbar i{background:var(--oc)}
+.slbig{box-shadow:none}
+.exlv,.resume2 small,.duehome>small,#decksum .dk,.group h3,.ios-h,.scr-typing .setgroup>h2,.wotd small{text-transform:none;letter-spacing:0}
+.wotd small{color:var(--muted);font-weight:500;font-size:.8125rem}
+.stv{color:var(--accent)}
+.fire .ic,.fl .ic{width:1em;height:1em;color:#FF9500;stroke-width:2}
+.fire.cold .ic,.taskpill.cold .fl .ic{color:var(--faint)}
 </style>
 </head>
 <body>

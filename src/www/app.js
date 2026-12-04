@@ -50,7 +50,7 @@ function highlight(text,q){
 
 /* ---------- Ustawienia ---------- */
 /* domyślne ustawienia po instalacji (8.42: zestaw Oskara z 28.11.2026, bez zdjęcia tła) */
-const DEFAULTS={"voice":"piper","pvoice":"dmitri","aiTr":true,"aiWhy":true,"nfDone":"ok","odmKind":"std","odmSteps":"case","odmCases":"all","odmC1":true,"odmC2":true,"odmC3":true,"odmC4":true,"odmC5":true,"ntSound":"dzwonek","ntProv":true,"ntFact":true,"ntAkt":true,"homeChrome":"faint","resPlain":true,"dateLang":"ru","dateNum":"both","loadWait":"limit","loadSkip":true,"hz":"max","bg":"none","bgBlobs":false,"bgMove":true,"bgAll":true,"bgDim":"h","bgBlur":"s","orbStyle":"tint","histDays":"30","calDays":"30","notif":true,"ntOn1":true,"ntOn2":true,"ntOn3":true,"ntT1":"08:00","ntT2":"14:00","ntT3":"20:00","ntWeather":true,"ntWord":true,"start":"menu","flip":"flip","cardTag":"hide","homeProgress":false,"fsSwipe":"judge","counter":"split","theme":"dark","textSize":"s","accents":true,"ttsRate":"n","exKbd":true,"fquiz":false,"gearPos":"top","orbPos":"center","ansMode":"click","pickMode":"form","showTyping":true,"showDykt":true,"showDaily":true,"groupCount":false,"selfDot":false,"tab_teoria":true,"tab_slowka":true,"tab_teksty":true,"tab_czasowniki":true,"tab_cwiczenia":true,"tab_fiszki":true,"umiem":false,"games":false,"txTasks":false,"ctxCard":false,"exam":false,"examLen":"30","exLevels":true,"exSort":"level","exRule":true,"exSelf":true,"drillOn":true,"optCount":"6","tileFakes":true,"slMode":"pen","hwStyle":"adult","hwTrace":true,"hwCopy":true,"hwMem":true,"hwAnim":true,"hwScore":"hist","hwPen":"auto","hwSize":"m","hwGuides":true,"hwPaper":"lines","hwNewsMode":"trace","hwNewHi":true,"hwTapWord":true,"hwQuiz":false,"hwSave":true,"hwKSize":"m","accentC":"purple","sound":true,"haptics":true,"celebrate":true,"showStreak":true,"odmMode":"click","odmLevel":"hard","streakFisz":true,"streakOdm":true,"streakNews":true,"streakSluch":false,"wChips":false,"deckBar":false,"fsBtn":false,"exNav":false,"v60":true,"dailyN":"25","newsN":"3","srcMeduza":true,"srcSwoboda":true,"showFiles":true,"showStudia":true,"showNauka":true,"showGram":true,"offDays":"7","devMode":"auto","showBadges":true,"goalC":"20","goalR":"1","goalW":"1","v29":true,"v31":true,"v41":true,"v51":true,"v511":true,"order1":["files","sec:N","sec:S"],"v612":true,"v616":true};
+const DEFAULTS={"voice":"piper","pvoice":"dmitri","aiTr":true,"aiWhy":true,"nfDone":"ok","odmKind":"std","odmSteps":"case","odmCases":"all","odmC1":true,"odmC2":true,"odmC3":true,"odmC4":true,"odmC5":true,"ntSound":"dzwonek","ntProv":true,"ntFact":true,"ntAkt":true,"homeChrome":"faint","resPlain":true,"dateLang":"ru","dateNum":"both","loadWait":"limit","loadSkip":true,"hz":"max","bg":"none","bgBlobs":false,"bgMove":true,"bgAll":true,"bgDim":"h","bgBlur":"s","orbStyle":"color","histDays":"30","calDays":"30","notif":true,"ntOn1":true,"ntOn2":true,"ntOn3":true,"ntT1":"08:00","ntT2":"14:00","ntT3":"20:00","ntWeather":true,"ntWord":true,"start":"menu","flip":"flip","cardTag":"hide","homeProgress":false,"fsSwipe":"judge","counter":"split","theme":"dark","textSize":"s","accents":true,"ttsRate":"n","exKbd":true,"fquiz":false,"gearPos":"top","orbPos":"center","ansMode":"click","pickMode":"form","showTyping":true,"showDykt":true,"showDaily":true,"groupCount":false,"selfDot":false,"tab_teoria":true,"tab_slowka":true,"tab_teksty":true,"tab_czasowniki":true,"tab_cwiczenia":true,"tab_fiszki":true,"umiem":false,"games":false,"txTasks":false,"ctxCard":false,"exam":false,"examLen":"30","exLevels":true,"exSort":"level","exRule":true,"exSelf":true,"drillOn":true,"optCount":"6","tileFakes":true,"slMode":"pen","hwStyle":"adult","hwTrace":true,"hwCopy":true,"hwMem":true,"hwAnim":true,"hwScore":"hist","hwPen":"auto","hwSize":"m","hwGuides":true,"hwPaper":"lines","hwNewsMode":"trace","hwNewHi":true,"hwTapWord":true,"hwQuiz":false,"hwSave":true,"hwKSize":"m","accentC":"purple","sound":true,"haptics":true,"celebrate":true,"showStreak":true,"odmMode":"click","odmLevel":"hard","streakFisz":true,"streakOdm":true,"streakNews":true,"streakSluch":false,"wChips":false,"deckBar":false,"fsBtn":false,"exNav":false,"v60":true,"dailyN":"25","newsN":"3","srcMeduza":true,"srcSwoboda":true,"showFiles":true,"showStudia":true,"showNauka":true,"showGram":true,"offDays":"7","devMode":"auto","showBadges":true,"goalC":"20","goalR":"1","goalW":"1","v29":true,"v31":true,"v41":true,"v51":true,"v511":true,"order1":["files","sec:N","sec:S"],"v612":true,"v616":true};
 let S=Object.assign({},DEFAULTS,store.get("settings",{}));
 /* migracje z wersji 2.9–5.27 usunięte w 7.6 – wszystkie urządzenia je przeszły */
 /* 6.0: czysty wygląd z projektu także w zainstalowanej aplikacji (postęp i pozostałe ustawienia zostają) */
@@ -59,6 +59,7 @@ if(!S.v60){Object.assign(S,{exLevels:false,cardTag:"hide",counter:"split",groupC
 if(!S.v616){S.streakSluch=false;S.v616=true;store.set("settings",S)}
 /* 8.57: Słuchanie dnia – notatka rysikiem na kartce A4 jako domyślna */
 if(!S.v857){S.slMode="pen";S.v857=true;store.set("settings",S)}
+if(!S.v863){S.bgBlobs=false;S.orbStyle="color";S.v863=true;store.set("settings",S)}
 /* 6.12: trudniejsza Odmiana dnia jako domyślna */
 if(!S.v612){S.odmLevel="hard";S.v612=true;store.set("settings",S)}
 const TEXT_SCALE={s:.9,m:1,l:1.12,xl:1.25,xxl:1.45};
@@ -178,6 +179,8 @@ const acc1=w=>{if(w.includes("\u0301"))return w;const i=ACC[w.toLowerCase()];ret
 /* słowa z łącznikiem: najpierw całość (по-мо́ему), potem części */
 const accent=s=>S.accents?String(s).replace(/[А-Яа-яЁё\u0301]+(?:-[А-Яа-яЁё\u0301]+)*/g,w=>{if(w.includes("-")&&ACC[w.toLowerCase()]!=null)return acc1(w);return w.split("-").map(acc1).join("-")}):stripAcc(s);
 const ruH=s=>esc(accent(s));
+/* 8.63: akcentowana samogłoska w kolorze akcentu (Słowo dnia) */
+const ruHs=s=>ruH(s).replace(/([аеёиоуыэюяАЕЁИОУЫЭЮЯ]\u0301)/g,'<span class="stv">$1</span>');
 
 /* ---------- Wymowa: Android → syntezator telefonu przez most AndroidApp; iPad/przeglądarka → speechSynthesis ---------- */
 const TTS_RATE={s:.7,n:.9,f:1.05};
@@ -286,6 +289,7 @@ const I={
   share:'<path d="M12 14.5V3.5M8.3 7.2L12 3.5l3.7 3.7"/><path d="M8.5 10H7a2 2 0 0 0-2 2v6.5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V12a2 2 0 0 0-2-2h-1.5"/>',
   download:'<path d="M12 3.5v11M8.3 10.8L12 14.5l3.7-3.7"/><path d="M8.5 10H7a2 2 0 0 0-2 2v6.5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V12a2 2 0 0 0-2-2h-1.5"/>',
   calendar:'<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><g fill="currentColor" stroke="none"><circle cx="8" cy="13.8" r="1"/><circle cx="12" cy="13.8" r="1"/><circle cx="16" cy="13.8" r="1"/><circle cx="8" cy="17" r="1"/><circle cx="12" cy="17" r="1"/></g>',
+  flame:'<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
   headphones:'<path d="M4 15.5V12a8 8 0 0 1 16 0v3.5"/><rect x="3.5" y="13.5" width="4.5" height="7" rx="2"/><rect x="16" y="13.5" width="4.5" height="7" rx="2"/>',
   folder:'<path d="M3.5 7a2 2 0 0 1 2-2h3.7a2 2 0 0 1 1.4.6L12 7h6.5a2 2 0 0 1 2 2v8.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><path d="M3.5 10h17"/>',
   grad:'<path d="M2.5 9.3L12 4.8l9.5 4.5-9.5 4.5z"/><path d="M6.5 11.3v4.4c3.3 2.4 7.7 2.4 11 0v-4.4M21.5 9.3v5.2"/>',
@@ -356,7 +360,7 @@ function goBack(){history.length>1?history.back():(location.hash="")}
    EKRAN TEMATÓW – tylko tematy (postęp/numery do włączenia w Ustawieniach)
    ====================================================================== */
 const GROUPS=["Studia eurazjatyckie","Rosjoznawstwo","Gramatyka"];
-const VERSION="8.62";
+const VERSION="8.63";
 function greeting(){const h=new Date().getHours();return h>=5&&h<18?"Добрый день":"Добрый вечер"}
 /* ---------- Menu główne: kółka na orbicie ----------
    poziom 0: „Начать”; 1: Studia / Nauka / Moje pliki (#o); 2: sekcja (#o/S, #o/N); 3: tematy kierunku (#o/<nr>); 4: podgrupa (#o/<nr>/<nr>). */
@@ -380,7 +384,7 @@ function home(lv,gi,si){
     /* 8.3: przycisk zadań dnia – pierścień postępu wokół płomienia, licznik i seria */
     const pill=S.showStreak===false?"<span></span>":(()=>{let dt={items:[],n:0,all:false};try{dt=dayTasks()}catch(e){}const n=dt.items.length,d=dt.n,all=n&&dt.all,p=n?Math.round(d/n*100):0;
       return `<button type="button" class="streakpill taskpill${all?" done":""}${sk.n?"":" cold"}" id="spill" aria-label="${all?"Dzień zaliczony":"Zadania dnia"}: ${d} z ${n}, seria ${sk.n} ${plural(sk.n,"dzień","dni","dni")}. Otwórz Na dziś">
-        <span class="tring" style="--p:${p}"><span class="fl">🔥</span></span><span class="tt"><b>${all?"Dzień zaliczony":"Zadania dnia"}</b><small>${d} z ${n} · seria ${sk.n} ${plural(sk.n,"dzień","dni","dni")}</small></span>${icon("chev","tch")}</button>`})();
+        <span class="tring" style="--p:${p}"><span class="fl">${icon("flame")}</span></span><span class="tt"><b>${all?"Dzień zaliczony":"Zadania dnia"}</b><small>${d} z ${n} · seria ${sk.n} ${plural(sk.n,"dzień","dni","dni")}</small></span>${icon("chev","tch")}</button>`})();
     $("#app").innerHTML=`<div class="screen home3${gt?" gtop":""}${S.orbPos==="low"?" olow":""} ${anim}"><header class="h3head">${pill}${gt?gear:""}</header>
       <main class="h3main"><div class="stage" id="stage"></div><div class="h3below" id="h3below"></div></main>
       <footer class="h3foot"><div class="h3ver"><span>Wersja ${VERSION}</span><span>Made by Tony Cash</span>${location.protocol==="https:"?`<span><a href="polityka-prywatnosci.html">Prywatność</a> · <a href="warunki.html">Warunki</a></span>`:""}</div>${gt?"":gear}</footer>
@@ -889,7 +893,7 @@ const SETPAGES={
       {s:"bgAll",l:"Tło na wszystkich ekranach",d:"Poza menu tło jest mocniej przyciemnione."}]},
     {h:"Przyciski menu głównego",hi:"Zadania dnia, ustawienia, Kontynuuj, domek i kółko ze strzałką do cofania.",items:[{r:"homeChrome",o:[["glass","Matowe szkło","Półprzezroczyste, z rozmytym tłem pod spodem."],["faint","Prawie niewidoczne","Bardzo lekkie tło – widać głównie tekst i ikony."],["full","Pełne","Jednolite tło, jak w starszych wersjach."]]},
       {s:"resPlain",l:"Wtopiona strzałka w „Kontynuuj”",d:"Strzałka w kolorze akcentu na przezroczystym tle zamiast kolorowego kwadratu."}]},
-    {h:"Kółka",items:[{r:"orbStyle",o:[["color","Kolorowe"],["tint","Szkło w kolorze","Półprzezroczyste kółka z połyskiem – tło lekko prześwituje."],["smoke","Przydymione szkło","Ciemne szkło, kolor zostaje na ikonach."]]}]}],
+    {h:"Kółka",items:[{r:"orbStyle",o:[["color","Spokojne","Płaskie kółka, kolor zostaje na ikonie."],["tint","Szkło w kolorze","Półprzezroczyste kółka z połyskiem – tło lekko prześwituje."],["smoke","Przydymione szkło","Ciemne szkło, kolor zostaje na ikonach."]]}]}],
     after:()=>applyBg(),
     acts:{bg:b=>{const v=b.dataset.v,re=()=>{const y=scrollY;settingsView("tlo");scrollTo(0,y)};
         if(v==="photo"&&!bgPhoto()){bgPick(re);return}
@@ -900,7 +904,7 @@ const SETPAGES={
     {h:"Podgląd",items:[{html:()=>`<div class="irow static"><span class="lb"><span lang="ru" class="ru" style="font-weight:600">${ruH("суд приговорил обвиняемого")}</span><small>sąd skazał oskarżonego</small></span></div>`}]}]},
   motyw:{t:"Seria i motywacja",ic:"star",c:"#FFCC00",up:"",groups:[
     {items:[{s:"celebrate",l:"Konfetti po zestawie",d:"Podsumowanie z konfetti po talii lub zestawie. • Złote – bez błędu."},
-      {s:"showStreak",l:"Seria dni 🔥",d:"Licznik dni z rzędu w menu i w „Na dziś”. • 1 opuszczony dzień w tygodniu nie przerywa serii."}]},
+      {s:"showStreak",l:"Seria dni",d:"Licznik dni z rzędu w menu i w „Na dziś”. • 1 opuszczony dzień w tygodniu nie przerywa serii."}]},
     {h:"Do serii trzeba zrobić",items:[{s:"streakFisz",l:"Fiszki dnia"},{s:"streakOdm",l:"Odmianę dnia"},{s:"streakNews",l:"Newsy dnia"},{s:"streakSluch",l:"Słuchanie dnia"}],f:"Dzień liczy się do serii, gdy zrobisz wszystkie zaznaczone."}]},
   menu:{t:"Menu i kółka",ic:"grid",c:"#007AFF",up:"",groups:[
     {h:"Kółka w menu",items:[{html:()=>ordRows("order1",{"sec:S":"Studia","sec:N":"Nauka","files":"Moje pliki"})}],f:"Strzałki – kolejność. • Przełącznik – pokaż / ukryj kółko."},
@@ -942,7 +946,7 @@ const SETPAGES={
   przyp:{t:"Przypomnienia",ic:"bell",c:"#FF3B30",up:"",when:()=>!!window.AndroidNotif,groups:[
     {items:[{s:"notif",l:"Przypomnienia o nauce",ic:["bell","#FF3B30"]}],f:()=>ntPermNote()},
     {h:"Godziny",hi:"Stuknij godzinę, żeby ją zmienić. • Przychodzi tylko, gdy coś zostało z zadań dnia. • Android może je przesunąć o kilka minut, żeby oszczędzać baterię.",items:[{html:()=>[1,2,3].map(ntRow).join("")}]},
-    {h:"W treści",hi:"Każda godzina ma inny tekst: pora dnia, dzień tygodnia, seria 🔥, co zostało. • Teksty, przysłowia i ciekawostki nie powtarzają się, dopóki się nie skończą. • Bez internetu albo bez świeżej prognozy powiadomienie nie wspomina o pogodzie.",items:[
+    {h:"W treści",hi:"Każda godzina ma inny tekst: pora dnia, dzień tygodnia, seria dni, co zostało. • Teksty, przysłowia i ciekawostki nie powtarzają się, dopóki się nie skończą. • Bez internetu albo bez świeżej prognozy powiadomienie nie wspomina o pogodzie.",items:[
       {s:"ntWeather",l:"Pogoda w Krakowie",d:"Tekst dopasowany do pogody, z rosyjskim słówkiem (дождь, снег…). • Prognoza z internetu (Open-Meteo), tylko na najbliższe 2 doby."},{s:"ntWord",l:"Słowo dnia"},
       {s:"ntProv",l:"Przysłowia i powiedzonka",d:"Rosyjskie przysłowie z polskim odpowiednikiem."},{s:"ntFact",l:"Ciekawostki",d:"Język, kultura, historia i geografia Rosji."},
       {s:"ntAkt",l:"Aktualne: gospodarka i polityka",d:"Krótkie fakty z datą (np. stopa procentowa, wybory). • Pojawiają się zamiast części ciekawostek. • Gdy się zdezaktualizują, przestają się pokazywać."}]},
@@ -3135,17 +3139,17 @@ function dyHome(el){try{checkDay()}catch(e){}const set=dailySet(),n=set.done.len
   const sk=streak6(),a=actDay(),nd=newsDeck().length,dt=dayTasks(),dn=k=>dt.items.some(x=>x.k===k&&x.done)?`<span class="dwok">${icon("check")}</span>`:"",wd=tot?wordPick(set.cards,DAY()):null;
   const t=DAY(),mon=t-((t+3)%7),L=["P","W","Ś","C","P","S","N"];
   el.innerHTML=`${todayHead()}
-    ${wd?`<div class="wotd"><small>Słowo dnia</small><div class="wrow1"><b lang="ru">${ruH(wd.ru)}</b>${sayBtn(wd.ru)}</div><span class="pl">${esc(wd.pl)}</span>${wd.ex?`<p class="ex" lang="ru">${ruH(wd.ex)}</p>`:""}</div>`:""}
+    ${wd?`<div class="wotd"><small>Słowo dnia</small><div class="wrow1"><b lang="ru">${ruHs(wd.ru)}</b>${sayBtn(wd.ru)}</div><span class="pl">${esc(wd.pl)}</span>${wd.ex?`<p class="ex" lang="ru">${ruH(wd.ex)}</p>`:""}</div>`:""}
     <div class="dygrid">
       <button type="button" class="dwid wide" data-go="fiszki" style="--oc:var(--c-dzis)">${dn("fiszki")}${icon("cards")}<b>Fiszki dnia</b><small>${tot?`${n} z ${tot} umiesz`:"Brak słówek"}</small><span class="dwbar"><i style="width:${tot?Math.round(n/tot*100):0}%"></i></span></button>
       <button type="button" class="dwid" data-go="newsy" style="--oc:var(--c-news)">${dn("newsy")}${icon("text")}<b>Newsy dnia</b><small>${nt?`${nt.list.length} ${plural(nt.list.length,"artykuł","artykuły","artykułów")}`:"Do przeczytania"}</small></button>
       <button type="button" class="dwid" data-go="sluch" style="--oc:var(--c-sluch)">${dn("sluch")}${icon("headphones")}<b>Słuchanie</b><small>${sl?`${sd} z ${sl.list.length} zrobione`:"Do wysłuchania"}</small></button>
-      <button type="button" class="dwid" data-go="odm" style="--oc:var(--c-gram)">${dn("odm")}${icon("ex")}<b>Odmiana dnia</b><small>${(()=>{const o=store.get("odm",null),t=o&&o.day===DAY(),k=t?Object.keys(o.a).length:0,n=t&&o.items?o.items.length:10;return k?`${k} z ${n} zdań`:odTrain()?"Trening przypadków":"10 zdań do odmiany"})()}</small></button>
+      <button type="button" class="dwid" data-go="odm" style="--oc:var(--c-gram)">${dn("odm")}${icon("verb")}<b>Odmiana dnia</b><small>${(()=>{const o=store.get("odm",null),t=o&&o.day===DAY(),k=t?Object.keys(o.a).length:0,n=t&&o.items?o.items.length:10;return k?`${k} z ${n} zdań`:odTrain()?"Trening przypadków":"10 zdań do odmiany"})()}</small></button>
       <button type="button" class="dwid" data-go="pismo" style="--oc:var(--c-pis)">${icon("pen")}<b>Pisanie</b><small>Klawiatura i rysik</small></button>
       <button type="button" class="dwid wide" data-go="slowa" style="--oc:var(--c-pliki)">${icon("words")}<b>Moje słowa</b><small>${nd} ${plural(nd,"słowo","słowa","słów")} z newsów</small></button>
     </div>
     <div class="daycard">
-      ${S.showStreak===false?"":`<div class="dch"><span class="fire${sk.n?"":" cold"}">🔥</span><span class="dcn"><b>${sk.n}</b> ${plural(sk.n,"dzień","dni","dni")} z rzędu</span>${infoBtn("• Dzień się liczy, gdy zrobisz wszystkie zadania dnia (wybierasz je w Ustawienia → Na dziś → Seria i motywacja). • 1 opuszczony dzień w tygodniu nie przerywa serii (niebieska kropka). • 📅 w rogu – poprzednie dni (do "+calDays()+").","Jak działa seria")}</div>
+      ${S.showStreak===false?"":`<div class="dch"><span class="fire${sk.n?"":" cold"}">${icon("flame")}</span><span class="dcn"><b>${sk.n}</b> ${plural(sk.n,"dzień","dni","dni")} z rzędu</span>${infoBtn("• Dzień się liczy, gdy zrobisz wszystkie zadania dnia (wybierasz je w Ustawienia → Na dziś → Seria i motywacja). • 1 opuszczony dzień w tygodniu nie przerywa serii (niebieska kropka). • 📅 w rogu – poprzednie dni (do "+calDays()+").","Jak działa seria")}</div>
       <p class="dcs">${sk.today?"Dziś zaliczone – wróć jutro":`Zadania dnia: ${dt.n} z ${dt.items.length} – zrób wszystkie, żeby zaliczyć dzień`}</p>
       <div class="dweek" aria-label="Ten tydzień">${L.map((l,i)=>{const d=mon+i,on=sk.on(d),fr=sk.frozen.has(d);return `<span class="${on?"on":fr?"fr":""}${d===t?" td":""}${d>t?" fut":""}" aria-label="${l}${on?" – zaliczony":fr?" – zamrożony":""}"><i>${on?icon("check"):fr?"❄":""}</i><em>${l}</em></span>`}).join("")}</div>`}
       <div class="dcstats"><span><b>${a.c}</b> ${plural(a.c,"odpowiedź","odpowiedzi","odpowiedzi")}</span><span><b>${a.r}</b> czytanie i słuchanie</span><span><b>${a.w}</b> pisanie</span><button type="button" class="dcal" id="dcal" aria-label="Kalendarz – poprzednie dni" title="Poprzednie dni">${icon("calendar")}</button></div>
@@ -3377,7 +3381,7 @@ function dayTasks(){const d=DAY(),out=[];
   const sl=slToday();if(S.streakSluch&&sl&&sl.list.length){const sn=slNotes();out.push({k:"sluch",l:"Słuchanie dnia",done:sl.list.every(a=>sn[a.id]&&sn[a.id].r)})}
   return {items:out,n:out.filter(x=>x.done).length,all:out.length>0&&out.every(x=>x.done)}}
 function checkDay(){try{histSave()}catch(e){}const t=dayTasks();if(!t.all)return;ntSync(true);const d=DAY(),h=store.get("streakdays",{});if(h[d])return;h[d]=1;store.set("streakdays",h);
-  setTimeout(()=>{sfx("gold");confetti(true);toast("Wszystkie zadania dnia zrobione – seria 🔥 "+streak6().n,"info")},600)}
+  setTimeout(()=>{sfx("gold");confetti(true);toast("Wszystkie zadania dnia zrobione – seria "+streak6().n+" "+plural(streak6().n,"dzień","dni","dni"),"info")},600)}
 /* --- seria dni 🔥: dzień się liczy, gdy coś zrobisz; jeden opuszczony dzień w tygodniu nie przerywa serii --- */
 const wkOf=d=>Math.floor((d+3)/7);
 function streak6(){const h=store.get("streakdays",{}),on=d=>!!h[d];
@@ -3702,7 +3706,7 @@ function dyHist(el,day){el.onclick=null;el.innerHTML=`<p class="lsub">Wczytuję�
     const odType=S.odmMode==="type";
     const SLL=Object.fromEntries(SL_R);
     el.innerHTML=`${sechead(esc(dayLong(day)),"")}
-      <div class="hday ${r.all?"ok":""}"><span class="fire${r.all?"":" cold"}">🔥</span><span><b>${r.all?"Dzień zaliczony":day===DAY()?"Dzień w toku":"Dzień niezaliczony"}</b><small>${tk.filter(x=>x.done).length} z ${tk.length} zadań${lateN?` · nadrobione ${lateN}`:""}${r.all&&r.streak?` · seria ${r.streak} ${plural(r.streak,"dzień","dni","dni")}`:""}</small></span></div>
+      <div class="hday ${r.all?"ok":""}"><span class="fire${r.all?"":" cold"}">${icon("flame")}</span><span><b>${r.all?"Dzień zaliczony":day===DAY()?"Dzień w toku":"Dzień niezaliczony"}</b><small>${tk.filter(x=>x.done).length} z ${tk.length} zadań${lateN?` · nadrobione ${lateN}`:""}${r.all&&r.streak?` · seria ${r.streak} ${plural(r.streak,"dzień","dni","dni")}`:""}</small></span></div>
       <div class="ios-list htasks">${tk.map(x=>{const lt=!x.done&&lateDone(r,x.k);return `<div class="irow static"><span class="hck ${x.done?"y":lt?"l":"n"}">${icon(x.done||lt?"check":"close")}</span><span class="lb">${esc(x.l)}${lt?`<small class="hlate">nadrobione – nie liczy się do serii</small>`:""}</span></div>`}).join("")}</div>
       <div class="dcstats hstats"><span><b>${a.c||0}</b> ${plural(a.c||0,"odpowiedź","odpowiedzi","odpowiedzi")}</span><span><b>${a.r||0}</b> czytanie i słuchanie</span><span><b>${a.w||0}</b> pisanie</span></div>
       ${(r.news||[]).length?`<h3 class="dyh">Newsy dnia</h3><div class="dyarts">${r.news.map((x,i)=>`<button type="button" class="dyart" data-ha="${i}"><span class="s">${esc(x.src)}${x.read?` · <span class="hread">${icon("check")}przeczytany</span>`:LN[x.id]?` · <span class="hread late">${icon("check")}przeczytany później</span>`:past?` · <span class="hread todo">do przeczytania</span>`:""}</span><b lang="ru">${esc(x.title)}</b></button>`).join("")}</div>`:""}
@@ -3764,7 +3768,7 @@ function sessReset(){SESS.y=0;SESS.n=0;SESS.ms=0;AG.sess=Date.now();SESS.done=fa
 function feel(ok){SESS.ms+=aGap("sess");if(ok){COMBO++;SESS.y++;stat6("combo",COMBO,true);
     if([5,10,20,30,50,75,100].includes(COMBO)){sfx("combo",COMBO);comboPop(COMBO);buzz([10,40,10])}else sfx("ok",COMBO)}
   else{COMBO=0;SESS.n++;sfx("no")}}
-function comboPop(n){const el=document.createElement("div");el.className="combo";el.textContent="×"+n+" 🔥";document.body.appendChild(el);
+function comboPop(n){const el=document.createElement("div");el.className="combo";el.textContent="×"+n;document.body.appendChild(el);
   void el.offsetWidth;el.classList.add("go");setTimeout(()=>el.remove(),1550)}
 
 /* --- konfetti --- */
