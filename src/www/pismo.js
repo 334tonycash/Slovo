@@ -365,7 +365,7 @@ function kPlayLbl(){const p=$("#kpp"),n=$("#kpi");if(!p)return;p.innerHTML=icon(
   if(n)n.textContent=KP.sents.length?`${Math.min(KP.i+1,KP.sents.length)} / ${KP.sents.length}`:""}
 function kPlayGo(){const tok=++KP.tok;KP.on=true;kPlayLbl();
   const next=()=>{if(tok!==KP.tok||!KP.on)return;if(!$("#kply")){KP.on=false;return}if(KP.i>=KP.sents.length){KP.on=false;KP.i=0;kPlayLbl();return}
-    kPlayLbl();api.sayRaw(KP.sents[KP.i],()=>{if(tok!==KP.tok||!KP.on)return;KP.i++;next()})};next()}
+    kPlayLbl();api.sayRaw(KP.sents[KP.i],()=>{if(tok!==KP.tok||!KP.on)return;KP.i++;next()},KP.sents[KP.i+1])};next()}
 function kPlayStop(){KP.on=false;KP.tok++;if(api.stopSay)api.stopSay()}
 function kPlay(id){const d=K.doc;if(!d||!d.say)return;const ss=String(d.say).split(/(?<=[.!?…])\s+/).filter(Boolean);if(KP.sents.join(" ")!==ss.join(" ")){kPlayStop();KP.sents=ss;KP.i=0}
   if(id==="kpp"){if(KP.on){kPlayStop();kPlayLbl()}else kPlayGo();return}

@@ -70,6 +70,11 @@ const CACHE=new Map();
 async function synth(v,text,ls){const key=v+"|"+ls+"|"+text;if(CACHE.has(key))return CACHE.get(key);await boot(v);const me=W;if(!me)throw new Error("stop");
   const r=await new Promise((res,rej)=>{const id=++me.id;me.cb.set(id,{res,rej});me.w.postMessage({t:"syn",id,text,ls})});
   if(text.length<=80){CACHE.set(key,r);if(CACHE.size>150)CACHE.delete(CACHE.keys().next().value)}return r}
+/* kolejne zdanie przygotowane zawczasu (bez przerwy między zdaniami); trzymamy kilka ostatnich */
+const PRE=new Map;
+function synthP(v,text,ls){const key=v+"|"+ls+"|"+text;if(PRE.has(key))return PRE.get(key);return synth(v,text,ls)}
+function pre(text,o){const v=o.voice,ls=o.ls||1;chunks(text).forEach(c=>{const key=v+"|"+ls+"|"+c;if(PRE.has(key)||CACHE.has(key))return;
+  const pr=synth(v,c,ls);pr.catch(()=>PRE.delete(key));PRE.set(key,pr);if(PRE.size>8)PRE.delete(PRE.keys().next().value)})}
 /* ---------- odtwarzanie ---------- */
 let AC=null,PLAY=null;
 /* iPhone: bez tego przełącznik wyciszenia wycisza też lektora (Web Audio = dźwięk „otoczenia”) */
@@ -79,12 +84,12 @@ function stop(){if(PLAY){PLAY.dead=true;try{PLAY.src&&PLAY.src.stop()}catch(e){}
 /* say: czyta cały tekst; done() po końcu; fail(err) gdy silnik nie działa (wtedy aplikacja użyje głosu telefonu) */
 function say(text,o,done,fail){stop();const v=o.voice,ls=o.ls||1,parts=chunks(text),me={dead:false,src:null};PLAY=me;const ac=ctx();
   if(!parts.length){done&&done();return}
-  const jobs=parts.map(()=>null),job=i=>jobs[i]||(jobs[i]=synth(v,parts[i],ls));
+  const jobs=parts.map(()=>null),job=i=>jobs[i]||(jobs[i]=synthP(v,parts[i],ls));
   (async()=>{try{for(let i=0;i<parts.length;i++){const r=await job(i);if(me.dead)return;if(i+1<parts.length)job(i+1).catch(()=>{});
         if(r.pcm.length){const b=ac.createBuffer(1,r.pcm.length,r.sr);b.copyToChannel?b.copyToChannel(r.pcm,0):b.getChannelData(0).set(r.pcm);
           const s=ac.createBufferSource();s.buffer=b;s.connect(ac.destination);me.src=s;await new Promise(res=>{s.onended=res;s.start()});if(me.dead)return}}
       if(PLAY===me)PLAY=null;done&&done()}
     catch(e){if(me.dead)return;if(PLAY===me)PLAY=null;fail?fail(e):done&&done()}})()}
-window.SlovoLektor={VOICES,RT_KB,VOICE_KB,have,hasRt,hasVoice,download,remove,say,stop,warm:v=>boot(v).then(()=>true,()=>false),
+window.SlovoLektor={VOICES,RT_KB,VOICE_KB,have,hasRt,hasVoice,download,remove,say,pre,stop,warm:v=>boot(v).then(()=>true,()=>false),
   busy:()=>DL?DL.v:null,playing:()=>!!PLAY,unlock:()=>{try{ctx()}catch(e){}}};
 })();

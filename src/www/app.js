@@ -355,7 +355,7 @@ function goBack(){history.length>1?history.back():(location.hash="")}
    EKRAN TEMATÓW – tylko tematy (postęp/numery do włączenia w Ustawieniach)
    ====================================================================== */
 const GROUPS=["Studia eurazjatyckie","Rosjoznawstwo","Gramatyka"];
-const VERSION="8.59";
+const VERSION="8.60";
 function greeting(){const h=new Date().getHours();return h>=5&&h<18?"Добрый день":"Добрый вечер"}
 /* ---------- Menu główne: kółka na orbicie ----------
    poziom 0: „Начать”; 1: Studia / Nauka / Moje pliki (#o); 2: sekcja (#o/S, #o/N); 3: tematy kierunku (#o/<nr>); 4: podgrupa (#o/<nr>/<nr>). */
@@ -2487,7 +2487,7 @@ function closeFull(silent){
 let TY=null;
 function typing(){return TY||(TY=window.RosyjskiTyping({$,$$,esc,store,icon,toast,buzz,goBack,segHTML,segPress,chipsHTML,reduceMotion,plural,TOPICS,speak,ttsTap,ttsAvailable,accentsOn:()=>!!S.accents,act:k=>act(k)}))}
 let PIS=null;
-window.__pis=()=>pismo();function pismo(){return PIS||(PIS=window.RosyjskiPismo({$,esc,store,icon,toast,buzz,TOPICS,speak:ttsAvailable()?(t=>ttsTap(t,t,document.activeElement&&document.activeElement.closest?document.activeElement.closest("button"):null)):null,sayRaw:ttsAvailable()?((t,done)=>sayRaw(t,done)):null,stopSay:()=>stopSpeak(),S:()=>S,act:k=>act(k),go:sub=>{location.hash="pismo"+(sub?"/"+sub:"")},back:goBack,slInk:(id,pages)=>slInkSet(id,pages),
+window.__pis=()=>pismo();function pismo(){return PIS||(PIS=window.RosyjskiPismo({$,esc,store,icon,toast,buzz,TOPICS,speak:ttsAvailable()?(t=>ttsTap(t,t,document.activeElement&&document.activeElement.closest?document.activeElement.closest("button"):null)):null,sayRaw:ttsAvailable()?((t,done,nx)=>sayRaw(t,done,nx)):null,stopSay:()=>stopSpeak(),S:()=>S,act:k=>act(k),go:sub=>{location.hash="pismo"+(sub?"/"+sub:"")},back:goBack,slInk:(id,pages)=>slInkSet(id,pages),
   news:{load:cb=>loadSlownik(cb),lookup:w=>dictLookup(w),known:w=>{const r=dictLookup(w);return !!r&&(r.from==="app"||r.from==="news")},pop:(w,s,a)=>newsWordPop(w,s,a),
     distract:n=>{const v=[...new Set([...appVocab().values()].map(x=>String(x.pl).split(/[;,(]/)[0].trim()).filter(x=>x&&x.length<40&&!/[←→]/.test(x)))];return shuffle(v).slice(0,n)},
     add:list=>{const l=newsDeck();list.forEach(x=>{if(!l.some(y=>lowE(y.ru)===lowE(x.ru)))l.unshift({ru:x.ru,pl:String(x.pl).slice(0,120),s:String(x.s||"").slice(0,300),t:x.t||"",d:DAY()})});store.set("newsdeck",l)},
@@ -2762,7 +2762,7 @@ function ndFromPool(cb){poolTake(ndN(),pick=>{if(!pick.length){cb(false);return}
   store.set("nd:today",{day:DAY(),list,t:Date.now(),mem:true});
   const arch=ndArchive().filter(x=>!list.some(y=>y.id===x.id));arch.unshift(...list);store.set("nd:arch",arch.slice(0,12));cb(true)})}
 function slFromPool(cb){poolTake(ndN()*2,pick=>{const out=[];
-  pick.forEach(a=>{if(out.length>=ndN())return;const t=slText(a.paras||[]);if(t)out.push({id:a.id,src:a.src,link:a.link,title:a.title,pd:a.pd,text:t,mem:a.got})});
+  pick.forEach(a=>{if(out.length>=ndN())return;const t=slText(a.paras||[]);if(t)out.push({id:a.id,src:a.src,link:a.link,title:a.title,pd:a.pd,text:t,mem:a.got,full:1})});
   if(!out.length){cb(false);return}
   store.set("sl:today",{day:DAY(),list:out,t:Date.now(),mem:true});
   store.set("sl:seen",[...out.map(a=>a.id),...(store.get("sl:seen",[])||[])].slice(0,150));cb(true)})}
@@ -2803,6 +2803,12 @@ const slText=paras=>S.slCut?slShort(paras,260,650):slShort(paras,8000,8000);
 function slShort(paras,min,max){const out=[];let len=0;
   for(const p of paras){if(SL_SKIP.test(p))continue;for(const s of p.split(/(?<=[.!?…])\s+(?=[«„"А-ЯЁ0-9—–-])/)){if(len>=min)break;if(len+s.length>max&&len)break;out.push(s);len+=s.length+1}if(len>=min)break}
   const t=out.join(" ").trim();return t.length>=120&&(t.match(TW_RE)||[]).length>=15?t:""}
+/* 8.60: news zapisany wcześniej w skrócie – dociągnij całą treść (Meduza z kanału RSS, Swoboda ze strony artykułu) */
+function slUpgrade(a,cb){if(a.full||S.slCut||!isOnline()){cb(false);return}
+  const fin=paras=>{const t=slToday();if(!t){cb(false);return}const x=t.list.find(y=>y.id===a.id);if(!x){cb(false);return}x.full=1;
+    const tx=paras?slText(paras):"",grow=tx.length>(x.text||"").length+40;if(grow)x.text=tx;store.set("sl:today",t);cb(grow)};
+  if(a.src==="Meduza")ndFetchFeed("Meduza",list=>{const f=(list||[]).find(y=>y.id===a.id);fin(f&&f.paras)});
+  else ndFetchBody({link:a.link,src:a.src},r=>fin(r&&r.paras))}
 function slToday(){const t=store.get("sl:today",null);return t&&t.day===DAY()&&Array.isArray(t.list)?t:null}
 function slNotes(){const n=store.get("sl:notes",{});return n&&typeof n==="object"?n:{}}
 function slSaveNote(id,patch){const n=slNotes();n[id]=Object.assign({},n[id]||{},patch,{t:Date.now()});
@@ -2815,10 +2821,9 @@ function slFetchNet(done,tok,keep){keep=keep||[];
     for(let i=0;i<40;i++)ord.forEach(s=>{const a=(got[s]||[])[i];if(a)order.push(a)});
     const out=[];let i=0;
     const next=()=>{if(out.length>=NS||i>=order.length||i>=14+NS*3){fin();return}const a=order[i++];
-      const use=paras=>{const t=slText(paras);if(t&&!out.some(o=>o.text.slice(0,80)===t.slice(0,80)))out.push({id:a.id,src:a.src,link:a.link,title:a.title,pd:a.pd,text:t});next()};
+      const use=paras=>{const t=slText(paras);if(t&&!out.some(o=>o.text.slice(0,80)===t.slice(0,80)))out.push({id:a.id,src:a.src,link:a.link,title:a.title,pd:a.pd,text:t,full:1});next()};
       if(a.paras&&a.paras.length)use(a.paras);
-      else if(a.lead&&a.lead.length>=200)use([a.lead]);
-      else ndFetchBody(Object.assign({},a),r=>r?use(r.paras):next())};
+      else ndFetchBody(Object.assign({},a),r=>r?use(r.paras):a.lead&&a.lead.length>=200?use([a.lead]):next())};
     const fin=()=>{if(tok&&tok.dead)return;if(!out.length){done&&done(okAny?"none":null);return}
       store.set("sl:today",{day:DAY(),list:[...keep,...out],t:Date.now()});
       store.set("sl:seen",[...out.map(a=>a.id),...(store.get("sl:seen",[])||[])].slice(0,150));done&&done("new")};
@@ -2838,21 +2843,21 @@ function dySluch(el){const t=slToday(),notes=slNotes();el.onclick=null;
     dySluch(el)});
   else if(t.mem&&isOnline())freshen(ch=>{if(ch&&VIEW==="daily"&&DY.sub==="sluch")dySluch(el)})}
 /* notatka ze Słuchania na pełnym ekranie (klawiatura) */
-function slFull(a,n){const o=document.createElement("div");o.className="slfull";o.setAttribute("role","dialog");
-  o.innerHTML=`<div class="kbar"><button type="button" class="kb kr" id="sfx" aria-label="Zamknij">${icon("close")}</button><span class="kt">${esc(a.title)}</span><button type="button" class="kb kr" id="sfp" aria-label="Posłuchaj">${icon("speaker")}</button></div>
+function slFull(a,n,lbl){const o=document.createElement("div");o.className="slfull";o.setAttribute("role","dialog");
+  o.innerHTML=`<div class="kbar"><button type="button" class="kb kr" id="sfx" aria-label="Zamknij">${icon("close")}</button><span class="kt">${esc(lbl)}</span><button type="button" class="kb kr" id="sfp" aria-label="Posłuchaj">${icon("speaker")}</button></div>
     <textarea class="slfta" lang="ru" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Twoja notatka po rosyjsku…">${esc((slNotes()[a.id]||{}).note||"")}</textarea>`;
   document.body.appendChild(o);document.body.classList.add("locked");const ta=o.querySelector("textarea");setTimeout(()=>ta.focus(),80);
   ta.oninput=()=>slSaveNote(a.id,{note:ta.value});
   o.onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.id==="sfp")ttsTap("sf"+a.id,a.text,b);
     if(b.id==="sfx"){o.remove();document.body.classList.remove("locked");const t=$("#slnote");if(t)t.value=ta.value}}}
-let SLPCUR=null;const SL_AUTO=new Set();
+let SLPCUR=null;const SL_AUTO=new Set(),SL_UP=new Set();
 /* jedno zdanie lektorem i wywołanie done po zakończeniu (Android: sprawdzanie isSpeaking, przeglądarka: onend) */
-function sayRaw(text,done){text=stripAcc(String(text));if(lkOn()){lkSay(text,done,()=>sayRawSys(text,done));return}sayRawSys(text,done)}
+function sayRaw(text,done,nxt){text=stripAcc(String(text));if(lkOn()){lkSay(text,done,()=>sayRawSys(text,done));if(nxt)try{LK().pre(stripAcc(String(nxt)),{voice:S.pvoice,ls:.9/(TTS_RATE[S.ttsRate]||.9)})}catch(e){}return}sayRawSys(text,done)}
 function sayRawSys(text,done){const rate=TTS_RATE[S.ttsRate]||.9;
   try{const A=window.AndroidApp;
     if(A){if(A.ttsStatus()!==1){speak(text);return}A.speak(text,rate);const t0=Date.now(),est=Math.max(1200,text.length*75/rate);
       const poll=()=>{let sp=true;try{sp=A.isSpeaking?A.isSpeaking():Date.now()-t0<est}catch(e){sp=Date.now()-t0<est}
-        if(sp||Date.now()-t0<500)setTimeout(poll,180);else done()};setTimeout(poll,400);return}
+        if(sp||Date.now()-t0<350)setTimeout(poll,90);else done()};setTimeout(poll,250);return}
     if(window.speechSynthesis){const ss=speechSynthesis,v=ruVoice(ss);ss.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="ru-RU";if(v)u.voice=v;u.rate=rate;
       let fired=false;u.onend=u.onerror=()=>{if(!fired){fired=true;done()}};ss.speak(u);return}}catch(e){}
   speak(text)}
@@ -2881,6 +2886,9 @@ async function slRecognize(pages){if(aiOn()){try{const t=await hwAI(pages);if(t)
 const SL_R=[["4","Wszystko"],["3","Większość"],["2","Połowę"],["1","Mało"]];
 function dySluchOne(el,k){const t=slToday(),a=t&&t.list[k];el.onclick=null;
   if(!a){el.innerHTML=`<p class="note msg">Nie ma tej wiadomości. Wróć do listy.</p>`;return}
+  if(!a.full&&!S.slCut&&isOnline()&&!SL_UP.has(a.id)){SL_UP.add(a.id);el.innerHTML=`<p class="note msg">Pobieram cały news…</p>`;let over=false;
+    const go=()=>{if(over)return;over=true;if(location.hash==="#nadzis/s"+k&&VIEW==="daily")dySluchOne(el,k)};slUpgrade(a,go);setTimeout(go,10000);return}
+  const slLbl=`Słuchanie · News ${k+1} · ${a.src}`;
   const n=slNotes()[a.id]||{},pen=S.slMode==="pen",kbd=!pen&&S.slMode!=="paper",cmp=kbd||pen;let plays=n.plays||0,shown=!!n.r;setTimeout(()=>saveBtn(a,"sl"),0);
   el.innerHTML=`<p class="s slhead">News ${k+1} z ${t.list.length} · ${esc(a.src)}</p>
     <div class="slplay2"><button type="button" class="slside" id="sls" aria-label="Od początku">${icon("reset")}</button>
@@ -2913,11 +2921,11 @@ function dySluchOne(el,k){const t=slToday(),a=t&&t.list[k];el.onclick=null;
     bt.style.setProperty("--p",SLP.started?Math.round(Math.min(SLP.i,SLP.sents.length)/SLP.sents.length*100):0);
     const c=$("#slcnt");if(c&&SLP.started)c.textContent=`Zdanie ${Math.min(SLP.i+1,SLP.sents.length)} z ${SLP.sents.length} · odsłuchano ${plays}×`};
   const next=tok=>{if(tok!==SLP.tok||!SLP.on)return;if(!$("#slp")){SLP.on=false;stopSpeak();return}if(SLP.i>=SLP.sents.length){SLP.on=false;SLP.started=false;SLP.i=0;lbl();const c=$("#slcnt");if(c)c.textContent=`Odsłuchano: ${plays}×`;return}
-    lbl();sayRaw(SLP.sents[SLP.i],()=>{if(tok!==SLP.tok||!SLP.on)return;SLP.i++;next(tok)})};
+    lbl();sayRaw(SLP.sents[SLP.i],()=>{if(tok!==SLP.tok||!SLP.on)return;SLP.i++;next(tok)},SLP.sents[SLP.i+1])};
   const slpPlay=()=>{SLP.on=true;SLP.started=true;SLP.tok++;next(SLP.tok)},slpPause=()=>{SLP.on=false;SLP.tok++;stopSpeak();lbl()},slpReset=()=>{SLP.on=false;SLP.started=false;SLP.tok++;SLP.i=0;stopSpeak();lbl();const c=$("#slcnt");if(c)c.textContent=`Odsłuchano: ${plays}×`};
   if(shown)showOrig();
   if(cmp&&$("#slnote"))$("#slnote").addEventListener("input",e=>slSaveNote(a.id,{note:e.target.value}));
-  const slKart=()=>{pismo().startKartka(null,null,{t:a.title,say:a.text,src:a.src,sl:a.id,ink:slInks()[a.id]});location.hash="pismo/kartka"};
+  const slKart=()=>{pismo().startKartka(null,null,{t:slLbl,say:a.text,src:a.src,sl:a.id,ink:slInks()[a.id]});location.hash="pismo/kartka"};
   /* 8.57: rysikiem – kartka A4 otwiera się od razu przy pierwszym wejściu w news (po powrocie zostaje ekran newsa) */
   if(pen&&!shown&&!SL_AUTO.has(a.id)){SL_AUTO.add(a.id);setTimeout(()=>{if(location.hash==="#nadzis/s"+k&&VIEW==="daily")slKart()},200)}
   el.onclick=e=>{const b=e.target.closest("button");
@@ -2927,9 +2935,9 @@ function dySluchOne(el,k){const t=slToday(),a=t&&t.list[k];el.onclick=null;
       if(!SLP.started){plays++;slSaveNote(a.id,{plays});actOnce("s"+a.id,"r","listen");$("#slcnt").textContent=`Odsłuchano: ${plays}×`}
       slpPlay();return}
     if(b&&b.id==="sls"){slpReset();return}
-    if(b&&b.id==="slfs"){const kart=()=>{pismo().startKartka(null,null,{t:a.title,say:a.text,src:a.src});location.hash="pismo/kartka"};
+    if(b&&b.id==="slfs"){const kart=()=>{pismo().startKartka(null,null,{t:slLbl,say:a.text,src:a.src});location.hash="pismo/kartka"};
       if(pen){slKart();return}if(!kbd){kart();return}
-      menuPop(b,[{l:"Rysikiem – kartka A4",ic:"pen",f:kart},{l:"Na klawiaturze",ic:"keyboard",f:()=>slFull(a,n)}]);return}
+      menuPop(b,[{l:"Rysikiem – kartka A4",ic:"pen",f:kart},{l:"Na klawiaturze",ic:"keyboard",f:()=>slFull(a,n,slLbl)}]);return}
     if(b&&(b.id==="slkart"||b.id==="slkart2")){slKart();return}
     if(b&&b.id==="slocr"){const ink=slInks()[a.id];if(!ink)return;const st=$("#slocrst"),ta=$("#slnote");st.hidden=false;st.textContent=aiOn()?"AI czyta Twoje pismo…":"Rozpoznaję pismo…";b.disabled=true;buzz(6);
       slRecognize(ink).then(r=>{b.disabled=false;ta.hidden=false;
