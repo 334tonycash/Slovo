@@ -29,7 +29,7 @@ open(p,"w").write(s)
 a=os.path.join(root,"app.js");t=open(a).read();assert 'const BG_DIR="bg/"' in t;open(a,"w").write(t.replace('const BG_DIR="bg/"','const BG_DIR="bg-"'))
 k=os.path.join(root,"kultura.js");t=open(k).read();t=re.sub(r'audio/kultura/','audio-',t);open(k,"w").write(t)
 man={"name":"Slovo – rosyjski","short_name":"Slovo","lang":"pl","start_url":"./index.html","scope":"./","display":"standalone","orientation":"any",
- "background_color":"#0A0D18","theme_color":"#0A0D18",
+ "background_color":"#F4F1EA","theme_color":"#F4F1EA",
  "icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"},{"src":"icon-maskable.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}
 json.dump(man,open(os.path.join(root,"manifest.webmanifest"),"w"),ensure_ascii=False,indent=1)
 PY

@@ -13,7 +13,7 @@ await ctx.addInitScript(G=>{window.SLOVO_LEKTOR={rt:G,voice:()=>G+"voice.onnx"};
   if(!localStorage.getItem('intro:done')){localStorage.setItem('intro:done','true');localStorage.setItem('settings',JSON.stringify({voice:"piper",pvoice:"dmitri"}))}},G);
 const open=async()=>{const p=await ctx.newPage();p.on('pageerror',e=>errs.push(e.message));await p.goto(U);await p.waitForFunction(()=>!document.getElementById('splash'),null,{timeout:25000});await p.waitForTimeout(300);return p};
 /* czas od stuknięcia do startu dźwięku */
-const tapLatency=async(p,sel)=>{await p.evaluate(()=>{window.__t1=0;const o=AudioBufferSourceNode.prototype.start;if(!window.__hk){window.__hk=1;AudioBufferSourceNode.prototype.start=function(){if(!window.__t1)window.__t1=performance.now();return o.apply(this,arguments)}}});
+const tapLatency=async(p,sel)=>{await p.evaluate(()=>{window.__t1=0;const o=AudioBufferSourceNode.prototype.start;if(!window.__hk){window.__hk=1;AudioBufferSourceNode.prototype.start=function(){if(!window.__t1&&this.buffer&&this.buffer.duration>.2)window.__t1=performance.now();return o.apply(this,arguments)}}});
   const t0=await p.evaluate(s=>{window.__t1=0;const t=performance.now();document.querySelector(s).click();return t},sel);
   await p.waitForFunction(()=>window.__t1>0,null,{timeout:20000}).catch(()=>{});return Math.round(await p.evaluate(t=>window.__t1?window.__t1-t:99999,t0))};
 try{
@@ -62,9 +62,9 @@ ok("„Nagraj wszystko teraz” – w kolejce znów całe słownictwo",await p.e
 /* długi tekst „od pierwszego zdania”: start przed nagraniem całego pierwszego zdania */
 const LONG="Сегодня утром в центре города, недалеко от главной площади, прошёл большой митинг, в котором приняли участие тысячи людей. Полиция задержала несколько человек.";
 await p.evaluate(()=>{window.__t1=0});
-const lat3=await p.evaluate(async T=>{const L=window.SlovoLektor;await L.warm("dmitri");let t1=0;const o=AudioBufferSourceNode.prototype.start;AudioBufferSourceNode.prototype.start=function(){if(!t1)t1=performance.now();return o.apply(this,arguments)};
+const lat3=await p.evaluate(async T=>{const L=window.SlovoLektor;await L.warm("dmitri");let t1=0;const o=AudioBufferSourceNode.prototype.start;AudioBufferSourceNode.prototype.start=function(){if(!t1&&this.buffer&&this.buffer.duration>.2)t1=performance.now();return o.apply(this,arguments)};
   const t=performance.now();L.say(T,{voice:"dmitri",ls:1.07,fast:true},()=>{},()=>{});for(let i=0;i<200&&!t1;i++)await new Promise(r=>setTimeout(r,50));L.stop();return t1?Math.round(t1-t):99999},LONG);
-const lat4=await p.evaluate(async T=>{const L=window.SlovoLektor;let t1=0;const o=AudioBufferSourceNode.prototype.start;AudioBufferSourceNode.prototype.start=function(){if(!t1)t1=performance.now();return o.apply(this,arguments)};
+const lat4=await p.evaluate(async T=>{const L=window.SlovoLektor;let t1=0;const o=AudioBufferSourceNode.prototype.start;AudioBufferSourceNode.prototype.start=function(){if(!t1&&this.buffer&&this.buffer.duration>.2)t1=performance.now();return o.apply(this,arguments)};
   const t=performance.now();L.say(T.replace("Сегодня","Вчера"),{voice:"dmitri",ls:1.07},()=>{},()=>{});for(let i=0;i<200&&!t1;i++)await new Promise(r=>setTimeout(r,50));L.stop();return t1?Math.round(t1-t):99999},LONG);
 ok("Długi tekst od pierwszego zdania – szybszy start",lat3<lat4,"od początku zdania "+lat3+" ms, całe zdanie "+lat4+" ms");
 await p.close();

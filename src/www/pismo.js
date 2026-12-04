@@ -6,7 +6,7 @@
    Klucze localStorage: hw:stats, hw:pen. */
 window.RosyjskiPismo=function(api){
 "use strict";
-const {$,esc,store,icon,toast,buzz,TOPICS}=api,S=()=>api.S(),$$=s=>[...document.querySelectorAll(s)];
+const {$,esc,store,icon,toast,buzz,sfx,TOPICS}=api,S=()=>api.S(),$$=s=>[...document.querySelectorAll(s)];
 const FONT={school:"'Marck Script'",adult:"'Bad Script'"},SLANT={school:.36,adult:.16};
 const ABC="абвгдеёжзийклмнопрстуфхцчшщъыьэюя";
 const PAIRS=["ла","ля","лю","ли","мл","ма","мя","ам","ол","ом","оя","ов","во","бо","вл","бл","ши","жи","ча","ща","чу","щу","ый","ий","ья","ью","эт","юл","ей","ёж","ся","ть","ую","ых","ого"];
@@ -258,7 +258,7 @@ function check(silent){if(!LY)return;stopAnim();if(!silent&&api.act)try{api.act(
 
 
 /* ---------- Kartka A4 na pełnym ekranie (5.21): swobodne pisanie i przepisywanie newsów ---------- */
-let K={on:false,doc:null,pi:0,s:0,ox:0};
+let K={on:false,doc:null,pi:0,s:0,ox:0,undo:[],er:false};
 const PAPERS=[["propisi","Прописи"],["lines","W linie"],["grid","W kratkę"],["blank","Czysta"]];
 const NMODES=[["trace","Po wzorze"],["under","Pod tekstem"],["free","Swobodnie"]];
 const paperOf=p=>PAPERS.some(x=>x[0]===(p&&p.paper))?p.paper:(PAPERS.some(x=>x[0]===S().hwPaper)?S().hwPaper:"lines");
@@ -324,6 +324,7 @@ function kMount(){kUnmount();K.on=true;K.min=!!store.get("hw:kmin",false);const 
       <button type="button" class="kb kr" id="kx" aria-label="Zamknij kartkę">${icon("close")}</button>
       <span class="kt">${esc(d.t)}</span>
       <button type="button" class="kb kr" id="kundo" aria-label="Cofnij">${icon("undo")}</button>
+      <button type="button" class="kb kr ker${K.er?" on":""}" id="ker" aria-label="Gumka" aria-pressed="${!!K.er}" data-m="${erMode()}">${icon("eraser")}</button>
       ${fold?`<button type="button" class="kb kr kfold${K.min?" on":""}" id="kfold" aria-label="${K.min?"Pokaż tekst":"Schowaj tekst"}">${icon("chev")}</button>`:""}
       <button type="button" class="kb kr" id="kmore" aria-label="Więcej">${icon("more")}</button>
       <div class="kextra" id="kextra" role="menu"><button type="button" class="kmi" id="kadd"><span>Nowa strona</span>${icon("plus")}</button>
@@ -347,8 +348,9 @@ function kMount(){kUnmount();K.on=true;K.min=!!store.get("hw:kmin",false);const 
     if(b.id==="kprev"&&K.pi>0){K.pi--;kSize();return}
     if(b.id==="knext"&&K.pi<d.pages.length-1){K.pi++;kSize();return}
     if(b.id==="kadd"){d.pages.push(newPage());K.pi=d.pages.length-1;kSize();saveDoc();return}
-    if(b.id==="kundo"){d.pages[K.pi].st.pop();kDraw();kRes("");saveDoc();return}
-    if(b.id==="kclr"){d.pages[K.pi].st=[];kDraw();kRes("");saveDoc();return}
+    if(b.id==="kundo"){kUndo();kDraw();kRes("");saveDoc();return}
+    if(b.id==="ker"){if(erHeld){erHeld=false;return}erSet(!K.er);return}
+    if(b.id==="kclr"){kSnap();d.pages[K.pi].st=[];kDraw();kRes("");saveDoc();return}
     if(b.id==="kimg"){kImage();return}
     if(b.id==="kfold"||b.id==="kunfold"){K.min=!K.min;store.set("hw:kmin",K.min);const f=$("#kfold");if(f){f.classList.toggle("on",K.min);f.setAttribute("aria-label",K.min?"Pokaż tekst newsa":"Schowaj tekst newsa")}kStrip();kSize();return}
     if(b.id==="kset"){const p=$("#ksetp");p.hidden=!p.hidden;kSize();return}
@@ -356,6 +358,8 @@ function kMount(){kUnmount();K.on=true;K.min=!!store.get("hw:kmin",false);const 
       if(!pg.st.length&&!pg.bl.length)pg.paper=d.paper;else{toast("Nowy rodzaj kartki – na nowej stronie","info");d.pages.push(newPage());K.pi=d.pages.length-1}
       kSize();saveDoc();return}
     kStripClick(e,b)};
+  const eb=$("#ker");let et=0;eb.onpointerdown=()=>{clearTimeout(et);et=setTimeout(()=>{erHeld=true;const m=erMode()==="stroke"?"part":"stroke";store.set("hw:erm",m);eb.dataset.m=m;erSet(true);buzz(12);toast(m==="stroke"?"Gumka: cała kreska":"Gumka: fragment pod gumką","info")},500)};
+  eb.onpointerup=eb.onpointerleave=eb.onpointercancel=()=>clearTimeout(et);
   K.cv=$("#kcv");bindK(K.cv);if(isElemDoc())eStrip();if(d.sents.length){kStrip();if(api.news&&api.news.load)api.news.load(()=>{if(K.on)kStrip()})}
   if(!kMount.rs){kMount.rs=true;addEventListener("resize",()=>{if(K.on)kSize()})}
   requestAnimationFrame(kSize)}
@@ -381,15 +385,32 @@ function kSize(cb){if(!K.on)return;const pg=$("#kpage");if(!pg)return;const r=pg
   const d=K.doc;if(isElemDoc()&&!K.checked)eStrip();$("#kpn").textContent=`${K.pi+1} / ${d.pages.length}`;$("#kprev").disabled=K.pi===0;$("#knext").disabled=K.pi>=d.pages.length-1;
   const go=()=>{if(d.sents.length&&!blockFor(d.si)){const f=ensureBlock();if(f&&f.pi!==K.pi){K.pi=f.pi;kSize(typeof cb==="function"?cb:null);return}}kDraw();if(typeof cb==="function")cb()};
   const f=`40px ${FONT[style()]}`;(document.fonts&&document.fonts.load?document.fonts.load(f,"абв"):Promise.resolve()).then(go,go)}
+/* 8.66: gumka – stuknięcie włącza/wyłącza, przytrzymanie zmienia tryb: cała kreska albo tylko fragment pod gumką; „Cofnij” przywraca starte */
+let erHeld=false;
+const erMode=()=>store.get("hw:erm","stroke")==="part"?"part":"stroke";
+function erSet(on){K.er=on;const b=$("#ker");if(b){b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);b.dataset.m=erMode()}buzz(6)}
+function kSnap(){K.undo.push({pi:K.pi,snap:K.doc.pages[K.pi].st.slice()})}
+function kUndo(){const pg=K.doc.pages[K.pi];for(let i=K.undo.length-1;i>=0;i--){const u=K.undo[i];if(u.pi!==K.pi)continue;K.undo.splice(i,1);if(u.snap)pg.st=u.snap;else pg.st.pop();return}pg.st.pop()}
+const segD=(p,a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],l=dx*dx+dy*dy;let t=l?((p[0]-a[0])*dx+(p[1]-a[1])*dy)/l:0;t=Math.max(0,Math.min(1,t));return Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dy)};
+function erAt(a,b){const pg=K.doc.pages[K.pi],r=14/K.s,part=erMode()==="part",near=q=>segD(q,a,b)<r;let hit=false;const out=[];
+  pg.st.forEach(s=>{if(!s.some(near)&&!(s.length>1&&s.some((q,i)=>i&&segD(a,s[i-1],q)<r))){out.push(s);return}hit=true;if(!part)return;
+    let run=[];s.forEach(q=>{if(near(q)){if(run.length>1)out.push(run);run=[]}else run.push(q)});if(run.length>1)out.push(run)});
+  if(hit){pg.st=out;const u=K.undo[K.undo.length-1];if(u&&u.snap){if(!u.hit){sfx&&sfx("swipe");buzz(5)}u.hit=1}}
+  kDraw();const c=K.ctx;if(c){c.save();c.strokeStyle=col("--muted");c.lineWidth=1.2;c.setLineDash([3,3]);c.beginPath();c.arc(b[0]*K.s,b[1]*K.s,14,0,7);c.stroke();c.restore()}}
 function bindK(cv){let cur=null,pid=null;
   const pos=e=>{const r=cv.getBoundingClientRect();return [(e.clientX-r.left)/K.s,(e.clientY-r.top)/K.s]};
   const okType=e=>{if(e.pointerType==="pen"){store.set("hw:pen",true);return true}
     if(e.pointerType==="touch"){const m=S().hwPen||"auto";if(m==="pen")return false;if(m==="auto"&&penSeen())return false;if((e.width||0)>45||(e.height||0)>45)return false}return true};
-  cv.onpointerdown=e=>{if(pid!=null||!okType(e))return;e.preventDefault();pid=e.pointerId;try{cv.setPointerCapture(pid)}catch(x){}cur=[pos(e)];K.doc.pages[K.pi].st.push(cur);if(K.checked){K.checked=false;kDraw()}};
-  cv.onpointermove=e=>{if(e.pointerId!==pid||!cur)return;e.preventDefault();const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e],ctx=K.ctx,s=K.s;
+  let erase=false,erLast=null;
+  cv.onpointerdown=e=>{if(pid!=null||!okType(e))return;e.preventDefault();pid=e.pointerId;try{cv.setPointerCapture(pid)}catch(x){}if(K.checked){K.checked=false;kDraw()}
+    erase=!!K.er||e.button===5||(e.buttons&32)===32;
+    if(erase){kSnap();erLast=pos(e);erAt(erLast,erLast);return}
+    cur=[pos(e)];K.doc.pages[K.pi].st.push(cur);K.undo.push({pi:K.pi,d:1})};
+  cv.onpointermove=e=>{if(e.pointerId!==pid)return;if(erase){e.preventDefault();const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];evs.forEach(ev=>{const p=pos(ev);erAt(erLast,p);erLast=p});return}
+    if(!cur)return;e.preventDefault();const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e],ctx=K.ctx,s=K.s;
     evs.forEach(ev=>{const p=pos(ev),l=cur[cur.length-1];if(Math.hypot(p[0]-l[0],p[1]-l[1])*s<1.2)return;cur.push(p);
       ctx.strokeStyle=col("--ink");ctx.lineWidth=LY.thick;ctx.lineCap="round";ctx.beginPath();ctx.moveTo(l[0]*s,l[1]*s);ctx.lineTo(p[0]*s,p[1]*s);ctx.stroke()})};
-  const up=e=>{if(e.pointerId!==pid)return;pid=null;cur=null;kDraw();saveDoc()};
+  const up=e=>{if(e.pointerId!==pid)return;pid=null;cur=null;if(erase){erase=false;erLast=null;const u=K.undo[K.undo.length-1];if(u&&u.snap&&!u.hit)K.undo.pop()}kDraw();saveDoc()};
   cv.onpointerup=up;cv.onpointercancel=up;cv.oncontextmenu=e=>e.preventDefault()}
 function kRes(h){const r=$("#hwres");if(r)r.innerHTML=h}
 /* pasek z tekstem newsa: nowe słowa wyróżnione, z tłumaczeniem; stuknięte słowo → tłumaczenie i „Do fiszek” */
@@ -448,7 +469,7 @@ function kImage(){const d=K.doc,p=d.pages[K.pi],W=1240,c=document.createElement(
     const a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=name;document.body.appendChild(a);a.click();a.remove();toast("Zapisano obrazek")},"image/png")}
 function kartka(){if(!K.doc)K.doc=newDoc(null);if(!K.on)kMount()}
 function startKartka(src,mode,opt){K.doc=newDoc(src);if(mode)K.doc.mode=mode;if(opt){if(opt.t)K.doc.t=opt.t;if(opt.say)K.doc.say=opt.say;if(opt.src)K.doc.src=opt.src;
-    if(opt.sl){K.doc.sl=opt.sl;if(Array.isArray(opt.ink)&&opt.ink.length)K.doc.pages=opt.ink.map(p=>({st:p.st.map(x=>x.slice()),bl:[],next:0,paper:p.paper||K.doc.paper}))}}K.pi=0;K.quizDone=false}
+    if(opt.sl){K.doc.sl=opt.sl;if(Array.isArray(opt.ink)&&opt.ink.length)K.doc.pages=opt.ink.map(p=>({st:p.st.map(x=>x.slice()),bl:[],next:0,paper:p.paper||K.doc.paper}))}}K.pi=0;K.quizDone=false;K.undo=[]}
 /* 8.55: tusz kartki do rozpoznawania pisma – obrazy stron (przycięte do zapisanego miejsca) i linie kresek */
 const inkBox=st=>{let a=1e9,b=1e9,c=-1e9,d=-1e9;st.forEach(s=>s.forEach(([x,y])=>{if(x<a)a=x;if(y<b)b=y;if(x>c)c=x;if(y>d)d=y}));return {x0:a,y0:b,x1:c,y1:d}};
 function inkImages(pages,w){return (pages||[]).filter(p=>p.st&&p.st.length).map(p=>{const B=inkBox(p.st),m=.03,x0=Math.max(0,B.x0-m),y0=Math.max(0,B.y0-m),x1=Math.min(1,B.x1+m),y1=Math.min(1.4142,B.y1+m),

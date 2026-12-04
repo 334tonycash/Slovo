@@ -36,7 +36,7 @@ try{
   await go(p,'nadzis/s0',500);
   await p.waitForFunction(t=>window.SlovoLektor.ready(t.split(/(?<=[.!?…])\s+/),{voice:"dmitri",ls:1})===1,TX,{timeout:60000}).catch(()=>{});
   ok("Nagranie newsa przygotowane zawczasu",await p.evaluate(t=>window.SlovoLektor.ready(t.split(/(?<=[.!?…])\s+/),{voice:"dmitri",ls:1}),TX)===1);
-  await p.evaluate(()=>{window.__st=[];const o=AudioBufferSourceNode.prototype.start;AudioBufferSourceNode.prototype.start=function(t){window.__st.push([t,this.buffer.duration]);return o.apply(this,arguments)}});
+  await p.evaluate(()=>{window.__st=[];const o=AudioBufferSourceNode.prototype.start;AudioBufferSourceNode.prototype.start=function(t){if(this.buffer&&this.buffer.duration>.2)window.__st.push([t,this.buffer.duration]);return o.apply(this,arguments)}});
   const t0=Date.now();await p.click('#slp');await p.waitForFunction(()=>window.__st.length>=3,null,{timeout:5000}).catch(()=>{});
   ok("Start od razu, wszystkie zdania ustawione jedno za drugim",await p.evaluate(()=>window.__st.length===3&&window.__st.every((x,i)=>!i||Math.abs(x[0]-(window.__st[i-1][0]+window.__st[i-1][1]))<.01)),(Date.now()-t0)+" ms, "+JSON.stringify(await p.evaluate(()=>window.__st.map(x=>x.map(y=>+y.toFixed(2))))));
   await p.waitForTimeout(3600);ok("Licznik zdań idzie dalej",/Zdanie [23] z 3/.test(await p.textContent('#slcnt')),await p.textContent('#slcnt'));

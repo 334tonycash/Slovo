@@ -50,7 +50,7 @@ function highlight(text,q){
 
 /* ---------- Ustawienia ---------- */
 /* domyślne ustawienia po instalacji (8.42: zestaw Oskara z 28.11.2026, bez zdjęcia tła) */
-const DEFAULTS={"voice":"piper","pvoice":"dmitri","aiTr":true,"aiWhy":true,"nfDone":"ok","odmKind":"std","odmSteps":"case","odmCases":"all","odmC1":true,"odmC2":true,"odmC3":true,"odmC4":true,"odmC5":true,"ntSound":"dzwonek","ntProv":true,"ntFact":true,"ntAkt":true,"homeChrome":"faint","resPlain":true,"dateLang":"ru","dateNum":"both","loadWait":"limit","loadSkip":true,"hz":"max","bg":"none","bgBlobs":false,"bgMove":true,"bgAll":true,"bgDim":"h","bgBlur":"s","orbStyle":"color","histDays":"30","calDays":"30","notif":true,"ntOn1":true,"ntOn2":true,"ntOn3":true,"ntT1":"08:00","ntT2":"14:00","ntT3":"20:00","ntWeather":true,"ntWord":true,"start":"menu","flip":"flip","cardTag":"hide","homeProgress":false,"fsSwipe":"judge","counter":"split","theme":"dark","textSize":"s","accents":true,"ttsRate":"n","exKbd":true,"fquiz":false,"gearPos":"top","orbPos":"center","ansMode":"click","pickMode":"form","showTyping":true,"showDykt":true,"showDaily":true,"groupCount":false,"selfDot":false,"tab_teoria":true,"tab_slowka":true,"tab_teksty":true,"tab_czasowniki":true,"tab_cwiczenia":true,"tab_fiszki":true,"umiem":false,"games":false,"txTasks":false,"ctxCard":false,"exam":false,"examLen":"30","exLevels":true,"exSort":"level","exRule":true,"exSelf":true,"drillOn":true,"optCount":"6","tileFakes":true,"slMode":"pen","hwStyle":"adult","hwTrace":true,"hwCopy":true,"hwMem":true,"hwAnim":true,"hwScore":"hist","hwPen":"auto","hwSize":"m","hwGuides":true,"hwPaper":"lines","hwNewsMode":"trace","hwNewHi":true,"hwTapWord":true,"hwQuiz":false,"hwSave":true,"hwKSize":"m","accentC":"uj","design":"uj","lkPrep":"topic","lkLong":"first","sound":true,"haptics":true,"celebrate":true,"showStreak":true,"odmMode":"click","odmLevel":"hard","streakFisz":true,"streakOdm":true,"streakNews":true,"streakSluch":false,"wChips":false,"deckBar":false,"fsBtn":false,"exNav":false,"v60":true,"dailyN":"25","newsN":"3","srcMeduza":true,"srcSwoboda":true,"showFiles":true,"showStudia":true,"showNauka":true,"showGram":true,"offDays":"7","devMode":"auto","showBadges":true,"goalC":"20","goalR":"1","goalW":"1","v29":true,"v31":true,"v41":true,"v51":true,"v511":true,"order1":["files","sec:N","sec:S"],"v612":true,"v616":true};
+const DEFAULTS={"voice":"piper","pvoice":"dmitri","aiTr":true,"aiWhy":true,"nfDone":"ok","odmKind":"std","odmSteps":"case","odmCases":"all","odmC1":true,"odmC2":true,"odmC3":true,"odmC4":true,"odmC5":true,"ntSound":"dzwonek","ntProv":true,"ntFact":true,"ntAkt":true,"homeChrome":"faint","resPlain":true,"dateLang":"ru","dateNum":"both","loadWait":"limit","loadSkip":true,"hz":"max","bg":"none","bgBlobs":false,"bgMove":true,"bgAll":true,"bgDim":"h","bgBlur":"s","orbStyle":"color","histDays":"30","calDays":"30","notif":true,"ntOn1":true,"ntOn2":true,"ntOn3":true,"ntT1":"08:00","ntT2":"14:00","ntT3":"20:00","ntWeather":true,"ntWord":true,"start":"menu","flip":"flip","cardTag":"hide","homeProgress":false,"fsSwipe":"judge","counter":"split","theme":"dark","textSize":"s","accents":true,"ttsRate":"n","exKbd":true,"fquiz":false,"gearPos":"top","orbPos":"center","ansMode":"click","pickMode":"form","showTyping":true,"showDykt":true,"showDaily":true,"groupCount":false,"selfDot":false,"tab_teoria":true,"tab_slowka":true,"tab_teksty":true,"tab_czasowniki":true,"tab_cwiczenia":true,"tab_fiszki":true,"umiem":false,"games":false,"txTasks":false,"ctxCard":false,"exam":false,"examLen":"30","exLevels":true,"exSort":"level","exRule":true,"exSelf":true,"drillOn":true,"optCount":"6","tileFakes":true,"slMode":"pen","hwStyle":"adult","hwTrace":true,"hwCopy":true,"hwMem":true,"hwAnim":true,"hwScore":"hist","hwPen":"auto","hwSize":"m","hwGuides":true,"hwPaper":"lines","hwNewsMode":"trace","hwNewHi":true,"hwTapWord":true,"hwQuiz":false,"hwSave":true,"hwKSize":"m","accentC":"av","design":"av","lkPrep":"topic","lkLong":"first","sound":true,"haptics":true,"celebrate":true,"showStreak":true,"odmMode":"click","odmLevel":"hard","streakFisz":true,"streakOdm":true,"streakNews":true,"streakSluch":false,"wChips":false,"deckBar":false,"fsBtn":false,"exNav":false,"v60":true,"dailyN":"25","newsN":"3","srcMeduza":true,"srcSwoboda":true,"showFiles":true,"showStudia":true,"showNauka":true,"showGram":true,"offDays":"7","devMode":"auto","showBadges":true,"goalC":"20","goalR":"1","goalW":"1","v29":true,"v31":true,"v41":true,"v51":true,"v511":true,"order1":["files","sec:N","sec:S"],"v612":true,"v616":true};
 let S=Object.assign({},DEFAULTS,store.get("settings",{}));
 /* migracje z wersji 2.9–5.27 usunięte w 7.6 – wszystkie urządzenia je przeszły */
 /* 6.0: czysty wygląd z projektu także w zainstalowanej aplikacji (postęp i pozostałe ustawienia zostają) */
@@ -60,8 +60,8 @@ if(!S.v616){S.streakSluch=false;S.v616=true;store.set("settings",S)}
 /* 8.57: Słuchanie dnia – notatka rysikiem na kartce A4 jako domyślna */
 if(!S.v857){S.slMode="pen";S.v857=true;store.set("settings",S)}
 if(!S.v863){S.bgBlobs=false;S.orbStyle="color";S.v863=true;store.set("settings",S)}
-/* 8.64: wygląd „Uniwersytecki” (styl studiów eurazjatyckich i rosjoznawstwa UJ) dla wszystkich */
-if(!S.v864){S.design="uj";S.accentC="uj";S.v864=true;store.set("settings",S)}
+/* 8.66: wygląd „Awangarda” (rosyjski konstruktywizm) zamiast „Uniwersyteckiego” */
+if(!S.v866){if(S.design!=="classic")S.design="av";if(!S.v864||!S.accentC||S.accentC==="uj")S.accentC="av";S.v864=S.v866=true;store.set("settings",S)}
 /* 8.65: głos bez czekania – jednorazowo nagrywa się wszystko, potem otwarte tematy; długie teksty od pierwszego zdania */
 if(!S.v865){S.lkPrep="topic";S.lkLong="first";S.v865=true;store.set("settings",S)}
 /* 6.12: trudniejsza Odmiana dnia jako domyślna */
@@ -158,17 +158,13 @@ function applyLook0(){
   r.setAttribute("data-theme",dark?"dark":"light");
   r.style.setProperty("--ts",TEXT_SCALE[S.textSize]||1);
   r.classList.toggle("isdark",dark);
-  r.classList.toggle("uj",isUJ());ujMap();
+  r.classList.toggle("av",isAV());
   /* paski systemowe w kolorze tła aplikacji */
   try{if(A&&A.setBars)A.setBars(dark?0xFF000000|0:0xFFF2F2F7|0,dark)}catch(e){}
   try{applyBg()}catch(e){}
   try{const hm=S.hz!=="60";if(window.AndroidHz&&applyLook._hz!==hm){applyLook._hz=hm;AndroidHz.set(hm)}}catch(e){}
 }
-/* 8.64: wygląd „Uniwersytecki” – mapa Eurazji pod ekranem startowym */
-const isUJ=()=>(S.design||"uj")==="uj";
-function ujMap(){let L=document.getElementById("ujmap");const E=window.EURAZJA;
-  if(!isUJ()||!E||!document.body){if(L)L.remove();return}
-  if(!L){L=document.createElement("div");L.id="ujmap";L.setAttribute("aria-hidden","true");L.innerHTML=E.svg("ujm");document.body.prepend(L)}}
+const isAV=()=>(S.design||"av")==="av";
 const hzMax=()=>{try{return window.AndroidHz?AndroidHz.max():60}catch(e){return 60}};
 try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{if(S.theme==="system")applyLook()})}catch(e){}
 window.__sysNight=()=>applyLook();
@@ -320,6 +316,7 @@ const I={
   cards:'<rect x="7.5" y="3.5" width="12" height="15" rx="2.5"/><path d="M4.5 7.5v10a3 3 0 0 0 3 3h8"/>',
   tap:'<path d="M9.5 11.5V5.8a1.5 1.5 0 0 1 3 0v5.2M12.5 10.5V9.3a1.5 1.5 0 0 1 3 0v1.7M15.5 10.8a1.5 1.5 0 0 1 3 0v3.7a6 6 0 0 1-6 6h-.8a5.5 5.5 0 0 1-4.3-2.1L4.8 15a1.5 1.5 0 0 1 2.3-1.9l2.4 2.4"/>',
   undo:'<path d="M8.5 13.5L4 9l4.5-4.5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>',
+  eraser:'<path d="M7 21l-4.3-4.3a2.4 2.4 0 0 1 0-3.4l9.6-9.6a2.4 2.4 0 0 1 3.4 0l5.6 5.6a2.4 2.4 0 0 1 0 3.4L13 21"/><path d="M22 21H7"/><path d="M5 11l9 9"/>',
   reset:'<path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3L4.5 9"/><path d="M4.5 4.5V9H9"/>',
   back5:'<path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3L4.5 9"/><path d="M4.5 4.5V9H9"/><path d="M10.5 10h3l-.3 2.5h.6a1.6 1.6 0 1 1-1.6 2"/>',
   sliders:'<path d="M4 7.5h9M17.5 7.5H20M4 16.5h2.5M11 16.5h9"/><circle cx="15.2" cy="7.5" r="2.2"/><circle cx="8.8" cy="16.5" r="2.2"/>',
@@ -404,7 +401,7 @@ function goBack(){history.length>1?history.back():(location.hash="")}
    EKRAN TEMATÓW – tylko tematy (postęp/numery do włączenia w Ustawieniach)
    ====================================================================== */
 const GROUPS=["Studia eurazjatyckie","Rosjoznawstwo","Gramatyka"];
-const VERSION="8.65";
+const VERSION="8.66";
 function greeting(){const h=new Date().getHours();return h>=5&&h<18?"Добрый день":"Добрый вечер"}
 /* ---------- Menu główne: kółka na orbicie ----------
    poziom 0: „Начать”; 1: Studia / Nauka / Moje pliki (#o); 2: sekcja (#o/S, #o/N); 3: tematy kierunku (#o/<nr>); 4: podgrupa (#o/<nr>/<nr>). */
@@ -923,7 +920,7 @@ const SETPAGES={
     {h:"Kopia i zaawansowane",items:[{go:"bk"},{go:"adv"}]}],
     acts:{acc:b=>{S.accentC=b.dataset.v;saveSettings();applyAccent();$$(".swatch").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v===b.dataset.v));buzz(6);sfx("ok")}}},
   wyglad:{t:"Motyw",ic:"moon",c:"#5856D6",up:"",groups:[
-    {h:"Styl",items:[{seg:"design",o:[["uj","Uniwersytecki"],["classic","Klasyczny"]]}],hi:"Uniwersytecki – w duchu studiów eurazjatyckich i rosjoznawstwa UJ: kolory uczelni, szeryfowe nagłówki, mapa Eurazji, dźwięki dzwonków i strun, pieczątka „Зачёт” za ukończone zadania. • Klasyczny – poprzedni wygląd i dźwięki."},
+    {h:"Styl",items:[{seg:"design",o:[["av","Awangarda"],["classic","Klasyczny"]]}],hi:"Awangarda – w duchu rosyjskiego konstruktywizmu: papier i grafit, jedna czerwień, czerwony klin jako znak, kroje Unbounded i Onest. • Klasyczny – poprzedni wygląd z kolorowymi kółkami."},
     {items:[{r:"theme",o:[["system","Automatyczny","Jasny albo ciemny – jak w telefonie."],["light","Jasny"],["dark","Ciemny"]]}]},
     {h:"Data na górze",items:[{seg:"dateLang",o:[["ru","Po rosyjsku"],["pl","Po polsku"]]},{seg:"dateNum",o:[["both","Cyframi i słownie"],["digits","Tylko cyframi"]]}],hi:"Data i napis „Dziś” na ekranie Na dziś. • Słownie: pod datą, np. „двадцать восьмое ноября”. • Kreski akcentu – gdy włączone Akcenty."},
     {h:"Układ",items:[{r:"devMode",o:[["auto","Automatyczny","Aplikacja sama rozpoznaje, czy to telefon, tablet czy komputer."],["phone","Telefon"],["tablet","Tablet"],["desktop","Komputer"]]}],f:()=>`Teraz: ${({phone:"telefon",tablet:"tablet",desktop:"komputer"})[detectDevice()]} (rozpoznany automatycznie).`},
@@ -2544,7 +2541,7 @@ function closeFull(silent){
 let TY=null;
 function typing(){return TY||(TY=window.RosyjskiTyping({$,$$,esc,store,icon,toast,buzz,goBack,segHTML,segPress,chipsHTML,reduceMotion,plural,TOPICS,speak,ttsTap,ttsAvailable,accentsOn:()=>!!S.accents,act:k=>act(k)}))}
 let PIS=null;
-window.__pis=()=>pismo();function pismo(){return PIS||(PIS=window.RosyjskiPismo({$,esc,store,icon,toast,buzz,TOPICS,speak:ttsAvailable()?(t=>ttsTap(t,t,document.activeElement&&document.activeElement.closest?document.activeElement.closest("button"):null)):null,sayLong:ttsAvailable()?((ss,f,on,d)=>sayLong(ss,f,on,d)):null,stopSay:()=>stopSpeak(),S:()=>S,act:k=>act(k),go:sub=>{location.hash="pismo"+(sub?"/"+sub:"")},back:goBack,slInk:(id,pages)=>slInkSet(id,pages),
+window.__pis=()=>pismo();function pismo(){return PIS||(PIS=window.RosyjskiPismo({$,esc,store,icon,toast,buzz,sfx,TOPICS,speak:ttsAvailable()?(t=>ttsTap(t,t,document.activeElement&&document.activeElement.closest?document.activeElement.closest("button"):null)):null,sayLong:ttsAvailable()?((ss,f,on,d)=>sayLong(ss,f,on,d)):null,stopSay:()=>stopSpeak(),S:()=>S,act:k=>act(k),go:sub=>{location.hash="pismo"+(sub?"/"+sub:"")},back:goBack,slInk:(id,pages)=>slInkSet(id,pages),
   news:{load:cb=>loadSlownik(cb),lookup:w=>dictLookup(w),known:w=>{const r=dictLookup(w);return !!r&&(r.from==="app"||r.from==="news")},pop:(w,s,a)=>newsWordPop(w,s,a),
     distract:n=>{const v=[...new Set([...appVocab().values()].map(x=>String(x.pl).split(/[;,(]/)[0].trim()).filter(x=>x&&x.length<40&&!/[←→]/.test(x)))];return shuffle(v).slice(0,n)},
     add:list=>{const l=newsDeck();list.forEach(x=>{if(!l.some(y=>lowE(y.ru)===lowE(x.ru)))l.unshift({ru:x.ru,pl:String(x.pl).slice(0,120),s:String(x.s||"").slice(0,300),t:x.t||"",d:DAY()})});store.set("newsdeck",l)},
@@ -3358,7 +3355,7 @@ function syncTyping(sub){
    świętowanie (konfetti), menu ⋯ i opisy pod ⓘ
    ====================================================================== */
 /* --- kolor akcentu --- */
-const ACCENTS=[["uj","Uniwersytecki","#005CA7","#E9B949"],["blue","Niebieski","#007AFF","#0A84FF"],["green","Zielony","#34C759","#30D158"],["orange","Pomarańczowy","#FF9500","#FF9F0A"],["pink","Różowy","#FF2D55","#FF375F"],["purple","Fioletowy","#AF52DE","#BF5AF2"],["teal","Morski","#30B0C7","#40C8E0"],["indigo","Indygo","#5856D6","#5E5CE6"],["red","Czerwony","#FF3B30","#FF453A"]];
+const ACCENTS=[["av","Awangarda","#C62A1F","#E5483B"],["blue","Niebieski","#007AFF","#0A84FF"],["green","Zielony","#34C759","#30D158"],["orange","Pomarańczowy","#FF9500","#FF9F0A"],["pink","Różowy","#FF2D55","#FF375F"],["purple","Fioletowy","#AF52DE","#BF5AF2"],["teal","Morski","#30B0C7","#40C8E0"],["indigo","Indygo","#5856D6","#5E5CE6"],["red","Czerwony","#FF3B30","#FF453A"]];
 function applyAccent(){const a=ACCENTS.find(x=>x[0]===S.accentC)||ACCENTS[0],r=document.documentElement;r.dataset.acc=a[0];r.style.setProperty("--acc",a[2]);r.style.setProperty("--acc-d",a[3])}
 applyAccent();
 
@@ -3385,10 +3382,10 @@ function popBuf(c,back){const kk=typeof back==="number"?back:(back?.84:1),key="k
   for(let i=0;i<n;i++){o[i]=((d[i-1]||0)+d[i]+(d[i+1]||0))/3;pk=Math.max(pk,Math.abs(o[i]))}
   const g=Math.pow(10,(back?-12:-11)/20)*.8/(pk||1);for(let i=0;i<n;i++)o[i]*=g;
   return POPBUF[key]=buf}
-function orbPop(k){if(S.sound===false)return;try{const c=actx();if(!c)return;const s=c.createBufferSource(),g=c.createGain();g.gain.value=.85;s.buffer=popBuf(c,k);s.connect(g);g.connect(c.destination);s.start(c.currentTime+.003)}catch(e){}}
+function orbPop(k){if(S.sound===false)return;try{const c=actx();if(!c)return;const s=c.createBufferSource(),g=c.createGain();g.gain.value=.85;s.buffer=popBuf(c,k);s.connect(g);g.connect(bus(c));s.start(c.currentTime+.003)}catch(e){}}
 /* 8.7: szklana nuta zderzenia kółek – każde kółko inna nuta akordu (pentatonika), głośność od siły uderzenia */
 /* krótkie podświetlenie elementu – przez Web Animations, żeby nie restartować jego własnych animacji CSS */
-function flash(el){try{if(el._fl)el._fl.cancel();if(isUJ()){el._fl=el.animate([{outline:"1.5px solid color-mix(in srgb,var(--gold) 80%,transparent)",outlineOffset:"0px"},{outline:"1px solid color-mix(in srgb,var(--gold) 0%,transparent)",outlineOffset:"16px"}],{duration:560,easing:"cubic-bezier(.2,.7,.3,1)"});return}el._fl=el.animate([{boxShadow:"0 0 0 0 color-mix(in srgb,var(--accent) 60%,transparent),0 0 22px 4px color-mix(in srgb,var(--accent) 45%,transparent)",filter:"brightness(1.2)"},
+function flash(el){try{if(el._fl)el._fl.cancel();if(isAV()){el._fl=el.animate([{outline:"2px solid color-mix(in srgb,var(--red) 85%,transparent)",outlineOffset:"0px"},{outline:"1px solid color-mix(in srgb,var(--red) 0%,transparent)",outlineOffset:"14px"}],{duration:560,easing:"cubic-bezier(.2,.7,.3,1)"});return}el._fl=el.animate([{boxShadow:"0 0 0 0 color-mix(in srgb,var(--accent) 60%,transparent),0 0 22px 4px color-mix(in srgb,var(--accent) 45%,transparent)",filter:"brightness(1.2)"},
   {boxShadow:"0 0 0 14px color-mix(in srgb,var(--accent) 0%,transparent),0 0 0 0 transparent",filter:"brightness(1)"}],{duration:550,easing:"ease-out",composite:"replace"})}catch(e){}}
 /* każdy poziom menu ma swoją melodię (pentatonika w innej tonacji) */
 const MELS=[[293.66,369.99,440,493.88,587.33,739.99,880,987.77],   /* start – D-dur (oktawę niżej, ciszej) */
@@ -3398,52 +3395,36 @@ const MELS=[[293.66,369.99,440,493.88,587.33,739.99,880,987.77],   /* start – 
   [622.25,698.46,783.99,932.33,1046.5,1244.51,1396.91,1567.98]];        /* podgrupy – Es-dur */
 const melFor=lv=>MELS[Math.max(0,Math.min(MELS.length-1,lv|0))];
 function chimeF(f,v){if(S.sound===false)return;try{const c=actx();if(!c)return;const t=c.currentTime+.002,vol=Math.max(.012,Math.min(.085,.014+v*.045));
-  const out=c.createGain();out.gain.value=1;out.connect(c.destination);
+  const out=c.createGain();out.gain.value=1;out.connect(bus(c));
   [[1,1,1.1],[2.76,.32,.45],[5.4,.1,.22]].forEach(([m,a,d])=>{const o=c.createOscillator(),g=c.createGain();o.type="sine";o.frequency.value=f*m;
     g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol*a,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(out);o.start(t);o.stop(t+d+.05)})}catch(e){}}
-function softFlip(back,c0){const c=c0||actx();if(!c)return;const s=c.createBufferSource(),g=c.createGain();g.gain.value=.45;s.buffer=popBuf(c,back);s.connect(g);g.connect(c.destination);s.start(c.currentTime+.003)}
-/* 8.64: dźwięki wyglądu „Uniwersytecki” – szarpana struna (jak bałałajka), dzwonki cerkiewne, szelest kartki, stuk pieczątki */
-const PLK={};
-function pluckBuf(c,f,dur,br){const R=c.sampleRate,key=f+"_"+br+"_"+R;if(PLK[key])return PLK[key];
-  const n=Math.floor(R*dur),L=Math.max(2,Math.round(R/f)),d=new Float32Array(n),b=new Float32Array(L);let pk=0,lp=0;
-  for(let i=0;i<L;i++){lp=lp*(1-br)+(Math.random()*2-1)*br;b[i]=lp}
-  for(let i=0,j=0;i<n;i++){const a=b[j],nx=b[(j+1)%L];b[j]=.4985*(a+nx);d[i]=a;pk=Math.max(pk,Math.abs(a));j=(j+1)%L}
-  const fk=Math.floor(R*.01);for(let i=0;i<n;i++){d[i]=d[i]/(pk||1)*Math.min(1,(n-i)/fk)}
-  const buf=c.createBuffer(1,n,R);buf.getChannelData(0).set(d);return PLK[key]=buf}
-function pluck(f,at,vol,dur,br){const c=actx();if(!c)return;const s=c.createBufferSource(),g=c.createGain(),lp=c.createBiquadFilter();
-  s.buffer=pluckBuf(c,Math.round(f),dur||.9,br||.55);lp.type="lowpass";lp.frequency.value=Math.min(9000,f*7);g.gain.value=vol||.12;
-  s.connect(lp);lp.connect(g);g.connect(c.destination);s.start(c.currentTime+(at||0)+.003)}
-function bell(f,at,vol,dur){const c=actx();if(!c)return;const t=c.currentTime+(at||0)+.003,D=dur||1.6,out=c.createGain();out.gain.value=vol||.05;out.connect(c.destination);
-  [[.5,.35,1.1],[1,1,1],[1.19,.38,.7],[1.5,.22,.55],[2,.3,.5],[2.74,.16,.32],[4.07,.08,.2]].forEach(([m,a,d])=>{const o=c.createOscillator(),g=c.createGain();o.type="sine";o.frequency.value=f*m;
-    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(a,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+D*d);o.connect(g);g.connect(out);o.start(t);o.stop(t+D*d+.05)})}
-function thud(at,vol){const c=actx();if(!c)return;tone(95,at||0,.14,"sine",(vol||.1),55);noise(at||0,.07,(vol||.1)*.5,300,140)}
-const PENTA=[293.66,349.23,392,440,523.25,587.33,698.46,783.99,880,1046.5];   /* d-moll pentatonika */
-function sfxUJ(k,n){const up=Math.pow(2,Math.min(n||0,14)/12);
-  if(k==="tap")tone(1250,0,.025,"triangle",.014);
-  else if(k==="flip"){noise(0,.13,.03,2200,5200);tone(n?330:392,.01,.05,"sine",.018)}
-  else if(k==="swipe")noise(0,.2,.035,3200,900);
-  else if(k==="ok"){pluck(440*up,0,.13,.9,.6);pluck(659.25*up,.075,.1,1.1,.6)}
-  else if(k==="no"){pluck(146.83,0,.13,.35,.25);tone(110,0,.12,"sine",.03,90)}
-  else if(k==="combo"){[0,2,4,7].forEach((x,i)=>pluck(PENTA[Math.min(PENTA.length-1,x+Math.min(n||0,4))]*1,i*.07,.1,.9,.65))}
-  else if(k==="done"){[587.33,739.99,880].forEach((f,i)=>bell(f*2,i*.14,.03,1.4));bell(293.66,.42,.03,2.2)}
-  else if(k==="gold"){[1174.66,1318.51,1174.66,1567.98,1318.51,1760].forEach((f,i)=>bell(f,i*.09,.022,.9));bell(392,.62,.045,2.6);bell(196,.64,.035,3.2)}
-  else if(k==="badge"){thud(0,.11);bell(880,.12,.035,1.4)}
-  else if(k==="stamp"){thud(0,.13);noise(.005,.05,.04,1600,600)}
-  else if(k==="ring"){bell(659.25,0,.04,1.4);bell(987.77,.16,.035,1.4)}
-  else return false;return true}
+/* 8.66: dźwięki – miękkie, krótkie, dotykowe: wspólna szyna (lekki kompresor i ciepły filtr), marimba z miękką pałeczką, bańka przy stuknięciu */
+let BUS=null;
+function bus(c){if(BUS&&BUS.context===c)return BUS;const cm=c.createDynamicsCompressor(),lp=c.createBiquadFilter();
+  cm.threshold.value=-20;cm.knee.value=18;cm.ratio.value=3;cm.attack.value=.003;cm.release.value=.18;lp.type="lowpass";lp.frequency.value=7500;lp.Q.value=.5;
+  cm.connect(lp);lp.connect(c.destination);return BUS=cm}
+/* nuta marimby: sinus podstawowy, alikwot ×4 gaśnie szybko, krótki stuk pałeczki */
+function mar(f,at,vol,dur){const c=actx();if(!c)return;const t=c.currentTime+(at||0)+.004,D=dur||.5,out=bus(c);
+  [[1,1,D],[4,.3,D*.14],[9.8,.06,D*.05]].forEach(([m,a,d])=>{if(f*m>12000)return;const o=c.createOscillator(),g=c.createGain();o.type="sine";o.frequency.value=f*m;
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol*a,t+.003);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(out);o.start(t);o.stop(t+d+.03)})}
+/* tło akordu: ciche sinusy z łagodnym wejściem */
+function pad(fs,at,vol,dur){const c=actx();if(!c)return;const t=c.currentTime+(at||0),out=bus(c);
+  fs.forEach(f=>{const o=c.createOscillator(),g=c.createGain();o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.06);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(out);o.start(t);o.stop(t+dur+.05)})}
+function popAt(k,vol,at){const c=actx();if(!c)return;const s=c.createBufferSource(),g=c.createGain();g.gain.value=vol;s.buffer=popBuf(c,k);s.connect(g);g.connect(bus(c));s.start(c.currentTime+(at||0)+.003)}
+const SCALE=[1046.5,1174.66,1318.51,1567.98,1760,2093,2349.32,2637.02];   /* C-dur pentatonika od C6 */
 function sfx(k,n){if(S.sound===false)return;try{
-  if(isUJ()&&sfxUJ(k,n))return;
-  const up=Math.pow(2,Math.min(n||0,14)/12);
-  if(k==="tap")tone(1500,0,.03,"sine",.025);
-  else if(k==="flip")softFlip(!!n);
-  else if(k==="ok"){tone(784*up,0,.11,"sine",.07);tone(1175*up,.06,.16,"sine",.06)}
-  else if(k==="no"){tone(220,0,.16,"triangle",.07,180)}
-  else if(k==="swipe")noise(0,.16,.04,500,3000);
-  else if(k==="combo"){[784,988,1175,1568].forEach((f,i)=>tone(f*up,i*.06,.14,"triangle",.05))}
-  else if(k==="done"){[523,659,784,1047].forEach((f,i)=>tone(f,i*.09,.22,"sine",.07))}
-  else if(k==="gold"){[523,659,784,1047,1319,1568].forEach((f,i)=>tone(f,i*.08,.26,"sine",.065));[2093,2637].forEach((f,i)=>tone(f,.55+i*.07,.3,"triangle",.03))}
-  else if(k==="badge"){[1047,1319,1568,2093].forEach((f,i)=>tone(f,i*.07,.35,"triangle",.045))}
-  else if(k==="ring"){[659,880,1319].forEach((f,i)=>tone(f,i*.1,.3,"sine",.06))}
+  const up=Math.pow(2,Math.min(n||0,12)/12);
+  if(k==="tap")popAt(1.35,.16);
+  else if(k==="flip"){popAt(n?.84:1,.42);noise(0,.07,.012,2400,4800)}
+  else if(k==="swipe")noise(0,.14,.028,3600,900);
+  else if(k==="ok"){mar(1046.5*up,0,.11,.45);mar(1567.98*up,.055,.09,.6)}
+  else if(k==="no"){mar(392,0,.08,.22);mar(311.13,.075,.07,.32)}
+  else if(k==="combo"){const b=Math.min(n||0,4);[0,1,2,3].forEach((x,i)=>mar(SCALE[Math.min(SCALE.length-1,x+b)],i*.055,.075,.5))}
+  else if(k==="done"){[523.25,659.26,783.99,1046.5].forEach((f,i)=>mar(f,i*.075,.1,.7));pad([261.63,392,659.26],.22,.018,1.5)}
+  else if(k==="gold"){[523.25,659.26,783.99,1046.5,1318.51,1567.98,2093].forEach((f,i)=>mar(f,i*.065,.09,.7));pad([261.63,392,523.25,659.26],.4,.02,2);[2637.02,3135.96].forEach((f,i)=>mar(f,.55+i*.09,.035,.6))}
+  else if(k==="badge"){mar(1567.98,0,.09,.55);mar(2093,.07,.08,.7)}
+  else if(k==="stamp"){tone(150,0,.14,"sine",.13,70);popAt(.7,.35,.004)}
+  else if(k==="ring"){mar(1318.51,0,.08,.6);mar(1760,.11,.07,.8)}
 }catch(e){}}
 document.addEventListener("click",e=>{const b=e.target.closest("button,.irow,[role=button]");if(b&&!b.matches(".card,.flipcard")&&!b.closest(".judge,.kopts,.ktiles,.kline,.kpool")&&!b.disabled)sfx("tap")},true);
 
@@ -3855,22 +3836,22 @@ function comboPop(n){const el=document.createElement("div");el.className="combo"
   void el.offsetWidth;el.classList.add("go");setTimeout(()=>el.remove(),1550)}
 
 /* --- konfetti --- */
-/* 8.64: efekty wyglądu „Uniwersytecki” – pieczątka jak w indeksie i złoty pył (płatki złocenia) zamiast konfetti */
-function ujStamp(t,sub){try{const d=document.createElement("div");d.className="ujstamp";d.setAttribute("aria-hidden","true");
-  d.innerHTML=`<span class="ring"></span><div><b lang="ru">${esc(t)}</b>${sub?`<small>${esc(sub)}</small>`:""}</div>`;document.body.appendChild(d);
-  const rm=reduceMotion(),rot=(-6-Math.random()*6).toFixed(1);
-  const a=d.animate(rm?[{opacity:0},{opacity:1}]:[{opacity:0,transform:`scale(1.9) rotate(${rot*2.2}deg)`},{opacity:1,transform:`scale(.95) rotate(${rot}deg)`,offset:.6},{opacity:1,transform:`scale(1) rotate(${rot}deg)`}],{duration:rm?200:440,easing:"cubic-bezier(.5,0,.75,0)",fill:"forwards"});
-  setTimeout(()=>{sfx("stamp");buzz(18)},rm?0:260);
-  a.finished.then(()=>setTimeout(()=>{const b=d.animate([{opacity:1},{opacity:0}],{duration:600,fill:"forwards",easing:"ease-in"});b.finished.then(()=>d.remove(),()=>d.remove())},1300),()=>d.remove())}catch(e){}}
-function ujDust(gold){if(reduceMotion())return;const c=document.createElement("canvas");c.className="ujdust";document.body.appendChild(c);
-  const k=devicePixelRatio||1,W=c.width=innerWidth*k,H=c.height=innerHeight*k,x=c.getContext("2d");
-  const cols=gold?["#E9B949","#F8D77A","#C9971F","#FFF1C4"]:["#E9B949","#C9971F","#F4EBD6"];
-  const P=Array.from({length:gold?90:55},()=>({x:Math.random()*W,y:-Math.random()*H*.5,vy:(1.2+Math.random()*1.8)*k,sw:Math.random()*6,sa:(1+Math.random()*2)*k,w:(3+Math.random()*5)*k,h:(1.5+Math.random()*2.5)*k,a:Math.random()*6,va:(Math.random()-.5)*.12,c:cols[Math.random()*cols.length|0]}));
+/* 8.66: efekty wyglądu „Awangarda” – plakatowy pasek z napisem przecięty klinem i geometryczne konfetti (koła, kwadraty, kliny, belki) w czerwieni i tuszu */
+function avStamp(t,sub){try{const d=document.createElement("div");d.className="avstamp";d.setAttribute("aria-hidden","true");
+  d.innerHTML=`<b lang="ru">${esc(t)}</b>${sub?`<small>${esc(sub)}</small>`:""}`;document.body.appendChild(d);
+  const rm=reduceMotion();
+  const a=d.animate(rm?[{opacity:0},{opacity:1}]:[{opacity:0,transform:"translateX(-40px) scaleX(.6)"},{opacity:1,transform:"translateX(4px) scaleX(1.02)",offset:.7},{opacity:1,transform:"none"}],{duration:rm?200:420,easing:"cubic-bezier(.22,1,.36,1)",fill:"forwards"});
+  setTimeout(()=>{sfx("stamp");buzz(16)},rm?0:180);
+  a.finished.then(()=>setTimeout(()=>{const b=d.animate([{opacity:1},{opacity:0,transform:"translateY(-8px)"}],{duration:380,fill:"forwards",easing:"ease-in"});b.finished.then(()=>d.remove(),()=>d.remove())},1300),()=>d.remove())}catch(e){}}
+function avConf(gold){if(reduceMotion())return;const c=document.createElement("canvas");c.className="avconf";document.body.appendChild(c);
+  const k=devicePixelRatio||1,W=c.width=innerWidth*k,H=c.height=innerHeight*k,x=c.getContext("2d"),cs=getComputedStyle(document.documentElement);
+  const red=cs.getPropertyValue("--red").trim()||"#C62A1F",ink=cs.getPropertyValue("--ink").trim()||"#1C1A17",cols=[red,red,ink];
+  const P=Array.from({length:gold?64:40},()=>{const a=Math.random()*Math.PI*2,v=(5+Math.random()*9)*k;return {x:W/2,y:H*.42,vx:Math.cos(a)*v,vy:Math.sin(a)*v-5*k,s:(5+Math.random()*7)*k,t:Math.random()*4|0,r:Math.random()*6,vr:(Math.random()-.5)*.2,c:cols[Math.random()*cols.length|0]}});
   const t0=performance.now();let lt=t0;const step=t=>{const el=t-t0,f=Math.min(3,Math.max(0,(t-lt)/16.667));lt=t;x.clearRect(0,0,W,H);
-    P.forEach(p=>{p.y+=p.vy*f;p.sw+=.04*f;p.a+=p.va*f;const sx=p.x+Math.sin(p.sw)*p.sa*8;x.save();x.translate(sx,p.y);x.rotate(p.a);
-      x.globalAlpha=Math.max(0,Math.min(1,(3000-el)/700))*(.55+.45*Math.abs(Math.cos(p.a*3)));x.fillStyle=p.c;x.fillRect(-p.w/2,-p.h/2,p.w,p.h*Math.abs(Math.cos(p.a)));x.restore()});
-    if(el<3000)requestAnimationFrame(step);else c.remove()};requestAnimationFrame(step)}
-function confetti(gold,stamp){if(isUJ()){if(stamp)ujStamp(stamp[0],stamp[1]);ujDust(gold);return}if(reduceMotion())return;const c=document.createElement("canvas");c.className="confetti";document.body.appendChild(c);
+    P.forEach(p=>{p.vy+=.32*k*f;p.vx*=Math.pow(.985,f);p.x+=p.vx*f;p.y+=p.vy*f;p.r+=p.vr*f;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.globalAlpha=Math.max(0,Math.min(1,(2400-el)/600));x.fillStyle=p.c;
+      if(p.t===0){x.beginPath();x.arc(0,0,p.s*.55,0,7);x.fill()}else if(p.t===1)x.fillRect(-p.s/2,-p.s/2,p.s,p.s);else if(p.t===2){x.beginPath();x.moveTo(-p.s,-p.s*.35);x.lineTo(p.s,0);x.lineTo(-p.s,p.s*.35);x.fill()}else x.fillRect(-p.s,-p.s*.16,p.s*2,p.s*.32);x.restore()});
+    if(el<2400)requestAnimationFrame(step);else c.remove()};requestAnimationFrame(step)}
+function confetti(gold,stamp){if(isAV()){if(stamp)avStamp(stamp[0],stamp[1]);avConf(gold);return}if(reduceMotion())return;const c=document.createElement("canvas");c.className="confetti";document.body.appendChild(c);
   const W=c.width=innerWidth*devicePixelRatio,H=c.height=innerHeight*devicePixelRatio,x=c.getContext("2d"),k=devicePixelRatio;
   const cols=gold?["#FFD60A","#FFB800","#FFE680","#FF9F0A","#FFF4C2"]:["#FF3B30","#FF9500","#FFCC00","#34C759","#007AFF","#AF52DE","#FF2D55"];
   const P=Array.from({length:gold?170:130},()=>({x:W/2+(Math.random()-.5)*W*.3,y:H*.35,vx:(Math.random()-.5)*16*k,vy:(-Math.random()*16-6)*k,r:(4+Math.random()*5)*k,c:cols[Math.random()*cols.length|0],a:Math.random()*6,va:(Math.random()-.5)*.3,s:Math.random()<.3}));
@@ -3883,7 +3864,7 @@ function confetti(gold,stamp){if(isUJ()){if(stamp)ujStamp(stamp[0],stamp[1]);ujD
 function celebrate(o){if(S.celebrate===false){sfx(o.perfect?"gold":"done");return}
   const dur=durTxt(o.ms!=null?o.ms:SESS.ms);
   if(o.perfect)stat6("perfect");
-  const sh=sheet(`<div class="celebr${o.perfect?" gold":""}">${isUJ()?`<div class="medal ujmedal"><b lang="ru">${o.perfect?"отлично":"зачёт"}</b></div>`:`<div class="medal">${o.perfect?"🏆":"⭐"}</div>`}<h2>${esc(o.title)}</h2>${o.sub?`<p class="sub">${esc(o.sub)}</p>`:""}
+  const sh=sheet(`<div class="celebr${o.perfect?" gold":""}">${isAV()?`<div class="medal avmedal"><b lang="ru">${o.perfect?"отлично":"зачёт"}</b></div>`:`<div class="medal">${o.perfect?"🏆":"⭐"}</div>`}<h2>${esc(o.title)}</h2>${o.sub?`<p class="sub">${esc(o.sub)}</p>`:""}
     <div class="cstats"><div class="g"><b>${o.y}</b><small>${o.yl||"umiem"}</small></div><div class="r"><b>${o.n}</b><small>${o.nl||"do powtórki"}</small></div><div><b>${dur}</b><small>czas</small></div></div>
     <div class="acts col">${o.again?`<button type="button" class="btn primary block" id="cagain">${esc(o.again)}</button>`:""}<button type="button" class="btn ${o.again?"text":"primary"} block" data-close>Gotowe</button></div></div>`,o.title,true);
   const a=sh.querySelector("#cagain");if(a)a.onclick=()=>{closeLocal();setTimeout(o.onAgain,60)};
