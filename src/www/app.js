@@ -50,7 +50,7 @@ function highlight(text,q){
 
 /* ---------- Ustawienia ---------- */
 /* domyślne ustawienia po instalacji (8.42: zestaw Oskara z 28.11.2026, bez zdjęcia tła) */
-const DEFAULTS={"voice":"piper","pvoice":"dmitri","aiTr":true,"aiWhy":true,"nfDone":"ok","odmKind":"std","odmSteps":"case","odmCases":"all","odmC1":true,"odmC2":true,"odmC3":true,"odmC4":true,"odmC5":true,"ntSound":"dzwonek","ntProv":true,"ntFact":true,"ntAkt":true,"homeChrome":"faint","resPlain":true,"dateLang":"ru","dateNum":"both","loadWait":"limit","loadSkip":true,"hz":"max","bg":"none","bgBlobs":false,"bgMove":true,"bgAll":true,"bgDim":"h","bgBlur":"s","orbStyle":"color","histDays":"30","calDays":"30","notif":true,"ntOn1":true,"ntOn2":true,"ntOn3":true,"ntT1":"08:00","ntT2":"14:00","ntT3":"20:00","ntWeather":true,"ntWord":true,"start":"menu","flip":"flip","cardTag":"hide","homeProgress":false,"fsSwipe":"judge","counter":"split","theme":"dark","textSize":"s","accents":true,"ttsRate":"n","exKbd":true,"fquiz":false,"gearPos":"top","orbPos":"center","ansMode":"click","pickMode":"form","showTyping":true,"showDykt":true,"showDaily":true,"groupCount":false,"selfDot":false,"tab_teoria":true,"tab_slowka":true,"tab_teksty":true,"tab_czasowniki":true,"tab_cwiczenia":true,"tab_fiszki":true,"umiem":false,"games":false,"txTasks":false,"ctxCard":false,"exam":false,"examLen":"30","exLevels":true,"exSort":"level","exRule":true,"exSelf":true,"drillOn":true,"optCount":"6","tileFakes":true,"slMode":"pen","hwStyle":"adult","hwTrace":true,"hwCopy":true,"hwMem":true,"hwAnim":true,"hwScore":"hist","hwPen":"auto","hwSize":"m","hwGuides":true,"hwPaper":"lines","hwNewsMode":"trace","hwNewHi":true,"hwTapWord":true,"hwQuiz":false,"hwSave":true,"hwKSize":"m","accentC":"uj","design":"uj","sound":true,"haptics":true,"celebrate":true,"showStreak":true,"odmMode":"click","odmLevel":"hard","streakFisz":true,"streakOdm":true,"streakNews":true,"streakSluch":false,"wChips":false,"deckBar":false,"fsBtn":false,"exNav":false,"v60":true,"dailyN":"25","newsN":"3","srcMeduza":true,"srcSwoboda":true,"showFiles":true,"showStudia":true,"showNauka":true,"showGram":true,"offDays":"7","devMode":"auto","showBadges":true,"goalC":"20","goalR":"1","goalW":"1","v29":true,"v31":true,"v41":true,"v51":true,"v511":true,"order1":["files","sec:N","sec:S"],"v612":true,"v616":true};
+const DEFAULTS={"voice":"piper","pvoice":"dmitri","aiTr":true,"aiWhy":true,"nfDone":"ok","odmKind":"std","odmSteps":"case","odmCases":"all","odmC1":true,"odmC2":true,"odmC3":true,"odmC4":true,"odmC5":true,"ntSound":"dzwonek","ntProv":true,"ntFact":true,"ntAkt":true,"homeChrome":"faint","resPlain":true,"dateLang":"ru","dateNum":"both","loadWait":"limit","loadSkip":true,"hz":"max","bg":"none","bgBlobs":false,"bgMove":true,"bgAll":true,"bgDim":"h","bgBlur":"s","orbStyle":"color","histDays":"30","calDays":"30","notif":true,"ntOn1":true,"ntOn2":true,"ntOn3":true,"ntT1":"08:00","ntT2":"14:00","ntT3":"20:00","ntWeather":true,"ntWord":true,"start":"menu","flip":"flip","cardTag":"hide","homeProgress":false,"fsSwipe":"judge","counter":"split","theme":"dark","textSize":"s","accents":true,"ttsRate":"n","exKbd":true,"fquiz":false,"gearPos":"top","orbPos":"center","ansMode":"click","pickMode":"form","showTyping":true,"showDykt":true,"showDaily":true,"groupCount":false,"selfDot":false,"tab_teoria":true,"tab_slowka":true,"tab_teksty":true,"tab_czasowniki":true,"tab_cwiczenia":true,"tab_fiszki":true,"umiem":false,"games":false,"txTasks":false,"ctxCard":false,"exam":false,"examLen":"30","exLevels":true,"exSort":"level","exRule":true,"exSelf":true,"drillOn":true,"optCount":"6","tileFakes":true,"slMode":"pen","hwStyle":"adult","hwTrace":true,"hwCopy":true,"hwMem":true,"hwAnim":true,"hwScore":"hist","hwPen":"auto","hwSize":"m","hwGuides":true,"hwPaper":"lines","hwNewsMode":"trace","hwNewHi":true,"hwTapWord":true,"hwQuiz":false,"hwSave":true,"hwKSize":"m","accentC":"uj","design":"uj","lkPrep":"topic","lkLong":"first","sound":true,"haptics":true,"celebrate":true,"showStreak":true,"odmMode":"click","odmLevel":"hard","streakFisz":true,"streakOdm":true,"streakNews":true,"streakSluch":false,"wChips":false,"deckBar":false,"fsBtn":false,"exNav":false,"v60":true,"dailyN":"25","newsN":"3","srcMeduza":true,"srcSwoboda":true,"showFiles":true,"showStudia":true,"showNauka":true,"showGram":true,"offDays":"7","devMode":"auto","showBadges":true,"goalC":"20","goalR":"1","goalW":"1","v29":true,"v31":true,"v41":true,"v51":true,"v511":true,"order1":["files","sec:N","sec:S"],"v612":true,"v616":true};
 let S=Object.assign({},DEFAULTS,store.get("settings",{}));
 /* migracje z wersji 2.9–5.27 usunięte w 7.6 – wszystkie urządzenia je przeszły */
 /* 6.0: czysty wygląd z projektu także w zainstalowanej aplikacji (postęp i pozostałe ustawienia zostają) */
@@ -62,6 +62,8 @@ if(!S.v857){S.slMode="pen";S.v857=true;store.set("settings",S)}
 if(!S.v863){S.bgBlobs=false;S.orbStyle="color";S.v863=true;store.set("settings",S)}
 /* 8.64: wygląd „Uniwersytecki” (styl studiów eurazjatyckich i rosjoznawstwa UJ) dla wszystkich */
 if(!S.v864){S.design="uj";S.accentC="uj";S.v864=true;store.set("settings",S)}
+/* 8.65: głos bez czekania – jednorazowo nagrywa się wszystko, potem otwarte tematy; długie teksty od pierwszego zdania */
+if(!S.v865){S.lkPrep="topic";S.lkLong="first";S.v865=true;store.set("settings",S)}
 /* 6.12: trudniejsza Odmiana dnia jako domyślna */
 if(!S.v612){S.odmLevel="hard";S.v612=true;store.set("settings",S)}
 const TEXT_SCALE={s:.9,m:1,l:1.12,xl:1.25,xxl:1.45};
@@ -196,8 +198,42 @@ const TTS_RATE={s:.7,n:.9,f:1.05};
 const LK=()=>window.SlovoLektor;let LK_FAIL=false;
 const lkOn=()=>S.voice==="piper"&&!LK_FAIL&&!!LK()&&LK().hasVoice(S.pvoice);
 const lkLs=()=>.9/(TTS_RATE[S.ttsRate]||.9);
-function lkSay(text,done,fallback){LK().say(text,{voice:S.pvoice,ls:lkLs()},done,e=>{if(e&&e.message==="stop")return;LK_FAIL=true;toast("Naturalny głos nie działa na tym urządzeniu – czyta syntezator telefonu","alert");fallback()})}
+function lkSay(text,done,fallback){LK().say(text,{voice:S.pvoice,ls:lkLs(),fast:S.lkLong!=="whole"},done,e=>{if(e&&e.message==="stop")return;LK_FAIL=true;toast("Naturalny głos nie działa na tym urządzeniu – czyta syntezator telefonu","alert");fallback()})}
 /* rosyjski głos: najpierw zapisany w urządzeniu (działa bez internetu) */
+/* 8.65: głos bez czekania – nagrania przygotowane w tle i zapisane na stałe w telefonie.
+   Przy pierwszym uruchomieniu – całe słownictwo (raz), potem przy każdym starcie treści dnia i otwierane tematy (S.lkPrep „all” – zawsze wszystko);
+   nagrania, których aplikacja już nie użyje (stare newsy, inny głos albo tempo), są usuwane. Długie teksty: tylko pierwsze zdanie (S.lkLong „whole” – całe) */
+const lkO=()=>({voice:S.pvoice,ls:lkLs()});
+const lkNorm=t=>stripAcc(firstAlt(String(t).replace(/\*\*/g,"").replace(/<[^>]+>/g,""))).replace(/\s+\/\s+/g,", ").replace(/\s+/g," ").trim();
+const isRuStr=s=>{const cy=(s.match(/[А-Яа-яЁё]/g)||[]).length,la=(s.match(/[A-Za-ząćęłńóśźżĄĆĘŁŃÓŚŹŻ]/g)||[]).length;return cy>=2&&la<=cy*.05};
+function lkCollect(x,out,seen,whole,d){if(d>12||x==null)return;
+  if(typeof x==="string"){if(x.length<2||x.length>4000)return;const n=lkNorm(x);if(!isRuStr(n)||seen.has(n))return;seen.add(n);out.push(n.length>160&&!whole?[n,1]:n);return}
+  if(Array.isArray(x)){x.forEach(y=>lkCollect(y,out,seen,whole,d+1));return}
+  if(typeof x==="object")for(const k in x)if(k!=="id"&&k!=="pl"&&k!=="src")lkCollect(x[k],out,seen,whole,d+1)}
+const lkTop=()=>{try{const a=JSON.parse(localStorage.getItem("glos:top")||"[]");return Array.isArray(a)?a:[]}catch(e){return []}};
+function lkItems(scope,whole){const out=[],seen=new Set,add=x=>lkCollect(x,out,seen,whole,0);
+  try{const set=dailySet(),wd=set.cards.length?wordPick(set.cards,DAY()):null;if(wd)add(wd);add(set.cards)}catch(e){}
+  try{add(store.get("odm",null))}catch(e){}
+  try{const nt=ndToday();if(nt)add(nt.list.map(a=>a.text))}catch(e){}
+  try{const sl=slToday();if(sl)add(sl.list.map(a=>a.text))}catch(e){}
+  const top=scope==="topic"?lkTop():null;
+  TOPICS.forEach(t=>{if(!top||top.includes(t.id))add(t)});
+  if(scope!=="topic")["ROSYJSKI_DYKT","ROSYJSKI_GRAM","ROSYJSKI_ROZKAZ","ROSYJSKI_ZADANIA"].forEach(k=>add(window[k]));
+  return out}
+const lkAllDone=()=>localStorage.getItem("glos:all")==="1";
+let LKP_ALL=false,LKP_T=0;
+function lkPrepStart(){try{if(!lkOn())return;const L=LK();if(!L.prep)return;
+  L.init().then(()=>{if(!lkOn())return;const o=lkO();
+    L.purge(new Set(L.keysOf(lkItems("all",true),o).map(x=>x[0]))).catch(()=>{});
+    LKP_ALL=S.lkPrep==="all"||!lkAllDone();
+    L.prep(lkItems(LKP_ALL?"all":"topic",S.lkLong==="whole"),o,(n,all,end)=>{
+      if(end&&LKP_ALL&&!L.stored().queue&&n>=all){try{localStorage.setItem("glos:all","1")}catch(e){}}
+      const now=Date.now();if(end||now-LKP_T>700){LKP_T=now;const el=document.getElementById("lkst");if(el)el.innerHTML=lkStatus()}})})}catch(e){}}
+/* otwarty temat – jego nagrania najpierw */
+function lkTopic(t){try{if(!t||!t.id)return;const a=lkTop().filter(x=>x!==t.id);a.unshift(t.id);localStorage.setItem("glos:top",JSON.stringify(a.slice(0,12)));
+  if(lkOn()&&LK().prep){const out=[];lkCollect(t,out,new Set,S.lkLong==="whole",0);LK().prep(out,lkO(),null,{front:true})}}catch(e){}}
+function lkStatus(){const st=LK().stored(),mb=st.bytes/1048576;
+  return `Gotowe nagrania: ${st.n}${st.n?` (ok. ${mb<1?"<1":Math.round(mb)} MB)`:""}${st.queue?` · nagrywam ${st.done} z ${st.all}`:st.run?"":(lkAllDone()?" · wszystko gotowe":"")}`}
 function ruVoice(ss){const v=(ss||window.speechSynthesis).getVoices().filter(x=>/^ru/i.test(x.lang));return v.find(x=>x.localService)||v[0]}
 function ttsOfflineNote(){if(lkOn()){const v=LK().VOICES.find(x=>x[0]===S.pvoice);return `✓ Naturalny głos „${esc(v?v[1]:S.pvoice)}” – działa bez internetu.`}try{const A=window.AndroidApp;
     if(A){const v=A.voiceOffline?A.voiceOffline():-1;
@@ -368,7 +404,7 @@ function goBack(){history.length>1?history.back():(location.hash="")}
    EKRAN TEMATÓW – tylko tematy (postęp/numery do włączenia w Ustawieniach)
    ====================================================================== */
 const GROUPS=["Studia eurazjatyckie","Rosjoznawstwo","Gramatyka"];
-const VERSION="8.64";
+const VERSION="8.65";
 function greeting(){const h=new Date().getHours();return h>=5&&h<18?"Добрый день":"Добрый вечер"}
 /* ---------- Menu główne: kółka na orbicie ----------
    poziom 0: „Начать”; 1: Studia / Nauka / Moje pliki (#o); 2: sekcja (#o/S, #o/N); 3: tematy kierunku (#o/<nr>); 4: podgrupa (#o/<nr>/<nr>). */
@@ -993,9 +1029,15 @@ const SETPAGES={
       items:[{r:"voice",o:[["piper","Naturalny (w telefonie)"],["sys","Syntezator telefonu"]]}]},
     {h:"Naturalny głos",when:()=>S.voice==="piper"&&!!LK(),items:[{html:()=>lkRows()}],f:()=>LK_FAIL?"Naturalny głos nie uruchomił się na tym urządzeniu – czyta syntezator telefonu.":LK().hasVoice(S.pvoice)?"":"Wybierz głos, żeby go pobrać. Do tego czasu czyta syntezator telefonu."},
     {h:"Tempo lektora",items:[{r:"ttsRate",o:[["s","Wolno"],["n","Normalnie"],["f","Szybko"]]}]},
+    {h:"Bez czekania",when:()=>lkOn(),hi:"Nagrania przygotowują się w tle i zostają w telefonie – stuknięcie czyta od razu, także bez internetu. • Pierwszy raz nagrywa się całe słownictwo aplikacji (ok. 3 godziny mowy, ok. 35 MB) – trwa to dłużej, wznawia się przy każdym uruchomieniu. • Otwarte tematy – potem przy każdym starcie: treści dnia i tematy, które otwierasz. • Wszystko – przy każdym starcie dogrywa wszystko, czego brakuje. • Nagrania, których aplikacja już nie użyje (stare newsy, inny głos albo tempo), usuwają się same.",
+      items:[{seg:"lkPrep",o:[["topic","Otwarte tematy"],["all","Wszystko"]]},{html:()=>`<div class="irow static"><span class="lb"><small id="lkst">${lkStatus()}</small></span></div>`,l:"Gotowe nagrania"},
+        {html:()=>`<button type="button" class="irow" data-act="lkall"><span class="lb" style="color:var(--accent)">Nagraj wszystko teraz</span></button><button type="button" class="irow" data-act="lkwipe"><span class="lb" style="color:var(--bad)">Usuń nagrania</span></button>`,l:"Nagraj wszystko teraz"}]},
+    {h:"Długie teksty",when:()=>lkOn(),hi:"Od pierwszego zdania – czytanie zaczyna się od razu, dalsze zdania nagrywają się w trakcie słuchania. • Cały tekst wcześniej – teksty i newsy nagrywane w całości z wyprzedzeniem (więcej miejsca).",
+      items:[{seg:"lkLong",o:[["first","Od pierwszego zdania"],["whole","Cały tekst wcześniej"]]}]},
     {items:[{html:()=>`<button type="button" class="irow" data-act="tts"><span class="lb" style="color:var(--accent)">Posłuchaj: <span lang="ru">Добрый день</span></span>${icon("speaker","chv")}</button>`}],f:()=>ttsOfflineNote()}],
-    after:k=>{if(k==="voice"){const y=scrollY;settingsView("tts");scrollTo(0,y)}},
-    acts:{tts:b=>ttsTap("test","Добрый день",b),lkpick:b=>lkPick(b.dataset.v),lkdel:()=>confirmSheet("Usunąć pobrane głosy?","Zwolni to ok. "+Math.round((LK().RT_KB+LK().VOICE_KB*LK().have().filter(x=>/^v:/.test(x)).length)/1024)+" MB. • Czytać będzie syntezator telefonu.","Usuń",async()=>{for(const x of LK().have())if(/^v:/.test(x))await LK().remove(x.slice(2));const y=scrollY;settingsView("tts");scrollTo(0,y)},true)}},
+    after:k=>{if(k==="voice"){const y=scrollY;settingsView("tts");scrollTo(0,y)}if(k==="lkPrep"||k==="lkLong"||k==="ttsRate")lkPrepStart()},
+    acts:{tts:b=>ttsTap("test","Добрый день",b),lkall:()=>{try{localStorage.removeItem("glos:all")}catch(e){}lkPrepStart();toast("Nagrywam wszystko w tle – możesz korzystać z aplikacji","info")},
+      lkwipe:()=>confirmSheet("Usunąć gotowe nagrania?","Głos zostaje. • Słowa będą znowu przygotowywane przy stuknięciu i w tle.","Usuń",()=>{LK().wipe().then(()=>{try{localStorage.removeItem("glos:all")}catch(e){}const el=document.getElementById("lkst");if(el)el.innerHTML=lkStatus();toast("Usunięto nagrania","info")})}),lkpick:b=>lkPick(b.dataset.v),lkdel:()=>confirmSheet("Usunąć pobrane głosy?","Zwolni to ok. "+Math.round((LK().RT_KB+LK().VOICE_KB*LK().have().filter(x=>/^v:/.test(x)).length)/1024)+" MB. • Czytać będzie syntezator telefonu.","Usuń",async()=>{for(const x of LK().have())if(/^v:/.test(x))await LK().remove(x.slice(2));const y=scrollY;settingsView("tts");scrollTo(0,y)},true)}},
   adv:{t:"Zaawansowane",ic:"sliders",c:"#8E8E93",up:"",after:k=>{if(k==="hz")setTimeout(()=>{if(VIEW==="settings"&&SET_PG==="adv"){const y=scrollY;settingsView("adv");scrollTo(0,y)}},600)},groups:[
     {h:"Wygląd ekranów",items:[{s:"deckBar",l:"Karta talii nad fiszkami",d:"Talia, kierunek i liczniki nad kartą. • Talię zmienisz też w menu ⋯."},{s:"fsBtn",l:"Przycisk „Pełny ekran” pod fiszkami",d:"Pełny ekran jest też w menu ⋯."},{s:"wChips",l:"Filtry działów w Słówkach",d:"Bez nich dział wybierasz w menu ⋯."},{s:"exNav",l:"Spis zestawów w Ćwiczeniach"},{s:"exLevels",l:"Poziomy trudności nad zestawami"}]},
     {h:"Sekcje tematu",items:[{s:"tab_teoria",l:"Teoria"},{s:"tab_slowka",l:"Słówka"},{s:"tab_teksty",l:"Teksty"},{s:"tab_czasowniki",l:"Czasowniki"},{s:"tab_cwiczenia",l:"Ćwiczenia"},{s:"tab_fiszki",l:"Fiszki"}],f:"Ukryte sekcje znikają z dolnego paska tematów."},
@@ -1309,7 +1351,7 @@ function autoSets(t){const cards=uniqCards(DECK).filter(c=>c.pl&&c.ru&&c.src!=="
     {title:"Wybierz tłumaczenie",note:"Wybierz polskie tłumaczenie rosyjskiego słowa.",items:pick.map(c=>({q:ru1(c),a:[pl1(c)],k:pl1(c),opts:[pl1(c),...others(c,pl1)]}))}]}
 function topicView(t,tab,y){
   closeOverlays(true);
-  T=t;DECK=deckOf(t);KEYIDS=new Map;DECK.forEach(c=>{const k=ckey(c);if(!KEYIDS.has(k))KEYIDS.set(k,[]);KEYIDS.get(k).push(c.id)});
+  T=t;lkTopic(t);DECK=deckOf(t);KEYIDS=new Map;DECK.forEach(c=>{const k=ckey(c);if(!KEYIDS.has(k))KEYIDS.set(k,[]);KEYIDS.get(k).push(c.id)});
   ({s:SRS,u:UNK}=loadSrs(t));F=null;srsSets();KEYS={};VIEW="topic";WQ="";
   if(!t.exsets&&!t.gaps&&!(t.trans&&t.trans.length)&&!t.conj)try{const ax=autoSets(t);if(ax)t.exsets=ax}catch(e){}
   const anim=enterClass(1);
@@ -2807,7 +2849,8 @@ const offBanner=what=>`<div class="offban">${icon("cloudoff")}<span><b>${isOnlin
 addEventListener("online",()=>poolFill(true));
 setTimeout(()=>poolFill(false),5000);
 /* naturalny głos: silnik ładuje się w tle, żeby pierwsze 🔊 nie czekało */
-setTimeout(()=>{if(lkOn())LK().warm(S.pvoice).then(ok=>{if(ok)slPreload()})},1500);
+try{if(lkOn()&&LK().init)LK().init()}catch(e){}
+setTimeout(()=>{if(lkOn())LK().warm(S.pvoice).then(ok=>{if(ok){slPreload();lkPrepStart()}})},1500);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(()=>poolFill(false),3000)});
 
 /* --- Słuchanie dnia (5.18): 3 krótkie newsy dziennie, lektor czyta całość, Ty zapisujesz notatkę --- */
@@ -2877,7 +2920,7 @@ function sayRaw(text,done){text=stripAcc(String(text));if(lkOn()){lkSay(text,don
    Głos telefonu: duże bloki zdań (Android do 3000 znaków), bieżące zdanie liczone z czasu */
 let SYS_TOK=0;
 function sayLong(sents,from,onIdx,done){const ps=sents.slice(from).map(x=>stripAcc(String(x)));
-  if(lkOn()){LK().say("",{voice:S.pvoice,ls:lkLs(),parts:ps,onPart:k=>onIdx(from+k)},done,e=>{if(e&&e.message==="stop")return;LK_FAIL=true;toast("Naturalny głos nie działa na tym urządzeniu – czyta syntezator telefonu","alert");sysLong(sents,from,onIdx,done)});return}
+  if(lkOn()){LK().say("",{voice:S.pvoice,ls:lkLs(),fast:S.lkLong!=="whole",parts:ps,onPart:k=>onIdx(from+k)},done,e=>{if(e&&e.message==="stop")return;LK_FAIL=true;toast("Naturalny głos nie działa na tym urządzeniu – czyta syntezator telefonu","alert");sysLong(sents,from,onIdx,done)});return}
   sysLong(sents,from,onIdx,done)}
 function sysLong(sents,from,onIdx,done){const tok=++SYS_TOK,max=window.AndroidApp?3000:900,cps=14*(TTS_RATE[S.ttsRate]||.9)/.9;let i=from;
   const step=()=>{if(tok!==SYS_TOK)return;if(i>=sents.length){done();return}const b0=i,ends=[];let txt="";

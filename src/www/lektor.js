@@ -14,8 +14,8 @@ const urlOf=(k,f,base)=>{const b=BASE();return (b.rt||base)+f};
 const vUrl=v=>{const b=BASE();return b.voice?b.voice(v):VOICE_URL(v)};
 /* ---------- IndexedDB ---------- */
 let DB=null;
-function db(){return DB||(DB=new Promise((res,rej)=>{try{const r=indexedDB.open("slovo-glos",1);r.onupgradeneeded=()=>r.result.createObjectStore("f");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}).catch(e=>{DB=null;throw e}))}
-const tx=(mode,fn)=>db().then(d=>new Promise((res,rej)=>{const t=d.transaction("f",mode),q=fn(t.objectStore("f"));t.oncomplete=()=>res(q&&q.result);t.onerror=t.onabort=()=>rej(t.error)}));
+function db(){return DB||(DB=new Promise((res,rej)=>{try{const r=indexedDB.open("slovo-glos",2);r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains("f"))d.createObjectStore("f");if(!d.objectStoreNames.contains("a"))d.createObjectStore("a")};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}).catch(e=>{DB=null;throw e}))}
+const tx=(mode,fn,st)=>db().then(d=>new Promise((res,rej)=>{const t=d.transaction(st||"f",mode),q=fn(t.objectStore(st||"f"));t.oncomplete=()=>res(q&&q.result);t.onerror=t.onabort=()=>rej(t.error)}));
 const put=(k,v)=>tx("readwrite",s=>s.put(v,k)),get=k=>tx("readonly",s=>s.get(k)),del=k=>tx("readwrite",s=>s.delete(k));
 /* lista pobranych (w localStorage, żeby wiedzieć od razu, bez otwierania bazy) */
 const LS="glos:ok";
@@ -68,25 +68,72 @@ function boot(v){if(W&&W.v===v)return W.ready;kill();
 /* pamięć podręczna krótkich nagrań (słówka) */
 const CACHE=new Map();
 const INF=new Map;/* synteza w toku – to samo zdanie nie liczy się dwa razy */
-function synth(v,text,ls){const key=v+"|"+ls+"|"+text;if(CACHE.has(key))return Promise.resolve(CACHE.get(key));if(INF.has(key))return INF.get(key);
-  const pr=synth0(v,text,ls,key);INF.set(key,pr);const off=()=>INF.delete(key);pr.then(off,off);return pr}
+function synth(v,text,ls,bg){const key=v+"|"+ls+"|"+text;if(CACHE.has(key))return Promise.resolve(CACHE.get(key));if(INF.has(key))return INF.get(key);
+  const pr=synth0(v,text,ls,key,false,bg);INF.set(key,pr);const off=()=>INF.delete(key);pr.then(off,off);return pr}
 /* 8.62: gdy silnik padnie (np. „Aborted(OOM)” w espeak) – nowy worker i jeszcze raz; drugi raz nie wyszło → fragment pominięty, czytanie idzie dalej */
-async function synth0(v,text,ls,key,again){await boot(v);const me=W;if(!me)throw new Error("stop");let r;
+async function synth0(v,text,ls,key,again,bg){await boot(v);const me=W;if(!me)throw new Error("stop");let r;
   try{r=await new Promise((res,rej)=>{const id=++me.id;me.cb.set(id,{res,rej});me.w.postMessage({t:"syn",id,text,ls})})}
-  catch(e){if(e&&e.message==="stop")throw e;if(W===me)kill("restart");if(again)return {pcm:new Float32Array(0),sr:22050};return synth0(v,text,ls,key,true)}
-  if(text.length<=80){CACHE.set(key,r);if(CACHE.size>150)CACHE.delete(CACHE.keys().next().value)}return r}
+  catch(e){if(e&&e.message==="stop")throw e;if(W===me)kill("restart");if(again)return {pcm:new Float32Array(0),sr:22050};return synth0(v,text,ls,key,true,bg)}
+  if(!bg&&text.length<=80)mem(key,r);if(r.pcm.length)keep(key,r);return r}
+function mem(key,r){CACHE.set(key,r);if(CACHE.size>150)CACHE.delete(CACHE.keys().next().value)}
 /* 8.61: całe teksty (newsy dnia) przygotowane zawczasu, zaraz po starcie aplikacji – potem czytanie bez przerw.
    Gotowe nagrania trzymane w pamięci jako 16-bitowe (połowa miejsca), kolejno po jednym fragmencie, żeby nie blokować bieżącego czytania */
 const PRE=new Map;let PL=null;
 const pack=r=>{const a=r.pcm,o=new Int16Array(a.length);for(let i=0;i<a.length;i++){const x=a[i];o[i]=(x>1?1:x<-1?-1:x)*32767}return {i16:o,sr:r.sr}};
 const unpack=q=>{const o=new Float32Array(q.i16.length);for(let i=0;i<o.length;i++)o[i]=q.i16[i]/32767;return {pcm:o,sr:q.sr}};
-function synthP(v,text,ls){const q=PRE.get(v+"|"+ls+"|"+text);return q?Promise.resolve(unpack(q)):synth(v,text,ls)}
+function synthP(v,text,ls){const key=v+"|"+ls+"|"+text,q=PRE.get(key);if(q)return Promise.resolve(unpack(q));if(CACHE.has(key))return Promise.resolve(CACHE.get(key));
+  if(AK&&AK.has(key)){USER++;return load(key).then(r=>{if(r){if(text.length<=80)mem(key,r);return r}return synth(v,text,ls)}).finally(()=>USER--)}
+  USER++;return synth(v,text,ls).finally(()=>USER--)}
 function preload(texts,o,onp){const v=o.voice,ls=o.ls||1,keys=[];texts.forEach(ps=>ps.forEach(p=>chunks(p).forEach(c=>keys.push(c))));
   const me={want:new Set(keys.map(c=>v+"|"+ls+"|"+c))};PL=me;[...PRE.keys()].forEach(k=>{if(!me.want.has(k))PRE.delete(k)});
   (async()=>{let n=0;for(const c of keys){if(PL!==me)return;const key=v+"|"+ls+"|"+c;
       if(!PRE.has(key)){try{const r=await synth(v,c,ls);if(PL===me||PL.want.has(key))PRE.set(key,pack(r))}catch(e){return}await new Promise(x=>setTimeout(x,20))}
       n++;onp&&onp(n,keys.length)}})()}
 function ready(parts,o){const v=o.voice,ls=o.ls||1,ks=parts.flatMap(p=>chunks(p));return ks.length?ks.filter(c=>PRE.has(v+"|"+ls+"|"+c)).length/ks.length:1}
+/* ---------- 8.65: nagrania zapisane na stałe (IndexedDB „a”) – raz przygotowane słowo gra od razu, też offline.
+   Kompresja Opus (WebCodecs, ~3 KB na sekundę mowy); bez WebCodecs – μ-law 16 kHz. */
+let AK=null,AKP=null,USER=0;
+const aKeys=()=>AKP||(AKP=tx("readonly",s=>s.getAllKeys(),"a").then(k=>{AK=new Set(k||[]);return AK},()=>{AK=new Set;return AK}));
+const resample=(a,from,to)=>{if(from===to)return a;const n=Math.max(1,Math.round(a.length*to/from)),o=new Float32Array(n),k=from/to;
+  for(let i=0;i<n;i++){const x=i*k,j=x|0,f=x-j;o[i]=(a[j]||0)*(1-f)+(a[j+1]||0)*f}return o};
+const OPUS={codec:"opus",sampleRate:24000,numberOfChannels:1};
+let OPOK=null;const opusOk=()=>OPOK||(OPOK=(async()=>{try{return !!(window.AudioEncoder&&window.AudioDecoder&&(await AudioEncoder.isConfigSupported(Object.assign({bitrate:24000},OPUS))).supported&&(await AudioDecoder.isConfigSupported(OPUS)).supported)}catch(e){return false}})());
+async function enc(r){if(await opusOk()){const pcm=resample(r.pcm,r.sr,24000),f=[];let err=null;
+    const e=new AudioEncoder({output:c=>{const a=new Uint8Array(c.byteLength);c.copyTo(a);f.push(a)},error:x=>err=x});
+    e.configure(Object.assign({bitrate:24000},OPUS));e.encode(new AudioData({format:"f32-planar",sampleRate:24000,numberOfFrames:pcm.length,numberOfChannels:1,timestamp:0,data:pcm}));
+    await e.flush();e.close();if(err)throw err;return {c:"opus",n:pcm.length,f}}
+  const pcm=resample(r.pcm,r.sr,16000),b=new Uint8Array(pcm.length);
+  for(let i=0;i<pcm.length;i++){let x=Math.max(-1,Math.min(1,pcm[i]));const sg=x<0?0x80:0;x=Math.log1p(255*Math.abs(x))/Math.log1p(255);b[i]=sg|Math.round(x*127)}
+  return {c:"mu",sr:16000,b}}
+async function dec(q){if(q.c==="mu"){const o=new Float32Array(q.b.length);for(let i=0;i<o.length;i++){const v=q.b[i],m=(Math.pow(256,(v&127)/127)-1)/255;o[i]=v&0x80?-m:m}return {pcm:o,sr:q.sr}}
+  const out=[];let sr=24000,err=null;const d=new AudioDecoder({output:a=>{sr=a.sampleRate;const f=new Float32Array(a.numberOfFrames);a.copyTo(f,{planeIndex:0,format:"f32-planar"});out.push(f);a.close()},error:x=>err=x});
+  d.configure(OPUS);let ts=0;for(const a of q.f){d.decode(new EncodedAudioChunk({type:"key",timestamp:ts,data:a}));ts+=20000}await d.flush();d.close();if(err)throw err;
+  const n=out.reduce((s,a)=>s+a.length,0),pcm=new Float32Array(Math.min(n,Math.ceil(q.n*sr/24000)+64));let o=0;for(const a of out){if(o>=pcm.length)break;pcm.set(a.subarray(0,pcm.length-o),o);o+=a.length}
+  return {pcm,sr}}
+const qsize=q=>q.c==="mu"?q.b.length:q.f.reduce((s,a)=>s+a.length,0);
+function keep(key,r){aKeys().then(K=>{if(K.has(key))return;K.add(key);return enc(r).then(q=>{try{const st=JSON.parse(localStorage.getItem("glos:ab")||"[0,0]");st[0]++;st[1]+=qsize(q);localStorage.setItem("glos:ab",JSON.stringify(st))}catch(e){}return tx("readwrite",s=>s.put(q,key),"a")}).catch(()=>K.delete(key))}).catch(()=>{})}
+const load=key=>tx("readonly",s=>s.get(key),"a").then(q=>q?dec(q):null).catch(()=>null);
+/* teksty → klucze nagrań; [tekst,1] = tylko pierwsze zdanie (długie teksty – reszta nagrywa się w trakcie czytania) */
+const keysOf=(items,o)=>{const v=o.voice,ls=o.ls||1,out=[];for(const it of items){const t=Array.isArray(it)?it[0]:it,c=chunks(t);(Array.isArray(it)&&it[1]?c.slice(0,1):c).forEach(x=>out.push([v+"|"+ls+"|"+x,x]))}return out};
+/* nagrywanie w tle: po jednym fragmencie, ustępuje miejsca czytaniu i stuknięciom; prep(...,{front}) – te najpierw */
+let PQ=[],PRUN=false,PON=null;const PSTAT={done:0,all:0};
+function prep(items,o,onp,opt){const v=o.voice,ls=o.ls||1;PON=onp||PON;
+  aKeys().then(K=>{const nk=keysOf(items,o).filter(([k])=>!K.has(k));const seen=new Set(nk.map(x=>x[0]));
+    const rest=PQ.filter(x=>!seen.has(x[0])&&x[2]===v&&x[3]===ls);const add=nk.map(x=>[x[0],x[1],v,ls]);
+    PQ=opt&&opt.front?add.concat(rest):rest.concat(add);const m=new Set;PQ=PQ.filter(x=>!m.has(x[0])&&m.add(x[0]));
+    PSTAT.all=PSTAT.done+PQ.length;run()})}
+async function run(){if(PRUN)return;PRUN=true;try{const K=await aKeys();
+    while(PQ.length){if(PLAY||USER||DL){await new Promise(r=>setTimeout(r,400));continue}
+      const [k,c,v,ls]=PQ.shift();if(!K.has(k)){try{await synth(v,c,ls,true)}catch(e){if(e&&e.message==="stop"){PQ=[];break}}}
+      PSTAT.done++;PON&&PON(PSTAT.done,PSTAT.all);await new Promise(r=>setTimeout(r,15))}}
+  finally{PRUN=false;PON&&PON(PSTAT.done,PSTAT.all,true)}}
+/* sprzątanie: nagrania, których aplikacja już nie użyje (stare newsy, inny głos albo tempo) */
+async function purge(keepKeys){const K=await aKeys(),gone=[...K].filter(k=>!keepKeys.has(k));if(!gone.length)return 0;
+  await tx("readwrite",s=>{gone.forEach(k=>s.delete(k))},"a");gone.forEach(k=>K.delete(k));
+  try{const st=JSON.parse(localStorage.getItem("glos:ab")||"[0,0]"),avg=st[0]?st[1]/st[0]:0;st[0]=K.size;st[1]=Math.round(avg*K.size);localStorage.setItem("glos:ab",JSON.stringify(st))}catch(e){}return gone.length}
+async function wipe(){PQ=[];await tx("readwrite",s=>s.clear(),"a").catch(()=>{});const K=await aKeys();K.clear();CACHE.clear();localStorage.setItem("glos:ab","[0,0]")}
+const stored=()=>{let st=[0,0];try{st=JSON.parse(localStorage.getItem("glos:ab")||"[0,0]")}catch(e){}return {n:AK?AK.size:st[0],bytes:st[1],queue:PQ.length,done:PSTAT.done,all:PSTAT.all,run:PRUN}};
+const isStored=(items,o)=>{if(!AK)return 0;const ks=keysOf(items,o);return ks.length?ks.filter(([k])=>AK.has(k)).length/ks.length:1};
 /* ---------- odtwarzanie ---------- */
 let AC=null,PLAY=null;
 /* iPhone: bez tego przełącznik wyciszenia wycisza też lektora (Web Audio = dźwięk „otoczenia”) */
@@ -109,6 +156,9 @@ function stop(){if(PLAY){const p=PLAY;p.dead=true;p.srcs.forEach(s=>{try{s.stop(
 function say(text,o,done,fail){stop();const v=o.voice,ls=o.ls||1,me={dead:false,srcs:[],tm:[]};PLAY=me;const ac=ctx();
   const segs=(o.parts||[text]).flatMap((t,k)=>chunks(t).map(c=>({c,k})));
   if(!segs.length){done&&done();return}
+  /* 8.65: „od pierwszego zdania” – gdy pierwsze zdanie nie jest gotowe, zaczyna od jego krótkiego początku (do przecinka) */
+  if(o.fast&&segs[0].c.length>70){const key=v+"|"+ls+"|"+segs[0].c;if(!PRE.has(key)&&!CACHE.has(key)&&!(AK&&AK.has(key))){const c=segs[0].c,i=c.indexOf(", ",24);
+    if(i>0&&i<c.length-20)segs.splice(0,1,{c:c.slice(0,i+1),k:segs[0].k},{c:c.slice(i+2),k:segs[0].k})}}
   const jobs=[],job=i=>jobs[i]||(jobs[i]=synthP(v,segs[i].c,ls)),sleep=ms=>new Promise(res=>me.tm.push(setTimeout(res,ms)));
   (async()=>{try{let t=0,last=-1;
       for(let i=0;i<segs.length;i++){const r=await job(i);if(me.dead)return;if(i+1<segs.length)job(i+1).catch(()=>{});
@@ -122,6 +172,6 @@ function say(text,o,done,fail){stop();const v=o.voice,ls=o.ls||1,me={dead:false,
       const w=(t-ac.currentTime)*1000;if(w>0)await sleep(w);if(me.dead)return;
       if(PLAY===me)PLAY=null;done&&done()}
     catch(e){if(me.dead)return;if(PLAY===me)PLAY=null;fail?fail(e):done&&done()}})()}
-window.SlovoLektor={VOICES,RT_KB,VOICE_KB,have,hasRt,hasVoice,download,remove,say,preload,ready,stop,warm:v=>boot(v).then(()=>true,()=>false),
+window.SlovoLektor={VOICES,RT_KB,VOICE_KB,have,hasRt,hasVoice,download,remove,say,preload,ready,stop,prep,purge,wipe,stored,isStored,keysOf,init:aKeys,warm:v=>boot(v).then(()=>true,()=>false),
   busy:()=>DL?DL.v:null,playing:()=>!!PLAY,unlock:()=>{try{ctx()}catch(e){}}};
 })();
