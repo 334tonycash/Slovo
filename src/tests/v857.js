@@ -76,9 +76,6 @@ await p.evaluate(()=>{location.hash='rozmowa'});await p.waitForTimeout(800);
 ok("Rozmowa działa z kluczem Gemini (bez ekranu „Potrzebny klucz”)",await p.evaluate(()=>!/Potrzebny klucz AI/.test(document.body.textContent)));
 /* obraz → inlineData, system → systemInstruction */
 req=null;await p.evaluate(()=>{});
-await go(p,'ustawienia/ai');await p.click('[data-act="aiprov"][data-v="server"]');await p.waitForTimeout(300);
-ok("Przełączenie na własny serwer → pola adresu",await p.evaluate(()=>!!document.getElementById('aiurl')&&!document.getElementById('aigkey')));
-await p.click('[data-act="aiprov"][data-v="gemini"]');await p.waitForTimeout(300);
 await p.ctx.close();
 
 /* --- Słuchanie: kartka od razu, bez limitu, zaliczenie bez dodatkowych --- */

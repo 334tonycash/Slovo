@@ -36,11 +36,12 @@ try{
 /* --- Słuchanie: kartka rysikiem --- */
 const DAY=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
 const art={id:"t1",src:"Meduza",link:"https://meduza.io/news/x",title:"Тестовая новость",pd:Date.now(),text:"Сегодня в Москве прошёл большой митинг. Тысячи людей вышли на улицы города. Полиция задержала несколько человек."};
-const LS={"sl:today":{day:DAY,list:[art],t:Date.now()},"ai:cfg":{url:"http://localhost:8799",key:"k"}};
-const srv=http.createServer((q,r)=>{const H={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'authorization,content-type','Content-Type':'application/json'};if(q.method==='OPTIONS'){r.writeHead(204,H);r.end();return}
-  let bd='';q.on('data',d=>bd+=d);q.on('end',()=>{const j=JSON.parse(bd),u=j.messages[j.messages.length-1].content,img=Array.isArray(u)&&u.some(x=>x.type==="image_url"&&/^data:image\/jpeg;base64,/.test(x.image_url.url));
-    const out=img?"В Москве был митинг. Тысячи людей вышли на улицу.":/Oryginał:/.test(u)?"**Dobrze:** митинг w Moskwie.\n- Pominąłeś: zatrzymania.":"ok";r.writeHead(200,H);r.end(JSON.stringify({choices:[{message:{content:out}}]}))})}).listen(8799);
-for(const withAI of [true,false]){const ls=Object.assign({},LS);if(!withAI)delete ls["ai:cfg"];const p=await page({slMode:"pen"},ls);
+const GK="AIzaSyTEST_0123456789abcdefghijklmnop",LS={"sl:today":{day:DAY,list:[art],t:Date.now()},"ai:cfg":{gkey:GK}};
+/* atrapa Gemini: obraz kartki (inlineData) → odczytany tekst; porównanie z oryginałem → ocena */
+const gem=async p=>p.route('https://generativelanguage.googleapis.com/**',async rt=>{const j=JSON.parse(rt.request().postData()),parts=j.contents.flatMap(c=>c.parts),img=parts.some(x=>x.inlineData&&x.inlineData.mimeType==="image/jpeg"&&x.inlineData.data.length>100),u=parts.map(x=>x.text||"").join("\n");
+  const out=img?"В Москве был митинг. Тысячи людей вышли на улицу.":/Oryginał:/.test(u)?"**Dobrze:** митинг w Moskwie.\n- Pominąłeś: zatrzymania.":"ok";
+  await rt.fulfill({status:200,headers:{'Access-Control-Allow-Origin':'*','Content-Type':'application/json'},body:JSON.stringify({candidates:[{content:{parts:[{text:out}]}}]})})});
+for(const withAI of [true,false]){const ls=Object.assign({},LS);if(!withAI)delete ls["ai:cfg"];const p=await page({slMode:"pen"},ls);await gem(p);
   let gReq=null;await p.route('https://inputtools.google.com/**',async rt=>{gReq=JSON.parse(rt.request().postData());await rt.fulfill({status:200,headers:{'Access-Control-Allow-Origin':'*','Content-Type':'application/json'},body:JSON.stringify(["SUCCESS",gReq.requests.map((x,i)=>["id"+i,["строка "+(i+1)]])])})});
   await go(p,'nadzis/s0',1500);
   await p.waitForFunction(()=>!!document.getElementById('kart'),null,{timeout:5000}).catch(()=>{});
@@ -62,7 +63,6 @@ for(const withAI of [true,false]){const ls=Object.assign({},LS);if(!withAI)delet
     ok("Ocena AI się pokazuje i zapisuje",await p.evaluate(()=>/Pominąłeś/.test(document.getElementById('slaibox').textContent)&&/Pominąłeś/.test(JSON.parse(localStorage['sl:notes']).t1.ai)));await shot(p,"ocena")}
   await p.evaluate(()=>{history.back()});await p.waitForTimeout(600);
   await p.ctx.close()}
-srv.close();
 }catch(e){console.log("BŁĄD wyjątek: "+e.message)}
 ok(errs.length?"Błędy JS":"Brak błędów JS",!errs.length,errs.slice(0,5).join(" | "));
 gs.close();await b.close()})();

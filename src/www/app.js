@@ -355,7 +355,7 @@ function goBack(){history.length>1?history.back():(location.hash="")}
    EKRAN TEMATÓW – tylko tematy (postęp/numery do włączenia w Ustawieniach)
    ====================================================================== */
 const GROUPS=["Studia eurazjatyckie","Rosjoznawstwo","Gramatyka"];
-const VERSION="8.58";
+const VERSION="8.59";
 function greeting(){const h=new Date().getHours();return h>=5&&h<18?"Добрый день":"Добрый вечер"}
 /* ---------- Menu główne: kółka na orbicie ----------
    poziom 0: „Начать”; 1: Studia / Nauka / Moje pliki (#o); 2: sekcja (#o/S, #o/N); 3: tematy kierunku (#o/<nr>); 4: podgrupa (#o/<nr>/<nr>). */
@@ -995,21 +995,15 @@ const SETPAGES={
     {h:"Informacje",items:[{html:()=>`<div class="irow static"><span class="lb"><small>Słownik w newsach: Wikisłownik (pl.wiktionary.org), CC BY-SA 4.0. Tłumaczenie z internetu: MyMemory (maszynowe). Artykuły pobierają się z Radia Swoboda i Meduzy tylko na tym urządzeniu. Wzory pisma: Marck Script (Denis Masharov) i Bad Script, SIL Open Font License 1.1. Czcionka PT Sans (ParaType), OFL.</small></span></div>`}]}],
     acts:{setout:()=>setOut(),setin:()=>setIn(),setundo:()=>confirmSheet("Cofnąć wczytanie ustawień?","Wrócą ustawienia sprzed ostatniego wczytania pliku.","Cofnij",()=>{const p=store.get("setbk:prev",null);if(p&&setApply(p,false)){store.del("setbk:prev");setDone("Przywrócono poprzednie ustawienia")}},true),reset:()=>confirmSheet("Przywrócić ustawienia domyślne?","Ustawienia wrócą do stanu z pierwszego uruchomienia. • Postęp, fiszki i wyniki zostają.","Przywróć",()=>{S=Object.assign({},DEFAULTS,{v29:true,v31:true,v41:true,v51:true,v511:true});saveSettings();applyLook();applyAccent();try{typing().setStrict(true)}catch(e){}toast("Przywrócono ustawienia domyślne");setTimeout(()=>settingsView("adv"),250)},true)}},
   ai:{t:"Asystent AI",ic:"spark",c:"#5E5CE6",up:"",groups:[
-    {h:"Klucz Gemini",when:()=>aiCfg().prov==="gemini",hi:"Darmowy klucz od Google – AI działa prosto z telefonu, bez serwera. • Jak zdobyć: „Otwórz Google AI Studio” → zaloguj się kontem Google → „Create API key” → skopiuj klucz i wklej tutaj. • Darmowy limit wystarcza do nauki; gdy się wyczerpie, AI wraca po chwili. • Klucz zostaje w Twoim telefonie i przechodzi na inne urządzenia z synchronizacją.",
+    {h:"Klucz Gemini",hi:"Darmowy klucz od Google – AI działa prosto z telefonu, bez serwera. • Jak zdobyć: „Otwórz Google AI Studio” → zaloguj się kontem Google → „Create API key” → skopiuj klucz i wklej tutaj. • Darmowy limit wystarcza do nauki; gdy się wyczerpie, AI wraca po chwili. • Klucz zostaje w Twoim telefonie i przechodzi na inne urządzenia z synchronizacją.",
       items:[{html:()=>`<div class="irow static aifld"><label class="lb" for="aigkey">Klucz</label><input id="aigkey" class="aiin" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="AIza…" value="${esc(aiCfg().gkey)}"></div>
         <button type="button" class="irow hasic" data-act="aistudio">${sq("key","#4285F4")}<span class="lb">Otwórz Google AI Studio</span>${icon("chev","chv")}</button>
         <button type="button" class="irow hasic" data-act="aitest">${sq("check","#34C759")}<span class="lb">Sprawdź klucz</span>${icon("chev","chv")}</button>`}],f:()=>`<span id="aist">${aiSt()}</span>`},
-    {h:"Własny serwer",when:()=>aiCfg().prov==="server",hi:"Serwer FreeLLMAPI albo inny zgodny z OpenAI. • Adres, np. https://slovo-ai.onrender.com. • Klucz – „unified API key” z panelu serwera. • Adres i klucz przechodzą na inne urządzenia z synchronizacją.",
-      items:[{html:()=>{const c=aiCfg();return `<div class="irow static aifld"><label class="lb" for="aiurl">Adres</label><input id="aiurl" class="aiin" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://…" value="${esc(c.url)}"></div>
-        <div class="irow static aifld"><label class="lb" for="aikey">Klucz</label><input id="aikey" class="aiin" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="klucz API" value="${esc(c.key)}"></div>
-        <button type="button" class="irow hasic" data-act="aitest">${sq("check","#34C759")}<span class="lb">Sprawdź połączenie</span>${icon("chev","chv")}</button>`}}],f:()=>`<span id="aist">${aiSt()}</span>`},
     {h:"Gdzie pomaga AI",hi:"Rozmowa po rosyjsku – w Nauka → Gry. • Zadania od AI – przełącznik w ustawieniach Gry: Imiesłowy i Gry: Rozkaz. • Odczyt pisma w Słuchaniu dnia. • Treści od AI mogą zawierać błędy.",
       items:[{s:"aiTr",l:"Tłumaczenia",d:"Słowa i zdania spoza słownika (Newsy, Słuchanie) tłumaczy AI. • Gdy AI nie odpowie – zwykły tłumacz z internetu."},
-        {s:"aiWhy",l:"„Wyjaśnij” przy błędzie",d:"Przycisk pod złą odpowiedzią w ćwiczeniach, sprawdzianach i grach. • AI tłumaczy po polsku, dlaczego jest źle, i daje podobny przykład."}]},
-    {h:"Dostawca",items:[{html:()=>{const p=aiCfg().prov;return [["gemini","Google Gemini – mój klucz"],["server","Własny serwer (FreeLLMAPI)"]].map(([v,l])=>`<div class="irow" role="radio" tabindex="0" data-act="aiprov" data-v="${v}" aria-checked="${p===v}"><span class="lb">${l}</span>${icon("check","tick")}</div>`).join("")}}]}],
+        {s:"aiWhy",l:"„Wyjaśnij” przy błędzie",d:"Przycisk pod złą odpowiedzią w ćwiczeniach, sprawdzianach i grach. • AI tłumaczy po polsku, dlaczego jest źle, i daje podobny przykład."}]}],
     acts:{aistudio:()=>openExt("https://aistudio.google.com/apikey"),
-      aiprov:b=>{aiSaveIn();const c=store.get("ai:cfg",{})||{};c.prov=b.dataset.v;store.set("ai:cfg",c);buzz(6);const y=scrollY;settingsView("ai");scrollTo(0,y)},
-      aitest:async b=>{aiSaveIn();const f=$("#aist");if(!aiOn()){toast(aiCfg().prov==="gemini"?"Wklej klucz z Google AI Studio":"Wpisz adres (https://…) i klucz","info");return}b.disabled=true;if(f)f.textContent="Sprawdzam…";
+      aitest:async b=>{aiSaveIn();const f=$("#aist");if(!aiOn()){toast("Wklej klucz z Google AI Studio","info");return}b.disabled=true;if(f)f.textContent="Sprawdzam…";
       try{const t=await aiAsk([{role:"user",content:"Ответь одним словом: привет"}],{max:20,timeout:30000});if(f)f.textContent="Działa. Odpowiedź AI: "+t.slice(0,60);toast("AI działa","")}
       catch(e){if(f)f.textContent=aiErr(e);toast(aiErr(e),"alert")}b.disabled=false}},
     bind:app=>{app.querySelectorAll("input.aiin").forEach(i=>{i.onclick=e=>e.stopPropagation();i.onchange=i.onblur=()=>{aiSaveIn();const f=$("#aist");if(f)f.textContent=aiSt()}})}},
@@ -4218,17 +4212,13 @@ function gqGen(kind,cfg,r){r=r||Math.random;const cats=cfg.cats.filter(c=>c==="f
   for(let i=0;i<6;i++){const c=pick1(cats,r),t=kind==="im"?(c==="forma"?genPtForm(cfg.types,r):genPtSent(cfg.types,r)):(c==="forma"?genRzForm(cfg.types,r):genRzSent(cfg.types,r));if(t)return t}
   return null}
 /* ======================================================================
-   Asystent AI: Gemini (klucz użytkownika, 8.57) albo własny serwer FreeLLMAPI / zgodny z OpenAI (POST /v1/chat/completions, 8.54)
+   Asystent AI: Google Gemini z kluczem użytkownika (Google AI Studio), wołany prosto z telefonu
    Ustawienia → Asystent AI (klucz „ai:cfg” synchronizuje się jak postęp). Bez klucza wszystko działa jak dotąd.
    ====================================================================== */
-/* 8.57: dostawca „gemini” (klucz z Google AI Studio, wołany prosto z telefonu) albo „server” (FreeLLMAPI / zgodny z OpenAI) */
-const aiSaveIn=()=>{const c=aiCfg(),u=$("#aiurl"),k=$("#aikey"),g=$("#aigkey");
-  if(u){let url=u.value.trim();if(url&&!/^https?:\/\//i.test(url))url="https://"+url;u.value=url;c.url=url}if(k)c.key=k.value.trim();if(g)c.gkey=g.value.trim();store.set("ai:cfg",c)};
-const aiCfg=()=>{const c=store.get("ai:cfg",{})||{};const url=String(c.url||"").trim().replace(/\/+$/,"");
-  return {prov:c.prov==="server"||c.prov==="gemini"?c.prov:(url&&!c.gkey?"server":"gemini"),url,key:String(c.key||"").trim(),gkey:String(c.gkey||"").trim()}};
-const aiSt=()=>aiOn()?(aiCfg().prov==="gemini"?"Klucz zapisany.":"Serwer ustawiony."):"Bez klucza AI aplikacja działa jak dotąd.";
-const aiOn=()=>{const c=aiCfg();return c.prov==="gemini"?c.gkey.length>=20:/^https?:\/\/\S+$/i.test(c.url)&&!!c.key};
-const aiBase=u=>/\/v1$/.test(u)?u:u+"/v1";
+const aiSaveIn=()=>{const g=$("#aigkey");if(g)store.set("ai:cfg",{gkey:g.value.trim()})};
+const aiCfg=()=>{const c=store.get("ai:cfg",{})||{};return {gkey:String(c.gkey||"").trim()}};
+const aiSt=()=>aiOn()?"Klucz zapisany.":"Bez klucza AI aplikacja działa jak dotąd.";
+const aiOn=()=>aiCfg().gkey.length>=20;
 const GEM_URL="https://generativelanguage.googleapis.com/v1beta/models/",GEM_MODELS=["gemini-flash-latest","gemini-2.5-flash","gemini-2.0-flash"];let GEM_M=0;
 /* wiadomości w stylu OpenAI → Gemini (system → systemInstruction, obrazki data: → inlineData) */
 function gemBody(msgs,o){const sys=[],contents=[];
@@ -4238,13 +4228,10 @@ function gemBody(msgs,o){const sys=[],contents=[];
 async function aiAsk(msgs,o){o=o||{};const c=aiCfg();if(!aiOn())throw new Error("cfg");if(!isOnline())throw new Error("offline");
   const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),o.timeout||45000),chk=r=>{if(r.status===401||r.status===403)throw new Error("auth");if(r.status===429)throw new Error("limit")};
   try{let out="";
-    if(c.prov==="gemini"){for(let i=0;;i++){const r=await fetch(GEM_URL+GEM_MODELS[GEM_M]+":generateContent",{method:"POST",signal:ctl.signal,headers:{"Content-Type":"application/json","x-goog-api-key":c.gkey},body:JSON.stringify(gemBody(msgs,o))});
+    for(let i=0;;i++){const r=await fetch(GEM_URL+GEM_MODELS[GEM_M]+":generateContent",{method:"POST",signal:ctl.signal,headers:{"Content-Type":"application/json","x-goog-api-key":c.gkey},body:JSON.stringify(gemBody(msgs,o))});
         if(r.status===404&&GEM_M<GEM_MODELS.length-1&&i<GEM_MODELS.length){GEM_M++;continue}
         if(r.status===400){const t=await r.text();if(/API_KEY|api key/i.test(t))throw new Error("auth");throw new Error("http")}chk(r);if(!r.ok)throw new Error("http");
-        const j=await r.json(),cd=j&&j.candidates&&j.candidates[0];out=((cd&&cd.content&&cd.content.parts)||[]).filter(x=>!x.thought).map(x=>x.text||"").join("");break}}
-    else{const r=await fetch(aiBase(c.url)+"/chat/completions",{method:"POST",signal:ctl.signal,headers:{"Content-Type":"application/json",Authorization:"Bearer "+c.key},
-        body:JSON.stringify({model:"auto",messages:msgs,temperature:o.temp==null?.4:o.temp,max_tokens:o.max||700})});
-      chk(r);if(!r.ok)throw new Error("http");const j=await r.json();out=(j&&j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content)||""}
+        const j=await r.json(),cd=j&&j.candidates&&j.candidates[0];out=((cd&&cd.content&&cd.content.parts)||[]).filter(x=>!x.thought).map(x=>x.text||"").join("");break}
     out=String(out).replace(/<think>[\s\S]*?<\/think>/g,"").trim();if(!out)throw new Error("empty");return out}
   finally{clearTimeout(tm)}}
 const aiErr=e=>{const m=e&&e.message;return m==="cfg"?"Najpierw wklej klucz AI (Ustawienia → Asystent AI).":m==="offline"?"Brak internetu.":m==="auth"?"Klucz AI nie działa – sprawdź go w ustawieniach.":m==="limit"?"Na teraz wyczerpany darmowy limit AI – spróbuj za chwilę.":e&&e.name==="AbortError"?"AI nie odpowiedziało na czas.":"Nie udało się połączyć z AI."};
