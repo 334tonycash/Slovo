@@ -15,7 +15,7 @@ const box=(p,q)=>p.evaluate(q=>{const e=document.querySelector(q);if(!e)return n
 const drag=async(p,a,c,n=10,up=true)=>{await p.mouse.move(a[0],a[1]);await p.mouse.down();await p.waitForTimeout(450);for(let i=1;i<=n;i++){await p.mouse.move(a[0]+(c[0]-a[0])*i/n,a[1]+(c[1]-a[1])*i/n);await p.waitForTimeout(16)}await p.waitForTimeout(150);if(up)await p.mouse.up()};
 try{
 // --- tła ---
-for(const bg of ["tram","cyr","zorza","miasto","mgla","brzozy","mapa"]){const p=await page({bg,bgWhere:"start",v868:true});
+for(const bg of ["cyr","zorza","miasto","mgla","brzozy","mapa"]){const p=await page({bg,bgWhere:"start",v868:true});
   const st=await p.evaluate(()=>{const l=document.getElementById('bgl');if(!l)return null;const i=l.querySelector('.bgi');return {op:getComputedStyle(l).opacity,img:getComputedStyle(i).backgroundImage}});
   const loaded=st&&await p.evaluate(u=>new Promise(r=>{const m=new Image();m.onload=()=>r(m.naturalWidth);m.onerror=()=>r(0);m.src=u}),st.img.replace(/^url\("?|"?\)$/g,""));
   ok("Tło „"+bg+"” widoczne w menu i obraz się wczytuje",st&&st.op==="1"&&loaded>0,st?st.op+" / "+loaded+" px":"brak warstwy");

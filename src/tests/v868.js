@@ -1,4 +1,4 @@
-// 8.68: tło „Tramwaj” (domyślne, jasne i nocne), Awangarda jedynym stylem, kolor akcentu w Zaawansowanych, bez pasków przewijania, nowe animacje – OK / BŁĄD
+// 8.68: Awangarda jedynym stylem, tło tylko na ekranie startowym, kolor akcentu w Zaawansowanych, bez pasków przewijania, nowe animacje (od 9.1 bez tła „Tramwaj”) – OK / BŁĄD
 const {chromium}=require('playwright');const fs=require('fs'),path=require('path');
 const U=process.env.APP_URL||'http://localhost:8790/index.html';
 (async()=>{const b=await chromium.launch();const errs=[];let fails=0;
@@ -12,18 +12,19 @@ const page=async(set,cs)=>{const ctx=await b.newContext({viewport:{width:430,hei
 const go=async(p,h,w)=>{await p.evaluate(h=>{location.hash=h},h);await p.waitForTimeout(w||900)};
 const bg=p=>p.evaluate(()=>{const l=document.getElementById('bgl');if(!l)return {op:"0",img:"",k:""};return {op:getComputedStyle(l).opacity,img:getComputedStyle(l.querySelector('.bgi')).backgroundImage,k:l.dataset.k}});
 try{
-ok("Pliki tła: jasne i nocne",["tram","tram-n","tram-t","tram-n-t"].every(f=>fs.existsSync(path.join(__dirname,'../www/bg/'+f+'.webp'))));
+ok("Bez plików tła „Tramwaj”",!fs.readdirSync(path.join(__dirname,'../www/bg')).some(f=>/^tram/.test(f)));
 /* starszy użytkownik: bez tła, styl klasyczny, fioletowy akcent */
-let p=await page({theme:"light",bg:"none",design:"classic",accentC:"purple",bgAll:true,orbStyle:"tint",bgBlobs:true,v866:true});
+let p=await page({theme:"light",bg:"tram",bgDark:"night",design:"classic",accentC:"purple",bgAll:true,orbStyle:"tint",bgBlobs:true,v866:true});
 const st=await p.evaluate(()=>({s:JSON.parse(localStorage.settings),av:document.documentElement.classList.contains('av'),acc:document.documentElement.dataset.acc}));
-ok("Po aktualizacji: tło Tramwaj na ekranie startowym",st.s.bg==="tram"&&st.s.bgWhere==="start",JSON.stringify([st.s.bg,st.s.bgWhere]));
+ok("Po aktualizacji: zamiast tramwaju brak tła",st.s.bg==="none"&&!("bgDark" in st.s)&&st.s.bgWhere==="start",JSON.stringify([st.s.bg,st.s.bgWhere]));
+await go(p,'ustawienia/tlo',1100);await p.click('[data-act="bg"][data-v="zorza"]');await p.waitForTimeout(400);await go(p,'',1200);
 ok("Po aktualizacji: Awangarda i czerwień, stare ustawienia stylu usunięte",st.av&&st.acc==="av"&&!("design" in st.s)&&!("orbStyle" in st.s)&&!("bgBlobs" in st.s)&&!("bgAll" in st.s));
-let g=await bg(p);ok("Ekran startowy: tramwaj w pełni (bez przyciemnienia)",g.op==="1"&&/tram\.webp/.test(g.img)&&await p.evaluate(()=>{const d=getComputedStyle(document.querySelector('#bgl .bgdim')).backgroundImage;return !/rgb\(244, 241, 234\)/.test(d)||/0\)/.test(d)}),JSON.stringify(g));
+let g=await bg(p);ok("Ekran startowy: tło w pełni",g.op==="1"&&/zorza\.webp/.test(g.img),JSON.stringify(g));
 await shot(p,"start_jasny");
 await go(p,'ustawienia');g=await bg(p);ok("„Ekran startowy” – w Ustawieniach spokojny papier",g.op==="0",g.op);
 /* ustawienia tła */
 await go(p,'ustawienia/tlo',1100);
-ok("Ustawienia → Tło: wybór miejsca i wersji na ciemny motyw",await p.evaluate(()=>!!document.querySelector('[data-r="bgWhere"][data-v="soft"]')&&!!document.querySelector('#sg-bgDark button[data-v="night"][aria-pressed="true"]')&&!document.getElementById('sg-bgDim')));
+ok("Ustawienia → Tło: wybór miejsca, bez Tramwaju, z przyciemnieniem",await p.evaluate(()=>!!document.querySelector('[data-r="bgWhere"][data-v="soft"]')&&!document.getElementById('sg-bgDark')&&!!document.getElementById('sg-bgDim')&&!/Tramwaj/.test(document.body.textContent)));
 ok("Bez ustawień stylu kółek i kolorowych plam",await p.evaluate(()=>!document.querySelector('[data-r="orbStyle"]')&&!document.querySelector('[data-s="bgBlobs"]')&&!/Kolorowe plamy/.test(document.body.textContent)));
 await p.click('[data-r="bgWhere"][data-v="soft"]');await p.waitForTimeout(600);
 g=await bg(p);ok("„Start i delikatnie wszędzie” – tło przygaszone w Ustawieniach",g.op==="1"&&await p.evaluate(()=>document.documentElement.classList.contains('bgsoft')));
@@ -47,9 +48,9 @@ ok("Nowy ekran: karty wchodzą po kolei, klin przecina pasek",an.n>=3&&an.cut===
 await p.waitForTimeout(1500);ok("Po animacji nic nie zostaje",await p.evaluate(()=>document.querySelectorAll('.avin').length===0));
 await p.ctx.close();
 /* ciemny motyw: nocna wersja; „Jasny” i „Bez obrazu” */
-for(const [v,re] of [["night",/tram-n\.webp/],["light",/tram\.webp/],["none",null]]){
-  p=await page({theme:"dark",bg:"tram",bgDark:v,v868:true},'dark');g=await bg(p);
-  ok("Ciemny motyw, tramwaj „"+v+"”",re?g.op==="1"&&re.test(g.img):(g.op==="0"||!g.img||g.img==="none"),JSON.stringify(g));
+for(const [v,re] of [["night",/zorza\.webp/]]){
+  p=await page({theme:"dark",bg:"zorza",v868:true},'dark');g=await bg(p);
+  ok("Ciemny motyw: tło na starcie",re.test(g.img)&&g.op==="1",JSON.stringify(g));
   if(v==="night")await shot(p,"start_noc");
   if(v==="night"){/* kafelki pisma i karty trybów – bez kolorów klasycznego stylu */
     await go(p,'pismo',1000);const c=await p.evaluate(()=>{const t=document.querySelector('.hwtile'),s=document.createElement('i');s.style.color='var(--surface)';document.body.appendChild(s);const sur=getComputedStyle(s).color;s.remove();return {bg:getComputedStyle(t).backgroundColor,sur}});

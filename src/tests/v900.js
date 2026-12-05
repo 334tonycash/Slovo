@@ -89,6 +89,10 @@ await go(p,'ustawienia/tts',1200);
 ok("Lektor: próbki 4 głosów",await p.evaluate(()=>document.querySelectorAll('.lksmp [data-act="lksample"]').length===4));
 await p.click('.lksmp [data-v="ruslan"]');await p.waitForTimeout(1500);
 ok("Próbka z galerii głosów (z zapasowym adresem)",req.some(u=>/piper-samples\/samples\/ru\/ru_RU\/ruslan\/medium\/speaker_0\.mp3$/.test(u))&&req.length>=2,req.join(" "));
+await p.ctx.close();p=await page({voice:"piper",pvoice:"ruslan"});await p.evaluate(()=>{window.SlovoLektor.hasVoice=v=>v==="ruslan"||v==="dmitri"});await go(p,'ustawienia/tts',1000);
+ok("Wybrany głos: ✓ i „wybrany”",await p.evaluate(()=>{const r=document.querySelector('[data-act="lkpick"][data-v="ruslan"]');return !!r&&r.getAttribute('aria-checked')==="true"&&getComputedStyle(r.querySelector('.tick')).visibility==="visible"&&/wybrany/.test(r.textContent)&&!/wybrany/.test(document.querySelector('[data-act="lkpick"][data-v="dmitri"]').textContent)}));
+await p.evaluate(()=>{window.speechSynthesis.speak=u=>{};});await p.click('[data-act="tts"]');await p.waitForTimeout(300);
+ok("„Posłuchaj: Добрый день” – bez pulsowania",await p.evaluate(()=>{const b=document.querySelector('[data-act="tts"]');return getComputedStyle(b).animationName==="none"}));
 await shot(p,"probki");await p.ctx.close();
 /* gry */
 p=await page({ansMode:"click"});await p.evaluate(()=>{localStorage.setItem('gq:rz:ses',JSON.stringify({n:14,ok:11,streak:3,pend:[],recent:[]}));localStorage.setItem('gq:rz:exam',JSON.stringify({p:85}))});
@@ -99,7 +103,7 @@ await shot(p,"rzgra");
 await p.click('#gqgo');await p.waitForTimeout(1200);await p.click('.kopt');await p.waitForTimeout(500);
 ok("W grze: „Następne” na całą szerokość",await p.evaluate(()=>{const b=document.getElementById('gqnext'),a=document.getElementById('gqnx');return b.offsetWidth>=a.offsetWidth-2}));
 await go(p,'odmiana',1000);ok("Odmiana: ten sam nagłówek gry",await p.evaluate(()=>document.querySelector('.gq2 .gtitle').textContent==="Odmiana"&&!!document.getElementById('oxgo')));
-ok("Wersja 9.0",/const VERSION="9\.0"/.test(fs.readFileSync(path.join(__dirname,'../www/app.js'),'utf8')));
+ok("Wersja 9.x",/const VERSION="9\.\d+"/.test(fs.readFileSync(path.join(__dirname,'../www/app.js'),'utf8')));
 await p.ctx.close();
 /* fiszki: obrót – jeden dźwięk, bez cienia „karty pod spodem”, tył nie prześwituje */
 p=await page({sound:true});await p.ctx.addInitScript(()=>{window.__snd=0;[AudioBufferSourceNode,OscillatorNode].forEach(C=>{const P=C.prototype,o=P.start;P.start=function(){window.__snd++;return o.apply(this,arguments)}})});

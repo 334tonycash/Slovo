@@ -50,7 +50,7 @@ function highlight(text,q){
 
 /* ---------- Ustawienia ---------- */
 /* domyślne ustawienia po instalacji (8.42: zestaw Oskara z 28.11.2026, bez zdjęcia tła) */
-const DEFAULTS={"voice":"piper","pvoice":"dmitri","aiTr":true,"aiWhy":true,"nfDone":"ok","odmKind":"std","odmSteps":"case","odmCases":"all","odmC1":true,"odmC2":true,"odmC3":true,"odmC4":true,"odmC5":true,"ntSound":"dzwonek","ntProv":true,"ntFact":true,"ntAkt":true,"homeChrome":"faint","resPlain":true,"dateLang":"ru","dateNum":"both","loadWait":"limit","loadSkip":true,"hz":"max","bg":"tram","bgWhere":"start","bgDark":"night","bgMove":true,"bgDim":"h","bgBlur":"s","histDays":"30","calDays":"30","notif":true,"ntOn1":true,"ntOn2":true,"ntOn3":true,"ntT1":"08:00","ntT2":"14:00","ntT3":"20:00","ntWeather":true,"ntWord":true,"start":"menu","flip":"flip","cardTag":"hide","homeProgress":false,"fsSwipe":"judge","counter":"split","theme":"dark","textSize":"s","accents":true,"ttsRate":"n","exKbd":true,"fquiz":false,"gearPos":"top","orbPos":"center","ansMode":"click","pickMode":"form","showTyping":true,"showDykt":true,"showDaily":true,"groupCount":false,"selfDot":false,"tab_teoria":true,"tab_slowka":true,"tab_teksty":true,"tab_czasowniki":true,"tab_cwiczenia":true,"tab_fiszki":true,"umiem":false,"games":false,"txTasks":false,"ctxCard":false,"exam":false,"examLen":"30","exLevels":true,"exSort":"level","exRule":true,"exSelf":true,"drillOn":true,"optCount":"6","tileFakes":true,"slMode":"pen","hwStyle":"adult","hwTrace":true,"hwCopy":true,"hwMem":true,"hwAnim":true,"hwScore":"hist","hwPen":"auto","hwSize":"m","hwGuides":true,"hwPaper":"lines","hwNewsMode":"trace","hwNewHi":true,"hwTapWord":true,"hwQuiz":false,"hwSave":true,"hwKSize":"m","hwKFull":true,"hwKGuard":true,"accentC":"av","lkPrep":"topic","lkLong":"first","sound":true,"haptics":true,"celebrate":true,"showStreak":true,"odmMode":"click","odmLevel":"hard","streakFisz":true,"streakOdm":true,"streakNews":true,"streakSluch":false,"wChips":false,"deckBar":false,"fsBtn":false,"exNav":false,"v60":true,"dailyN":"25","newsN":"3","srcMeduza":true,"srcSwoboda":true,"showFiles":true,"showStudia":true,"showNauka":true,"showGram":true,"offDays":"7","devMode":"auto","showBadges":true,"goalC":"20","goalR":"1","goalW":"1","v29":true,"v31":true,"v41":true,"v51":true,"v511":true,"order1":["files","sec:N","sec:S"],"v612":true,"v616":true};
+const DEFAULTS={"voice":"piper","pvoice":"dmitri","aiTr":true,"aiWhy":true,"nfDone":"ok","odmKind":"std","odmSteps":"case","odmCases":"all","odmC1":true,"odmC2":true,"odmC3":true,"odmC4":true,"odmC5":true,"ntSound":"dzwonek","ntProv":true,"ntFact":true,"ntAkt":true,"homeChrome":"faint","resPlain":true,"dateLang":"ru","dateNum":"both","loadWait":"limit","loadSkip":true,"hz":"max","bg":"tram","bgWhere":"start","bgMove":true,"bgDim":"h","bgBlur":"s","histDays":"30","calDays":"30","notif":true,"ntOn1":true,"ntOn2":true,"ntOn3":true,"ntT1":"08:00","ntT2":"14:00","ntT3":"20:00","ntWeather":true,"ntWord":true,"start":"menu","flip":"flip","cardTag":"hide","homeProgress":false,"fsSwipe":"judge","counter":"split","theme":"dark","textSize":"s","accents":true,"ttsRate":"n","exKbd":true,"fquiz":false,"gearPos":"top","orbPos":"center","ansMode":"click","pickMode":"form","showTyping":true,"showDykt":true,"showDaily":true,"groupCount":false,"selfDot":false,"tab_teoria":true,"tab_slowka":true,"tab_teksty":true,"tab_czasowniki":true,"tab_cwiczenia":true,"tab_fiszki":true,"umiem":false,"games":false,"txTasks":false,"ctxCard":false,"exam":false,"examLen":"30","exLevels":true,"exSort":"level","exRule":true,"exSelf":true,"drillOn":true,"optCount":"6","tileFakes":true,"slMode":"pen","hwStyle":"adult","hwTrace":true,"hwCopy":true,"hwMem":true,"hwAnim":true,"hwScore":"hist","hwPen":"auto","hwSize":"m","hwGuides":true,"hwPaper":"lines","hwNewsMode":"trace","hwNewHi":true,"hwTapWord":true,"hwQuiz":false,"hwSave":true,"hwKSize":"m","hwKFull":true,"hwKGuard":true,"accentC":"av","lkPrep":"topic","lkLong":"first","sound":true,"haptics":true,"celebrate":true,"showStreak":true,"odmMode":"click","odmLevel":"hard","streakFisz":true,"streakOdm":true,"streakNews":true,"streakSluch":false,"wChips":false,"deckBar":false,"fsBtn":false,"exNav":false,"v60":true,"dailyN":"25","newsN":"3","srcMeduza":true,"srcSwoboda":true,"showFiles":true,"showStudia":true,"showNauka":true,"showGram":true,"offDays":"7","devMode":"auto","showBadges":true,"goalC":"20","goalR":"1","goalW":"1","v29":true,"v31":true,"v41":true,"v51":true,"v511":true,"order1":["files","sec:N","sec:S"],"v612":true,"v616":true};
 let S=Object.assign({},DEFAULTS,store.get("settings",{}));
 /* migracje z wersji 2.9–5.27 usunięte w 7.6 – wszystkie urządzenia je przeszły */
 /* 6.0: czysty wygląd z projektu także w zainstalowanej aplikacji (postęp i pozostałe ustawienia zostają) */
@@ -59,8 +59,8 @@ if(!S.v60){Object.assign(S,{exLevels:false,cardTag:"hide",counter:"split",groupC
 if(!S.v616){S.streakSluch=false;S.v616=true;store.set("settings",S)}
 /* 8.57: Słuchanie dnia – notatka rysikiem na kartce A4 jako domyślna */
 if(!S.v857){S.slMode="pen";S.v857=true;store.set("settings",S)}
-/* 8.68: Awangarda jedynym stylem, tło z tramwajem na ekranie startowym, akcent czerwony */
-if(!S.v868){if(!S.bg||S.bg==="none")S.bg="tram";S.bgWhere="start";S.accentC="av";["design","bgAll","bgBlobs","orbStyle","v863","v864","v866"].forEach(k=>delete S[k]);S.v868=true;store.set("settings",S)}
+/* 8.68: Awangarda jedynym stylem, akcent czerwony */
+if(!S.v868){S.bgWhere="start";S.accentC="av";["design","bgAll","bgBlobs","orbStyle","v863","v864","v866"].forEach(k=>delete S[k]);S.v868=true;store.set("settings",S)}
 /* 8.65: głos bez czekania – jednorazowo nagrywa się wszystko, potem otwarte tematy; długie teksty od pierwszego zdania */
 if(!S.v865){S.lkPrep="topic";S.lkLong="first";S.v865=true;store.set("settings",S)}
 /* 6.12: trudniejsza Odmiana dnia jako domyślna */
@@ -78,9 +78,11 @@ let DEV="phone";
 addEventListener("resize",()=>{const o=DEV;applyDevice();if(o!==DEV&&VIEW==="home"&&OL)orbit(OL.lv,OL.gi,OL.si)});
 /* 8.4: tło – obraz pod menu (albo na wszystkich ekranach), plamy, ruch, przyciemnienie; kółka szklane */
 const BG_DIR="bg/";
-const BGS=[["none","Brak"],["tram","Tramwaj"],["cyr","Cyrylica"],["zorza","Zorza"],["miasto","Miasto"],["mgla","Mgiełka"],["brzozy","Brzozy"],["mapa","Poziomice"],["photo","Moje zdjęcie"]];
-const BG_DIM={tram:[0,0],cyr:[.35,.55],zorza:[.1,.35],miasto:[.05,.3],mgla:[.05,.25],brzozy:[.45,.7],mapa:[.2,.4],photo:[.4,.62]};
-const BG_ADD={l:-.12,m:0,h:.18},BG_BLUR={s:5,m:12,h:24};
+const BGS=[["none","Brak"],["cyr","Cyrylica"],["zorza","Zorza"],["miasto","Miasto"],["mgla","Mgiełka"],["brzozy","Brzozy"],["mapa","Poziomice"],["photo","Moje zdjęcie"]];
+/* 9.1: bez tła „Tramwaj” – wraca własne zdjęcie (jeśli jest) albo brak tła */
+if(S.bg==="tram"){S.bg=(()=>{try{return localStorage.getItem("bg:photo")}catch(e){return ""}})()?"photo":"none";delete S.bgDark;store.set("settings",S)}
+const BG_DIM={cyr:[.35,.55],zorza:[.1,.35],miasto:[.05,.3],mgla:[.05,.25],brzozy:[.45,.7],mapa:[.2,.4],photo:[.4,.62]};
+const BG_ADD={n:-.4,l:-.12,m:0,h:.18},BG_BLUR={n:0,s:5,m:12,h:24};
 const bgPhoto=()=>{try{return localStorage.getItem("bg:photo")||""}catch(e){return ""}};
 let bgObs=null;
 function bgSync(){const a=document.getElementById("app");document.documentElement.classList.toggle("bghome",!!(a&&a.querySelector(":scope > .screen.home3")))}
@@ -88,15 +90,13 @@ function applyBg(){
   const r=document.documentElement,b=document.body;if(!b)return;
   r.classList.remove("hc-glass","hc-faint");if(S.homeChrome==="glass"||S.homeChrome==="faint")r.classList.add("hc-"+S.homeChrome);r.classList.toggle("res-plain",!!S.resPlain);
   let k=BG_DIM[S.bg]?S.bg:"none",src=k==="photo"?bgPhoto():k==="none"?"":BG_DIR+k+".webp";
-  /* tramwaj w ciemnym motywie: nocna wersja, jasna albo bez obrazu */
-  if(k==="tram"&&themeDark()){const v=S.bgDark||"night";if(v==="none")src="";else if(v==="night")src=BG_DIR+"tram-n.webp"}
   let L=document.getElementById("bgl");
   {const app=document.getElementById("app");if(!bgObs&&app){bgObs=new MutationObserver(bgSync);bgObs.observe(app,{childList:true})}bgSync()}
   if(!src){if(L)L.remove();r.classList.remove("hasbg");return}
   if(!L){L=document.createElement("div");L.id="bgl";L.setAttribute("aria-hidden","true");L.innerHTML='<div class="bgi"></div><div class="bgtw"></div><div class="bgdim"></div>';b.prepend(L)}
-  L.dataset.k=k;const d=BG_DIM[k],a=k==="tram"?0:BG_ADD[S.bgDim]||0;
+  L.dataset.k=k;const d=BG_DIM[k],a=BG_ADD[S.bgDim]||0;
   L.style.setProperty("--d1",Math.max(0,d[0]+a).toFixed(2));L.style.setProperty("--d2",Math.max(0,d[1]+a).toFixed(2));
-  L.style.setProperty("--blur",k==="photo"?(BG_BLUR[S.bgBlur]||12)+"px":"0px");
+  L.style.setProperty("--blur",k==="photo"?(BG_BLUR[S.bgBlur]??12)+"px":"0px");
   const bi=L.children[0];if(bi._src!==src){bi.style.backgroundImage=`url("${src}")`;bi._src=src}
   const tw=L.children[1];if(!tw.childElementCount){let h="";const R=Math.random;for(let i=0;i<36;i++)h+=`<i style="left:${(R()*100).toFixed(1)}%;top:${(R()*60).toFixed(1)}%;--t:${(3+R()*5).toFixed(1)}s;--dl:-${(R()*8).toFixed(1)}s;--s:${(.6+R()*.9).toFixed(2)}"></i>`;tw.innerHTML=h}
   r.classList.add("hasbg");r.classList.toggle("bgmove",S.bgMove!==false);const w=S.bgWhere||"start";r.classList.toggle("bgall",w!=="start");r.classList.toggle("bgsoft",w==="soft");
@@ -106,7 +106,6 @@ function pickWait(start,cb){const A=window.AndroidPick;try{start(A)}catch(e){cb(
   const t=setInterval(()=>{let st=3;try{st=A.state()}catch(e){}if(st===1)return;clearInterval(t);let d=null;if(st===2)try{d=A.take()}catch(e){}cb(d)},300)}
 /* 8.28: obecne tło jako plik – [nazwa, adres obrazu] albo null, gdy tła nie ma */
 function bgCur(){const k=BG_DIM[S.bg]?S.bg:"none";if(k==="none")return null;
-  if(k==="tram"&&themeDark()&&(S.bgDark||"night")==="night")return ["slovo-tlo-tramwaj-noc.webp",BG_DIR+"tram-n.webp"];
   if(k==="photo"){const ph=bgPhoto();return ph?["slovo-tlo-moje-zdjecie.jpg",ph]:null}
   return ["slovo-tlo-"+k+".webp",BG_DIR+k+".webp"]}
 function bgSave(){const c=bgCur();if(!c)return;const [name,url]=c,mime=name.endsWith(".jpg")?"image/jpeg":"image/webp",ok=()=>toast("Zapisano tło: "+name);
@@ -406,7 +405,7 @@ function goBack(){history.length>1?history.back():(location.hash="")}
    EKRAN TEMATÓW – tylko tematy (postęp/numery do włączenia w Ustawieniach)
    ====================================================================== */
 const GROUPS=["Studia eurazjatyckie","Rosjoznawstwo","Gramatyka"];
-const VERSION="9.0";
+const VERSION="9.1";
 function greeting(){const h=new Date().getHours();return h>=5&&h<18?"Добрый день":"Добрый вечер"}
 /* ---------- Menu główne: kółka na orbicie ----------
    poziom 0: „Начать”; 1: Studia / Nauka / Moje pliki (#o); 2: sekcja (#o/S, #o/N); 3: tematy kierunku (#o/<nr>); 4: podgrupa (#o/<nr>/<nr>). */
@@ -904,7 +903,7 @@ function lkSample(v,b){const stop=()=>{if(LK_AU){LK_AU.pause();LK_AU=null}$$(".l
     a.play().catch(()=>{if(LK_AU===a)go(i+1)})};
   if(b){b.classList.add("on");b.setAttribute("aria-pressed","true")}buzz(6);go(0)}
 function lkRows(){const L=LK(),busy=L.busy(),mb=v=>Math.round((L.hasRt()?L.VOICE_KB:L.VOICE_KB+L.RT_KB)/1024);
-  return `<div class="irow static lksmp"><span class="lb">Posłuchaj próbek<small>Zanim pobierzesz głos</small></span><span class="lksb">${L.VOICES.map(([v,n])=>`<button type="button" class="chip" data-act="lksample" data-v="${v}" aria-pressed="false">${icon("play")}<span>${esc(n)}</span></button>`).join("")}</span></div>`+L.VOICES.map(([v,n,d])=>{const has=L.hasVoice(v);return `<button type="button" class="irow" data-act="lkpick" data-v="${v}" aria-pressed="${has&&S.pvoice===v}"><span class="lb">${esc(n)}<small id="lkp-${v}">${esc(d)} · ${has?"pobrany":busy===v?"pobieram…":`do pobrania – ok. ${mb(v)} MB`}</small></span>${has?(S.pvoice===v?icon("check","tick"):""):icon("download","chv")}</button>`}).join("")+
+  return `<div class="irow static lksmp"><span class="lb">Posłuchaj próbek<small>Zanim pobierzesz głos</small></span><span class="lksb">${L.VOICES.map(([v,n])=>`<button type="button" class="chip" data-act="lksample" data-v="${v}" aria-pressed="false">${icon("play")}<span>${esc(n)}</span></button>`).join("")}</span></div>`+L.VOICES.map(([v,n,d])=>{const has=L.hasVoice(v);return `<button type="button" class="irow" data-act="lkpick" data-v="${v}" aria-pressed="${has&&S.pvoice===v}" aria-checked="${has&&S.pvoice===v}"><span class="lb">${esc(n)}<small id="lkp-${v}">${esc(d)} · ${has?(S.pvoice===v?"pobrany · wybrany":"pobrany"):busy===v?"pobieram…":`do pobrania – ok. ${mb(v)} MB`}</small></span>${has?(S.pvoice===v?icon("check","tick"):""):icon("download","chv")}</button>`}).join("")+
     (L.have().some(x=>/^v:/.test(x))?`<button type="button" class="irow" data-act="lkdel"><span class="lb" style="color:var(--bad)">Usuń pobrane głosy</span></button>`:"")}
 function lkPick(v){const L=LK(),V=L.VOICES.find(x=>x[0]===v),re=()=>{if(VIEW==="settings"&&SET_PG==="tts"){const y=scrollY;settingsView("tts");scrollTo(0,y)}};if(!V)return;
   if(L.hasVoice(v)){S.pvoice=v;saveSettings();LK_FAIL=false;buzz(6);re();L.warm(v).then(ok=>{if(ok&&S.pvoice===v)sayRaw("Добрый день! Это мой голос.",()=>{})});return}
@@ -938,11 +937,10 @@ const SETPAGES={
       {s:"accents",l:"Akcenty",ic:["text","#FF9500"],d:"Kreska nad akcentem, np. тво́рчество. • Przy wpisywaniu akcentów się nie pisze."}]}]},
   tlo:{t:"Tło",ic:"image",c:"#30B0C7",up:"",groups:[
     {h:"Tło",hi:"Obraz pod menu z kółkami. • Zawsze przyciemniony, żeby kółka były czytelne. • „Moje zdjęcie” – dowolne zdjęcie z galerii. • „Pobierz obecne tło” zapisuje ustawiony obraz jako plik (własne zdjęcie – w wersji zmniejszonej, takiej jak w aplikacji).",items:[{html:()=>bgPicker()+(bgPhoto()?`<button type="button" class="irow" data-act="photo"><span class="lb" style="color:var(--accent)">Zmień moje zdjęcie</span>${icon("chev","chv")}</button>`:"")+(bgCur()?`<button type="button" class="irow" data-act="bgsave"><span class="lb" style="color:var(--accent)">Pobierz obecne tło</span>${icon("download","chv")}</button>`:"")}]},
-    {h:"Przyciemnienie",when:()=>S.bg&&S.bg!=="none"&&S.bg!=="tram",items:[{seg:"bgDim",o:[["l","Lżej"],["m","Średnio"],["h","Mocniej"]]}]},
-    {h:"Rozmycie zdjęcia",when:()=>S.bg==="photo",items:[{seg:"bgBlur",o:[["s","Lekkie"],["m","Średnie"],["h","Mocne"]]}]},
+    {h:"Przyciemnienie",when:()=>S.bg&&S.bg!=="none",items:[{seg:"bgDim",o:[["n","Prawie wcale"],["l","Lżej"],["m","Średnio"],["h","Mocniej"]]}]},
+    {h:"Rozmycie zdjęcia",when:()=>S.bg==="photo",items:[{seg:"bgBlur",o:[["n","Bez"],["s","Lekkie"],["m","Średnie"],["h","Mocne"]]}]},
     {h:"Gdzie tło",when:()=>S.bg&&S.bg!=="none",items:[{r:"bgWhere",o:[["start","Ekran startowy","Pełne tło pod kołem „Начать” i w menu z kółkami; na innych ekranach spokojny papier."],["soft","Start i delikatnie wszędzie","Na innych ekranach tło mocno przygaszone."],["all","Wszędzie","To samo tło pod każdym ekranem."]]}]},
-    {h:"Tramwaj w ciemnym motywie",when:()=>S.bg==="tram",items:[{seg:"bgDark",o:[["night","Nocny"],["light","Jasny"],["none","Bez obrazu"]]}],hi:"Nocny – ten sam obraz przyciemniony do grafitu, czerwień zostaje. • Jasny – obraz bez zmian. • Bez obrazu – sam grafit."},
-    {items:[{s:"bgMove",l:"Ruch tła",d:"Tło bardzo wolno się przesuwa. • Zorza faluje, gwiazdy migoczą. • Tramwaj stoi w miejscu."}]},
+    {items:[{s:"bgMove",l:"Ruch tła",d:"Tło bardzo wolno się przesuwa. • Zorza faluje, gwiazdy migoczą."}]},
     {h:"Przyciski menu głównego",hi:"Zadania dnia, ustawienia, Kontynuuj, domek i kółko ze strzałką do cofania.",items:[{r:"homeChrome",o:[["glass","Matowe szkło","Półprzezroczyste, z rozmytym tłem pod spodem."],["faint","Prawie niewidoczne","Bardzo lekkie tło – widać głównie tekst i ikony."],["full","Pełne","Jednolite tło, jak w starszych wersjach."]]},
       {s:"resPlain",l:"Wtopiona strzałka w „Kontynuuj”",d:"Strzałka w kolorze akcentu na przezroczystym tle zamiast kolorowego kwadratu."}]}],
     after:()=>applyBg(),
@@ -2928,7 +2926,7 @@ function dySluch(el){const t=slToday(),notes=slNotes();el.onclick=null;
   el.innerHTML=`<p class="note">• Lektor czyta cały news – słuchasz, ile razy chcesz. • Zapisujesz po rosyjsku, co zrozumiałeś. • Potem porównujesz z oryginałem. • 💾 na górze – zapis w Moich plikach.</p>
     ${t&&t.mem?offBanner("Wiadomości do słuchania"):""}
     <div class="dkstat"><span id="slst">${t?`${list.filter(a=>notes[a.id]&&notes[a.id].r).length} z ${list.length} zrobionych`:"Pobieram…"}</span></div>
-    <div class="dyarts">${list.map((a,k)=>{const n=notes[a.id];return `<button type="button" class="dyart" data-s="${k}"><span class="s">News ${k+1} · ${esc(a.src)} · ok. ${Math.max(20,Math.round(String(a.text||"").length/13/10)*10)} s${memChip(a)}</span><b>${n&&n.r?`<span lang="ru">${esc(a.title)}</span>`:n&&n.note?"Dokończ notatkę":"Posłuchaj i zapisz"}</b><span class="slst ${n&&n.r?"done":n&&n.note?"half":""}">${n&&n.r?icon("check"):icon("play")}</span></button>`}).join("")}</div>${histCalBtn()}`;
+    <div class="dyarts">${list.map((a,k)=>{const n=notes[a.id];return `<button type="button" class="dyart" data-s="${k}"><span class="s">News ${k+1} · ${esc(a.src)} · ok. ${Math.max(20,Math.round(String(a.text||"").length/13/10)*10)} s${memChip(a)}</span><b>${n&&n.r?`<span lang="ru">${esc(a.title)}</span>`:n&&n.note?"Dokończ notatkę":"Posłuchaj i zapisz"}</b><span class="slst ${n&&n.r?"done":n&&n.note?"half":""}">${n&&n.r?icon("check"):icon("play")}</span></button>`}).join("")}</div>`;
   if(t){el.insertAdjacentHTML("beforeend",`<div id="sfbox">${nfRow(DAY(),"sfd")}</div>`);nfdTranslate(DAY(),()=>{const b=$("#sfbox");if(b&&DY.sub==="sluch")b.innerHTML=nfRow(DAY(),"sfd")},"sfd")}
   el.onclick=e=>{const sf=e.target.closest("[data-sf]");if(sf){PENDING_TAB="fiszki";location.hash="sf-"+sf.dataset.sf;return}const b=e.target.closest("[data-s]");if(b)location.hash="nadzis/s"+b.dataset.s};
   if(!t)slRefresh(r=>{if(VIEW!=="daily"||DY.sub!=="sluch")return;
@@ -3014,7 +3012,7 @@ function dySluchOne(el,k){const t=slToday(),a=t&&t.list[k];el.onclick=null;
     box.innerHTML=`<div class="slorig"><h3 lang="ru" class="dyt">${tokHTML(a.title)}</h3><p class="ru dybody" lang="ru">${body}</p>
       ${cmp&&note.trim()?`<p class="slhit">${icon("check")}<span>W notatce masz ${hit} z ${all} dłuższych słów z oryginału – są podkreślone na zielono.</span></p>`:""}
       ${cmp&&note.trim()&&aiOn()?`<div class="acts"><button type="button" class="btn small" id="slai">${icon("spark")}<span>${nn.ai?"Oceń jeszcze raz (AI)":"Ocena AI"}</span></button></div>`:""}<div id="slaibox">${cmp&&nn.ai?slAiHTML(nn.ai):""}</div>
-      <div class="nwlinks"><button type="button" class="btn small" id="sltr" aria-pressed="false"${isOnline()||trCached(a.text.split(/(?<=[.!?…])\s+/)[0].slice(0,480))?"":" disabled"}>Tłumaczenie (maszynowe)</button><button type="button" class="btn small" data-ext="${esc(a.link)}"${isOnline()?"":" disabled"}>Cały artykuł</button><button type="button" class="btn small" id="slcopy">Przepisz odręcznie</button></div>
+      <div class="nwlinks"><button type="button" class="btn small" id="sltr" aria-pressed="false"${isOnline()||trCached(a.text.split(/(?<=[.!?…])\s+/)[0].slice(0,480))?"":" disabled"}>Tłumaczenie (maszynowe)</button><button type="button" class="btn small" data-ext="${esc(a.link)}"${isOnline()?"":" disabled"}>Cały artykuł</button></div>
       <div id="sltrpl" class="nwsent" hidden></div>
       <h3 class="dyh">Ile zrozumiałeś?</h3><div class="seg full" id="slr">${SL_R.map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${n.r===v}">${l}</button>`).join("")}</div>
       <p class="note tip">Stuknij słowo: tłumaczenie, „Do fiszek” (talia „Z newsów”) i ☆ – Fiszki ze słuchania dnia.</p></div>`;applyMarks(box,a.id);tipize(box);
@@ -3060,7 +3058,6 @@ function dySluchOne(el,k){const t=slToday(),a=t&&t.list[k];el.onclick=null;
         .then(t=>{slSaveNote(a.id,{ai:t.slice(0,4000)});bx.innerHTML=slAiHTML(t);b.disabled=false},e=>{bx.innerHTML=`<div class="aibox"><span class="aierr">${esc(aiErr(e))}</span></div>`;b.disabled=false});return}
     if(b&&b.id==="slshow"){if(open){setOpen(false);return}if(!shown)showOrig();setOpen(true);setTimeout(()=>box.scrollIntoView({behavior:reduceMotion()?"auto":"smooth",block:"start"}),50);return}
     if(b&&b.dataset.ext){openExt(b.dataset.ext);return}
-    if(b&&b.id==="slcopy"){pismo().startKartka({title:a.title,src:a.src+" · Słuchanie dnia",text:a.text});location.hash="pismo/kartka";return}
     if(b&&b.id==="sltr"){const p=$("#sltrpl"),on=p.hidden;p.hidden=!on;b.setAttribute("aria-pressed",on);b.textContent=on?"Ukryj tłumaczenie":"Tłumaczenie (maszynowe)";if(on&&!p.dataset.done){p.dataset.done=1;slTranslate(a.text,p)}return}
     if(b&&b.dataset.v&&b.closest("#slr")){const r=b.dataset.v;slSaveNote(a.id,{r});try{checkDay()}catch(e){}$$("#slr button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v===r));buzz(8);
       toast(k+1<t.list.length?"Zapisano – czas na następny news":"Wszystkie newsy na dziś zrobione","info");return}
@@ -3168,9 +3165,9 @@ function plikiRender(sub){const el=$("#pliki");if(!el)return;const nd=newsDeck()
     <h3 class="ios-h">Moje zestawy ${infoBtn("Twoje foldery ze słowami z newsów. • Każdy działa jak temat: lista, fiszki, ćwiczenia.")}</h3>
     <div class="ios-list">${zs.map((z,i)=>`<div class="irow hasic" role="button" tabindex="0" data-zs="${esc(z.id)}">${sq("folder",COL[i%COL.length])}<span class="lb">${esc(z.n)}</span><span class="val">${z.w.length}</span><button type="button" class="infob" data-zse="${esc(z.id)}" aria-label="Edytuj zestaw ${esc(z.n)}">${icon("pen")}</button><button type="button" class="infob" data-zsd="${esc(z.id)}" aria-label="Usuń zestaw ${esc(z.n)}" style="color:var(--bad)">${icon("trash")}</button>${icon("chev","chv")}</div>`).join("")}
       <button type="button" class="irow hasic" id="zsnew">${sq("plus","#34C759")}<span class="lb" style="color:var(--accent)">Nowy zestaw</span></button></div>
-    <h3 class="ios-h">Kartki z pisania ${infoBtn("Kartki A4 pisane rysikiem. • Z ćwiczeń pisma albo „Przepisz odręcznie” w newsach.")}</h3>
+    <h3 class="ios-h">Kartki z pisania ${infoBtn("Kartki A4 pisane rysikiem w ćwiczeniach pisma.")}</h3>
     <div class="ios-list">${nl.length?nl.map(k=>`<div class="irow hasic" role="button" tabindex="0" data-kn="${esc(k.id)}">${sq("text","#00A6A0")}<span class="lb">${esc(k.t)}<small>${new Date(k.d).toLocaleDateString("pl-PL",{day:"numeric",month:"short",year:"numeric"})} · ${k.pages.length} ${plural(k.pages.length,"strona","strony","stron")}</small></span><button type="button" class="infob" data-kd="${esc(k.id)}" aria-label="Usuń kartkę" style="color:var(--bad)">${icon("trash")}</button>${icon("chev","chv")}</div>`).join("")
-      :`</div>${emptyBox("pen","Brak kartek","Kartki A4 pisane rysikiem: z ćwiczeń pisma albo „Przepisz odręcznie” w newsach.","Otwórz Kartkę",'data-goto="pismo/kartka"')}<div>`}</div>`;
+      :`</div>${emptyBox("pen","Brak kartek","Kartki A4 pisane rysikiem w ćwiczeniach pisma.")}<div>`}</div>`;
   el.onclick=e=>{const g=e.target.closest("[data-goto]");if(g){location.hash=g.dataset.goto;return}
     {const g2=e.target.closest("[data-go2]");if(g2){location.hash="pliki/"+g2.dataset.go2;return}}
     if(e.target.closest("#zsnew")){if(!newsDeck().length){toast("Najpierw dodaj słowa z newsów („Do fiszek”)","info");return}setEditor(null);return}
@@ -3277,11 +3274,9 @@ function dyArticle(el,i){const a=(DY.arts||(ndToday()||{list:[]}).list)[i];el.on
   el.innerHTML=`<article class="dyread"><p class="s">${esc(a.src)}${a.pd?" · "+new Date(a.pd).toLocaleDateString("pl-PL",{day:"numeric",month:"long"}):""}${memChip(a)}</p>
     <h2 lang="ru" class="dyt">${tokHTML(a.title)}</h2>
     <div class="ru dybody" lang="ru">${a.paras.map(p=>`<p>${sent(p)}</p>`).join("")}</div>
-    <div class="acts"><button type="button" class="btn" id="dycopy">${icon("expand")}<span>Przepisz odręcznie</span></button></div>
     <p class="dysrc"><button type="button" class="btn text small" data-ext="${esc(a.link)}"${isOnline()?"":" disabled"}>Źródło: ${esc(a.src)} – ${isOnline()?"otwórz oryginał":"oryginał wymaga internetu"}</button></p></article>`;
   applyMarks(el,a.id);saveBtn(a,"news");
   el.onclick=e=>{const x=e.target.closest("[data-ext]");if(x){if(!x.disabled)openExt(x.dataset.ext);return}
-    if(e.target.closest("#dycopy")){pismo().startKartka({title:a.title,src:a.src+" · Newsy dnia",text:a.paras.join(" ")});location.hash="pismo/kartka";return}
     const w=e.target.closest(".tw");if(!w)return;const sn=w.closest(".sn,.dyt");
     document.querySelectorAll(".tw.on").forEach(t=>t.classList.remove("on"));w.classList.add("on");
     newsWordPop(stripAcc(w.textContent),sn?stripAcc(sn.textContent).trim():"",a,w)}}
@@ -3935,8 +3930,9 @@ function tipize(root){if(!root)return;root.querySelectorAll("p.note.tip").forEac
   if(h){const ex=h.querySelector(".infoi");if(ex)ex.dataset.info=ex.dataset.info+" • "+txt;else h.insertAdjacentHTML("beforeend",infoBtn(txt));n.remove();return}
   n.outerHTML=`<p class="tipmini">${infoBtn(txt,"Wskazówka")}<span>Wskazówka</span></p>`})}
 /* 8.19: wskazówka z góry ekranu (Na dziś, Moje pliki, Pismo) zawsze trafia pod ⓘ w pasku – także po odświeżeniu listy, trybie offline itp. */
-function hoistNote(sec){const f=sec&&sec.firstElementChild,ab=$(".appbar-in");if(!ab||!f||!f.matches("p.note:not(.msg)")||f.querySelector("button,a,input"))return;
-  const txt=f.textContent.trim();f.remove();let b=$("#appinfo");
+function hoistNote(sec){const f=sec&&sec.firstElementChild,scr=sec&&sec.closest(".screen"),ab=scr&&scr.querySelector(".appbar-in")||$(".appbar-in");if(!ab||!f||!f.matches("p.note:not(.msg)")||f.querySelector("button,a,input"))return;
+  const txt=f.textContent.trim();f.remove();const own=ab.querySelector(".morebtn[data-info]:not(#appinfo)");
+  if(own){const bs=own.dataset.base||(own.dataset.base=own.dataset.info);own.dataset.info=bs.includes(txt)?bs:bs+" • "+txt;return}let b=$("#appinfo");
   if(b)b.dataset.info=txt;else ab.insertAdjacentHTML("beforeend",`<button type="button" class="morebtn" id="appinfo" data-info="${esc(txt)}" aria-label="Wyjaśnienie">${icon("info")}</button>`)}
 function infoize(root){if(!root)return;tipize(root);
   const old=$("#appinfo");if(old)old.remove();
@@ -4153,7 +4149,7 @@ function dyOdm(el,X){const d=DAY(),C=X?X.cfg:S;let st=X?X.st:odmState();
       opts=`<div class="kopts">${all.map(o=>`<button type="button" class="kopt" lang="ru" data-i="${i}" data-v="${esc(o)}">${esc(o)}</button>`).join("")}</div>`}
     const showWhy=tr&&(r||k.c!=null&&!needR);/* przy pytaniu „Dlaczego?” powód jeszcze ukryty */
     return `<div class="ex odex${r?r.ok?" ok":" bad":""}${it.rv||it.rep?" odrep":""}" id="od${i}">${it.rep?`<p class="odtag">${icon("reset")}<span>Jeszcze raz</span></p>`:it.rv?`<p class="odtag">${icon("reset")}<span>Powtórka błędu</span></p>`:""}<p class="q"><span class="n">${i+1}.</span><span lang="ru">${ruH(pre)}</span>${gap}<span lang="ru">${ruH(post)}</span></p>
-      <p class="odhint"><span lang="ru">${ruH(it.nom)}</span> · ${esc(it.plw)}${r&&!tr?` · <b>${OD_CASE[it.c]}${it.pl?", lm.":""}</b>`:""}</p>${it.pltr?`<p class="odtr">${esc(it.pltr)}</p>`:""}
+      <p class="odhint">${esc(it.plw)}${r&&!tr?` · <b>${OD_CASE[it.c]}${it.pl?", lm.":""}</b>`:""}</p>${it.pltr?`<p class="odtr">${esc(it.pltr)}</p>`:""}
       ${showWhy?why(it,k):""}${r&&r.f===false&&r.v?`<p class="odyour">Twoja odpowiedź: <s lang="ru">${esc(r.v)}</s></p>`:""}
       ${opts}${type&&formNow?`<div class="acts"><button type="button" class="btn primary small" data-chk="${i}">Sprawdź</button><button type="button" class="btn text small" data-give="${i}">Pokaż</button></div>`:""}</div>`};
   const stats=()=>{if(!tr)return "";const S2=store.get("odm:stat",{}),C=S2.c||{},T2=S2.t||{};
