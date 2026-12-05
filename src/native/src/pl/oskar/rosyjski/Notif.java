@@ -101,7 +101,7 @@ public class Notif {
       Notification n = new Notification.Builder(c, chId)
           .setSmallIcon(ic).setContentTitle(title).setContentText(body)
           .setStyle(new Notification.BigTextStyle().bigText(body))
-          .setColor(0xFF3B6FE0).setContentIntent(pi).setAutoCancel(true).setShowWhen(true).build();
+          .setColor(0xFFC62A1F).setContentIntent(pi).setAutoCancel(true).setShowWhen(true).build();
       ((NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE)).notify(id, n);
     } catch (Throwable t) {}
   }

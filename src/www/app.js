@@ -50,7 +50,7 @@ function highlight(text,q){
 
 /* ---------- Ustawienia ---------- */
 /* domyślne ustawienia po instalacji (8.42: zestaw Oskara z 28.11.2026, bez zdjęcia tła) */
-const DEFAULTS={"voice":"piper","pvoice":"dmitri","aiTr":true,"aiWhy":true,"nfDone":"ok","odmKind":"std","odmSteps":"case","odmCases":"all","odmC1":true,"odmC2":true,"odmC3":true,"odmC4":true,"odmC5":true,"ntSound":"dzwonek","ntProv":true,"ntFact":true,"ntAkt":true,"homeChrome":"faint","resPlain":true,"dateLang":"ru","dateNum":"both","loadWait":"limit","loadSkip":true,"hz":"max","bg":"tram","bgWhere":"start","bgDark":"night","bgMove":true,"bgDim":"h","bgBlur":"s","histDays":"30","calDays":"30","notif":true,"ntOn1":true,"ntOn2":true,"ntOn3":true,"ntT1":"08:00","ntT2":"14:00","ntT3":"20:00","ntWeather":true,"ntWord":true,"start":"menu","flip":"flip","cardTag":"hide","homeProgress":false,"fsSwipe":"judge","counter":"split","theme":"dark","textSize":"s","accents":true,"ttsRate":"n","exKbd":true,"fquiz":false,"gearPos":"top","orbPos":"center","ansMode":"click","pickMode":"form","showTyping":true,"showDykt":true,"showDaily":true,"groupCount":false,"selfDot":false,"tab_teoria":true,"tab_slowka":true,"tab_teksty":true,"tab_czasowniki":true,"tab_cwiczenia":true,"tab_fiszki":true,"umiem":false,"games":false,"txTasks":false,"ctxCard":false,"exam":false,"examLen":"30","exLevels":true,"exSort":"level","exRule":true,"exSelf":true,"drillOn":true,"optCount":"6","tileFakes":true,"slMode":"pen","hwStyle":"adult","hwTrace":true,"hwCopy":true,"hwMem":true,"hwAnim":true,"hwScore":"hist","hwPen":"auto","hwSize":"m","hwGuides":true,"hwPaper":"lines","hwNewsMode":"trace","hwNewHi":true,"hwTapWord":true,"hwQuiz":false,"hwSave":true,"hwKSize":"m","accentC":"av","lkPrep":"topic","lkLong":"first","sound":true,"haptics":true,"celebrate":true,"showStreak":true,"odmMode":"click","odmLevel":"hard","streakFisz":true,"streakOdm":true,"streakNews":true,"streakSluch":false,"wChips":false,"deckBar":false,"fsBtn":false,"exNav":false,"v60":true,"dailyN":"25","newsN":"3","srcMeduza":true,"srcSwoboda":true,"showFiles":true,"showStudia":true,"showNauka":true,"showGram":true,"offDays":"7","devMode":"auto","showBadges":true,"goalC":"20","goalR":"1","goalW":"1","v29":true,"v31":true,"v41":true,"v51":true,"v511":true,"order1":["files","sec:N","sec:S"],"v612":true,"v616":true};
+const DEFAULTS={"voice":"piper","pvoice":"dmitri","aiTr":true,"aiWhy":true,"nfDone":"ok","odmKind":"std","odmSteps":"case","odmCases":"all","odmC1":true,"odmC2":true,"odmC3":true,"odmC4":true,"odmC5":true,"ntSound":"dzwonek","ntProv":true,"ntFact":true,"ntAkt":true,"homeChrome":"faint","resPlain":true,"dateLang":"ru","dateNum":"both","loadWait":"limit","loadSkip":true,"hz":"max","bg":"tram","bgWhere":"start","bgDark":"night","bgMove":true,"bgDim":"h","bgBlur":"s","histDays":"30","calDays":"30","notif":true,"ntOn1":true,"ntOn2":true,"ntOn3":true,"ntT1":"08:00","ntT2":"14:00","ntT3":"20:00","ntWeather":true,"ntWord":true,"start":"menu","flip":"flip","cardTag":"hide","homeProgress":false,"fsSwipe":"judge","counter":"split","theme":"dark","textSize":"s","accents":true,"ttsRate":"n","exKbd":true,"fquiz":false,"gearPos":"top","orbPos":"center","ansMode":"click","pickMode":"form","showTyping":true,"showDykt":true,"showDaily":true,"groupCount":false,"selfDot":false,"tab_teoria":true,"tab_slowka":true,"tab_teksty":true,"tab_czasowniki":true,"tab_cwiczenia":true,"tab_fiszki":true,"umiem":false,"games":false,"txTasks":false,"ctxCard":false,"exam":false,"examLen":"30","exLevels":true,"exSort":"level","exRule":true,"exSelf":true,"drillOn":true,"optCount":"6","tileFakes":true,"slMode":"pen","hwStyle":"adult","hwTrace":true,"hwCopy":true,"hwMem":true,"hwAnim":true,"hwScore":"hist","hwPen":"auto","hwSize":"m","hwGuides":true,"hwPaper":"lines","hwNewsMode":"trace","hwNewHi":true,"hwTapWord":true,"hwQuiz":false,"hwSave":true,"hwKSize":"m","hwKFull":true,"hwKGuard":true,"accentC":"av","lkPrep":"topic","lkLong":"first","sound":true,"haptics":true,"celebrate":true,"showStreak":true,"odmMode":"click","odmLevel":"hard","streakFisz":true,"streakOdm":true,"streakNews":true,"streakSluch":false,"wChips":false,"deckBar":false,"fsBtn":false,"exNav":false,"v60":true,"dailyN":"25","newsN":"3","srcMeduza":true,"srcSwoboda":true,"showFiles":true,"showStudia":true,"showNauka":true,"showGram":true,"offDays":"7","devMode":"auto","showBadges":true,"goalC":"20","goalR":"1","goalW":"1","v29":true,"v31":true,"v41":true,"v51":true,"v511":true,"order1":["files","sec:N","sec:S"],"v612":true,"v616":true};
 let S=Object.assign({},DEFAULTS,store.get("settings",{}));
 /* migracje z wersji 2.9–5.27 usunięte w 7.6 – wszystkie urządzenia je przeszły */
 /* 6.0: czysty wygląd z projektu także w zainstalowanej aplikacji (postęp i pozostałe ustawienia zostają) */
@@ -311,6 +311,7 @@ const I={
   verb:'<rect x="3.5" y="4.5" width="17" height="15" rx="3"/><path d="M3.5 9.5h17M10 9.5v10"/>',
   ex:'<path d="M14.8 5.2l4 4L9 19H5v-4z"/><path d="M12.8 7.2l4 4"/>',
   pen:'<path d="M14.8 5.2l4 4L9 19H5v-4z"/><path d="M12.8 7.2l4 4"/>',
+  sheet:'<path d="M13 3.5H6.5a1 1 0 0 0-1 1v15a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V9z"/><path d="M13 3.5V9h5.5"/><path d="M8.5 17.5l1-3 4.6-4.6 2 2-4.6 4.6z"/>',
   cards:'<rect x="7.5" y="3.5" width="12" height="15" rx="2.5"/><path d="M4.5 7.5v10a3 3 0 0 0 3 3h8"/>',
   tap:'<path d="M9.5 11.5V5.8a1.5 1.5 0 0 1 3 0v5.2M12.5 10.5V9.3a1.5 1.5 0 0 1 3 0v1.7M15.5 10.8a1.5 1.5 0 0 1 3 0v3.7a6 6 0 0 1-6 6h-.8a5.5 5.5 0 0 1-4.3-2.1L4.8 15a1.5 1.5 0 0 1 2.3-1.9l2.4 2.4"/>',
   undo:'<path d="M8.5 13.5L4 9l4.5-4.5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>',
@@ -387,6 +388,10 @@ function toast(msg,kind){
   el.classList.add("show");clearTimeout(toastTimer);
   toastTimer=setTimeout(()=>{el.classList.remove("show");setTimeout(()=>{if(!el.classList.contains("show"))el.textContent=""},390)},Math.min(6000,Math.max(2500,String(msg).length*70)));
 }
+function toastUndo(msg,undo){const el=$("#toast");if(!el)return;el.className="undo";
+  el.innerHTML=icon("check")+"<span>"+esc(msg)+`</span><button type="button" class="tundo">${icon("undo")}<span>Cofnij</span></button>`;
+  el.querySelector(".tundo").onclick=()=>{clearTimeout(toastTimer);el.classList.remove("show");el.className="";undo();buzz(6)};
+  el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>{el.classList.remove("show");setTimeout(()=>{if(!el.classList.contains("show")){el.textContent="";el.className=""}},390)},6000)}
 const buzz=ms=>{if(S.haptics===false)return;try{const h=window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.haptic;if(h)h.postMessage(ms);else if(navigator.vibrate)navigator.vibrate(ms)}catch(e){}};
 
 /* ---------- Stan nawigacji ---------- */
@@ -401,7 +406,7 @@ function goBack(){history.length>1?history.back():(location.hash="")}
    EKRAN TEMATÓW – tylko tematy (postęp/numery do włączenia w Ustawieniach)
    ====================================================================== */
 const GROUPS=["Studia eurazjatyckie","Rosjoznawstwo","Gramatyka"];
-const VERSION="8.68";
+const VERSION="9.0";
 function greeting(){const h=new Date().getHours();return h>=5&&h<18?"Добрый день":"Добрый вечер"}
 /* ---------- Menu główne: kółka na orbicie ----------
    poziom 0: „Начать”; 1: Studia / Nauka / Moje pliki (#o); 2: sekcja (#o/S, #o/N); 3: tematy kierunku (#o/<nr>); 4: podgrupa (#o/<nr>/<nr>). */
@@ -890,8 +895,16 @@ function setHilite(app){const t=SET_HL;SET_HL="";if(!t)return;
   const el=[...app.querySelectorAll("#setbody h3.ios-h,.setpage>h3.ios-h,.irow .lb")].find(x=>x.firstChild&&String(x.firstChild.textContent).trim()===t);if(!el)return;
   const row=el.matches("h3")?el.nextElementSibling:el.closest(".irow");if(!row)return;
   setTimeout(()=>{row.scrollIntoView({block:"center",behavior:reduceMotion()?"auto":"smooth"});row.classList.add("sethl");setTimeout(()=>row.classList.remove("sethl"),2400)},80)}
+/* 9.0: próbki głosów przed pobraniem – nagrania z galerii głosów Piper (internet) */
+const LK_SMP=["https://rhasspy.github.io/piper-samples/","https://raw.githubusercontent.com/rhasspy/piper-samples/master/"];let LK_AU=null;
+function lkSample(v,b){const stop=()=>{if(LK_AU){LK_AU.pause();LK_AU=null}$$(".lksmp button").forEach(x=>{x.classList.remove("on");x.setAttribute("aria-pressed","false")})};
+  const was=b&&b.classList.contains("on");stop();if(was)return;if(!isOnline()){toast("Próbki głosów potrzebują internetu","alert");return}
+  stopSpeak();const go=i=>{if(i>=LK_SMP.length){stop();toast("Nie udało się odtworzyć próbki – spróbuj później","alert");return}
+    const a=new Audio(LK_SMP[i]+"samples/ru/ru_RU/"+v+"/medium/speaker_0.mp3");LK_AU=a;a.onended=stop;a.onerror=()=>{if(LK_AU===a)go(i+1)};
+    a.play().catch(()=>{if(LK_AU===a)go(i+1)})};
+  if(b){b.classList.add("on");b.setAttribute("aria-pressed","true")}buzz(6);go(0)}
 function lkRows(){const L=LK(),busy=L.busy(),mb=v=>Math.round((L.hasRt()?L.VOICE_KB:L.VOICE_KB+L.RT_KB)/1024);
-  return L.VOICES.map(([v,n,d])=>{const has=L.hasVoice(v);return `<button type="button" class="irow" data-act="lkpick" data-v="${v}" aria-pressed="${has&&S.pvoice===v}"><span class="lb">${esc(n)}<small id="lkp-${v}">${esc(d)} · ${has?"pobrany":busy===v?"pobieram…":`do pobrania – ok. ${mb(v)} MB`}</small></span>${has?(S.pvoice===v?icon("check","tick"):""):icon("download","chv")}</button>`}).join("")+
+  return `<div class="irow static lksmp"><span class="lb">Posłuchaj próbek<small>Zanim pobierzesz głos</small></span><span class="lksb">${L.VOICES.map(([v,n])=>`<button type="button" class="chip" data-act="lksample" data-v="${v}" aria-pressed="false">${icon("play")}<span>${esc(n)}</span></button>`).join("")}</span></div>`+L.VOICES.map(([v,n,d])=>{const has=L.hasVoice(v);return `<button type="button" class="irow" data-act="lkpick" data-v="${v}" aria-pressed="${has&&S.pvoice===v}"><span class="lb">${esc(n)}<small id="lkp-${v}">${esc(d)} · ${has?"pobrany":busy===v?"pobieram…":`do pobrania – ok. ${mb(v)} MB`}</small></span>${has?(S.pvoice===v?icon("check","tick"):""):icon("download","chv")}</button>`}).join("")+
     (L.have().some(x=>/^v:/.test(x))?`<button type="button" class="irow" data-act="lkdel"><span class="lb" style="color:var(--bad)">Usuń pobrane głosy</span></button>`:"")}
 function lkPick(v){const L=LK(),V=L.VOICES.find(x=>x[0]===v),re=()=>{if(VIEW==="settings"&&SET_PG==="tts"){const y=scrollY;settingsView("tts");scrollTo(0,y)}};if(!V)return;
   if(L.hasVoice(v)){S.pvoice=v;saveSettings();LK_FAIL=false;buzz(6);re();L.warm(v).then(ok=>{if(ok&&S.pvoice===v)sayRaw("Добрый день! Это мой голос.",()=>{})});return}
@@ -978,7 +991,7 @@ const SETPAGES={
     {h:"Zaliczenie",hi:"Gdy oznaczysz ☆ słowa w newsach, robią się z nich Fiszki z newsów dnia (na dole Newsów dnia). • Ich zrobienie zalicza Newsy dnia. • Bez oznaczonych słów zalicza przeczytanie wszystkich artykułów.",items:[{r:"nfDone",o:[["ok","Wszystkie na „Umiem”","Karty „Nie umiem” wracają, aż każdą będziesz umieć."],["seen","Każda karta raz","Wystarczy ocenić każdą kartę raz – „Umiem” albo „Nie umiem”."]]}]},
     {h:"Źródła",items:[{s:"srcSwoboda",l:"Radio Swoboda"},{s:"srcMeduza",l:"Meduza"}]}]},
   dzs:{t:"Słuchanie dnia",ic:"headphones",c:"#34C759",up:"",groups:[
-    {h:"Notatka",items:[{r:"slMode",o:[["pen","Rysikiem na kartce A4","„Pisz na kartce A4” pod odtwarzaczem – piszesz rysikiem, lektor czyta (odtwarzacz na kartce). • „Rozpoznaj pismo” – odczytuje AI (gdy jest klucz AI) albo rozpoznawanie pisma Google. • Odczytany tekst możesz poprawić, potem porównanie z oryginałem. • Kartka zapisuje się w historii dnia."],["kbd","W aplikacji","Notatka w aplikacji. • Po pokazaniu oryginału zaznaczy słowa, które trafiłeś."],["paper","Na kartce"]]}]},
+    {h:"Notatka",items:[{r:"slMode",o:[["pen","Rysikiem na kartce A4","Przycisk kartki obok Play – piszesz rysikiem, lektor czyta (odtwarzacz na kartce). • „Rozpoznaj pismo” – odczytuje AI (gdy jest klucz AI) albo rozpoznawanie pisma Google. • Odczytany tekst możesz poprawić, potem porównanie z oryginałem. • Kartka zapisuje się w historii dnia."],["kbd","W aplikacji","Notatka w aplikacji. • Po pokazaniu tekstu newsa zaznaczy słowa, które trafiłeś."],["paper","Na kartce"]]}]},
     {h:"Ile dziennie",hi:"Te same co w Newsach dnia.",items:[{r:"newsN",o:[["1","1 news"],["3","3 newsy"],["5","5 newsów"]]}]},
     {items:[{s:"slCut",l:"Krótsze newsy",d:"Lektor czyta tylko początek artykułu – ok. 650 znaków (mniej więcej minuta). • Wyłączone – czyta cały news. • Działa od kolejnych newsów."}]}]},
   przyp:{t:"Przypomnienia",ic:"bell",c:"#FF3B30",up:"",when:()=>!!window.AndroidNotif,groups:[
@@ -1013,7 +1026,9 @@ const SETPAGES={
     {h:"Ocena",items:[{r:"hwScore",o:[["pct","Procent i kolory"],["view","Tylko porównanie"],["hist","Procent i historia"]]}]},
     {h:"Czym piszesz",items:[{r:"hwPen",o:[["auto","Automatycznie","Gdy aplikacja wykryje rysik, palce przestają rysować."],["pen","Tylko rysik"],["any","Rysik i palec","Dla rysików z gumową końcówką."]]}]},
     {h:"Wielkość liter – ćwiczenia",items:[{r:"hwSize",o:[["s","Mała"],["m","Średnia"],["l","Duża"]]}]},
-    {h:"Kartka A4",items:[{r:"hwPaper",o:[["propisi","Liniatura прописи"],["lines","W linie"],["grid","W kratkę"],["blank","Czysta"]]},{r:"hwKSize",o:[["s","Małe litery"],["m","Średnie litery"],["l","Duże litery"]]}]},
+    {h:"Kartka A4",items:[{r:"hwPaper",o:[["propisi","Liniatura прописи"],["lines","W linie"],["grid","W kratkę"],["blank","Czysta"]]},{r:"hwKSize",o:[["s","Małe litery"],["m","Średnie litery"],["l","Duże litery"]]},
+      {s:"hwKFull",l:"Na cały ekran",d:"Chowa paski telefonu na czas pisania. • Piszesz rysikiem – strona na całą szerokość, przewijasz palcem."},
+      {s:"hwKGuard",l:"Ochrona przed przypadkowym dotknięciem",d:"Gdy rysik jest przy ekranie, przyciski nie reagują na dłoń ani palce. • Duży dotyk (dłoń) nigdy nie wciska przycisków."}]},
     {h:"Przepisywanie newsów",items:[{r:"hwNewsMode",o:[["trace","Po szarym wzorze"],["under","Pod tekstem"],["free","Swobodnie, bez oceny"]]},
       {s:"hwNewHi",l:"Nowe słowa wyróżnione"},{s:"hwTapWord",l:"Stuknij słowo – tłumaczenie"},{s:"hwQuiz",l:"Szybki test po zdaniu"},
       {s:"hwSave",l:"Zapisuj kartki w Moich plikach",d:"Kartka trafia do Moich plików. • Możesz do niej wrócić albo zapisać jako obrazek."}]}]},
@@ -1030,7 +1045,7 @@ const SETPAGES={
     {items:[{html:()=>`<button type="button" class="irow" data-act="tts"><span class="lb" style="color:var(--accent)">Posłuchaj: <span lang="ru">Добрый день</span></span>${icon("speaker","chv")}</button>`}],f:()=>ttsOfflineNote()}],
     after:k=>{if(k==="voice"){const y=scrollY;settingsView("tts");scrollTo(0,y)}if(k==="lkPrep"||k==="lkLong"||k==="ttsRate")lkPrepStart()},
     acts:{tts:b=>ttsTap("test","Добрый день",b),lkall:()=>{try{localStorage.removeItem("glos:all")}catch(e){}lkPrepStart();toast("Nagrywam wszystko w tle – możesz korzystać z aplikacji","info")},
-      lkwipe:()=>confirmSheet("Usunąć gotowe nagrania?","Głos zostaje. • Słowa będą znowu przygotowywane przy stuknięciu i w tle.","Usuń",()=>{LK().wipe().then(()=>{try{localStorage.removeItem("glos:all")}catch(e){}const el=document.getElementById("lkst");if(el)el.innerHTML=lkStatus();toast("Usunięto nagrania","info")})}),lkpick:b=>lkPick(b.dataset.v),lkdel:()=>confirmSheet("Usunąć pobrane głosy?","Zwolni to ok. "+Math.round((LK().RT_KB+LK().VOICE_KB*LK().have().filter(x=>/^v:/.test(x)).length)/1024)+" MB. • Czytać będzie syntezator telefonu.","Usuń",async()=>{for(const x of LK().have())if(/^v:/.test(x))await LK().remove(x.slice(2));const y=scrollY;settingsView("tts");scrollTo(0,y)},true)}},
+      lkwipe:()=>confirmSheet("Usunąć gotowe nagrania?","Głos zostaje. • Słowa będą znowu przygotowywane przy stuknięciu i w tle.","Usuń",()=>{LK().wipe().then(()=>{try{localStorage.removeItem("glos:all")}catch(e){}const el=document.getElementById("lkst");if(el)el.innerHTML=lkStatus();toast("Usunięto nagrania","info")})}),lkpick:b=>lkPick(b.dataset.v),lksample:b=>lkSample(b.dataset.v,b),lkdel:()=>confirmSheet("Usunąć pobrane głosy?","Zwolni to ok. "+Math.round((LK().RT_KB+LK().VOICE_KB*LK().have().filter(x=>/^v:/.test(x)).length)/1024)+" MB. • Czytać będzie syntezator telefonu.","Usuń",async()=>{for(const x of LK().have())if(/^v:/.test(x))await LK().remove(x.slice(2));const y=scrollY;settingsView("tts");scrollTo(0,y)},true)}},
   adv:{t:"Zaawansowane",ic:"sliders",c:"#8E8E93",up:"",after:k=>{if(k==="hz")setTimeout(()=>{if(VIEW==="settings"&&SET_PG==="adv"){const y=scrollY;settingsView("adv");scrollTo(0,y)}},600)},groups:[
     {h:"Wygląd ekranów",items:[{s:"deckBar",l:"Karta talii nad fiszkami",d:"Talia, kierunek i liczniki nad kartą. • Talię zmienisz też w menu ⋯."},{s:"fsBtn",l:"Przycisk „Pełny ekran” pod fiszkami",d:"Pełny ekran jest też w menu ⋯."},{s:"wChips",l:"Filtry działów w Słówkach",d:"Bez nich dział wybierasz w menu ⋯."},{s:"exNav",l:"Spis zestawów w Ćwiczeniach"},{s:"exLevels",l:"Poziomy trudności nad zestawami"}]},
     {h:"Sekcje tematu",items:[{s:"tab_teoria",l:"Teoria"},{s:"tab_slowka",l:"Słówka"},{s:"tab_teksty",l:"Teksty"},{s:"tab_czasowniki",l:"Czasowniki"},{s:"tab_cwiczenia",l:"Ćwiczenia"},{s:"tab_fiszki",l:"Fiszki"}],f:"Ukryte sekcje znikają z dolnego paska tematów."},
@@ -1192,7 +1207,7 @@ function syncMergeVal(k,l,r,first){const newer=first?r:l[1]>r[1]?l:r;/* remis (n
   if(/^srs:/.test(k)&&isObj(a)&&isObj(b)){const o={};["pl","ru"].forEach(dr=>{const x=a[dr]||{},y=b[dr]||{},m=Object.assign({},y,x);
       Object.keys(y).forEach(id=>{if(Array.isArray(x[id])&&Array.isArray(y[id]))m[id]=(y[id][1]>x[id][1]||(y[id][1]===x[id][1]&&y[id][0]>x[id][0]))?y[id]:x[id]});o[dr]=m});return J(Object.assign({},b,a,o))}
   if(k==="sl:notes"&&isObj(a)&&isObj(b)){const o=Object.assign({},b,a);Object.keys(b).forEach(id=>{if(a[id]&&(b[id].t||0)>(a[id].t||0))o[id]=b[id]});return J(o)}
-  if(k==="nfd"&&isObj(a)&&isObj(b)){const nw=newer===l?a:b,o=Object.assign({},b,a);Object.keys(b).forEach(d=>{if(isObj(a[d])&&isObj(b[d])){const u=f=>[...new Set([...(a[d][f]||[]),...(b[d][f]||[])])];o[d]={w:nw[d].w||[],seen:u("seen"),ok:u("ok")}}});return J(o)}
+  if((k==="nfd"||k==="sfd")&&isObj(a)&&isObj(b)){const nw=newer===l?a:b,o=Object.assign({},b,a);Object.keys(b).forEach(d=>{if(isObj(a[d])&&isObj(b[d])){const u=f=>[...new Set([...(a[d][f]||[]),...(b[d][f]||[])])];o[d]={w:nw[d].w||[],seen:u("seen"),ok:u("ok")}}});return J(o)}
   if(k==="wmarks"&&isObj(a)&&isObj(b)){const o=Object.assign({},b,a);Object.keys(b).forEach(id=>{if(Array.isArray(a[id])&&Array.isArray(b[id]))o[id]=[...new Set([...a[id],...b[id]])]});return J(o)}
   /* treści dnia: ten sam dzień – zostaje pierwsza z chmury (r), chyba że tu zrobiono więcej; postęp z obu się łączy */
   if(k==="daily:set"&&isObj(a)&&isObj(b)){if(a.day!==b.day)return J(a.day>b.day?a:b);
@@ -2277,8 +2292,7 @@ function flipCard(el,flipped,c,extra){
   sfx("flip",flipped?1:0);
   if(S.flip==="flip"&&el.classList.contains("flipcard")){el.classList.toggle("flipped",flipped);
     /* 8.17: obrót 3D z uniesieniem – karta lekko rośnie, cień pod nią się pogłębia, potem łagodnie opada */
-    if(!reduceMotion())try{if(el._lift)el._lift.forEach(a=>a.cancel());const o={duration:480,easing:"cubic-bezier(.45,.05,.25,1)"};
-      el._lift=[el.animate([{scale:1},{scale:1.045,offset:.45},{scale:1}],o),el.animate([{opacity:0},{opacity:1,offset:.45},{opacity:0}],Object.assign({pseudoElement:"::after"},o))]}catch(e){}const h=el.querySelector(".hint");if(h)h.remove();
+    if(!reduceMotion())try{if(el._lift)el._lift.cancel();el._lift=el.animate([{scale:1},{scale:1.035,offset:.5},{scale:1}],{duration:520,easing:"cubic-bezier(.4,0,.2,1)"})}catch(e){}const h=el.querySelector(".hint");if(h)h.remove();
     const fc=el.querySelectorAll(".fc-face");if(fc.length===2){fc[0].setAttribute("aria-hidden",flipped);fc[1].setAttribute("aria-hidden",!flipped)}}
   else paintCard(el,c,flipped,extra);
   fitCard(el);
@@ -2873,7 +2887,7 @@ setTimeout(()=>{if(lkOn())LK().warm(S.pvoice).then(ok=>{if(ok){slPreload();lkPre
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(()=>poolFill(false),3000)});
 
 /* --- Słuchanie dnia (5.18): 3 krótkie newsy dziennie, lektor czyta całość, Ty zapisujesz notatkę --- */
-function stopSpeak(){SYS_TOK++;try{if(LK())LK().stop()}catch(e){}try{if(window.AndroidApp)AndroidApp.stop();else if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}}
+function stopSpeak(){SYS_TOK++;if(LK_AU){LK_AU.pause();LK_AU=null}try{if(LK())LK().stop()}catch(e){}try{if(window.AndroidApp)AndroidApp.stop();else if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}}
 const SL_SKIP=/^(Читайте|Смотрите|Подписывайтесь|Фото:|Видео:|Обновлено|Материал дополн)/;
 /* 8.58: cały news (najwyżej ~8000 znaków); krótszy tylko po włączeniu „Krótsze newsy” */
 const slText=paras=>S.slCut?slShort(paras,260,650):slShort(paras,8000,8000);
@@ -2915,7 +2929,8 @@ function dySluch(el){const t=slToday(),notes=slNotes();el.onclick=null;
     ${t&&t.mem?offBanner("Wiadomości do słuchania"):""}
     <div class="dkstat"><span id="slst">${t?`${list.filter(a=>notes[a.id]&&notes[a.id].r).length} z ${list.length} zrobionych`:"Pobieram…"}</span></div>
     <div class="dyarts">${list.map((a,k)=>{const n=notes[a.id];return `<button type="button" class="dyart" data-s="${k}"><span class="s">News ${k+1} · ${esc(a.src)} · ok. ${Math.max(20,Math.round(String(a.text||"").length/13/10)*10)} s${memChip(a)}</span><b>${n&&n.r?`<span lang="ru">${esc(a.title)}</span>`:n&&n.note?"Dokończ notatkę":"Posłuchaj i zapisz"}</b><span class="slst ${n&&n.r?"done":n&&n.note?"half":""}">${n&&n.r?icon("check"):icon("play")}</span></button>`}).join("")}</div>${histCalBtn()}`;
-  el.onclick=e=>{const b=e.target.closest("[data-s]");if(b)location.hash="nadzis/s"+b.dataset.s};
+  if(t){el.insertAdjacentHTML("beforeend",`<div id="sfbox">${nfRow(DAY(),"sfd")}</div>`);nfdTranslate(DAY(),()=>{const b=$("#sfbox");if(b&&DY.sub==="sluch")b.innerHTML=nfRow(DAY(),"sfd")},"sfd")}
+  el.onclick=e=>{const sf=e.target.closest("[data-sf]");if(sf){PENDING_TAB="fiszki";location.hash="sf-"+sf.dataset.sf;return}const b=e.target.closest("[data-s]");if(b)location.hash="nadzis/s"+b.dataset.s};
   if(!t)slRefresh(r=>{if(VIEW!=="daily"||DY.sub!=="sluch")return;
     if(r===null){const s=$("#slst");if(s)s.textContent=isOnline()?"Nie udało się pobrać":"Brak internetu";
       if(offOk()){toast("Zapas w pamięci jest pusty. Wiadomości pojawią się, gdy telefon połączy się z siecią.","alert");return}
@@ -2923,14 +2938,6 @@ function dySluch(el){const t=slToday(),notes=slNotes();el.onclick=null;
     if(r==="none"){const s=$("#slst");if(s)s.textContent="Brak nowych wiadomości – spróbuj później";return}
     dySluch(el)});
   else if(t.mem&&isOnline())freshen(ch=>{if(ch&&VIEW==="daily"&&DY.sub==="sluch")dySluch(el)})}
-/* notatka ze Słuchania na pełnym ekranie (klawiatura) */
-function slFull(a,n,lbl){const o=document.createElement("div");o.className="slfull";o.setAttribute("role","dialog");
-  o.innerHTML=`<div class="kbar"><button type="button" class="kb kr" id="sfx" aria-label="Zamknij">${icon("close")}</button><span class="kt">${esc(lbl)}</span><button type="button" class="kb kr" id="sfp" aria-label="Posłuchaj">${icon("speaker")}</button></div>
-    <textarea class="slfta" lang="ru" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Twoja notatka po rosyjsku…">${esc((slNotes()[a.id]||{}).note||"")}</textarea>`;
-  document.body.appendChild(o);document.body.classList.add("locked");const ta=o.querySelector("textarea");setTimeout(()=>ta.focus(),80);
-  ta.oninput=()=>slSaveNote(a.id,{note:ta.value});
-  o.onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.id==="sfp")ttsTap("sf"+a.id,a.text,b);
-    if(b.id==="sfx"){o.remove();document.body.classList.remove("locked");const t=$("#slnote");if(t)t.value=ta.value}}}
 let SLPCUR=null;const SL_UP=new Set();
 /* jedno zdanie lektorem i wywołanie done po zakończeniu (Android: sprawdzanie isSpeaking, przeglądarka: onend) */
 function sayRaw(text,done){text=stripAcc(String(text));if(lkOn()){lkSay(text,done,()=>sayRawSys(text,done));return}sayRawSys(text,done)}
@@ -2964,9 +2971,9 @@ const slInks=()=>{const o=store.get("sl:ink",{});return o&&typeof o==="object"?o
 function slInkSet(id,pages){const o=slInks(),ids=new Set(((slToday()||{}).list||[]).map(x=>x.id));Object.keys(o).forEach(k=>{if(!ids.has(k)&&k!==id)delete o[k]});
   if(pages.some(p=>p.st&&p.st.length))o[id]=pages;else delete o[id];try{store.set("sl:ink",o)}catch(e){toast("Brak miejsca na zapis kartki","alert")}try{histSave()}catch(e){}}
 const slAiHTML=t=>`<div class="aibox"><b class="aih">${icon("spark")} Ocena AI</b><span>${aiHTML(t)}</span></div>`;
-function slPenHTML(a,n){const ink=slInks()[a.id],th=ink?pismo().inkImages(ink.slice(0,1),700)[0]:"";
-  return `${th?`<button type="button" class="slthumb" id="slkart" aria-label="Wróć do kartki"><img src="${th}" alt="Twoja kartka"></button>`:""}
-    <div class="acts"><button type="button" class="btn${ink?"":" primary"}" id="slkart2">${icon("pen")}<span>${ink?"Pisz dalej":"Pisz na kartce A4"}</span></button>${ink?`<button type="button" class="btn primary" id="slocr">${icon("text")}<span>Rozpoznaj pismo</span></button>`:""}</div>
+function slPenHTML(a,n){const ink=slInks()[a.id],th=ink?pismo().inkImages(ink.slice(0,1),700)[0]:"",rd=!!(n.note&&(n.by==="ai"||n.by==="g"));
+  return `${th?`<button type="button" class="slthumb" id="slkart" aria-label="Wróć do kartki"><img src="${th}" alt="Twoja kartka"></button>`:`<p class="note slpenhint">${icon("sheet","inl")}<span>Kartka do notatki – przycisk obok odtwarzacza.</span></p>`}
+    ${ink||n.note?`<div class="acts slpacts"><button type="button" class="btn" id="slclr" aria-label="Wyczyść kartkę i tekst">${icon("trash")}<span>Wyczyść</span></button>${ink?`<button type="button" class="btn primary" id="slocr">${icon(rd?"reset":"text")}<span>${rd?"Odczytaj ponownie":"Rozpoznaj pismo"}</span></button>`:""}</div>`:""}
     <p class="note slocrst" id="slocrst"${n.note?"":" hidden"}>${n.note?(n.by==="ai"?"Odczytała AI":n.by==="g"?"Odczytane z ruchów rysika":"Twoja notatka")+" – popraw, jeśli coś się nie zgadza.":""}</p>
     <textarea id="slnote" class="slnote" rows="6" lang="ru" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false" placeholder="Tu pojawi się odczytany tekst…"${n.note?"":" hidden"}>${esc(n.note||"")}</textarea>`}
 /* pismo: najpierw AI (obraz kartki), potem rozpoznawanie pisma Google (ruchy rysika, linia po linii) */
@@ -2987,18 +2994,17 @@ function dySluchOne(el,k){const t=slToday(),a=t&&t.list[k];el.onclick=null;
   if(!a.full&&!S.slCut&&isOnline()&&!SL_UP.has(a.id)){SL_UP.add(a.id);el.innerHTML=`<p class="note msg">Pobieram cały news…</p>`;let over=false;
     const go=()=>{if(over)return;over=true;if(location.hash==="#nadzis/s"+k&&VIEW==="daily")dySluchOne(el,k)};slUpgrade(a,go);setTimeout(go,10000);return}
   const slLbl=`Słuchanie · News ${k+1} · ${a.src}`;
-  const n=slNotes()[a.id]||{},pen=S.slMode==="pen",kbd=!pen&&S.slMode!=="paper",cmp=kbd||pen;let plays=n.plays||0,shown=!!n.r;setTimeout(()=>saveBtn(a,"sl"),0);
+  const n=slNotes()[a.id]||{},pen=S.slMode==="pen",kbd=!pen&&S.slMode!=="paper",cmp=kbd||pen;let shown=!!n.r,open=shown;setTimeout(()=>saveBtn(a,"sl"),0);
   el.innerHTML=`<p class="s slhead">News ${k+1} z ${t.list.length} · ${esc(a.src)}</p>
     <div class="slplay2"><button type="button" class="slside" id="sls" aria-label="Od początku">${icon("reset")}</button>
       <button type="button" class="slbig" id="slp" aria-label="Odsłuchaj" style="--p:0"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" class="bg"/><circle cx="50" cy="50" r="46" class="fg" pathLength="100"/></svg><span class="ico">${icon("play")}</span></button>
-      <button type="button" class="slside" id="slfs" aria-label="Pisz na pełnym ekranie">${icon("expand")}</button></div>
-    <p class="count" id="slcnt">${plays?`Odsłuchano: ${plays}×`:"Najpierw posłuchaj całości."}</p>
+      <button type="button" class="slside" id="slk" aria-label="Pisz na kartce">${icon("sheet")}</button></div>
     ${kbd?`<textarea id="slnote" class="slnote" rows="8" lang="ru" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false" placeholder="Twoja notatka po rosyjsku…">${esc(n.note||"")}</textarea>
       <p class="note slhint">Rysikiem: w klawiaturze włącz pismo ręczne i język rosyjski (Gboard – ikona pióra; klawiatura Samsunga – ikona pisma odręcznego).</p>`
       :pen?`<div class="slpen" id="slpen">${slPenHTML(a,n)}</div>`
-      :`<p class="note tip">Zapisz notatkę rysikiem w swoich notatkach albo na kartce. Gdy skończysz, stuknij „Pokaż oryginał” i porównaj sam.</p>`}
-    <div class="acts"><button type="button" class="btn${shown?"":" primary"}" id="slshow">${icon("text")}<span>${shown?"Oryginał poniżej":"Pokaż oryginał"}</span></button></div>
-    <div id="slorig"></div>`;
+      :`<p class="note tip">Zapisz notatkę rysikiem w swoich notatkach albo na kartce. Gdy skończysz, stuknij „Pokaż tekst newsa” i porównaj sam.</p>`}
+    <div class="acts"><button type="button" class="btn${shown?"":" primary"}" id="slshow" aria-pressed="${open}">${icon("text")}<span>${open?"Ukryj tekst newsa":"Pokaż tekst newsa"}</span></button></div>
+    <div id="slorig"${open?"":" hidden"}></div>`;
   const box=$("#slorig");
   const showOrig=()=>{shown=true;const nn=slNotes()[a.id]||{},note=cmp?(($("#slnote")||{}).value||nn.note||""):"";
     const nt=(note.match(TW_RE)||[]).map(lowE),hitW=w=>{const x=lowE(w);if(x.length<4)return false;const p=x.slice(0,Math.max(4,Math.min(6,x.length-2)));return nt.some(y=>y.startsWith(p))};
@@ -3008,45 +3014,54 @@ function dySluchOne(el,k){const t=slToday(),a=t&&t.list[k];el.onclick=null;
     box.innerHTML=`<div class="slorig"><h3 lang="ru" class="dyt">${tokHTML(a.title)}</h3><p class="ru dybody" lang="ru">${body}</p>
       ${cmp&&note.trim()?`<p class="slhit">${icon("check")}<span>W notatce masz ${hit} z ${all} dłuższych słów z oryginału – są podkreślone na zielono.</span></p>`:""}
       ${cmp&&note.trim()&&aiOn()?`<div class="acts"><button type="button" class="btn small" id="slai">${icon("spark")}<span>${nn.ai?"Oceń jeszcze raz (AI)":"Ocena AI"}</span></button></div>`:""}<div id="slaibox">${cmp&&nn.ai?slAiHTML(nn.ai):""}</div>
-      <div class="nwlinks"><button type="button" class="btn small" id="sltr"${isOnline()||trCached(a.text.split(/(?<=[.!?…])\s+/)[0].slice(0,480))?"":" disabled"}>Tłumaczenie (maszynowe)</button><button type="button" class="btn small" data-ext="${esc(a.link)}"${isOnline()?"":" disabled"}>Cały artykuł</button><button type="button" class="btn small" id="slcopy">Przepisz odręcznie</button></div>
+      <div class="nwlinks"><button type="button" class="btn small" id="sltr" aria-pressed="false"${isOnline()||trCached(a.text.split(/(?<=[.!?…])\s+/)[0].slice(0,480))?"":" disabled"}>Tłumaczenie (maszynowe)</button><button type="button" class="btn small" data-ext="${esc(a.link)}"${isOnline()?"":" disabled"}>Cały artykuł</button><button type="button" class="btn small" id="slcopy">Przepisz odręcznie</button></div>
       <div id="sltrpl" class="nwsent" hidden></div>
       <h3 class="dyh">Ile zrozumiałeś?</h3><div class="seg full" id="slr">${SL_R.map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${n.r===v}">${l}</button>`).join("")}</div>
-      <p class="note tip">Stuknij słowo, żeby zobaczyć tłumaczenie i dodać je do talii „Z newsów”.</p></div>`;applyMarks(box,a.id);tipize(box);
-    $("#slshow").classList.remove("primary");$("#slshow").querySelector("span").textContent="Oryginał poniżej"};
+      <p class="note tip">Stuknij słowo: tłumaczenie, „Do fiszek” (talia „Z newsów”) i ☆ – Fiszki ze słuchania dnia.</p></div>`;applyMarks(box,a.id);tipize(box);
+    $("#slshow").classList.remove("primary")};
+  const setOpen=v=>{open=v;box.hidden=!v;const b=$("#slshow");b.setAttribute("aria-pressed",v);b.querySelector("span").textContent=v?"Ukryj tekst newsa":"Pokaż tekst newsa"};
   /* odtwarzacz (8.61: czyta jednym ciągiem): 1× – start, 2× – pauza (wznawia od bieżącego zdania), 3× szybko – stop i od początku */
   const SLP={i:0,on:false,taps:[],tok:0,sents:a.text.split(/(?<=[.!?…])\s+/).filter(Boolean)};SLPCUR=SLP;
+  /* postęp liczony ze znaków: początek bieżącego zdania + czas od jego początku × tempo (tempo dopasowuje się do lektora) */
+  const cum=[0];SLP.sents.forEach(s=>cum.push(cum[cum.length-1]+s.length+1));const tot=cum[cum.length-1]||1;let cps=14*(TTS_RATE[S.ttsRate]||.9)/.9,si=-1,st0=0,piv=0;
+  const setP=v=>{const bt=$("#slp");if(bt)bt.style.setProperty("--p",Math.max(0,Math.min(100,v)).toFixed(1))};
+  const tick=()=>{if(!SLP.on||si<0)return;const c=Math.min(cum[si]+(Date.now()-st0)/1000*cps,cum[si+1]-1);setP(c/tot*100)};
+  const onSent=i=>{const now=Date.now();if(si>=0&&i>si&&now-st0>400){const m=(cum[i]-cum[si])/((now-st0)/1000);if(m>3&&m<60)cps=cps*.6+m*.4}si=i;st0=now;tick()};
+  const runP=on=>{clearInterval(piv);if(on)piv=setInterval(()=>{if(!$("#slp")){clearInterval(piv);return}tick()},200)};
   slPreload(k);
   const lbl=()=>{const bt=$("#slp");if(!bt)return;bt.querySelector(".ico").innerHTML=icon(SLP.on?"pause":"play");bt.setAttribute("aria-label",SLP.on?"Pauza":SLP.started?"Wznów":"Odsłuchaj");bt.classList.toggle("on",SLP.on);bt.classList.toggle("started",!!SLP.started);
-    bt.style.setProperty("--p",SLP.started?Math.round(Math.min(SLP.i,SLP.sents.length)/SLP.sents.length*100):0);
-    const c=$("#slcnt");if(c&&SLP.started)c.textContent=`Zdanie ${Math.min(SLP.i+1,SLP.sents.length)} z ${SLP.sents.length} · odsłuchano ${plays}×`};
-  const fin=()=>{SLP.on=false;SLP.started=false;SLP.i=0;lbl();const c=$("#slcnt");if(c)c.textContent=`Odsłuchano: ${plays}×`};
-  const slpPlay=()=>{SLP.on=true;SLP.started=true;const tok=++SLP.tok;lbl();
-    sayLong(SLP.sents,SLP.i,i=>{if(tok!==SLP.tok)return;if(!$("#slp")){SLP.on=false;SLP.tok++;stopSpeak();return}SLP.i=i;lbl()},()=>{if(tok===SLP.tok&&SLP.on)fin()})},slpPause=()=>{SLP.on=false;SLP.tok++;stopSpeak();lbl()},slpReset=()=>{SLP.on=false;SLP.started=false;SLP.tok++;SLP.i=0;stopSpeak();lbl();const c=$("#slcnt");if(c)c.textContent=`Odsłuchano: ${plays}×`};
+    if(!SLP.started)setP(0)};
+  const fin=()=>{runP(false);setP(100);SLP.on=false;SLP.i=0;si=-1;lbl();setTimeout(()=>{if(!SLP.on){SLP.started=false;lbl()}},900)};
+  const slpPlay=()=>{SLP.on=true;SLP.started=true;const tok=++SLP.tok;si=-1;lbl();runP(true);
+    sayLong(SLP.sents,SLP.i,i=>{if(tok!==SLP.tok)return;if(!$("#slp")){SLP.on=false;SLP.tok++;runP(false);stopSpeak();return}SLP.i=i;onSent(i);lbl()},()=>{if(tok===SLP.tok&&SLP.on)fin()})},slpPause=()=>{SLP.on=false;SLP.tok++;runP(false);stopSpeak();lbl();if(si>=0)setP(cum[si]/tot*100)},slpReset=()=>{SLP.on=false;SLP.started=false;SLP.tok++;SLP.i=0;si=-1;runP(false);stopSpeak();lbl()};
   if(shown)showOrig();
-  if(cmp&&$("#slnote"))$("#slnote").addEventListener("input",e=>slSaveNote(a.id,{note:e.target.value}));
+  const bindNote=()=>{const ta=$("#slnote");if(cmp&&ta)ta.addEventListener("input",e=>slSaveNote(a.id,{note:e.target.value,ed:1}))};bindNote();
+  const rePen=()=>{const p=$("#slpen");if(p){p.innerHTML=slPenHTML(a,slNotes()[a.id]||{});bindNote()}if(shown)showOrig()};
+  const slOcr=b=>{const ink=slInks()[a.id];if(!ink)return;const st=$("#slocrst"),ta=$("#slnote");st.hidden=false;st.textContent=aiOn()?"AI czyta Twoje pismo…":"Rozpoznaję pismo…";b.disabled=true;buzz(6);
+      slRecognize(ink).then(r=>{b.disabled=false;ta.hidden=false;
+        if(!r){st.textContent=isOnline()?"Nie udało się odczytać pisma – napisz wyraźniej albo wpisz notatkę poniżej.":"Do rozpoznawania pisma potrzebny jest internet. Możesz wpisać notatkę poniżej.";return}
+        slSaveNote(a.id,{note:r.t,by:r.by,ed:0});rePen()})};
   const slKart=()=>{pismo().startKartka(null,null,{t:slLbl,say:a.text,src:a.src,sl:a.id,ink:slInks()[a.id]});location.hash="pismo/kartka"};
   el.onclick=e=>{const b=e.target.closest("button");
     if(b&&b.id==="slp"){const now=Date.now();SLP.taps=SLP.taps.filter(t=>now-t<800);SLP.taps.push(now);
       if(SLP.taps.length>=3){SLP.taps=[];slpReset();buzz([8,40,8]);toast("Od początku","info");return}
       if(SLP.on){slpPause();return}
-      if(!SLP.started){plays++;slSaveNote(a.id,{plays});actOnce("s"+a.id,"r","listen");$("#slcnt").textContent=`Odsłuchano: ${plays}×`}
+      if(!SLP.started)actOnce("s"+a.id,"r","listen");
       slpPlay();return}
     if(b&&b.id==="sls"){slpReset();return}
-    if(b&&b.id==="slfs"){const kart=()=>{pismo().startKartka(null,null,{t:slLbl,say:a.text,src:a.src});location.hash="pismo/kartka"};
-      if(pen){slKart();return}if(!kbd){kart();return}
-      menuPop(b,[{l:"Rysikiem – kartka A4",ic:"pen",f:kart},{l:"Na klawiaturze",ic:"keyboard",f:()=>slFull(a,n,slLbl)}]);return}
-    if(b&&(b.id==="slkart"||b.id==="slkart2")){slKart();return}
-    if(b&&b.id==="slocr"){const ink=slInks()[a.id];if(!ink)return;const st=$("#slocrst"),ta=$("#slnote");st.hidden=false;st.textContent=aiOn()?"AI czyta Twoje pismo…":"Rozpoznaję pismo…";b.disabled=true;buzz(6);
-      slRecognize(ink).then(r=>{b.disabled=false;ta.hidden=false;
-        if(!r){st.textContent=isOnline()?"Nie udało się odczytać pisma – napisz wyraźniej albo wpisz notatkę poniżej.":"Do rozpoznawania pisma potrzebny jest internet. Możesz wpisać notatkę poniżej.";return}
-        ta.value=r.t;slSaveNote(a.id,{note:r.t,by:r.by});st.textContent=(r.by==="ai"?"Odczytała AI":"Odczytane z ruchów rysika")+" – popraw, jeśli coś się nie zgadza.";if(shown)showOrig()});return}
+    if(b&&b.id==="slk"){if(pen)slKart();else{pismo().startKartka(null,null,{t:slLbl,say:a.text,src:a.src});location.hash="pismo/kartka"}return}
+    if(b&&b.id==="slkart"){slKart();return}
+    if(b&&b.id==="slocr"){const nn=slNotes()[a.id]||{};if(nn.ed&&nn.note&&nn.note.trim()){confirmSheet("Odczytać kartkę od nowa?","Twoje poprawki w tekście zastąpi nowy odczyt całej kartki.","Odczytaj",()=>slOcr(b),true);return}slOcr(b);return}
+    if(b&&b.id==="slclr"){confirmSheet("Wyczyścić notatkę?","Usunę pismo z kartki i odczytany tekst. Przez chwilę możesz to cofnąć.","Wyczyść",()=>{
+        const ink0=slInks()[a.id],n0=slNotes()[a.id]||{},bk={note:n0.note||"",by:n0.by||"",ed:n0.ed||0};slInkSet(a.id,[]);slSaveNote(a.id,{note:"",by:"",ed:0});rePen();buzz([8,30,8]);
+        toastUndo("Notatka wyczyszczona",()=>{if(ink0)slInkSet(a.id,ink0);slSaveNote(a.id,bk);rePen()})},true);return}
     if(b&&b.id==="slai"){const note=(($("#slnote")||{}).value||"").trim();const bx=$("#slaibox");if(!note)return;b.disabled=true;bx.innerHTML=`<div class="aibox"><span class="aiload">AI porównuje notatkę z oryginałem…</span></div>`;buzz(6);
       aiAsk([{role:"system",content:AI_SYS},{role:"user",content:`Słuchałem rosyjskiej wiadomości i zapisałem po rosyjsku notatkę.\n\nOryginał:\n${a.text}\n\nMoja notatka:\n${note}\n\nOceń po polsku, krótko, w punktach: 1) co zrozumiałem dobrze, 2) co pominąłem albo zrozumiałem źle, 3) błędy ortograficzne i gramatyczne w notatce – z poprawną formą. Na końcu jedno zdanie: jaką część treści zrozumiałem.`}],{max:900,timeout:90000})
         .then(t=>{slSaveNote(a.id,{ai:t.slice(0,4000)});bx.innerHTML=slAiHTML(t);b.disabled=false},e=>{bx.innerHTML=`<div class="aibox"><span class="aierr">${esc(aiErr(e))}</span></div>`;b.disabled=false});return}
-    if(b&&b.id==="slshow"){if(!shown)showOrig();setTimeout(()=>box.scrollIntoView({behavior:reduceMotion()?"auto":"smooth",block:"start"}),50);return}
+    if(b&&b.id==="slshow"){if(open){setOpen(false);return}if(!shown)showOrig();setOpen(true);setTimeout(()=>box.scrollIntoView({behavior:reduceMotion()?"auto":"smooth",block:"start"}),50);return}
     if(b&&b.dataset.ext){openExt(b.dataset.ext);return}
     if(b&&b.id==="slcopy"){pismo().startKartka({title:a.title,src:a.src+" · Słuchanie dnia",text:a.text});location.hash="pismo/kartka";return}
-    if(b&&b.id==="sltr"){const p=$("#sltrpl");p.hidden=false;slTranslate(a.text,p);return}
+    if(b&&b.id==="sltr"){const p=$("#sltrpl"),on=p.hidden;p.hidden=!on;b.setAttribute("aria-pressed",on);b.textContent=on?"Ukryj tłumaczenie":"Tłumaczenie (maszynowe)";if(on&&!p.dataset.done){p.dataset.done=1;slTranslate(a.text,p)}return}
     if(b&&b.dataset.v&&b.closest("#slr")){const r=b.dataset.v;slSaveNote(a.id,{r});try{checkDay()}catch(e){}$$("#slr button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v===r));buzz(8);
       toast(k+1<t.list.length?"Zapisano – czas na następny news":"Wszystkie newsy na dziś zrobione","info");return}
     const w=e.target.closest(".slorig .tw");if(!w)return;const sn=w.closest(".sn,.dyt");
@@ -3275,41 +3290,43 @@ const wkey=w=>stripAcc(String(w||"")).toLowerCase().replace(/ё/g,"е");
 const wMarks=id=>{const m=store.get("wmarks",{});return new Set(Array.isArray(m[id])?m[id]:[])};
 /* ---------- 8.49: Fiszki z newsów dnia – słowa oznaczone ☆ w newsach danego dnia ----------
    nfd = {dzień: {w:[{k,ru,pl,s,a}], seen:[klucz karty], ok:[klucz karty]}}; zrobienie ich zalicza Newsy dnia */
-function nfdAll(){const m=store.get("nfd",{});return isObj(m)?m:{}}
-function nfdDay(day){const r=nfdAll()[day];return r&&Array.isArray(r.w)?r:{w:[],seen:[],ok:[]}}
-function nfdPut(day,r){const m=nfdAll();if(r.w.length||(r.ok||[]).length)m[day]=r;else delete m[day];store.set("nfd",m)}
+function nfdAll(sk){const m=store.get(sk||"nfd",{});return isObj(m)?m:{}}
+function nfdDay(day,sk){const r=nfdAll(sk)[day];return r&&Array.isArray(r.w)?r:{w:[],seen:[],ok:[]}}
+function nfdPut(day,r,sk){const m=nfdAll(sk);if(r.w.length||(r.ok||[]).length)m[day]=r;else delete m[day];store.set(sk||"nfd",m)}
+/* 9.0: słowa ze Słuchania dnia – osobna talia „Fiszki ze słuchania dnia” (sfd, temat sf-<dzień>) */
+const nfdKey=id=>{const t=slToday();return t&&t.list.some(a=>a.id===id)||/s\d+$/.test((DY&&DY.sub)||"")&&/^h\d+s/.test(DY.sub)?"sfd":"nfd"};
 /* dzień artykułu: dzisiejsze newsy albo dzień otwarty z kalendarza */
 function nfdDayOf(id){const nt=ndToday();if(nt&&nt.list.some(a=>a.id===id))return DAY();const m=/^h(\d+)/.exec((DY&&DY.sub)||"");return m?+m[1]:DAY()}
 const nfdSent=(a,k)=>{for(const p of (a&&a.paras)||[])for(const x of p.split(/(?<=[.!?…])\s+(?=[«„"А-ЯЁ])/))if((x.match(TW_RE)||[]).some(w=>wkey(w)===k))return x.slice(0,300);return ""};
-function nfdMark(art,word,sentence,on,res){if(!art||art.id==null)return;const day=nfdDayOf(art.id),r=nfdDay(day),k=wkey(word);
+function nfdMark(art,word,sentence,on,res){if(!art||art.id==null)return;const sk=nfdKey(art.id),day=nfdDayOf(art.id),r=nfdDay(day,sk),k=wkey(word);
   r.w=r.w.filter(x=>!(x.k===k&&x.a===art.id));
   if(on)r.w.push({k,a:art.id,ru:res&&!isNetR(res)?res.ru:String(word).toLowerCase(),pl:res?String(res.pl).slice(0,120):"",s:String(sentence||"").slice(0,300)});
-  nfdPut(day,r);try{checkDay()}catch(e){}}
-function nfdFill(art,word,res){if(!art||art.id==null||!res)return;const day=nfdDayOf(art.id),r=nfdDay(day),k=wkey(word),x=r.w.find(y=>y.k===k&&y.a===art.id);
-  if(!x||x.pl)return;x.pl=String(res.pl).slice(0,120);if(!isNetR(res))x.ru=res.ru;nfdPut(day,r)}
+  nfdPut(day,r,sk);try{checkDay()}catch(e){}}
+function nfdFill(art,word,res){if(!art||art.id==null||!res)return;const sk=nfdKey(art.id),day=nfdDayOf(art.id),r=nfdDay(day,sk),k=wkey(word),x=r.w.find(y=>y.k===k&&y.a===art.id);
+  if(!x||x.pl)return;x.pl=String(res.pl).slice(0,120);if(!isNetR(res))x.ru=res.ru;nfdPut(day,r,sk)}
 /* dzisiejsze oznaczenia (także sprzed 8.49) → lista słów dnia; brakujące tłumaczenia ze słownika, potem z internetu */
 function nfdSync(){const nt=ndToday();if(!nt)return;const d=DAY(),r=nfdDay(d),ids=new Set(nt.list.map(a=>a.id));let ch=false;
   nt.list.forEach(a=>wMarks(a.id).forEach(k=>{if(!r.w.some(x=>x.k===k&&x.a===a.id)){r.w.push({k,a:a.id,ru:k,pl:"",s:nfdSent(a,k)});ch=true}}));
   const keep=r.w.filter(x=>!ids.has(x.a)||wMarks(x.a).has(x.k));if(keep.length!==r.w.length){r.w=keep;ch=true}
   if(ch)nfdPut(d,r)}
-function nfdTranslate(day,done){const r=nfdDay(day),miss=r.w.filter(x=>!x.pl);if(!miss.length){done&&done();return}
-  loadSlownik(()=>{const r2=nfdDay(day);let ch=false;r2.w.forEach(x=>{if(x.pl)return;const t=dictLookup(x.ru);if(t){x.pl=String(t.pl).slice(0,120);x.ru=t.ru;ch=true}});if(ch)nfdPut(day,r2);
+function nfdTranslate(day,done,sk){const r=nfdDay(day,sk),miss=r.w.filter(x=>!x.pl);if(!miss.length){done&&done();return}
+  loadSlownik(()=>{const r2=nfdDay(day,sk);let ch=false;r2.w.forEach(x=>{if(x.pl)return;const t=dictLookup(x.ru);if(t){x.pl=String(t.pl).slice(0,120);x.ru=t.ru;ch=true}});if(ch)nfdPut(day,r2,sk);
     const rest=r2.w.filter(x=>!x.pl);if(!rest.length||!isOnline()){done&&done();return}let n=rest.length;
-    rest.forEach(x=>netTranslate(x.ru,t=>{if(t){const r3=nfdDay(day),y=r3.w.find(z=>z.k===x.k&&z.a===x.a);if(y&&!y.pl){y.pl=String(t).slice(0,120);nfdPut(day,r3)}}if(!--n)done&&done()},{best:true}))})}
+    rest.forEach(x=>netTranslate(x.ru,t=>{if(t){const r3=nfdDay(day,sk),y=r3.w.find(z=>z.k===x.k&&z.a===x.a);if(y&&!y.pl){y.pl=String(t).slice(0,120);nfdPut(day,r3,sk)}}if(!--n)done&&done()},{best:true}))})}
 const nfdKeys=r=>[...new Set(r.w.map(x=>ckey(x)))];
 /* null – tego dnia nie oznaczono żadnego słowa (wtedy Newsy dnia zalicza przeczytanie wszystkich) */
 function nfDone(day){const r=nfdDay(day);if(!r.w.length)return null;const have=new Set([...(r.ok||[]),...(S.nfDone==="seen"?r.seen||[]:[])]);return nfdKeys(r).every(k=>have.has(k))}
 const NF={};
-function nfTopic(id){const day=+id.slice(3),r=nfdDay(day);if(!r.w.length)return null;const sig=id+"#"+r.w.map(x=>x.ru+"="+x.pl).join("|");if(NF[id]&&NF[id].sig===sig)return NF[id];
+function nfTopic(id){const day=+id.slice(3),sl=id[0]==="s",r=nfdDay(day,sl?"sfd":"nfd");if(!r.w.length)return null;const sig=id+"#"+r.w.map(x=>x.ru+"="+x.pl).join("|");if(NF[id]&&NF[id].sig===sig)return NF[id];
   const lbl=day===DAY()?"dzisiaj":dayDate(day).toLocaleDateString("pl-PL",{day:"numeric",month:"short"});
-  NF[id]={id,group:"Na dziś",ru:"Fiszki z newsów",pl:"Oznaczone słowa · "+lbl,only:"fiszki",sig,words:[{h:"Z newsów dnia",groups:[{t:"Oznaczone ☆ w newsach · "+lbl,items:r.w.map(x=>[x.ru,x.pl||"(brak tłumaczenia)"])}]}],ctxList:r.w.map(x=>x.s).filter(Boolean)};
+  NF[id]={id,group:"Na dziś",ru:sl?"Fiszki ze słuchania":"Fiszki z newsów",pl:"Oznaczone słowa · "+lbl,only:"fiszki",sig,words:[{h:sl?"Ze słuchania dnia":"Z newsów dnia",groups:[{t:(sl?"Oznaczone ☆ w słuchaniu · ":"Oznaczone ☆ w newsach · ")+lbl,items:r.w.map(x=>[x.ru,x.pl||"(brak tłumaczenia)"])}]}],ctxList:r.w.map(x=>x.s).filter(Boolean)};
   CTX_S=null;if(typeof CTX_C!=="undefined"&&CTX_C.clear)CTX_C.clear();return NF[id]}
-function nfJudge(c,yes){const day=+T.id.slice(3),r=nfdDay(day),k=ckey(c);r.seen=[...new Set([...(r.seen||[]),k])];if(yes)r.ok=[...new Set([...(r.ok||[]),k])];nfdPut(day,r);
-  if(day<DAY()&&nfDone(day))histLate(day,L=>{L.nf=1});try{checkDay()}catch(e){}}
+function nfJudge(c,yes){const day=+T.id.slice(3),sk=T.id[0]==="s"?"sfd":"nfd",r=nfdDay(day,sk),k=ckey(c);r.seen=[...new Set([...(r.seen||[]),k])];if(yes)r.ok=[...new Set([...(r.ok||[]),k])];nfdPut(day,r,sk);
+  if(sk==="nfd"&&day<DAY()&&nfDone(day))histLate(day,L=>{L.nf=1});try{checkDay()}catch(e){}}
 /* przycisk fiszek z oznaczonych słów (Newsy dnia i kalendarz) */
-function nfRow(day){const r=nfdDay(day),n=nfdKeys(r).length,ok=new Set(r.ok||[]),k=nfdKeys(r).filter(x=>ok.has(x)).length,dn=nfDone(day);
-  if(!n)return `<div class="ios-list nfrow"><div class="irow static hasic">${sq("star","#E09A00")}<span class="lb">Fiszki z newsów dnia<small>Oznacz ☆ słowa w artykułach – zrobią się z nich fiszki.</small></span></div></div>`;
-  return `<div class="ios-list nfrow"><button type="button" class="irow hasic" data-nf="${day}">${sq("cards","#E09A00")}<span class="lb">Fiszki z newsów dnia<small>${n} ${plural(n,"słowo","słowa","słów")} · ${k} z ${n} umiesz${dn?" · zrobione":""}</small></span>${dn?`<span class="dwok nfok">${icon("check")}</span>`:""}${icon("chev","chv")}</button></div>`}
+function nfRow(day,sk){const sl=sk==="sfd",r=nfdDay(day,sk),n=nfdKeys(r).length,ok=new Set(r.ok||[]),k=nfdKeys(r).filter(x=>ok.has(x)).length,dn=n&&nfdKeys(r).every(x=>new Set([...(r.ok||[]),...(S.nfDone==="seen"?r.seen||[]:[])]).has(x)),lb=sl?"Fiszki ze słuchania dnia":"Fiszki z newsów dnia";
+  if(!n)return `<div class="ios-list nfrow"><div class="irow static hasic">${sq("star","#E09A00")}<span class="lb">${lb}<small>Oznacz ☆ słowa w ${sl?"tekście newsa":"artykułach"} – zrobią się z nich fiszki.</small></span></div></div>`;
+  return `<div class="ios-list nfrow"><button type="button" class="irow hasic" data-${sl?"sf":"nf"}="${day}">${sq("cards","#E09A00")}<span class="lb">${lb}<small>${n} ${plural(n,"słowo","słowa","słów")} · ${k} z ${n} umiesz${dn?" · zrobione":""}</small></span>${dn?`<span class="dwok nfok">${icon("check")}</span>`:""}${icon("chev","chv")}</button></div>`}
 function wMarkSet(id,w,on){const m=store.get("wmarks",{}),s=new Set(Array.isArray(m[id])?m[id]:[]),k=wkey(w);on?s.add(k):s.delete(k);m[id]=[...s];if(!m[id].length)delete m[id];store.set("wmarks",m)}
 function applyMarks(root,id){if(!root||id==null)return;const ms=wMarks(id);root.querySelectorAll(".tw").forEach(t=>t.classList.toggle("mk",ms.has(wkey(t.textContent))))}
 /* 8.43: słowa w zadaniach dnia (Odmiana, historia dnia) – stuknięcie otwiera tłumaczenie i „Do fiszek”, jak w newsach */
@@ -3434,7 +3451,7 @@ const SCALE=[1046.5,1174.66,1318.51,1567.98,1760,2093,2349.32,2637.02];   /* C-d
 function sfx(k,n){if(S.sound===false)return;try{
   const up=Math.pow(2,Math.min(n||0,12)/12);
   if(k==="tap")popAt(1.35,.16);
-  else if(k==="flip"){popAt(n?.84:1,.42);noise(0,.07,.012,2400,4800)}
+  else if(k==="flip")noise(0,.085,.03,n?1800:2400,n?3800:5000)
   else if(k==="swipe")noise(0,.14,.028,3600,900);
   else if(k==="ok"){mar(1046.5*up,0,.11,.45);mar(1567.98*up,.055,.09,.6)}
   else if(k==="no"){mar(392,0,.08,.22);mar(311.13,.075,.07,.32)}
@@ -3690,7 +3707,7 @@ function histSave(force){const now=Date.now();if(!force&&now-HS_T<4000){if(!HS_Q
 function histClean(cb){const cut=DAY()-histDays()+1;histDelBefore(cut,()=>histAll(all=>{
   const keep=new Set;all.forEach(r=>{(r.news||[]).forEach(a=>keep.add(a.id));(r.sl||[]).forEach(a=>keep.add(a.id))});
   savedList().forEach(x=>keep.add(x.id));const nt=ndToday(),sl=slToday();(nt?nt.list:[]).forEach(a=>keep.add(a.id));(sl?sl.list:[]).forEach(a=>keep.add(a.id));ndArchive().forEach(a=>keep.add(a.id));
-  {const nf=nfdAll();let c2=false;Object.keys(nf).forEach(d=>{if(+d<cut){delete nf[d];c2=true}});if(c2)store.set("nfd",nf)}
+  ["nfd","sfd"].forEach(sk=>{const nf=nfdAll(sk);let c2=false;Object.keys(nf).forEach(d=>{if(+d<cut){delete nf[d];c2=true}});if(c2)store.set(sk,nf)});
   const m=store.get("wmarks",{});let ch=false;Object.keys(m).forEach(k=>{if(!keep.has(k)&&!keep.has(+k)){delete m[k];ch=true}});if(ch)store.set("wmarks",m);cb&&cb()}))}
 
 /* --- świeże newsy: z internetem zawsze najnowsze; zapas tylko za zgodą, gdy sieci nie ma --- */
@@ -3794,6 +3811,7 @@ function dyHist(el,day){el.onclick=null;el.innerHTML=`<p class="lsub">Wczytuję�
       <div class="dcstats hstats"><span><b>${a.c||0}</b> ${plural(a.c||0,"odpowiedź","odpowiedzi","odpowiedzi")}</span><span><b>${a.r||0}</b> czytanie i słuchanie</span><span><b>${a.w||0}</b> pisanie</span></div>
       ${(r.news||[]).length?`<h3 class="dyh">Newsy dnia</h3><div class="dyarts">${r.news.map((x,i)=>`<button type="button" class="dyart" data-ha="${i}"><span class="s">${esc(x.src)}${x.read?` · <span class="hread">${icon("check")}przeczytany</span>`:LN[x.id]?` · <span class="hread late">${icon("check")}przeczytany później</span>`:past?` · <span class="hread todo">do przeczytania</span>`:""}</span><b lang="ru">${esc(x.title)}</b></button>`).join("")}</div>`:""}
       ${nfdDay(day).w.length?nfRow(day):""}
+      ${nfdDay(day,"sfd").w.length?nfRow(day,"sfd"):""}
       ${(r.sl||[]).length?`<h3 class="dyh">Słuchanie dnia</h3><div class="dyarts">${r.sl.map((x,i)=>`<button type="button" class="dyart" data-hs="${i}"><span class="s">News ${i+1} · ${esc(x.src)}${x.r?` · <span class="hread">${icon("check")}${esc(SLL[x.r]||"")}</span>`:LS[x.id]?` · <span class="hread late">${icon("check")}${esc(SLL[LS[x.id]]||"")} · później</span>`:past?` · <span class="hread todo">do wysłuchania</span>`:""}</span><b lang="ru">${esc(x.title)}</b>${x.note?`<small class="hnote" lang="ru">Notatka: ${esc(x.note.slice(0,140))}${x.note.length>140?"…":""}</small>`:""}</button>`).join("")}</div>`:""}
       ${cards.length?`<h3 class="dyh">Fiszki dnia <small class="hsub">${cd} z ${cards.length} umiałeś${cdl?` · +${cdl} później`:""}</small></h3>
         <div class="ios-list hcards">${cards.map(c=>`<div class="irow static wrd"><span class="hck ${c.done?"y":LC[c.ru]?"l":"n"}">${icon(c.done||LC[c.ru]?"check":"close")}</span><span class="lb"><b lang="ru">${ruH(c.ru)}</b><small>${esc(c.pl||"")}</small></span>${sayBtn(c.ru)}</div>`).join("")}</div>
@@ -3820,7 +3838,8 @@ function dyHist(el,day){el.onclick=null;el.innerHTML=`<p class="lsub">Wczytuję�
       const na=e.target.closest("[data-ha]");if(na){location.hash="nadzis/h"+day+"a"+na.dataset.ha;return}
       const ns=e.target.closest("[data-hs]");if(ns){location.hash="nadzis/h"+day+"s"+ns.dataset.hs;return}
       if(e.target.closest("#hrep")){PENDING_TAB="fiszki";location.hash="hz-"+day;return}
-      if(e.target.closest("[data-nf]")){PENDING_TAB="fiszki";location.hash="nf-"+day}}})}
+      if(e.target.closest("[data-nf]")){PENDING_TAB="fiszki";location.hash="nf-"+day}
+      if(e.target.closest("[data-sf]")){PENDING_TAB="fiszki";location.hash="sf-"+day}}})}
 function dyHistArt(el,day,kind,i){el.onclick=null;histLoad(day,r=>{const a=r&&(kind==="sl"?r.sl:r.news||[])[i];const st=$("#dysub");if(st)st.textContent=kind==="sl"?"Słuchanie":"News";
   if(!a){el.innerHTML=`<p class="note msg">Nie ma tego artykułu w historii.</p>`;return}
   const past=day<DAY(),L=r.late||{};
@@ -3960,12 +3979,12 @@ function dayTopic(){const set=dailySet(),sig=set.day+"#"+set.keys.join("|");if(D
   const by=new Map;set.cards.forEach(c=>{const g=String(c.tag||c.src||"Na dziś").split(" · ")[0];if(!by.has(g))by.set(g,[]);by.get(g).push([c.ru,c.pl])});
   DZ={id:"dz",group:"Na dziś",ru:"Fiszki dnia",pl:"Fiszki dnia",sig,words:[{h:"Fiszki dnia",groups:[...by].map(([t,items])=>({t,items}))}],ctxList:set.cards.map(c=>c.ex).filter(Boolean)};
   CTX_S=null;if(typeof CTX_C!=="undefined"&&CTX_C.clear)CTX_C.clear();return DZ}
-function dayMark(c,yes){if(T&&/^nf-\d+$/.test(T.id))nfJudge(c,yes);if(T&&/^hz-\d+$/.test(T.id)&&yes){const day=+T.id.slice(3);histLate(day,L=>{(L.cards=L.cards||{})[c.ru]=1})}
+function dayMark(c,yes){if(T&&/^[ns]f-\d+$/.test(T.id))nfJudge(c,yes);if(T&&/^hz-\d+$/.test(T.id)&&yes){const day=+T.id.slice(3);histLate(day,L=>{(L.cards=L.cards||{})[c.ru]=1})}
   dayMark0(c,yes)}
 function dayMark0(c,yes){if(!T||T.id!=="dz"||!yes)return;const set=store.get("daily:set",null);if(!set||set.day!==DAY())return;const k=ckey(c);
   set.done=Array.isArray(set.done)?set.done:[];if(!set.done.includes(k)){set.done.push(k);store.set("daily:set",set);try{checkDay()}catch(e){}}}
 /* temat po id – także talie z Moich plików i Fiszki dnia */
-function findTopic(id){return TOPICS.find(x=>x.id===id)||(id==="zn"&&newsDeck().length?newsTopic():null)||(/^zs-/.test(id)?setTopic(id):null)||(id==="dz"?dayTopic():null)||(/^nf-\d+$/.test(id)?nfTopic(id):null)||(/^hz-\d+$/.test(id)?histTopic(id):null)}
+function findTopic(id){return TOPICS.find(x=>x.id===id)||(id==="zn"&&newsDeck().length?newsTopic():null)||(/^zs-/.test(id)?setTopic(id):null)||(id==="dz"?dayTopic():null)||(/^[ns]f-\d+$/.test(id)?nfTopic(id):null)||(/^hz-\d+$/.test(id)?histTopic(id):null)}
 /* etykieta „Wstecz” w temacie (U6) */
 function backLabel(t){if(t.id==="dz")return "Na dziś";if(/^hz-/.test(t.id))return "Historia dnia";if(t.group==="Moje pliki")return "Moje pliki";return t.sub||gOf(t)}
 /* historia dla tematów spoza kółek (Moje pliki, Na dziś) */
@@ -4188,15 +4207,17 @@ function odxView(sub){closeOverlays(true);VIEW="odmx";T=null;saveLast();const ga
   const el=$("#odmx");game?odxGame(el):odxMenu(el);scrollTo(0,0)}
 function odxMenu(el){const c=odxCfg(),st=store.get("odx:st",null),cont=st&&st.sig===odxSig(c)&&(st.nTot||0)>0;
   const seg=(k,o)=>`<div class="iseg">${segHTML("ox-"+k,o,String(c[k]),"full")}</div>`;
-  el.innerHTML=`${sechead("Gra: Odmiana","")}<p class="lsub">Zdania jak w Odmianie dnia – bez limitu. Błędy i statystyki przypadków są wspólne z zadaniem dnia.</p>
-    <h3 class="ios-h">Tryb</h3>${seg("odmKind",[["std","Zwykła"],["train","Trening przypadków"]])}
-    ${c.odmKind==="train"?`<h3 class="ios-h">Kroki w zdaniu</h3>${seg("odmSteps",[["case","Przypadek → forma"],["reason","Przypadek → powód → forma"],["form","Tylko forma"]])}
-      <h3 class="ios-h">Przypadki</h3>${seg("odmCases",[["all","Wszystkie"],["auto","Gdzie się mylę"],["pick","Wybrane"]])}
-      ${c.odmCases==="pick"?`<div class="chips oxc">${[1,2,3,4,5].map(k=>`<button type="button" class="chip" data-oc="${k}" aria-pressed="${c["odmC"+k]!==false}">${OD_CASE[k]}</button>`).join("")}</div>`:""}`:""}
-    <h3 class="ios-h">Zdania</h3>${seg("odmLevel",[["easy","Łatwiejsze"],["hard","Trudniejsze"]])}
-    <h3 class="ios-h">Odpowiadanie</h3>${seg("odmMode",[["click","Klikam formę"],["type","Wpisuję końcówki"]])}
-    <p class="lsub">Ustawienia zostają zapamiętane do następnej zmiany.${cont?` • Ostatnia gra: ${st.nTot} ${plural(st.nTot,"zdanie","zdania","zdań")}, ${st.okTot||0} dobrze.`:""}</p>
-    <div class="acts" style="justify-content:center;margin-top:18px">${cont?`<button type="button" class="btn" id="oxnew">${icon("reset")}<span>Od zera</span></button>`:""}<button type="button" class="btn primary" id="oxgo">${icon("play")}<span>${cont?"Graj dalej":"Zacznij"}</span></button></div>`;
+  const row=(l,h)=>`<div class="gsrow"><span class="gsl">${l}</span>${h}</div>`;
+  el.innerHTML=`${gHero({num:gNum("odmiana"),t:"Odmiana",d:"Zdania jak w Odmianie dnia – bez limitu. Błędy i statystyki przypadków są wspólne z zadaniem dnia.",
+      stats:cont?[[st.nTot,plural(st.nTot,"zdanie","zdania","zdań")],[st.okTot||0,"dobrze","g"],[st.streak||0,"z rzędu"]]:[],
+      acts:`<button type="button" class="btn primary" id="oxgo">${icon("play")}<span>${cont?"Graj dalej":"Zacznij"}</span></button>${cont?`<button type="button" class="btn" id="oxnew">${icon("reset")}<span>Od zera</span></button>`:""}`})}
+    <h3 class="ios-h">Ustawienia gry</h3><div class="gset">
+    ${row("Tryb",seg("odmKind",[["std","Zwykła"],["train","Trening przypadków"]]))}
+    ${c.odmKind==="train"?row("Kroki w zdaniu",seg("odmSteps",[["case","Przypadek → forma"],["reason","Przypadek → powód → forma"],["form","Tylko forma"]]))+
+      row("Przypadki",seg("odmCases",[["all","Wszystkie"],["auto","Gdzie się mylę"],["pick","Wybrane"]])+(c.odmCases==="pick"?`<div class="chips oxc">${[1,2,3,4,5].map(k=>`<button type="button" class="chip" data-oc="${k}" aria-pressed="${c["odmC"+k]!==false}">${OD_CASE[k]}</button>`).join("")}</div>`:"")):""}
+    ${row("Zdania",seg("odmLevel",[["easy","Łatwiejsze"],["hard","Trudniejsze"]]))}
+    ${row("Odpowiadanie",seg("odmMode",[["click","Klikam formę"],["type","Wpisuję końcówki"]]))}</div>
+    <p class="gsnote">Ustawienia zostają zapamiętane do następnej zmiany.</p>`;
   el.onclick=e=>{const b=e.target.closest("button");if(!b)return;const cf=store.get("odx:cfg",{}),set=(k,v)=>{const now=odxCfg();now[k]=v;store.set("odx:cfg",Object.assign(cf,now));buzz(6);const y=scrollY;odxMenu(el);scrollTo(0,y)};
     const sg=b.closest(".seg");if(sg&&b.dataset.v!=null){set(sg.id.slice(3),b.dataset.v);return}
     if(b.dataset.oc){const k="odmC"+b.dataset.oc,now=odxCfg();if(now[k]!==false&&[1,2,3,4,5].filter(x=>now["odmC"+x]!==false).length<2){toast("Zostaw co najmniej jeden przypadek","info");return}set(k,now[k]===false);return}
@@ -4215,7 +4236,7 @@ function odxGame(el){const cfg=odxCfg(),sig=odxSig(cfg);let st=store.get("odx:st
   const X={cfg,st,draw:(card,stats,s2)=>{const i=s2.view,it=s2.items[i],ans=!!s2.a[i];
     el.innerHTML=`<p class="lsub oxst"><span><b>${s2.nTot||0}</b> ${plural(s2.nTot||0,"zdanie","zdania","zdań")}</span><span class="g"><b>${s2.okTot||0}</b> dobrze</span><span><b>${s2.streak||0}</b> z rzędu</span></p>
       ${it?card(it,i).replace(/<span class="n">\d+\.<\/span>/,""):""}
-      ${ans?`<div class="acts" style="justify-content:center"><button type="button" class="btn primary" id="oxnext">${icon("right")}<span>Następne zdanie</span></button></div>`:""}
+      ${ans?`<div class="acts gqnext"><button type="button" class="btn primary" id="oxnext">${icon("right")}<span>Następne zdanie</span></button></div>`:""}
       ${stats()}`;
     const nx=el.querySelector("#oxnext");if(nx){nx.onclick=e=>{e.stopPropagation();buzz(6);more();X.redraw();scrollTo(0,0)};setTimeout(()=>{try{nx.focus({preventScroll:true})}catch(_){}},30)}
     else{const inp=el.querySelector("input[data-i]");if(inp&&DEV!=="phone")inp.focus({preventScroll:true})}}};
@@ -4445,12 +4466,21 @@ function chatReply(){const c=chatGet();CHAT_BUSY=1;chatRender();
 /* ---------- 8.52: kategoria „Gry” w Nauce – wszystkie gry bez końca w jednym miejscu ---------- */
 const GRY=[["pisanie","Gra: Cyrylica","Pisanie na klawiaturze","keyboard","#30B0C7"],["odmiana","Gra: Odmiana","Przypadki","words","#AC8E68"],
   ["imgra","Gra: Imiesłowy","Причастия","book","#FF2D55"],["rzgra","Gra: Rozkaz","Tryb rozkazujący","alert","#E07000"],["rozmowa","Rozmowa","Po rosyjsku z AI","chat","#34C759"]];
+/* 9.0: nagłówek ekranu gry – numer na klinie, tytuł, ostatnie wyniki, Graj / drugi przycisk */
+function gHero(o){const st=(o.stats||[]).filter(Boolean);
+  return `<section class="gq2"><span class="gnum" aria-hidden="true">${o.num}</span><p class="gkick">Gra</p><h2 class="gtitle">${esc(o.t)}</h2><p class="gdesc">${o.d}</p>
+    ${st.length?`<div class="gstats">${st.map(([v,l,c])=>`<div${c?` class="${c}"`:""}><b>${v}</b><span>${l}</span></div>`).join("")}</div>`:""}
+    <div class="gbtns">${o.acts}</div></section>`}
+const gNum=h=>String(GRY.findIndex(x=>x[0]===h)+1).padStart(2,"0");
+function gryLine(h){const g=k=>store.get(k,null);
+  if(h==="imgra"||h==="rzgra"){const k=h==="imgra"?"im":"rz",s=g("gq:"+k+":ses"),ex=g("gq:"+k+":exam");return [s&&s.n?`${s.ok}/${s.n} dobrze`:"",ex?`egzamin ${ex.p}%`:""].filter(Boolean).join(" · ")}
+  if(h==="odmiana"){const s=g("odx:st");return s&&s.nTot?`${s.okTot||0}/${s.nTot} dobrze`:""}return ""}
 function gryView(){closeOverlays(true);VIEW="gry";T=null;saveLast();const anim=enterClass(1);document.title="Gry · Slovo";document.body.classList.add("nonav");
   $("#app").innerHTML=`<div class="screen scr-gram ${anim}">
     <header class="appbar"><div class="appbar-in"><button class="backbtn" id="back" aria-label="Wstecz – Nauka">${icon("back")}<span>Nauka</span></button>
       <div class="appbar-title"><b>Gry</b></div></div></header>
     <main class="wrap section" id="gry">${sechead("Gry","")}<p class="lsub">Bez końca – grasz, ile chcesz. Wyniki i błędy zapisują się w każdej grze.</p>
-      <div class="ggrid">${GRY.map(([h,t,d,ic,c])=>{const ex=/gra$/.test(h)?store.get("gq:"+(h==="imgra"?"im":"rz")+":exam",null):null;return `<button type="button" class="gtile" data-h="${h}" style="--oc:${c}">${icon(ic)}<b>${esc(t)}</b><small>${esc(d)}${ex?` · egzamin ${ex.p}%`:""}</small></button>`}).join("")}</div></main></div>`;
+      <div class="ggrid">${GRY.map(([h,t,d,ic,c],i)=>{const ln=gryLine(h);return `<button type="button" class="gtile" data-h="${h}" style="--oc:${c}">${icon(ic)}<span class="gn" aria-hidden="true">${String(i+1).padStart(2,"0")}</span><b>${esc(t.replace(/^Gra: /,""))}</b><small>${esc(d)}</small>${ln?`<small class="gln">${esc(ln)}</small>`:""}</button>`}).join("")}</div></main></div>`;
   $("#back").onclick=()=>{if(!navLocked())goBack()};
   $("#gry").onclick=e=>{const b=e.target.closest("[data-h]");if(!b)return;buzz(6);hpush(b.dataset.h);route()};scrollTo(0,0)}
 /* ---------- 8.51: Gry egzaminacyjne – Imiesłowy i Tryb rozkazujący (bez końca + Egzamin) ----------
@@ -4501,14 +4531,17 @@ function gqStatsHTML(kind){const G=GQ[kind],st=gqStat(kind),rows=G.types.filter(
     return `<div class="odst"><span>${esc(l)}</span><span class="odbar"><i style="width:${p}%;background:${p>=85?"var(--ok)":p>=60?"var(--warn)":"var(--bad)"}"></i></span><b>${p}%</b><small>${x[0]}/${x[1]}</small></div>`});
   return rows.length?`<h3 class="ios-h">Twoje wyniki</h3><div class="odstats gqst">${rows.join("")}</div>`:""}
 function gqMenu(el,kind){const G=GQ[kind],c=gqCfg(kind),n=gqPool(kind,c).length,ex=store.get("gq:"+kind+":exam",null),ses=store.get("gq:"+kind+":ses",null);
+  const hk=kind==="im"?"imgra":"rzgra";
   const chips=(f,L)=>`<div class="chips gqc">${L.map(([v,l])=>`<button type="button" class="chip" data-f="${f}" data-v="${v}" aria-pressed="${c[f].includes(v)}">${esc(l)}</button>`).join("")}</div>`;
-  el.innerHTML=`${sechead(esc(G.t),"")}<p class="lsub">Aplikacja sama układa zadania – bez końca – i dokłada ćwiczenia z kart z zajęć. Każde zadanie mówi, jaką formę utworzyć. Po błędzie widzisz, jak to zrobić krok po kroku, a zadanie wraca po kilku następnych.</p>
-    <h3 class="ios-h">Rodzaje zadań</h3>${chips("cats",G.cats)}
-    <h3 class="ios-h">Zakres</h3>${chips("types",G.types)}
-    <h3 class="ios-h">Odpowiadanie</h3><div class="iseg">${segHTML("gq-mode",[["click","Klikam"],["type","Wpisuję"]],c.mode,"full")}</div>
-    ${aiOn()?`<h3 class="ios-h">AI${infoBtn("Co kilka zadań – zdanie ułożone przez AI z wybranego zakresu. • AI przygotowuje zapas z wyprzedzeniem, więc grasz bez czekania. • Zadania od AI mogą zawierać błędy – są oznaczone.","Wyjaśnienie: AI")}</h3><div class="chips gqc"><button type="button" class="chip" id="gqai" aria-pressed="${c.ai}">Zadania od AI</button></div>`:""}
-    <p class="lsub">Zadania generowane bez końca${n?` + ${n} z kart z zajęć`:""}. Ustawienia zostają zapamiętane.${ses&&ses.n?` • Ostatnia gra: ${ses.n} ${plural(ses.n,"zadanie","zadania","zadań")}, ${ses.ok} dobrze.`:""}${ex?` • Ostatni egzamin: <b>${ex.p}%</b>.`:""}</p>
-    <div class="acts gqacts"><button type="button" class="btn" id="gqexam">${icon("check")}<span>Egzamin – 20 zadań</span></button><button type="button" class="btn primary" id="gqgo">${icon("play")}<span>Graj</span></button></div>
+  el.innerHTML=`${gHero({num:gNum(hk),t:G.t.replace(/^Gra: /,""),d:"Zadania bez końca i ćwiczenia z kart z zajęć. Po błędzie – rozwiązanie krok po kroku, a zadanie wraca po kilku następnych.",
+      stats:[ses&&ses.n?[ses.n,plural(ses.n,"zadanie","zadania","zadań")]:null,ses&&ses.n?[ses.ok,"dobrze","g"]:null,ex?[ex.p+"%","ostatni egzamin"]:null],
+      acts:`<button type="button" class="btn primary" id="gqgo">${icon("play")}<span>${ses&&ses.n?"Graj dalej":"Graj"}</span></button><button type="button" class="btn" id="gqexam">${icon("check")}<span>Egzamin · 20 zadań</span></button>`})}
+    <h3 class="ios-h">Ustawienia gry</h3><div class="gset">
+      <div class="gsrow"><span class="gsl">Rodzaje zadań</span>${chips("cats",G.cats)}</div>
+      <div class="gsrow"><span class="gsl">Zakres</span>${chips("types",G.types)}</div>
+      <div class="gsrow"><span class="gsl">Odpowiadanie</span>${segHTML("gq-mode",[["click","Klikam"],["type","Wpisuję"]],c.mode,"full")}</div>
+      ${aiOn()?`<div class="gsrow"><span class="gsl">AI${infoBtn("Co kilka zadań – zdanie ułożone przez AI z wybranego zakresu. • AI przygotowuje zapas z wyprzedzeniem, więc grasz bez czekania. • Zadania od AI mogą zawierać błędy – są oznaczone.","Wyjaśnienie: AI")}</span><div class="chips gqc"><button type="button" class="chip" id="gqai" aria-pressed="${c.ai}">Zadania od AI</button></div></div>`:""}</div>
+    <p class="gsnote">Zadania generowane bez końca${n?` + ${n} z kart z zajęć`:""}. Ustawienia zostają zapamiętane.</p>
     ${gqStatsHTML(kind)}${Object.keys(gqStat(kind)).length?`<div class="acts" style="justify-content:center"><button type="button" class="btn text small" id="gqreset">Wyzeruj wyniki</button></div>`:""}`;
   el.onclick=e=>{const b=e.target.closest("button");if(!b||b.disabled)return;const cf=gqCfg(kind),re=()=>{store.set("gq:"+kind+":cfg",cf);store.del("gq:"+kind+":ses");buzz(6);const y=scrollY;gqMenu(el,kind);scrollTo(0,y)};
     if(b.dataset.f){const f=b.dataset.f,v=b.dataset.v,on=cf[f].includes(v);if(on&&cf[f].length<2){toast("Zostaw co najmniej jedno","info");return}cf[f]=on?cf[f].filter(x=>x!==v):[...cf[f],v];re();return}

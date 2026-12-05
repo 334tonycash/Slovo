@@ -39,7 +39,7 @@ try{
   await p.evaluate(()=>{window.__st=[];const o=AudioBufferSourceNode.prototype.start;AudioBufferSourceNode.prototype.start=function(t){if(this.buffer&&this.buffer.duration>.2)window.__st.push([t,this.buffer.duration]);return o.apply(this,arguments)}});
   const t0=Date.now();await p.click('#slp');await p.waitForFunction(()=>window.__st.length>=3,null,{timeout:5000}).catch(()=>{});
   ok("Start od razu, wszystkie zdania ustawione jedno za drugim",await p.evaluate(()=>window.__st.length===3&&window.__st.every((x,i)=>!i||Math.abs(x[0]-(window.__st[i-1][0]+window.__st[i-1][1]))<.01)),(Date.now()-t0)+" ms, "+JSON.stringify(await p.evaluate(()=>window.__st.map(x=>x.map(y=>+y.toFixed(2))))));
-  await p.waitForTimeout(3600);ok("Licznik zdań idzie dalej",/Zdanie [23] z 3/.test(await p.textContent('#slcnt')),await p.textContent('#slcnt'));
+  await p.waitForTimeout(3600);const pr=await p.evaluate(()=>+getComputedStyle(document.querySelector('#slp')).getPropertyValue('--p'));ok("Kółko zapełnia się w trakcie czytania",pr>15&&pr<=100,String(pr));
   await p.click('#slp');await p.waitForTimeout(300);ok("Pauza zatrzymuje",await p.evaluate(()=>!window.SlovoLektor.playing()));
   /* 8.62: zdania, na których espeak padał („, —”, łacinka) – czyta wszystkie po kolei bez awarii */
   const bad=await p.evaluate(async()=>{const L=window.SlovoLektor,out=[];for(const t of ["«Это не первый случай», — заявил он.","Это. — Тест.","Компания Apple и сервис YouTube, VPN.","Обычное предложение после них."])
@@ -60,12 +60,12 @@ for(const withAI of [true,false]){const ls=Object.assign({},LS);if(!withAI)delet
   let gReq=null;await p.route('https://inputtools.google.com/**',async rt=>{gReq=JSON.parse(rt.request().postData());await rt.fulfill({status:200,headers:{'Access-Control-Allow-Origin':'*','Content-Type':'application/json'},body:JSON.stringify(["SUCCESS",gReq.requests.map((x,i)=>["id"+i,["строка "+(i+1)]])])})});
   await go(p,'nadzis/s0',1500);
   ok((withAI?"[AI] ":"[Google] ")+"Tryb rysika: najpierw zwykły ekran newsa",await p.evaluate(()=>!document.getElementById('kart')&&!!document.getElementById('slp')));
-  await p.click('#slkart2');await p.waitForFunction(()=>!!document.getElementById('kart'),null,{timeout:5000}).catch(()=>{});
+  await p.click('#slk');await p.waitForFunction(()=>!!document.getElementById('kart'),null,{timeout:5000}).catch(()=>{});
   ok((withAI?"[AI] ":"[Google] ")+"„Pisz na kartce A4” otwiera kartkę",await p.evaluate(()=>!!document.getElementById('kart')&&location.hash==="#pismo/kartka"));
   const cv=await p.$('#kcv'),bb=await cv.boundingBox();
   for(let line=0;line<2;line++)for(let w=0;w<3;w++){const y=bb.y+90+line*45,x=bb.x+40+w*90;await p.mouse.move(x,y);await p.mouse.down();for(let i=1;i<=8;i++)await p.mouse.move(x+i*7,y+(i%2?-10:6));await p.mouse.up()}
   await p.waitForTimeout(900);await shot(p,"kartka");await p.click('#kx');await p.waitForTimeout(1300);
-  ok("Po zamknięciu kartki – ekran newsa (bez ponownego otwierania)",await p.evaluate(()=>location.hash==="#nadzis/s0"&&!document.getElementById('kart')&&!!document.getElementById('slkart2')));
+  ok("Po zamknięciu kartki – ekran newsa (bez ponownego otwierania)",await p.evaluate(()=>location.hash==="#nadzis/s0"&&!document.getElementById('kart')&&!!document.getElementById('slk')));
   ok("Tusz zapisany w sl:ink, nie w Kartkach A4",await p.evaluate(()=>{const o=JSON.parse(localStorage['sl:ink']||'{}');return !!(o.t1&&o.t1[0].st.length===6)&&!(JSON.parse(localStorage['hw:notes']||'[]')).length}));
   ok("Miniatura kartki i „Rozpoznaj pismo”",await p.evaluate(()=>!!document.querySelector('#slkart img')&&!!document.getElementById('slocr')));
   await p.click('#slocr');await p.waitForFunction(()=>!document.getElementById('slnote').hidden&&document.getElementById('slnote').value,null,{timeout:15000}).catch(()=>{});

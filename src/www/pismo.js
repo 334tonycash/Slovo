@@ -335,8 +335,20 @@ function kToolsSync(){const tb=$("#ktools");if(!tb)return;const t=kTool();
   $$("#ktools [data-pw]").forEach(b=>{const on=+b.dataset.pw===penW();b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
   $("#kpen .kdot").style.setProperty("--c",PENC.find(x=>x[0]===penC())[1]);
   const pg=K.doc&&K.doc.pages[K.pi];$("#kundo").disabled=!K.undo.some(u=>u.pi===K.pi)&&!(pg&&pg.st.length);$("#kredo").disabled=!K.redo.some(u=>u.pi===K.pi)}
+/* 9.0: kartka na cały ekran – na Androidzie chowa paski systemu, w przeglądarce tryb pełnoekranowy (iPhone: bez zmian) */
+function kFull(on){if(S().hwKFull===false&&on)return;try{const A=window.AndroidApp;if(A&&A.immersive){A.immersive(!!on);return}
+  const de=document.documentElement;if(on){if(!document.fullscreenElement&&de.requestFullscreen&&!navigator.webdriver)de.requestFullscreen({navigationUI:"hide"}).catch(()=>{})}else if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{})}catch(e){}}
+/* ochrona przed przypadkowym dotknięciem: gdy rysik jest przy ekranie (pisze albo przed chwilą pisał), przyciski nie reagują na dłoń i palce */
+let PEN_T=0,PEN_DOWN=false;
+const kGuardOn=()=>S().hwKGuard!==false;
+function kGuard(o){const near=()=>PEN_DOWN||Date.now()-PEN_T<900;let blk=false;
+  o.addEventListener("pointermove",e=>{if(e.pointerType==="pen")PEN_T=Date.now()},true);
+  o.addEventListener("pointerdown",e=>{if(e.pointerType==="pen"){PEN_T=Date.now();return}blk=false;if(!kGuardOn()||e.target.closest("#kcv"))return;
+    if(e.pointerType==="touch"&&e.target.closest("button")&&(near()||(e.width||0)>60||(e.height||0)>60)){blk=true;e.preventDefault();e.stopPropagation()}},true);
+  o.addEventListener("click",e=>{if(blk){blk=false;e.preventDefault();e.stopPropagation()}},true);
+  o.addEventListener("contextmenu",e=>e.preventDefault())}
 function kMount(){kUnmount();K.on=true;K.min=!!store.get("hw:kmin",false);K.z={k:1,x:0,y:0};const d=K.doc;if(K.pi>=d.pages.length)K.pi=d.pages.length-1;
-  const o=document.createElement("div");o.className="kart";o.id="kart";document.body.appendChild(o);document.body.classList.add("locked");
+  const o=document.createElement("div");o.className="kart";o.id="kart";document.body.appendChild(o);document.body.classList.add("locked");kGuard(o);kFull(true);
   const fold=d.sents.length||d.pages.some(p=>p.elem);
   o.innerHTML=`<div class="kbar">
       <button type="button" class="kb kr" id="kx" aria-label="Zamknij kartkę">${icon("close")}</button>
@@ -398,12 +410,12 @@ function kPlay(id){const d=K.doc;if(!d||!d.say)return;const ss=String(d.say).spl
   if(id==="kpp"){if(KP.on){kPlayStop();kPlayLbl()}else kPlayGo();return}
   const was=KP.on;kPlayStop();if(id==="kp0")KP.i=0;else if(id==="kpb")KP.i=Math.max(0,KP.i-1);else KP.i=Math.min(KP.sents.length-1,KP.i+1);
   if(buzz)buzz(6);if(was||id!=="kp0")kPlayGo();else kPlayLbl()}
-function kUnmount(){if(KP.on)kPlayStop();const o=$("#kart");if(o){o.remove();document.body.classList.remove("locked")}K.on=false;K.ctx=null;if(K.doc)saveDoc(true)}
-function kSize(cb){if(!K.on)return;const pg=$("#kpage");if(!pg)return;const r=pg.getBoundingClientRect(),aw=r.width-16,ah=window.innerHeight-r.top-104;
-  /* tablet poziomo: strona na szerokość ekranu, przewijana (U1) */
-  const wide=aw>ah/1.4142*1.3;pg.classList.toggle("wide",wide);
-  const s=Math.floor(Math.max(260,wide?Math.min(aw,1100):Math.min(aw,ah/1.4142)));
+function kUnmount(){if(KP.on)kPlayStop();const o=$("#kart");if(o){o.remove();document.body.classList.remove("locked");kFull(false)}K.on=false;K.ctx=null;if(K.doc)saveDoc(true)}
+function kSize(cb){if(!K.on)return;const pg=$("#kpage");if(!pg)return;const r=pg.getBoundingClientRect(),full=S().hwKFull!==false;let aw=r.width-24;const ah=window.innerHeight-r.top-84;
   const fingersOff=(S().hwPen||"auto")==="pen"||((S().hwPen||"auto")==="auto"&&penSeen());
+  /* tablet poziomo albo pisanie rysikiem na całym ekranie: strona na szerokość ekranu, przewijana palcem */
+  const wide=aw>ah/1.4142*1.3||(full&&fingersOff);pg.classList.toggle("wide",wide);pg.classList.toggle("kfull",wide&&full);if(wide&&full)aw=r.width-8;
+  const s=Math.floor(Math.max(260,wide?Math.min(aw,1400):Math.min(aw,ah/1.4142)));
   K.cv.style.touchAction=wide&&fingersOff?"pan-y":"none";const ks=$("#kscroll");if(ks)ks.hidden=!wide||fingersOff;K.s=s;const cv=K.cv;DPR=Math.min(2.5,window.devicePixelRatio||1);
   cv.width=s*DPR;cv.height=Math.round(1.4142*s)*DPR;cv.style.width=s+"px";cv.style.height=Math.round(1.4142*s)+"px";K.ctx=cv.getContext("2d");K.ctx.setTransform(DPR,0,0,DPR,0,0);CTX=K.ctx;
   const d=K.doc;if(isElemDoc()&&!K.checked)eStrip();$("#kpn").textContent=`${K.pi+1} / ${d.pages.length}`;$("#kprev").disabled=K.pi===0;$("#knext").disabled=K.pi>=d.pages.length-1;
@@ -441,7 +453,7 @@ function bindK(cv){let cur=null,pid=null,erase=false,erLast=null,G=null,pan=null
   cv.onpointerdown=e=>{if(e.pointerType==="touch"){tp.set(e.pointerId,{x:e.clientX,y:e.clientY});if(tp.size===2){if(pid!=null&&cur)cancelStroke();else if(pid!=null)cancelStroke();pan=null;gStart();e.preventDefault();return}}
     if(pid!=null||G)return;
     if(!okType(e)){if(e.pointerType==="touch"&&K.z.k>1.02){pan={id:e.pointerId,x:e.clientX,y:e.clientY,z:Object.assign({},K.z)};e.preventDefault()}return}
-    e.preventDefault();pid=e.pointerId;try{cv.setPointerCapture(pid)}catch(x){}if(K.checked){K.checked=false;kDraw()}$("#kart").classList.remove("opts");
+    e.preventDefault();pid=e.pointerId;if(e.pointerType==="pen"){PEN_DOWN=true;PEN_T=Date.now()}try{cv.setPointerCapture(pid)}catch(x){}if(K.checked){K.checked=false;kDraw()}$("#kart").classList.remove("opts");
     erase=!!K.er||e.button===5||(e.buttons&32)===32;
     if(erase){kSnap();K.undo[K.undo.length-1].er=1;erLast=pos(e);erAt(erLast,erLast);return}
     kSnap();const pg=K.doc.pages[K.pi];if(!pg.sm)pg.sm=pg.st.map(()=>"k2");cur=[pos(e)];pg.st.push(cur);pg.sm.push(kTool()==="hl"?"h":penC()+penW())};
@@ -456,7 +468,7 @@ function bindK(cv){let cur=null,pid=null,erase=false,erLast=null,G=null,pan=null
       if(hl)return;const c=(PENC.find(x=>x[0]===m[0])||PENC[0])[1],w=(PENW.find(x=>x[0]===+m[1])||PENW[1])[1];
       ctx.strokeStyle=c;ctx.lineWidth=LY.thick*w;ctx.lineCap="round";ctx.beginPath();ctx.moveTo(l[0]*s,l[1]*s);ctx.lineTo(p[0]*s,p[1]*s);ctx.stroke()});if(hl)kDraw()};
   const up=e=>{if(tp.delete(e.pointerId)&&G&&tp.size<2){G=null;if(K.z.k<1.05)kZoom(1,0,0,true)}if(pan&&e.pointerId===pan.id)pan=null;
-    if(e.pointerId!==pid)return;pid=null;cur=null;if(erase){erase=false;erLast=null;const u=K.undo[K.undo.length-1];if(u&&u.er&&!u.hit)K.undo.pop()}kDraw();saveDoc();kToolsSync()};
+    if(e.pointerType==="pen"){PEN_DOWN=false;PEN_T=Date.now()}if(e.pointerId!==pid)return;pid=null;cur=null;if(erase){erase=false;erLast=null;const u=K.undo[K.undo.length-1];if(u&&u.er&&!u.hit)K.undo.pop()}kDraw();saveDoc();kToolsSync()};
   cv.onpointerup=up;cv.onpointercancel=up;cv.oncontextmenu=e=>e.preventDefault()}
 function kRes(h){const r=$("#hwres");if(r)r.innerHTML=h}
 /* pasek z tekstem newsa: nowe słowa wyróżnione, z tłumaczeniem; stuknięte słowo → tłumaczenie i „Do fiszek” */

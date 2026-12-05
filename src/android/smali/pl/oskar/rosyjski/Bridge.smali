@@ -381,6 +381,26 @@
     return v0
 .end method
 
+.method public immersive(Z)V
+    .locals 2
+    .annotation runtime Landroid/webkit/JavascriptInterface;
+    .end annotation
+
+    :try_start_0
+    iget-object v0, p0, Lpl/oskar/rosyjski/Bridge;->act:Landroid/app/Activity;
+
+    new-instance v1, Lpl/oskar/rosyjski/ImmRunnable;
+
+    invoke-direct {v1, v0, p1}, Lpl/oskar/rosyjski/ImmRunnable;-><init>(Landroid/app/Activity;Z)V
+
+    invoke-virtual {v0, v1}, Landroid/app/Activity;->runOnUiThread(Ljava/lang/Runnable;)V
+    :try_end_0
+    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
+
+    :catch_0
+    return-void
+.end method
+
 .method public setBars(IZ)V
     .locals 3
     .annotation runtime Landroid/webkit/JavascriptInterface;

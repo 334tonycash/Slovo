@@ -1406,8 +1406,6 @@ to{transform:none;opacity:1}
 .kpager #kadd2{display:none}
 }
 .kscroll{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
-.slfull{position:fixed;inset:0;z-index:70;background:var(--bg);display:flex;flex-direction:column}
-.slfta{flex:1;margin:12px;padding:18px;border:0;border-radius:16px;background:var(--surface);color:var(--ink);font:inherit;font-size:1.25rem;line-height:1.7;resize:none;outline:none}
 .ttson{color:var(--accent)!important;animation:ttsp 1.2s ease-in-out infinite}
 .ttson .ic{color:var(--accent)}
 .ttspause{opacity:.7;box-shadow:inset 0 0 0 2px var(--accent);border-radius:999px}
@@ -1906,8 +1904,6 @@ html.thswap #bgl *{animation-play-state:paused!important}
 #full .card.flipcard .fc-face{border-radius:28px}
 body.fzlock #fiszki:not([hidden]){overflow-x:clip;overflow-y:visible}
 .card.flipcard{position:relative;isolation:isolate}
-.card.flipcard::after{content:"";position:absolute;inset:10% 7% -2%;border-radius:32px;box-shadow:0 38px 64px -22px rgba(0,0,0,.6);opacity:0;pointer-events:none;z-index:-1}
-html:not(.isdark) .card.flipcard::after{box-shadow:0 38px 64px -22px rgba(30,40,80,.38)}
 .hck.l{background:color-mix(in srgb,var(--muted) 22%,transparent);color:var(--muted)}
 .hlate{display:block;font-size:.78rem;color:var(--muted);margin-top:2px}
 .hread.late{color:var(--muted)}
@@ -2174,7 +2170,7 @@ html.av .ex.ok{animation:avok2 .6s var(--avease)}
 @keyframes avok2{0%{box-shadow:inset 0 0 0 2px var(--okf),0 0 0 0 color-mix(in srgb,var(--okf) 40%,transparent)}100%{box-shadow:inset 0 0 0 2px var(--okf),0 0 0 12px color-mix(in srgb,var(--okf) 0%,transparent)}}
 @keyframes avno{10%,90%{transform:translateX(-1px)}20%,80%{transform:translateX(3px)}30%,50%,70%{transform:translateX(-5px)}40%,60%{transform:translateX(5px)}}
 /* fiszki: obrót z lekkim dociągnięciem */
-html.av .fc-inner{transition:transform .62s cubic-bezier(.3,1.25,.45,1)}
+html.av .fc-inner{transition:transform .52s cubic-bezier(.4,0,.2,1)}
 /* paski postępu dobiegają płynnie, z klinem na końcu */
 html.av .pbar i{transition:width .8s var(--avease)}
 /* liczby w podsumowaniu i medal */
@@ -2190,6 +2186,66 @@ html.av .screen.enter-fwd>*,html.av .screen.enter-back>*{animation:none!importan
 }
 html.av .infob,html.av .infob .ic{color:var(--faint)}
 html.av .bgt.no .th{background:var(--surface-2)!important}
+/* 9.0: Słuchanie dnia – kółko postępu płynnie, toast z „Cofnij”, panel kartki */
+.slbig .fg{transition:stroke-dasharray .3s linear}
+#toast.undo{pointer-events:auto;padding:6px 6px 6px 16px}
+#toast .tundo{display:inline-flex;align-items:center;gap:6px;margin-left:6px;padding:8px 14px;border:0;border-radius:999px;background:var(--ink);color:var(--bg);font:inherit;font-weight:500;cursor:pointer}
+#toast .tundo .ic{width:16px;height:16px;color:inherit}
+.slpenhint{display:flex;align-items:center;gap:8px}
+.slpacts .btn:first-child{flex:0 0 auto}
+#slshow[aria-pressed="true"],#sltr[aria-pressed="true"]{background:var(--fill);color:var(--ink)}
+/* 9.0: próbki głosów, kartka bez zaznaczania i menu przytrzymania */
+.lksmp{flex-wrap:wrap;row-gap:10px}
+.lksmp .lksb{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+.lksmp .chip{display:inline-flex;align-items:center;gap:6px}
+.lksmp .chip .ic{width:14px;height:14px}
+.kart{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.kpage.kfull{padding-left:4px;padding-right:4px}
+/* 9.0: gry – nagłówek z klinem i numerem, karta ustawień, wyniki sesji jako liczby, duże „Następne” */
+.gq2{position:relative;overflow:hidden;margin:8px 0 8px;padding:24px 20px 20px;border-radius:20px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+.gq2::before{content:"";position:absolute;top:0;right:0;width:132px;height:132px;background:var(--wedge);clip-path:polygon(18% 0,100% 0,100% 82%)}
+.gq2 .gnum{position:absolute;top:14px;right:16px;font-family:var(--disp);font-size:1.5rem;line-height:1;color:#fff;font-variant-numeric:tabular-nums}
+.gq2 .gkick{margin:0;font-size:.8125rem;color:var(--muted)}
+.gq2 .gtitle{margin:2px 0 8px;padding-right:96px;font-family:var(--disp);font-weight:500;font-size:2rem;line-height:1.05;letter-spacing:-.01em}
+.gq2 .gdesc{margin:0;max-width:56ch;color:var(--muted);font-size:.9375rem;line-height:1.45}
+.gstats{display:flex;gap:8px;margin-top:18px}
+.gstats>div{flex:1;min-width:0;padding:10px 12px;border-radius:12px;background:var(--fill)}
+.gstats b{display:block;font-family:var(--disp);font-weight:500;font-size:1.375rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.gstats span{font-size:.75rem;color:var(--muted)}
+.gstats .g b{color:var(--ok)}
+.gbtns{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:20px}
+.gbtns .btn{min-height:52px;justify-content:center;margin:0}
+.gset{padding:0 16px;border-radius:16px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+.gsrow{padding:14px 0;border-bottom:1px solid var(--line)}
+.gsrow:last-child{border-bottom:0}
+.gsl{display:flex;align-items:center;gap:6px;margin-bottom:10px;font-size:.8125rem;color:var(--muted)}
+.gsrow .chips{margin:0}
+.gsrow .seg{margin:0}
+.gsrow .chips+.chips,.gsrow .seg+.chips{margin-top:10px}
+.gsnote{margin:10px 4px 0;font-size:.8125rem;color:var(--muted)}
+.gsrow .iseg,#odmx .gsrow .iseg{padding:0;margin:0}
+.oxst{display:flex;gap:8px;margin:4px 0 14px}
+.oxst>span{flex:1;min-width:0;display:flex;flex-direction:column;padding:10px 12px;border-radius:12px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);font-size:.75rem;color:var(--muted)}
+.oxst b{font-family:var(--disp);font-weight:500;font-size:1.375rem;line-height:1.15}
+.acts.gqnext{display:flex;justify-content:stretch;margin-top:14px}
+.acts.gqnext[hidden]{display:none}
+.acts.gqnext .btn{flex:1;min-height:52px;justify-content:center}
+.gtile .gn{position:absolute;top:14px;right:16px;font-family:var(--disp);font-size:1rem;color:var(--muted);font-variant-numeric:tabular-nums}
+html.av .gtile{color:var(--ink);min-height:148px}
+html.av .gtile b{font-family:var(--disp);font-weight:500;font-size:1.125rem;letter-spacing:-.01em}
+html.av .gtile small{color:var(--muted);opacity:1}
+html.av .gtile .gln{margin-top:4px;color:var(--ink)}
+html.av .gtile::after{content:"";position:absolute;left:16px;bottom:0;width:40px;height:4px;background:var(--wedge);clip-path:polygon(0 0,100% 50%,100% 100%,0 100%);transition:width .3s var(--avease)}
+html.av .gtile:hover::after,html.av .gtile:focus-visible::after{width:72px}
+@media (max-width:480px){.gbtns{grid-template-columns:1fr}}
+@media (max-width:380px){.gq2 .gtitle{font-size:1.625rem}.gstats b{font-size:1.125rem}}
+/* 9.0: przyciski obok siebie zawsze z odstępem */
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.acts[hidden]{display:none}
+/* 9.0: obrót fiszki – obie strony we własnych warstwach (tył nie prześwituje), bez cienia „drugiej karty”, bez przeskoku za 180° */
+.card.flipcard .fc-face{-webkit-backface-visibility:hidden;backface-visibility:hidden;transform:rotateY(0deg) translateZ(.1px)}
+.card.flipcard .fc-back{transform:rotateY(180deg) translateZ(.1px)}
+.card.flipcard .fc-inner{will-change:transform}
 </style>
 </head>
 <body>

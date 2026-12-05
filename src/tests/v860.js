@@ -33,13 +33,13 @@ ok("Lektor czyta cały news jednym ciągiem (głos telefonu)",await p.evaluate((
 ok("Kółko bez pulsowania",await p.evaluate(()=>getComputedStyle(document.getElementById('slp')).animationName==="none"));
 await shot(p,"news");
 await p.click('#slshow');await p.waitForTimeout(400);
-ok("Nagłówek widoczny po „Pokaż oryginał”",await p.evaluate(T=>document.getElementById('slorig').textContent.includes(T),TITLE));
+ok("Nagłówek widoczny po „Pokaż tekst newsa”",await p.evaluate(T=>document.getElementById('slorig').textContent.includes(T),TITLE));
 await p.ctx.close();
 /* rysik: kartka A4 bez nagłówka, z całym tekstem do czytania */
 p=await page({"sl:today":{day:DAY,list:[short],t:Date.now()}});
-await go(p,'nadzis/s0',300);await p.waitForFunction(()=>!!document.getElementById('slkart2'),null,{timeout:12000}).catch(()=>{});
+await go(p,'nadzis/s0',300);await p.waitForFunction(()=>!!document.getElementById('slk'),null,{timeout:12000}).catch(()=>{});
 ok("Rysik: zostaje ekran newsa (bez kartki)",await p.evaluate(()=>!document.getElementById('kart')));
-await p.click('#slkart2');await p.waitForFunction(()=>!!document.getElementById('kpi'),null,{timeout:5000}).catch(()=>{});
+await p.click('#slk');await p.waitForFunction(()=>!!document.getElementById('kpi'),null,{timeout:5000}).catch(()=>{});
 ok("Kartka: bez nagłówka newsa",await p.evaluate(T=>!!document.getElementById('kpi')&&!document.body.textContent.includes(T),TITLE),await p.evaluate(()=>(document.querySelector('.kbar .kt')||{}).textContent));
 ok("Kartka: odtwarzacz ma wszystkie zdania",await p.evaluate(()=>document.getElementById('kpi').textContent==="1 / 6"),await p.evaluate(()=>document.getElementById('kpi').textContent));
 await shot(p,"kartka");await p.ctx.close();

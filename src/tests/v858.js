@@ -74,7 +74,7 @@ const art={id:"k1",src:"Meduza",link:"https://meduza.io/news/k1",title:"Ново
 p=await page({"sl:today":{day:DAY,list:[art],t:Date.now()}});
 await p.evaluate(()=>{window.__said=[];const ss=window.speechSynthesis;ss.speak=u=>{window.__said.push(u.text);setTimeout(()=>u.onend&&u.onend(),150)};ss.cancel=()=>{}});
 await go(p,'nadzis/s0',800);ok("Kartka nie otwiera się sama",await p.evaluate(()=>!document.getElementById('kart')&&!!document.getElementById('slp')));
-await p.click('#slkart2');await p.waitForFunction(()=>!!document.getElementById('kart'),null,{timeout:5000}).catch(()=>{});
+await p.click('#slk');await p.waitForFunction(()=>!!document.getElementById('kart'),null,{timeout:5000}).catch(()=>{});
 ok("Kartka A4: odtwarzacz (od początku, wstecz, start/pauza, dalej)",await p.evaluate(()=>["kp0","kpb","kpp","kpf"].every(i=>!!document.getElementById(i))&&document.getElementById('kpi').textContent==="1 / 5"),await p.evaluate(()=>(document.getElementById('kpi')||{}).textContent));
 await shot(p,"kartka");
 await p.click('#kpp');await p.waitForTimeout(1300);

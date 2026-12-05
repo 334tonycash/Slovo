@@ -737,7 +737,7 @@
     move-result-object p1
 
     .line 104
-    const p2, -0xc49020
+    const p2, -0x39d5e1
 
     invoke-virtual {p1, p2}, Landroid/app/Notification$Builder;->setColor(I)Landroid/app/Notification$Builder;
 
