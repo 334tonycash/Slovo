@@ -108,6 +108,7 @@ function pickWait(start,cb){const A=window.AndroidPick;try{start(A)}catch(e){cb(
 function bgCur(){const k=BG_DIM[S.bg]?S.bg:"none";if(k==="none")return null;
   if(k==="photo"){const ph=bgPhoto();return ph?["slovo-tlo-moje-zdjecie.jpg",ph]:null}
   return ["slovo-tlo-"+k+".webp",BG_DIR+k+".webp"]}
+const isIOS=()=>/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 function bgSave(){const c=bgCur();if(!c)return;const [name,url]=c,mime=name.endsWith(".jpg")?"image/jpeg":"image/webp",ok=()=>toast("Zapisano tło: "+name);
   if(window.AndroidPick&&AndroidPick.saveData){
     const send=d=>pickWait(A=>A.saveData(name,mime,d),r=>{if(r==="ok")ok()});
@@ -115,7 +116,11 @@ function bgSave(){const c=bgCur();if(!c)return;const [name,url]=c,mime=name.ends
     const x=new XMLHttpRequest();x.open("GET",url,true);x.responseType="blob";
     x.onload=()=>{const b=x.response;if(!b||!b.size){toast("Nie udało się odczytać tła","alert");return}const fr=new FileReader();fr.onload=()=>send(String(fr.result));fr.readAsDataURL(b)};
     x.onerror=()=>toast("Nie udało się odczytać tła","alert");x.send();return}
-  try{const a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();ok()}catch(e){toast("Nie udało się zapisać tła","alert")}}
+  /* przeglądarka: plik przez blob (bez przechodzenia na adres obrazka – na iPhonie w trybie aplikacji nie byłoby powrotu); na iPhonie arkusz „Udostępnij” → Zapisz obraz */
+  const fail=()=>toast("Nie udało się zapisać tła","alert");
+  fetch(url).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(bl=>{const f=new File([bl],name,{type:mime});
+    if(isIOS()&&navigator.canShare&&navigator.canShare({files:[f]}))return navigator.share({files:[f]}).then(ok,e=>{if(e&&e.name!=="AbortError")fail()});
+    const u=URL.createObjectURL(bl),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);ok()}).catch(fail)}
 /* zdjęcie z galerii → mniejszy JPEG w pamięci aplikacji */
 function bgShrink(url,cb){const im=new Image();im.onload=()=>{const M=1100,sc=Math.min(1,M/Math.max(im.naturalWidth,im.naturalHeight)),w=Math.max(1,Math.round(im.naturalWidth*sc)),h=Math.max(1,Math.round(im.naturalHeight*sc));
   const c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").drawImage(im,0,0,w,h);let u="";try{u=c.toDataURL("image/jpeg",.8)}catch(e){}cb(u)};im.onerror=()=>cb("");im.src=url}
@@ -405,7 +410,7 @@ function goBack(){history.length>1?history.back():(location.hash="")}
    EKRAN TEMATÓW – tylko tematy (postęp/numery do włączenia w Ustawieniach)
    ====================================================================== */
 const GROUPS=["Studia eurazjatyckie","Rosjoznawstwo","Gramatyka"];
-const VERSION="10.0";
+const VERSION="10.1";
 function greeting(){const h=new Date().getHours();return h>=5&&h<18?"Добрый день":"Добрый вечер"}
 /* ---------- Menu główne: kółka na orbicie ----------
    poziom 0: „Начать”; 1: Studia / Nauka / Moje pliki (#o); 2: sekcja (#o/S, #o/N); 3: tematy kierunku (#o/<nr>); 4: podgrupa (#o/<nr>/<nr>). */
@@ -3396,12 +3401,21 @@ let AC=null;
 function actx(){if(!AC){try{const C=window.AudioContext||window.webkitAudioContext;if(C)AC=new C()}catch(e){}}if(AC&&AC.state==="suspended")try{AC.resume()}catch(e){}return AC}
 function tone(f,at,dur,type,vol,slide){const c=actx();if(!c)return;const t=c.currentTime+at,o=c.createOscillator(),g=c.createGain();
   o.type=type||"sine";o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+dur);
-  g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol||.08,t+.012);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
-  o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+dur+.02)}
-function noise(at,dur,vol,f1,f2){const c=actx();if(!c)return;const t=c.currentTime+at,n=Math.floor(c.sampleRate*dur),b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);
-  for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n);const s=c.createBufferSource(),bp=c.createBiquadFilter(),g=c.createGain();
-  s.buffer=b;bp.type="bandpass";bp.Q.value=1.2;bp.frequency.setValueAtTime(f1||900,t);bp.frequency.exponentialRampToValueAtTime(f2||2600,t+dur);g.gain.value=vol||.05;
-  s.connect(bp);bp.connect(g);g.connect(c.destination);s.start(t)}
+  g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol||.08,t+.006);g.gain.exponentialRampToValueAtTime(0.001,t+dur);
+  o.connect(g);g.connect(bus(c));o.onended=()=>{o.disconnect();g.disconnect()};o.start(t);o.stop(t+dur+.02)}
+/* 10.1 „papier i pióro”: szum o fakturze papieru (włókna = wolno zmienna amplituda), przez filtr pasmowy i wspólną szynę */
+const NZ={};
+function paperBuf(c,dur,grain,atk){const key=dur+"_"+grain+"_"+atk+"_"+c.sampleRate;if(NZ[key])return NZ[key];const R=c.sampleRate,n=Math.floor(R*dur),b=c.createBuffer(1,n,R),d=b.getChannelData(0);
+  let fib=0;for(let i=0;i<n;i++){const x=i/n;if(i%Math.max(1,Math.floor(R/900))===0)fib=.55+.45*Math.random();
+    const env=Math.min(1,x/atk)*Math.pow(1-x,2);d[i]=(Math.random()*2-1)*env*(grain?fib:1)}
+  return NZ[key]=b}
+function noise(at,dur,vol,f1,f2,q,atk){const c=actx();if(!c)return;const t=c.currentTime+(at||0),s=c.createBufferSource(),bp=c.createBiquadFilter(),g=c.createGain();
+  s.buffer=paperBuf(c,dur,dur>.05?1:0,atk||(dur>.05?.18:.08));bp.type="bandpass";bp.Q.value=q||1.2;bp.frequency.setValueAtTime(f1,t);if(f2&&f2!==f1)bp.frequency.exponentialRampToValueAtTime(f2,t+dur);
+  g.gain.setValueAtTime(vol,t);s.connect(bp);bp.connect(g);g.connect(bus(c));s.onended=()=>{s.disconnect();bp.disconnect();g.disconnect()};s.start(t)}
+/* stuknięcie ołówka: 10 ms szumu, pasmo ~4 kHz, Q 3 */
+const pencil=(at,vol,f)=>noise(at,.011,vol,f||4200,f||4200,3);
+/* „ptaszek” ołówkiem: dwa krótkie pociągnięcia grafitu po papierze */
+const tick=(at,vol)=>{noise(at,.035,vol,2600,4600,2.2,.25);noise((at||0)+.04,.06,vol*.8,4800,3000,2.2,.2)};
 /* 7.9: miękki, przyjemny dźwięk obracania fiszki – szum kartki, ciepłe „tup” i cichy dzwoneczek (przód i tył różnią się wysokością) */
 /* 7.13 – „Bańka”: miękki pop; na odwrocie wyżej, przy powrocie niżej (ton ×0,84) */
 const POPBUF={};
@@ -3434,28 +3448,29 @@ let BUS=null;
 function bus(c){if(BUS&&BUS.context===c)return BUS;const cm=c.createDynamicsCompressor(),lp=c.createBiquadFilter();
   cm.threshold.value=-20;cm.knee.value=18;cm.ratio.value=3;cm.attack.value=.003;cm.release.value=.18;lp.type="lowpass";lp.frequency.value=7500;lp.Q.value=.5;
   cm.connect(lp);lp.connect(c.destination);return BUS=cm}
-/* nuta marimby: sinus podstawowy, alikwot ×4 gaśnie szybko, krótki stuk pałeczki */
+/* ciepła nuta (filcowe pianino): sinus podstawowy z lekkim opadem wysokości przy ataku, cicha oktawa i krótki alikwot */
 function mar(f,at,vol,dur){const c=actx();if(!c)return;const t=c.currentTime+(at||0)+.004,D=dur||.5,out=bus(c);
-  [[1,1,D],[4,.3,D*.14],[9.8,.06,D*.05]].forEach(([m,a,d])=>{if(f*m>12000)return;const o=c.createOscillator(),g=c.createGain();o.type="sine";o.frequency.value=f*m;
-    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol*a,t+.003);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(out);o.start(t);o.stop(t+d+.03)})}
+  [[1,1,D],[2,.16,D*.35],[3.98,.05,D*.1]].forEach(([m,a,d])=>{if(f*m>9000)return;const o=c.createOscillator(),g=c.createGain();o.type="sine";
+    o.frequency.setValueAtTime(f*m*1.012,t);o.frequency.exponentialRampToValueAtTime(f*m,t+.035);
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol*a,t+.006);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(out);o.onended=()=>{o.disconnect();g.disconnect()};o.start(t);o.stop(t+d+.03)})}
 /* tło akordu: ciche sinusy z łagodnym wejściem */
 function pad(fs,at,vol,dur){const c=actx();if(!c)return;const t=c.currentTime+(at||0),out=bus(c);
-  fs.forEach(f=>{const o=c.createOscillator(),g=c.createGain();o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.06);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(out);o.start(t);o.stop(t+dur+.05)})}
-function popAt(k,vol,at){const c=actx();if(!c)return;const s=c.createBufferSource(),g=c.createGain();g.gain.value=vol;s.buffer=popBuf(c,k);s.connect(g);g.connect(bus(c));s.start(c.currentTime+(at||0)+.003)}
+  fs.forEach(f=>{const o=c.createOscillator(),g=c.createGain();o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.08);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g);g.connect(out);o.onended=()=>{o.disconnect();g.disconnect()};o.start(t);o.stop(t+dur+.05)})}
 const SCALE=[1046.5,1174.66,1318.51,1567.98,1760,2093,2349.32,2637.02];   /* C-dur pentatonika od C6 */
+/* 10.1 „papier i pióro”: stuknięcie ołówka, szelest kartki, ptaszek przy dobrej odpowiedzi, cicha nuta przy złej, kartka + akord przy ukończeniu, pieczątka */
 function sfx(k,n){if(S.sound===false)return;try{
   const up=Math.pow(2,Math.min(n||0,12)/12);
-  if(k==="tap")popAt(1.35,.16);
-  else if(k==="flip")noise(0,.085,.03,n?1800:2400,n?3800:5000)
-  else if(k==="swipe")noise(0,.14,.028,3600,900);
-  else if(k==="ok"){mar(1046.5*up,0,.11,.45);mar(1567.98*up,.055,.09,.6)}
-  else if(k==="no"){mar(392,0,.08,.22);mar(311.13,.075,.07,.32)}
-  else if(k==="combo"){const b=Math.min(n||0,4);[0,1,2,3].forEach((x,i)=>mar(SCALE[Math.min(SCALE.length-1,x+b)],i*.055,.075,.5))}
-  else if(k==="done"){[523.25,659.26,783.99,1046.5].forEach((f,i)=>mar(f,i*.075,.1,.7));pad([261.63,392,659.26],.22,.018,1.5)}
-  else if(k==="gold"){[523.25,659.26,783.99,1046.5,1318.51,1567.98,2093].forEach((f,i)=>mar(f,i*.065,.09,.7));pad([261.63,392,523.25,659.26],.4,.02,2);[2637.02,3135.96].forEach((f,i)=>mar(f,.55+i*.09,.035,.6))}
-  else if(k==="badge"){mar(1567.98,0,.09,.55);mar(2093,.07,.08,.7)}
-  else if(k==="stamp"){tone(150,0,.14,"sine",.13,70);popAt(.7,.35,.004)}
-  else if(k==="ring"){mar(1318.51,0,.08,.6);mar(1760,.11,.07,.8)}
+  if(k==="tap")pencil(0,.5);
+  else if(k==="flip")noise(0,.15,.24,n?1500:1900,n?3200:4200,.9);
+  else if(k==="swipe")noise(0,.2,.22,3800,1100,.8,.3);
+  else if(k==="ok"){tick(0,.12);mar(659.25*up,.03,.1,.5);mar(987.77*up,.09,.075,.65)}
+  else if(k==="no")mar(293.66,0,.08,.3);
+  else if(k==="combo"){const b=Math.min(n||0,4);tick(0,.12);[0,1,2,3].forEach((x,i)=>mar(SCALE[Math.min(SCALE.length-1,x+b)]/2,.03+i*.06,.07,.55))}
+  else if(k==="done"){noise(0,.22,.09,1400,3600,.9);[523.25,659.26,783.99,1046.5].forEach((f,i)=>mar(f,.1+i*.075,.09,.8));pad([261.63,392,659.26],.3,.018,1.6)}
+  else if(k==="gold"){noise(0,.22,.09,1400,3600,.9);[523.25,659.26,783.99,1046.5,1318.51].forEach((f,i)=>mar(f,.1+i*.07,.085,.85));pad([261.63,392,523.25,659.26],.42,.02,2.1);mar(1567.98,.62,.05,1)}
+  else if(k==="badge"){tick(0,.12);mar(783.99,.04,.08,.6);mar(1174.66,.11,.07,.75)}
+  else if(k==="stamp"){tone(140,0,.13,"sine",.32,62);noise(0,.045,.3,900,1500,1.4,.05)}
+  else if(k==="ring"){mar(1046.5,0,.07,.6);mar(1396.91,.11,.06,.8)}
 }catch(e){}}
 document.addEventListener("click",e=>{const b=e.target.closest("button,.irow,[role=button]");if(b&&!b.matches(".card,.flipcard")&&!b.closest(".judge,.kopts,.ktiles,.kline,.kpool")&&!b.disabled)sfx("tap")},true);
 
@@ -3871,11 +3886,11 @@ function comboPop(n){const el=document.createElement("div");el.className="combo"
 /* --- konfetti --- */
 /* 8.66: efekty wyglądu „Awangarda” – plakatowy pasek z napisem przecięty klinem i geometryczne konfetti (koła, kwadraty, kliny, belki) w czerwieni i tuszu */
 function avStamp(t,sub){try{const d=document.createElement("div");d.className="avstamp";d.setAttribute("aria-hidden","true");
-  d.innerHTML=`<b lang="ru">${esc(t)}</b>${sub?`<small>${esc(sub)}</small>`:""}`;document.body.appendChild(d);
+  d.innerHTML=`<b lang="ru">${esc(t)}</b>${sub?`<small>${esc(sub)}</small>`:""}`;document.body.appendChild(d);requestAnimationFrame(()=>d.classList.add("on"));
   const rm=reduceMotion();
-  const a=d.animate(rm?[{opacity:0},{opacity:1}]:[{opacity:0,transform:"translateX(-40px) scaleX(.6)"},{opacity:1,transform:"translateX(4px) scaleX(1.02)",offset:.7},{opacity:1,transform:"none"}],{duration:rm?200:420,easing:"cubic-bezier(.22,1,.36,1)",fill:"forwards"});
+  const a=d.animate(rm?[{opacity:0},{opacity:1}]:[{opacity:0,transform:"translateY(10px) scale(.94)"},{opacity:1,transform:"none"}],{duration:rm?200:320,easing:"cubic-bezier(.23,1,.32,1)",fill:"forwards"});
   setTimeout(()=>{sfx("stamp");buzz(16)},rm?0:180);
-  a.finished.then(()=>setTimeout(()=>{const b=d.animate([{opacity:1},{opacity:0,transform:"translateY(-8px)"}],{duration:380,fill:"forwards",easing:"ease-in"});b.finished.then(()=>d.remove(),()=>d.remove())},1300),()=>d.remove())}catch(e){}}
+  a.finished.then(()=>setTimeout(()=>{const b=d.animate([{opacity:1},{opacity:0,transform:"translateY(-8px)"}],{duration:260,fill:"forwards",easing:"cubic-bezier(.23,1,.32,1)"});b.finished.then(()=>d.remove(),()=>d.remove())},1300),()=>d.remove())}catch(e){}}
 function avConf(gold){if(reduceMotion())return;const c=document.createElement("canvas");c.className="avconf";document.body.appendChild(c);
   const k=devicePixelRatio||1,W=c.width=innerWidth*k,H=c.height=innerHeight*k,x=c.getContext("2d"),cs=getComputedStyle(document.documentElement);
   const acc=cs.getPropertyValue("--accent").trim()||"#2747B8",red=cs.getPropertyValue("--margin").trim()||"#D0463E",cols=[acc,acc,red];

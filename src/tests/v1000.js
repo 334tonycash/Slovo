@@ -41,7 +41,7 @@ ok("Pliki PT Serif są, Unbounded usunięty",['latin','latin-ext','cyrillic'].ev
 const icons=['android/res/mipmap-xxxhdpi/ic_launcher.png','android/res/mipmap-xxxhdpi/ic_launcher_fg.png','android/res/mipmap-xxxhdpi/ic_launcher_bg.png','pwa/icons/icon-512.png','pwa/icons/apple-touch-icon.png','pwa/icons/icon-maskable.png'].map(f=>path.join(R,f));
 ok("Nowe ikony aplikacji (Android i PWA)",icons.every(f=>fs.existsSync(f)&&fs.statSync(f).mtimeMs>Date.parse("2026-12-06")));
 ok("Ikona powiadomień: odręczne С, kolor atramentu",/Zeszyt/.test(fs.readFileSync(path.join(R,'android/res/drawable/ic_notif.xml'),'utf8'))&&/-0xd8b848/.test(fs.readFileSync(path.join(R,'android/smali/pl/oskar/rosyjski/Notif.smali'),'utf8'))&&/0xFF2747B8/.test(fs.readFileSync(path.join(R,'native/src/pl/oskar/rosyjski/Notif.java'),'utf8')));
-ok("Wersja 10.0",/const VERSION="10\.0"/.test(fs.readFileSync(path.join(R,'www/app.js'),'utf8')));
+ok("Wersja 10.x",/const VERSION="10\.\d+"/.test(fs.readFileSync(path.join(R,'www/app.js'),'utf8')));
 }catch(e){fails++;console.log("BŁĄD wyjątek: "+e.message)}
 ok("Brak błędów JS",errs.length===0,errs.slice(0,3).join(" | "));
 await b.close();console.log(fails?`\n${fails} błędów`:"\nWSZYSTKO OK");process.exit(fails?1:0)})();

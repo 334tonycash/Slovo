@@ -5,7 +5,7 @@ const sh=n=>p.screenshot({path:''+(process.env.QA_OUT||'/tmp/slovo-qa')+'/gq_'+n
 await p.evaluate(()=>{location.hash='o/N'});await p.waitForTimeout(1500);await sh('orbit');
 ok("Kółko Gry w Nauce",await p.evaluate(()=>!!document.querySelector('[data-k="gry"]')&&!document.querySelector('[data-k="typing"]')));
 await p.evaluate(()=>document.querySelector('[data-k="gry"]').click());await p.waitForTimeout(1200);await sh('gry');
-ok("Ekran Gry – 5 gier",await p.evaluate(()=>[...document.querySelectorAll('#gry .gtile b')].map(b=>b.textContent).join("|")==="Gra: Cyrylica|Gra: Odmiana|Gra: Imiesłowy|Gra: Rozkaz|Rozmowa"));
+{const gt=await p.evaluate(()=>[...document.querySelectorAll('#gry .gtile b')].map(b=>b.textContent).join("|"));ok("Ekran Gry – 5 gier",gt.replace(/Gra: /g,"")==="Cyrylica|Odmiana|Imiesłowy|Rozkaz|Rozmowa",gt)}
 for(const h of ["pisanie","odmiana","imgra","rzgra"]){await p.click(`#gry [data-h="${h}"]`);await p.waitForTimeout(900);const t=await p.evaluate(()=>document.querySelector('.appbar-title b').textContent+" / "+document.querySelector('#back span').textContent);ok("Gra "+h,/^Gra: /.test(t)&&/Gry$/.test(t),t);await p.evaluate(()=>history.back());await p.waitForTimeout(800)}
 for(const [kind,route] of [["im","imgra"],["rz","rzgra"]]){
  await p.evaluate(r=>{location.hash=r},route);await p.waitForTimeout(800);await sh(kind+'menu');

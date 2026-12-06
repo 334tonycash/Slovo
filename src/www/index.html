@@ -2131,11 +2131,11 @@ html.av .coach .cn,html.av .coach .cy{background:var(--surface);box-shadow:inset
 html.av .coach .cn{color:var(--bad)}
 html.av .coach .cy{color:var(--ok)}
 /* animacje: płynne wejścia ekranów, sprężyste odpowiedzi i fiszki */
-html.av{--avease:cubic-bezier(.2,.8,.2,1);--avspring:cubic-bezier(.34,1.42,.5,1)}
-html.av .screen.enter-fwd>:not(.tabnav):not(.startbar):not(.mini):not(.totop):not(.appbar),html.av .enter-fwd:not(.screen){animation:avfwd .46s var(--avease) backwards}
-html.av .screen.enter-back>:not(.tabnav):not(.startbar):not(.mini):not(.totop):not(.appbar),html.av .enter-back:not(.screen){animation:avback .46s var(--avease) backwards}
-@keyframes avfwd{from{transform:translateX(36px);opacity:0}to{transform:none;opacity:1}}
-@keyframes avback{from{transform:translateX(-28px);opacity:0}to{transform:none;opacity:1}}
+html.av{--avease:cubic-bezier(.23,1,.32,1);--avspring:cubic-bezier(.34,1.3,.5,1);--e-io:cubic-bezier(.77,0,.175,1);--e-drawer:cubic-bezier(.32,.72,0,1)}
+html.av .screen.enter-fwd>:not(.tabnav):not(.startbar):not(.mini):not(.totop):not(.appbar),html.av .enter-fwd:not(.screen){animation:avfwd .34s var(--avease) backwards}
+html.av .screen.enter-back>:not(.tabnav):not(.startbar):not(.mini):not(.totop):not(.appbar),html.av .enter-back:not(.screen){animation:avback .34s var(--avease) backwards}
+@keyframes avfwd{from{transform:translateX(24px);opacity:0}to{transform:none;opacity:1}}
+@keyframes avback{from{transform:translateX(-20px);opacity:0}to{transform:none;opacity:1}}
 /* przyciski i wiersze: miękkie wciśnięcie */
 html.av .irow:not(.static){transition:background-color .18s var(--avease),transform .18s var(--avease)}
 html.av .irow:not(.static):active{background:var(--fill);transform:scale(.985)}
@@ -2143,7 +2143,7 @@ html.av .chip{transition:background-color .18s,color .18s,border-color .18s,tran
 html.av .chip:active{transform:scale(.94)}
 html.av .switch .tr::after{transition:transform .34s var(--avspring),background-color .2s}
 /* arkusze od dołu: sprężyście */
-html.av .ovl .sheet{transition:transform .42s var(--avspring),opacity .22s var(--avease)}
+html.av .ovl .sheet{transition:transform .44s var(--e-drawer),opacity .2s var(--avease)}
 /* odpowiedzi: dobra – krótkie podbicie, zła – drgnięcie */
 html.av .kopt.right{animation:avok .5s var(--avspring)}
 html.av .kopt.chosen{animation:avno .42s cubic-bezier(.36,.07,.19,.97)}
@@ -2228,6 +2228,28 @@ html.av .tytile .tyem,html.av .tytile .tyok{color:var(--bg)}
 .setsearch:focus-within,.aifld:focus-within{box-shadow:inset 0 0 0 2px var(--accent)}
 .cin input:focus-visible{border-color:var(--accent)}
 html.av .sechead h2,.gq2 .gtitle,html.av .celebr h2{text-wrap:balance}
+/* 10.1: ruch – odpowiedź na dotyk, sukcesy jak pióro na kartce (wg Emil Kowalski / userinterface-wiki: ease-out, <300 ms w UI, bez scale(0), przerywalne przejścia) */
+html.av #toast{transition:opacity .3s var(--avease),transform .4s var(--e-drawer)}
+html.av :is(.gtile,.dyart,.dycard,.daycard,.bgt,.tytile,.dwid){transition:scale .16s var(--avease),transform .26s var(--avease),background-color .2s ease,box-shadow .2s ease}
+html.av :is(.gtile,.dyart,.dycard,.daycard,.bgt):active{scale:.97}
+/* dobra odpowiedź: atrament podkreśla wybraną formę, kreska rysuje się od lewej */
+html.av .kopt{position:relative}
+html.av .kopt.right::after{content:"";position:absolute;left:14%;right:14%;bottom:7px;height:2px;border-radius:2px;background:currentColor;clip-path:inset(0 100% 0 0);animation:zspen .32s var(--avease) .05s forwards}
+@keyframes zspen{to{clip-path:inset(0 0 0 0)}}
+/* ocena po ukończeniu: napis „pisze się” od lewej, potem podkreślenie */
+.avstamp b{clip-path:inset(0 100% 0 0);animation:zswrite .52s var(--avease) .08s forwards;background-size:0 2px;transition:background-size .3s var(--avease) .5s}
+.avstamp.on b{background-size:86% 2px}
+@keyframes zswrite{to{clip-path:inset(0 -4% 0 0)}}
+/* medal z oceną: wjeżdża lekko obrócony i osiada */
+html.av .celebr .medal.avmedal{animation:zsmedal .5s var(--avspring) both}
+@keyframes zsmedal{from{opacity:0;transform:scale(.9) rotate(-10deg)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  .avstamp b{clip-path:none;animation:none}
+  html.av .kopt.right::after{clip-path:none;animation:none}
+  html.av .celebr .medal.avmedal{animation:zsfade .2s ease both}
+  html.av .screen.enter-fwd>:not(.tabnav):not(.startbar):not(.mini):not(.totop):not(.appbar),html.av .screen.enter-back>:not(.tabnav):not(.startbar):not(.mini):not(.totop):not(.appbar){animation:zsfade .2s ease backwards!important}
+}
+@keyframes zsfade{from{opacity:0}}
 </style>
 </head>
 <body>
