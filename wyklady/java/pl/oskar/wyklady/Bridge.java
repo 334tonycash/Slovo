@@ -65,6 +65,15 @@ public class Bridge {
         return sb.append('}').toString();
     }
 
+    /** Pamięć RAM telefonu w MB (duży model potrzebuje jej dużo). */
+    @JavascriptInterface
+    public double ramMB() {
+        android.app.ActivityManager am = (android.app.ActivityManager) a.getSystemService(MainActivity.ACTIVITY_SERVICE);
+        android.app.ActivityManager.MemoryInfo mi = new android.app.ActivityManager.MemoryInfo();
+        am.getMemoryInfo(mi);
+        return mi.totalMem / 1048576.0;
+    }
+
     @JavascriptInterface
     public void vibrate(int ms) {
         Vibrator v = (Vibrator) a.getSystemService(MainActivity.VIBRATOR_SERVICE);

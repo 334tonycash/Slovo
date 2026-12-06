@@ -7,7 +7,8 @@
   const MODELS = {
     base: { id: "onnx-community/whisper-base", name: "Szybki", size: "ok. 100 MB", hint: "Nadąża za wykładem na większości telefonów" },
     small: { id: "onnx-community/whisper-small", name: "Dokładny", size: "ok. 300 MB", hint: "Lepszy po polsku i rosyjsku, wolniejszy – na słabszym telefonie skończy po wykładzie" },
-    turbo: { id: "onnx-community/whisper-large-v3-turbo", name: "Najdokładniejszy", size: "ok. 1 GB", hint: "Dla nowych, mocnych telefonów. Transkrypcja trwa zwykle dłużej niż wykład" },
+    turbo: { id: "onnx-community/whisper-large-v3-turbo", name: "Najdokładniejszy", size: "ok. 500 MB", big: true, ram: 7000,
+      hint: "Najlepszy tekst. Dla telefonów z co najmniej 8 GB RAM. Zwykle kończy po wykładzie" },
   };
   const LANGS = { auto: "Auto", pl: "PL", en: "EN", ru: "RU" };
   const LANG_LONG = { auto: "polski, angielski, rosyjski", pl: "polski", en: "angielski", ru: "rosyjski" };
@@ -104,11 +105,23 @@
     worker.onmessage = onWorker;
     worker.onerror = (e) => { wState = "error"; wErr = e.message || "Nie udało się uruchomić modelu"; refresh(); };
   }
+  // czy model zmieści się w pamięci tego telefonu (null = tak, inaczej powód)
+  const ramGB = () => Math.round(A.ramMB() / 1024);
+  function tooBig(k) {
+    const M = MODELS[k];
+    if (localStorage.getItem("wy:big:" + k)) return "Nie zmieścił się w pamięci tego telefonu";
+    if (M.ram && A.ramMB() < M.ram) return `Za mało pamięci: ten telefon ma ${ramGB()} GB RAM`;
+    return null;
+  }
   function loadModel() {
-    startWorker();
     if (wState === "loading" || wState === "ready") return;
+    const why = tooBig(cfg.model);
+    if (why) { wState = "error"; wErr = why + ". Wybierz mniejszy model w ustawieniach"; return refresh(); }
+    startWorker();
     wState = "loading"; wProg = 0; wErr = "";
-    worker.postMessage({ type: "load", model: MODELS[cfg.model].id, gpu: cfg.gpu });
+    // znacznik: jeśli proces strony padnie przy wczytywaniu, po odbudowie wiadomo, który model był za duży
+    localStorage.setItem("wy:loading", cfg.model);
+    worker.postMessage({ type: "load", model: MODELS[cfg.model].id, gpu: cfg.gpu, big: !!MODELS[cfg.model].big });
     refresh();
   }
   function resetWorker() { worker?.terminate(); worker = null; wState = "off"; busy = null; }
@@ -116,10 +129,10 @@
   function onWorker(e) {
     const m = e.data;
     if (m.type === "progress") { wProg = m.total ? m.loaded / m.total : 0; paintProgress(); }
-    else if (m.type === "ready") { wState = "ready"; wDevice = m.device; localStorage.setItem("wy:ok:" + cfg.model, "1"); refresh(); pump(); }
+    else if (m.type === "ready") { localStorage.removeItem("wy:loading"); wState = "ready"; wDevice = m.device; localStorage.setItem("wy:ok:" + cfg.model, "1"); refresh(); pump(); }
     else if (m.type === "text") done(m.id, clean(m.text), m.lang);
     else if (m.type === "error") {
-      if (m.op === "load") { wState = "error"; wErr = /fetch|network/i.test(m.message) ? "brak internetu" : m.message; refresh(); }
+      if (m.op === "load") { localStorage.removeItem("wy:loading"); wState = "error"; wErr = /fetch|network/i.test(m.message) ? "brak internetu" : m.message; refresh(); }
       else done(m.id, null);
     } else if (m.type === "warn") console.warn(m.message);
   }
@@ -450,7 +463,7 @@
     if (wState === "loading") return `<section class="card note"><div class="ntext"><b>Pobieram model „${M.name}”</b><span id="mprog">${Math.round(wProg * 100)}% z ${M.size}</span></div>
       <div class="lin"><i id="mbar" style="transform:scaleX(${wProg})"></i></div></section>`;
     if (wState === "error") return `<section class="card note err"><div class="ntext"><b>Model się nie wczytał</b><span>${esc(wErr)}</span></div>
-      <button class="btn tonal" id="retry">Spróbuj ponownie</button></section>`;
+      ${tooBig(cfg.model) ? `<button class="btn tonal" id="tomodel">Zmień model</button>` : `<button class="btn tonal" id="retry">Spróbuj ponownie</button>`}</section>`;
     return `<section class="card note"><div class="ntext"><b>Model mowy do pobrania</b><span>Jednorazowo ${M.size}, potem działa bez internetu</span></div>
       <button class="btn tonal" id="prep">${I.cloud}Pobierz</button></section>`;
   }
@@ -494,6 +507,7 @@
     $$("[data-open]").forEach((b) => (b.onclick = () => show("lec", b.dataset.open)));
     $("#prep") && ($("#prep").onclick = loadModel);
     $("#retry") && ($("#retry").onclick = retry);
+    $("#tomodel") && ($("#tomodel").onclick = () => { resetWorker(); show("set"); });
   }
 
   // --- wykład ---
@@ -512,7 +526,7 @@
   function statusHTML(L) {
     const n = pendingOf(L), total = L.segs.filter((s) => s.st !== "ok" || s.text).length;
     if (!n) return "";
-    if (wState === "error") return `<div class="status err">Model się nie wczytał: ${esc(wErr)} <button class="btn text" id="retry2">Ponów</button></div>`;
+    if (wState === "error") return `<div class="status err">Model się nie wczytał: ${esc(wErr)} ${tooBig(cfg.model) ? "" : `<button class="btn text" id="retry2">Ponów</button>`}</div>`;
     if (wState === "loading") return `<div class="status">Pobieram model… ${Math.round(wProg * 100)}%<div class="lin"><i id="mbar" style="transform:scaleX(${wProg})"></i></div></div>`;
     if (L.live && cfg.mode === "after") return `<div class="status">Tekst powstanie po zakończeniu nagrania</div>`;
     const doneN = total - n;
@@ -660,6 +674,7 @@
   // --- ustawienia ---
   function setHTML() {
     const recB = A.recBytes();
+    const big = Object.fromEntries(Object.keys(MODELS).map((k) => [k, tooBig(k)]));
     return `<header class="bar"><button class="icb" id="back" aria-label="Wstecz">${I.back}</button><h1>Ustawienia</h1></header>
       <main class="page set">
       <h2 class="sub">Kiedy rozpoznawać tekst</h2>
@@ -669,8 +684,8 @@
 
       <h2 class="sub">Model rozpoznawania mowy</h2>
       <div class="group">${Object.entries(MODELS).map(([k, M]) => `
-        <button class="opt" role="radio" aria-checked="${cfg.model === k}" data-model="${k}"><span class="radio"></span>
-          <span class="otxt"><span class="ot">${M.name}<span class="osz">${M.size}${localStorage.getItem("wy:ok:" + k) ? " · pobrany" : ""}</span></span><span class="os">${M.hint}</span></span></button>`).join("")}
+        <button class="opt" role="radio" aria-checked="${cfg.model === k}" data-model="${k}"${big[k] ? " disabled" : ""}><span class="radio"></span>
+          <span class="otxt"><span class="ot">${M.name}<span class="osz">${M.size}${localStorage.getItem("wy:ok:" + k) ? " · pobrany" : ""}</span></span><span class="os">${big[k] || M.hint}</span></span></button>`).join("")}
       </div>
 
       <h2 class="sub">Wydajność</h2>
@@ -704,7 +719,7 @@
       if (!(await ask("Usunąć pobrane modele?", "Przy następnym nagraniu model pobierze się od nowa (potrzebny internet).", "Usuń"))) return;
       resetWorker();
       for (const k of await caches.keys()) if (k.includes("transformers")) await caches.delete(k);
-      Object.keys(MODELS).forEach((k) => localStorage.removeItem("wy:ok:" + k));
+      Object.keys(MODELS).forEach((k) => { localStorage.removeItem("wy:ok:" + k); localStorage.removeItem("wy:big:" + k); });
       refresh();
     };
   }
@@ -724,12 +739,12 @@
   }
   function closeMenu() { $(".menu")?.remove(); }
 
-  function ask(title, text, yes) {
+  function ask(title, text, yes, only) {
     return new Promise((ok) => {
       const s = document.createElement("div");
       s.className = "scrim";
       s.innerHTML = `<div class="dialog" role="alertdialog" aria-modal="true"><h2>${title}</h2><p>${text}</p>
-        <div class="dact"><button class="btn text" data-v="0">Anuluj</button><button class="btn text danger" data-v="1">${yes}</button></div></div>`;
+        <div class="dact">${only ? "" : `<button class="btn text" data-v="0">Anuluj</button>`}<button class="btn text${only ? "" : " danger"}" data-v="1">${yes}</button></div></div>`;
       const end = (v) => { s.classList.add("out"); setTimeout(() => s.remove(), 160); ok(v); };
       s.onclick = (e) => { if (e.target === s) end(false); const b = e.target.closest("[data-v]"); if (b) end(b.dataset.v === "1"); };
       document.body.appendChild(s);
@@ -750,8 +765,36 @@
   window.__toast = snack;
 
   // ---------- start ----------
+  // proces strony padł (Android odbudował widok z ?crash=1): jeśli wczytywał się model, był za duży
+  function afterCrash() {
+    if (!/[?&]crash=1/.test(location.search)) return;
+    history.replaceState(null, "", location.pathname);
+    const k = localStorage.getItem("wy:loading");
+    localStorage.removeItem("wy:loading");
+    if (!k || !MODELS[k]) return snack("Aplikacja wznowiła działanie po błędzie");
+    localStorage.setItem("wy:big:" + k, "1");
+    localStorage.removeItem("wy:ok:" + k);
+    const down = k === "turbo" ? "small" : "base";
+    if (cfg.model === k) { cfg.model = down; saveCfg(); }
+    ask(`Model „${MODELS[k].name}” jest za duży`, `Telefonowi zabrakło pamięci przy jego wczytywaniu. Wróciłem do modelu „${MODELS[cfg.model].name}”. Nagrania i tekst są bezpieczne.`, "OK", true);
+  }
+
+  // 1.1: duży model w wersji 4-bitowej – usuń pliki poprzedniej (fp16, ponad 1 GB), jeśli zostały
+  async function migrate() {
+    if (localStorage.getItem("wy:v") === "2") return;
+    for (const k of await caches.keys()) {
+      if (!k.includes("transformers")) continue;
+      const c = await caches.open(k);
+      for (const r of await c.keys()) if (r.url.includes("whisper-large-v3-turbo") && !/_q4\.onnx/.test(r.url)) await c.delete(r);
+    }
+    localStorage.removeItem("wy:ok:turbo");
+    localStorage.setItem("wy:v", "2");
+  }
+
   async function init() {
     applyTheme();
+    afterCrash();
+    migrate().catch(() => {});
     for (const L of (await tx("readonly", (o) => o.getAll())) || []) lecs.set(L.id, L);
     const st = state();
     for (const L of lecs.values()) {

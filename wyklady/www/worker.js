@@ -25,7 +25,9 @@ async function create(id, device, dtype, progress_callback) {
   return pipeline("automatic-speech-recognition", id, { device, dtype, progress_callback });
 }
 
-async function load(model, wantGpu) {
+// big: duży model (large-v3-turbo) – wszędzie wagi 4-bitowe (ok. 500 MB zamiast ponad 1 GB w fp16),
+// te same pliki dla karty graficznej i procesora, więc nieudana próba WebGPU nie pobiera drugiego zestawu
+async function load(model, wantGpu, big) {
   const key = model + "|" + wantGpu;
   if (asr && loaded === key) return postMessage({ type: "ready", device: dev });
   if (asr) {
@@ -44,13 +46,14 @@ async function load(model, wantGpu) {
   let device = "wasm";
   if (gpu) {
     try {
-      asr = await create(model, "webgpu", { encoder_model: gpu.f16 ? "fp16" : "fp32", decoder_model_merged: "q4" }, progress);
+      const dtype = big ? "q4" : { encoder_model: gpu.f16 ? "fp16" : "fp32", decoder_model_merged: "q4" };
+      asr = await create(model, "webgpu", dtype, progress);
       device = "webgpu";
     } catch (err) {
       postMessage({ type: "warn", message: "WebGPU: " + String(err?.message || err) });
     }
   }
-  if (!asr) asr = await create(model, "wasm", "q8", progress);
+  if (!asr) asr = await create(model, "wasm", big ? "q4" : "q8", progress);
   loaded = key;
   dev = device;
   postMessage({ type: "ready", device });
@@ -87,6 +90,6 @@ let chain = Promise.resolve();
 onmessage = (e) => {
   const m = e.data;
   chain = chain
-    .then(() => (m.type === "load" ? load(m.model, m.gpu) : run(m)))
+    .then(() => (m.type === "load" ? load(m.model, m.gpu, m.big) : run(m)))
     .catch((err) => postMessage({ type: "error", id: m.id, op: m.type, message: String(err?.message || err) }));
 };

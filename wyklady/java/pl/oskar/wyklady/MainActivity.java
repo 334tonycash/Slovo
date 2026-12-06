@@ -11,10 +11,12 @@ import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
+import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
 import android.webkit.ConsoleMessage;
+import android.webkit.RenderProcessGoneDetail;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
@@ -31,6 +33,7 @@ import java.util.Map;
 public class MainActivity extends Activity {
     static final String HOST = "appassets.androidplatform.net";
     WebView web;
+    Bridge bridge;
     int insetTop, insetBottom;
 
     @Override
@@ -48,6 +51,12 @@ public class MainActivity extends Activity {
                     | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION);
         }
 
+        bars();
+        createWeb("");
+    }
+
+    /** Tworzy WebView ze stroną aplikacji; query = np. "?crash=1" po awarii procesu strony. */
+    void createWeb(String query) {
         web = new WebView(this);
         web.setBackgroundColor(isDark() ? 0xff111413 : 0xfff8faf7);
         WebSettings s = web.getSettings();
@@ -67,7 +76,8 @@ public class MainActivity extends Activity {
                 return true;
             }
         });
-        web.addJavascriptInterface(new Bridge(this), "Android");
+        if (bridge == null) bridge = new Bridge(this);
+        web.addJavascriptInterface(bridge, "Android");
         web.setOnApplyWindowInsetsListener(new View.OnApplyWindowInsetsListener() {
             @Override
             public WindowInsets onApplyWindowInsets(View v, WindowInsets in) {
@@ -88,8 +98,8 @@ public class MainActivity extends Activity {
             }
         });
         setContentView(web);
-        bars();
-        web.loadUrl("https://" + HOST + "/index.html");
+        web.loadUrl("https://" + HOST + "/index.html" + query);
+
     }
 
     boolean isDark() {
@@ -184,6 +194,20 @@ public class MainActivity extends Activity {
             } catch (Exception e) {
                 return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", h, new ByteArrayInputStream(new byte[0]));
             }
+        }
+
+        /** Proces strony padł (zwykle brak pamięci przy dużym modelu): odbuduj widok zamiast zamykać aplikację. */
+        @Override
+        public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) {
+            Log.w("Wyklady", "renderer gone, crash=" + d.didCrash());
+            if (web == v) {
+                ViewGroup p = (ViewGroup) v.getParent();
+                if (p != null) p.removeView(v);
+                v.destroy();
+                web = null;
+                createWeb("?crash=1");
+            }
+            return true;
         }
 
         @Override
