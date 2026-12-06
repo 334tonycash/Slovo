@@ -16,7 +16,7 @@ try{
 let p=await page();
 await go(p,'ustawienia');
 const hs=await p.evaluate(()=>[...document.querySelectorAll('#setbody h3.ios-h')].map(h=>h.textContent.trim()));
-ok("Działy jak w aplikacji",hs.join("|")==="Konto i synchronizacja|Wygląd|Na dziś|Nauka|Pisanie|Głos i wymowa|Asystent AI|Kopia i zaawansowane",hs.join("|"));
+ok("Działy jak w aplikacji",hs.join("|")==="Postęp i synchronizacja|Wygląd|Na dziś|Nauka|Pisanie|Głos i wymowa|Więcej",hs.join("|"));
 ok("Na dziś: Fiszki, Odmiana, Newsy, Słuchanie",await p.evaluate(()=>["dzf","dzo","dzn","dzs"].every(k=>!!document.querySelector(`[data-go="${k}"]`))));
 ok("Wymowa (Lektor) na wierzchu, nie w Zaawansowanych",await p.evaluate(()=>!!document.querySelector('#setbody [data-go="tts"]')));
 await shot(p,"ustawienia");

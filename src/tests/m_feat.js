@@ -24,8 +24,7 @@ for(const bg of ["cyr","zorza","miasto","mgla","brzozy","mapa"]){const p=await p
   await p.ctx.close()}
 {const p=await page({bg:"mapa",bgWhere:"all",v868:true});await go(p,'ustawienia');ok("Tło „Wszędzie” – widać w Ustawieniach",await p.evaluate(()=>getComputedStyle(document.getElementById('bgl')).opacity)==="1");await shot(p,"bgall_set");
   await go(p,'ekonomia',1200);await shot(p,"bgall_topic");await p.ctx.close()}
-{const p=await page({bg:"zorza",bgMove:false});ok("„Ruch tła” wyłączony – tło stoi",await p.evaluate(()=>getComputedStyle(document.querySelector('#bgl .bgi')).animationName)==="none");await p.ctx.close()}
-{const p=await page({bg:"zorza"});ok("„Ruch tła” włączony – tło się porusza",/bgpan/.test(await p.evaluate(()=>getComputedStyle(document.querySelector('#bgl .bgi')).animationName)));await p.ctx.close()}
+{const p=await page({bg:"zorza"});ok("Tło się porusza (od 10.2 zawsze)",/bgpan/.test(await p.evaluate(()=>getComputedStyle(document.querySelector('#bgl .bgi')).animationName)));await p.ctx.close()}
 // --- ustawienia Tło + własne zdjęcie ---
 {const p=await page({});await go(p,'ustawienia/tlo',1200);
   ok("Ustawienia → Tło: 8 kafelków tła (bez Tramwaju)",await p.evaluate(()=>document.querySelectorAll(".bgt").length)===8);
@@ -45,10 +44,6 @@ for(const bg of ["cyr","zorza","miasto","mgla","brzozy","mapa"]){const p=await p
 {const ctx=await b.newContext({viewport:{width:393,height:852},hasTouch:true});const p=await ctx.newPage();await p.addInitScript(()=>localStorage.setItem('intro:done','true'));
   const t0=Date.now();await p.goto(U);for(let i=0;i<3;i++){await p.mouse.click(200,400);await p.waitForTimeout(90)}
   await p.waitForFunction(()=>!document.getElementById('splash'),null,{timeout:25000});ok("3 stuknięcia pomijają ładowanie",(Date.now()-t0)<2600,((Date.now()-t0)/1000).toFixed(1)+" s");await ctx.close()}
-{const ctx=await b.newContext({viewport:{width:393,height:852},hasTouch:true});const p=await ctx.newPage();await p.addInitScript(()=>{localStorage.setItem('intro:done','true');localStorage.setItem('settings',JSON.stringify({loadSkip:false}))});
-  const t0=Date.now();await p.goto(U);for(let i=0;i<3;i++){await p.mouse.click(200,400);await p.waitForTimeout(90)}
-  await p.waitForFunction(()=>!document.getElementById('splash'),null,{timeout:25000});ok("Pomijanie wyłączone – 3 stuknięcia nic nie robią",(Date.now()-t0)>3500,((Date.now()-t0)/1000).toFixed(1)+" s");await ctx.close()}
-{const p=await page({});await go(p,'ustawienia/adv',1000);ok("Zaawansowane: grupa „Ekran ładowania” z 2 opcjami i pomijaniem",await p.evaluate(()=>document.querySelectorAll('[data-r="loadWait"]').length===2&&!!document.querySelector('[data-sw="loadSkip"]')));await p.ctx.close()}
 // --- intro przy pierwszym uruchomieniu po ładowaniu ---
 {const ctx=await b.newContext({viewport:{width:393,height:852},hasTouch:true});const p=await ctx.newPage();p.on('pageerror',e=>errs.push(e.message));await p.goto(U);await p.waitForFunction(()=>!document.getElementById('splash'),null,{timeout:25000});await p.waitForTimeout(1200);
   ok("Pierwsze uruchomienie: brak wprowadzenia",await p.evaluate(()=>!document.querySelector('.intro, #intro')&&!localStorage.getItem("intro:done")));await p.screenshot({path:''+(process.env.QA_OUT||'/tmp/slovo-qa')+'/shots_min/N_intro.jpg',type:'jpeg',quality:72});await ctx.close()}

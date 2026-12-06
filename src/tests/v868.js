@@ -34,10 +34,8 @@ ok("„Wszędzie” – tło pod każdym ekranem",await p.evaluate(()=>document.
 /* styl: bez wyboru Klasyczny, kolor akcentu w Zaawansowanych */
 await go(p,'ustawienia/wyglad');ok("Motyw: bez wyboru stylu „Klasyczny”",await p.evaluate(()=>!document.getElementById('sg-design')&&!/Klasyczny/.test(document.body.textContent)));
 await go(p,'ustawienia');ok("Ekran Ustawień: bez kolorów akcentu",await p.evaluate(()=>!document.querySelector('.swatch')));
-await go(p,'ustawienia/adv');ok("Zaawansowane: kolor akcentu",await p.evaluate(()=>document.querySelectorAll('.swatch').length>=5&&!!document.querySelector('.swatch[data-v="av"][aria-pressed="true"]')));
-await p.click('.swatch[data-v="blue"]');await p.waitForTimeout(300);
-ok("Zmiana koloru akcentu działa",await p.evaluate(()=>document.documentElement.dataset.acc==="blue"&&JSON.parse(localStorage.settings).accentC==="blue"));
-await p.click('.swatch[data-v="av"]');await p.waitForTimeout(200);
+/* od 10.2: jeden akcent, bez wyboru */
+await go(p,'ustawienia/adv');ok("Zaawansowane: bez wyboru akcentu (od 10.2)",await p.evaluate(()=>!document.querySelector('.swatch')&&document.documentElement.dataset.acc==="av"));
 /* bez pasków przewijania */
 const sb=await p.evaluate(()=>{const d=document.createElement('div');d.style.cssText='width:100px;height:100px;overflow:scroll;position:absolute;top:0';d.innerHTML='<div style="width:300px;height:300px"></div>';document.body.appendChild(d);const w=d.offsetWidth-d.clientWidth,h=d.offsetHeight-d.clientHeight;d.remove();return [w,h]});
 ok("Bez pasków przewijania",sb[0]===0&&sb[1]===0,JSON.stringify(sb));
@@ -58,7 +56,7 @@ for(const [v,re] of [["night",/zorza\.webp/]]){
     ok("Ciemny: karty trybów klawiatury bez turkusu i pomarańczu",ty.every(x=>!/64, 200, 224|255, 159, 10|48, 176, 199|255, 149, 0/.test(x)),ty.join(" ; "));}
   await p.ctx.close()}
 /* spokojne sterowanie */
-p=await page({theme:"light",v868:true});await go(p,'ustawienia/adv');
+p=await page({theme:"light",v868:true});await go(p,'ustawienia/motyw');
 const ctl=await p.evaluate(()=>{const on=document.querySelector('.switch[aria-checked="true"] .tr'),i=document.querySelector('.infoi'),ink=getComputedStyle(document.body).color;return {sw:on&&getComputedStyle(on).backgroundColor,ink,info:i&&getComputedStyle(i).color}});
 ok("Przełączniki w kolorze tekstu (nie zielone)",ctl.sw===ctl.ink,JSON.stringify(ctl));
 await go(p,'imgra');ok("Wybrane chipy w kolorze tekstu (nie czerwone)",await p.evaluate(()=>{const c=document.querySelector('.chip[aria-pressed="true"]');return !!c&&getComputedStyle(c).backgroundColor===getComputedStyle(document.body).color}));

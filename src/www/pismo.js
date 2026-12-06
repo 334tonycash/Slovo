@@ -52,7 +52,6 @@ const stats=()=>{const s=store.get("hw:stats",{});return s&&typeof s==="object"?
 function saveStat(key,sc){const s=stats(),o=s[key]||{n:0,best:0,avg:0};o.n++;o.best=Math.max(o.best,sc);o.avg=o.n===1?sc:Math.round(o.avg*.6+sc*.4);o.last=sc;o.d=Date.now();s[key]=o;store.set("hw:stats",s)}
 const style=()=>S().hwStyle==="adult"?"adult":"school";
 const modes=()=>{const m=[];if(S().hwTrace!==false)m.push(["trace","Po wzorze"]);if(S().hwCopy!==false)m.push(["copy","Obok wzoru"]);if(S().hwMem!==false)m.push(["mem","Z pamięci"]);return m.length?m:[["trace","Po wzorze"]]};
-const scoreMode=()=>["pct","view","hist"].includes(S().hwScore)?S().hwScore:"hist";
 const dot=sc=>sc==null?"":`<i class="hwpct ${sc>=80?"ok":sc>=60?"mid":"low"}">${Math.round(sc)}%</i>`;
 const OCS=["var(--c-pis)","var(--c-studia)","var(--c-sluch)","var(--c-dzis)","var(--c-news)","var(--c-nauka)","var(--c-pliki)","var(--c-eur)"];
 const oc=i=>OCS[i%OCS.length];
@@ -66,27 +65,27 @@ const col=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim
 /* ---------- wybór materiału ---------- */
 function render(el){if(K.on)kUnmount();P.el=el;P.item=null;stopAnim();
   if(P.mat==="kart")P.mat="lit";
-  const MATS=[["elem","Szlaczki"],["lit","Litery"],["pary","Połączenia"],["slowa","Słowa"],["zdania","Zdania"]],st=stats(),hist=scoreMode()==="hist";
+  const MATS=[["elem","Szlaczki"],["lit","Litery"],["pary","Połączenia"],["slowa","Słowa"],["zdania","Zdania"]],st=stats();
   let body="";
   if(P.mat==="kart"){const src=api.news&&api.news.sources?api.news.sources():[],nl=notes();P.srcs=src;
     body=`<div class="acts"><button type="button" class="btn primary" id="knew">${icon("expand")}<span>Pusta kartka na pełnym ekranie</span></button></div>
       <h3 class="hwlab">Przepisz news odręcznie</h3>
       ${src.length?`<div class="hwgrid wide">${src.map((x,i)=>`<button type="button" class="hwtile" data-ks="${i}"><small>${esc(x.src)}</small><b lang="ru" class="ksrc">${esc(x.title)}</b></button>`).join("")}</div>`:`<p class="note">Brak newsów – otwórz „Na dziś”, żeby pobrać Newsy dnia albo Słuchanie dnia.</p>`}
       ${S().hwSave!==false&&nl.length?`<h3 class="hwlab">Moje kartki</h3><div class="knotes">${nl.map(n=>`<div class="knote"><button type="button" class="btn" data-kn="${esc(n.id)}"><span><b>${esc(n.t)}</b><small>${new Date(n.d).toLocaleDateString("pl-PL",{day:"numeric",month:"short"})} · ${n.pages.length} ${n.pages.length===1?"strona":n.pages.length<5?"strony":"stron"}${n.sents&&n.sents.length?` · zdanie ${n.si+1} z ${n.sents.length}`:""}</small></span></button><button type="button" class="say" data-kd="${esc(n.id)}" aria-label="Usuń kartkę">${icon("trash")}</button></div>`).join("")}</div>`:""}`}
-  else if(P.mat==="elem")body=`<div class="hwgrid wide">${ELEMS.map((e,i)=>`<button type="button" class="hwtile grad" data-it="E:${e.id}" style="--oc:${oc(i)}">${elemSVG(e)}<b>${esc(e.t)}</b>${hist?dot(st["E:"+e.id]&&st["E:"+e.id].avg):""}</button>`).join("")}</div>`;
+  else if(P.mat==="elem")body=`<div class="hwgrid wide">${ELEMS.map((e,i)=>`<button type="button" class="hwtile grad" data-it="E:${e.id}" style="--oc:${oc(i)}">${elemSVG(e)}<b>${esc(e.t)}</b>${dot(st["E:"+e.id]&&st["E:"+e.id].avg)}</button>`).join("")}</div>`;
   else if(P.mat==="lit"){const ls=[...ABC].map(c=>P.upper?c.toUpperCase():c);
-    const weak=hist?ls.filter(c=>st["L:"+c]).sort((a,b)=>st["L:"+a].avg-st["L:"+b].avg).slice(0,6).filter(c=>st["L:"+c].avg<80):[];
+    const weak=ls.filter(c=>st["L:"+c]).sort((a,b)=>st["L:"+a].avg-st["L:"+b].avg).slice(0,6).filter(c=>st["L:"+c].avg<80);
     body=`<div class="seg full" id="hwcase"><button type="button" data-v="0" aria-pressed="${!P.upper}">Małe litery</button><button type="button" data-v="1" aria-pressed="${P.upper}">Wielkie litery</button></div>
       ${weak.length?`<p class="hwlab">Najsłabiej idą:</p><div class="hwgrid">${weak.map((c,i)=>tile("L:"+c,c,st,i)).join("")}</div><p class="hwlab">Wszystkie:</p>`:""}
       <div class="hwgrid">${ls.map((c,i)=>tile("L:"+c,c,st,i)).join("")}</div>`}
   else if(P.mat==="pary")body=`<div class="hwgrid">${PAIRS.map((c,i)=>tile("C:"+c,c,st,i)).join("")}</div>`;
   else if(P.mat==="slowa"){WCACHE=WCACHE||shuf(words());const w=WCACHE.slice(0,14);
-    body=`<div class="hwgrid wide">${w.map(([r,p],i)=>`<button type="button" class="hwtile" data-it="W:${esc(r)}" data-pl="${esc(p)}" style="--oc:${oc(i)}"><span class="hwcur" style="font-family:${FONT[style()]}">${esc(r)}</span><small>${esc(p)}</small>${hist?dot(st["W:"+r]&&st["W:"+r].avg):""}</button>`).join("")}</div>
+    body=`<div class="hwgrid wide">${w.map(([r,p],i)=>`<button type="button" class="hwtile" data-it="W:${esc(r)}" data-pl="${esc(p)}" style="--oc:${oc(i)}"><span class="hwcur" style="font-family:${FONT[style()]}">${esc(r)}</span><small>${esc(p)}</small>${dot(st["W:"+r]&&st["W:"+r].avg)}</button>`).join("")}</div>
       <div class="acts"><button type="button" class="btn" id="hwmore">${icon("reset")}<span>Inne słowa</span></button></div>`}
   else {SCACHE=SCACHE||shuf(sentences());const z=SCACHE.slice(0,10);
     body=`<div class="hwgrid wide">${z.map(([r,p],i)=>`<button type="button" class="hwtile" data-it="Z:${esc(r)}" data-pl="${esc(p)}" style="--oc:${oc(i)}"><span class="hwcur sm" style="font-family:${FONT[style()]}">${esc(r)}</span><small>${esc(p)}</small></button>`).join("")}</div>
       <div class="acts"><button type="button" class="btn" id="hwmore">${icon("reset")}<span>Inne zdania</span></button></div>`}
-  el.innerHTML=`<p class="note pintro" hidden>Pisz rysikiem jak w rosyjskim zeszycie do kaligrafii. Wybierz ćwiczenie i pisz po wzorze. Wzór: ${style()==="adult"?"pismo dorosłe":"pismo szkolne (прописи)"} – zmienisz w Ustawieniach → Pisanie → Pismo ręczne.</p>
+  el.innerHTML=`
     <div class="seg full hwmat" id="hwmat" role="group">${MATS.map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${P.mat===v}">${l}</button>`).join("")}</div>${body}`;
   el.onclick=e=>{const c=e.target.closest("#hwmat button");if(c){P.mat=c.dataset.v;render(el);return}
     const cs=e.target.closest("#hwcase button");if(cs){P.upper=cs.dataset.v==="1";render(el);return}
@@ -96,7 +95,7 @@ function render(el){if(K.on)kUnmount();P.el=el;P.item=null;stopAnim();
     const kn=e.target.closest("[data-kn]");if(kn){if(openNote(kn.dataset.kn))api.go("kartka");return}
     const kd=e.target.closest("[data-kd]");if(kd){delNote(kd.dataset.kd);toast("Usunięto kartkę");render(el);return}
     const t=e.target.closest("[data-it]");if(t)open(t.dataset.it,t.dataset.pl||"")}}
-function tile(key,c,st,i){const s=st[key];return `<button type="button" class="hwtile let" data-it="${esc(key)}" style="--oc:${oc(i||0)}"><span class="hwcur" style="font-family:${FONT[style()]}">${esc(c)}</span><small>${esc(c)}</small>${scoreMode()==="hist"?dot(s&&s.avg):""}</button>`}
+function tile(key,c,st,i){const s=st[key];return `<button type="button" class="hwtile let" data-it="${esc(key)}" style="--oc:${oc(i||0)}"><span class="hwcur" style="font-family:${FONT[style()]}">${esc(c)}</span><small>${esc(c)}</small>${dot(s&&s.avg)}</button>`}
 function itemFrom(key,pl){const k=key[0],v=key.slice(2);
   if(k==="E"){const e=ELEMS.find(x=>x.id===v);return e&&{key,kind:"elem",elem:e,label:e.t}}
   if(k==="L")return {key,kind:"lit",text:v,label:v.toUpperCase()+v.toLowerCase()===v+v?v:v};
@@ -114,16 +113,16 @@ function next(){const it=P.item;if(!it)return;let key=null,pl="";
 
 /* ---------- ćwiczenie ---------- */
 function exercise(el){if(K.on)kUnmount();P.el=el;stopAnim();const it=P.item;if(!it){render(el);return}
-  const ms=modes(),sm=scoreMode();
+  const ms=modes();
   el.innerHTML=`<div class="hwhead"><div class="hwtitle">${it.kind==="elem"?`<b>${esc(it.label)}</b>`:`<b lang="ru" class="hwprint">${esc(it.text)}</b>`}${it.pl?`<small>${esc(it.pl)}</small>`:""}</div>
       ${it.kind!=="elem"&&api.speak?`<button type="button" class="say" id="hwsay" aria-label="Wymowa">${icon("speaker")}</button>`:""}</div>
     ${ms.length>1?`<div class="seg full" id="hwmode">${ms.map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${P.mode===v}">${l}</button>`).join("")}</div>`:""}
     <p class="note hwtip" id="hwtip"></p>
     <div class="hwpad" id="hwpad"><canvas id="hwc"></canvas><canvas id="hwa" aria-hidden="true"></canvas></div>
-    <div class="hwbar">${S().hwAnim!==false?`<button type="button" class="btn" id="hwshow">${icon("play")}<span>Pokaż, jak pisać</span></button>`:""}
+    <div class="hwbar"><button type="button" class="btn" id="hwshow">${icon("play")}<span>Pokaż, jak pisać</span></button>
       <button type="button" class="btn" id="hwa4">${icon("expand")}<span>Kartka A4</span></button>
       <button type="button" class="btn" id="hwundo">${icon("undo")}<span>Cofnij</span></button><button type="button" class="btn" id="hwclr">${icon("trash")}<span>Wyczyść</span></button>
-      <button type="button" class="btn primary" id="hwchk">${icon("check")}<span>${sm==="view"?"Porównaj":"Sprawdź"}</span></button><button type="button" class="btn" id="hwnext">${icon("right")}<span>Dalej</span></button></div>
+      <button type="button" class="btn primary" id="hwchk">${icon("check")}<span>Sprawdź</span></button><button type="button" class="btn" id="hwnext">${icon("right")}<span>Dalej</span></button></div>
     <div class="hwres" id="hwres" aria-live="polite"></div>`;
   el.onclick=e=>{const b=e.target.closest("button");if(!b)return;
     if(b.closest("#hwmode")){P.mode=b.dataset.v;P.strokes=[];P.checked=false;exercise(el);return}
@@ -137,7 +136,7 @@ function exercise(el){if(K.on)kUnmount();P.el=el;stopAnim();const it=P.item;if(!
       else{const t=it.kind==="lit"||it.kind==="pary"?Array(it.kind==="lit"?30:18).fill(it.text).join(" "):it.text;startKartka({title:it.kind==="elem"?it.label:it.text,src:"Ćwiczenie pisma",text:t},md)}
       api.go("kartka");return}
     if(b.id==="hwshow"){animate();return}};
-  const tip={trace:"Prowadź rysik po szarym wzorze.",copy:"Pierwszy wzór jest szary – napisz to samo w pustych miejscach obok i w liniach pod spodem.",mem:"Napisz to pismem odręcznym z pamięci, potem stuknij „Sprawdź”."}[P.mode];
+  const tip={trace:"Prowadź rysik po szarym wzorze.",copy:"Pierwszy wzór jest szary. Napisz to samo w pustych miejscach obok i w liniach pod spodem.",mem:"Napisz to pismem odręcznym z pamięci, potem stuknij „Sprawdź”."}[P.mode];
   $("#hwtip").textContent=tip+(penSeen()?"":" Rysuje rysik i palec; gdy aplikacja wykryje rysik, dłoń przestanie rysować.");
   setup();}
 const penSeen=()=>!!store.get("hw:pen",false);
@@ -190,7 +189,7 @@ function guides(ctx){const W=LY.W,H=LY.H,ln=col("--line"),fa=col("--faint"),sl=S
   LY.lines.forEach(b=>{ctx.lineWidth=1;
     ctx.strokeStyle=ln;ctx.setLineDash([]);[b-H*(LY.cr/LY.xr),b+H*(LY.dr/LY.xr)].forEach(y=>{ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()});
     ctx.strokeStyle=fa;[b,b-H].forEach((y,i)=>{ctx.setLineDash(i?[6,5]:[]);ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()});ctx.setLineDash([]);
-    if(S().hwGuides!==false){ctx.strokeStyle=ln;const top=b-H*(LY.cr/LY.xr),bot=b+H*(LY.dr/LY.xr);for(let x=-200;x<W+200;x+=H*.9){ctx.beginPath();ctx.moveTo(x-(b-bot)*sl*-1,bot);ctx.lineTo(x+(b-top)*sl,top);ctx.stroke()}}});
+    {ctx.strokeStyle=ln;const top=b-H*(LY.cr/LY.xr),bot=b+H*(LY.dr/LY.xr);for(let x=-200;x<W+200;x+=H*.9){ctx.beginPath();ctx.moveTo(x-(b-bot)*sl*-1,bot);ctx.lineTo(x+(b-top)*sl,top);ctx.stroke()}}});
   LY.zones.forEach(z=>{if(z.slot){ctx.fillStyle=fa;ctx.fillRect(z.x+4,z.tpl.b-1,6,3)}})}
 function draw(){if(K.on)return kDraw();if(!CTX||!LY)return;const ctx=CTX;guides(ctx);
   const gh=document.documentElement.matches("[data-theme=dark]")||(!document.documentElement.matches("[data-theme=light]")&&matchMedia("(prefers-color-scheme: dark)").matches)?"rgba(255,255,255,.22)":"rgba(20,26,38,.17)";
@@ -205,7 +204,7 @@ function stroke(ctx,s,c,lw){if(!s.length)return;ctx.strokeStyle=c;ctx.fillStyle=
 function bindPen(cv){let cur=null,pid=null;
   const pos=e=>{const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
   const okType=e=>{if(e.pointerType==="pen"){if(!penSeen()){store.set("hw:pen",true);const t=$("#hwtip");if(t)t.textContent=t.textContent.replace(/ Rysuje rysik.*$/,"")}return true}
-    if(e.pointerType==="touch"){const m=S().hwPen||"auto";if(m==="pen")return false;if(m==="auto"&&penSeen())return false;if((e.width||0)>45||(e.height||0)>45)return false}return true};
+    if(e.pointerType==="touch"){if(penSeen())return false;if((e.width||0)>45||(e.height||0)>45)return false}return true};
   cv.onpointerdown=e=>{if(pid!=null||!okType(e))return;e.preventDefault();stopAnim();if(P.checked){P.checked=false;$("#hwres").innerHTML="";draw()}
     pid=e.pointerId;try{cv.setPointerCapture(pid)}catch(x){}cur=[pos(e)];P.strokes.push(cur);draw()};
   cv.onpointermove=e=>{if(e.pointerId!==pid||!cur)return;e.preventDefault();const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];
@@ -224,7 +223,7 @@ function dist(M){const {w,h,m}=M,D=new Float32Array(w*h),INF=1e9;for(let i=0;i<m
 function bbox(pts){let a=1e9,b=1e9,c=-1e9,d=-1e9;pts.forEach(([x,y])=>{a=Math.min(a,x);b=Math.min(b,y);c=Math.max(c,x);d=Math.max(d,y)});return {x:a,y:b,w:c-a,h:d-b,cx:(a+c)/2,cy:(b+d)/2}}
 function maskBBox(M){let a=1e9,b=1e9,c=-1e9,d=-1e9;for(let y=0;y<M.h;y++)for(let x=0;x<M.w;x++)if(M.m[y*M.w+x]){a=Math.min(a,x);b=Math.min(b,y);c=Math.max(c,x);d=Math.max(d,y)}
   return a>c?null:{x:a*G,y:b*G,w:(c-a+1)*G,h:(d-b+1)*G,cx:(a+c+1)/2*G,cy:(b+d+1)/2*G}}
-function check(silent){if(!LY)return;stopAnim();if(!silent&&api.act)try{api.act("w")}catch(e){}const sm=scoreMode(),ctx=CTX;
+function check(silent){if(!LY)return;stopAnim();if(!silent&&api.act)try{api.act("w")}catch(e){}const ctx=CTX;
   /* kreski → strefy (strefa z największą liczbą punktów kreski) */
   const zs=LY.zones.filter(z=>!z.model||P.mode==="trace");const per=zs.map(()=>[]);
   P.strokes.forEach(s=>{let best=-1,bn=0;zs.forEach((z,i)=>{const n=s.filter(([x,y])=>x>=z.x&&x<z.x+z.w&&y>=z.y&&y<z.y+z.h).length;if(n>bn){bn=n;best=i}});if(best>=0)per[best].push(s)});
@@ -244,17 +243,15 @@ function check(silent){if(!LY)return;stopAnim();if(!silent&&api.act)try{api.act(
     /* rysunek: wzór pod spodem, ślad zielony/czerwony */
     ctx.save();if(inv){const {k,ub,tb:t}=inv;ctx.translate(ub.cx,ub.cy);ctx.scale(1/k,1/k);ctx.translate(-(t.cx+z.x),-(t.cy+z.y))}
     if(!z.ghost)drawTpl(ctx,z.tpl,tplC);ctx.restore();
-    if(sm==="view"){s.forEach(st=>stroke(ctx,st,col("--ink")))}
-    else s.forEach((st,si)=>{const mp=ss[si];for(let i=0;i<st.length;i++){const q=mp[i],gx=Math.floor((q[0]-z.x)/G),gy=Math.floor((q[1]-z.y)/G),d=(gx>=0&&gy>=0&&gx<T.w&&gy<T.h)?DT[gy*T.w+gx]:1e9;
+    s.forEach((st,si)=>{const mp=ss[si];for(let i=0;i<st.length;i++){const q=mp[i],gx=Math.floor((q[0]-z.x)/G),gy=Math.floor((q[1]-z.y)/G),d=(gx>=0&&gy>=0&&gx<T.w&&gy<T.h)?DT[gy*T.w+gx]:1e9;
       const a=st[Math.max(0,i-1)],b=st[i];ctx.strokeStyle=d<=tol?okC:badC;ctx.lineWidth=LY.thick;ctx.lineCap="round";ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0]+.01,b[1]);ctx.stroke()}})});
   P.checked=true;if(!res.length)return;
   const sc=Math.round(res.reduce((a,b)=>a+b,0)/res.length);
-  if(sm==="view"){$("#hwres").innerHTML=`<p class="note">Niebieski – wzór pod Twoim pismem. Porównaj kształt, pochylenie i wysokość liter.</p>`;return}
-  const msg=sc>=85?"Świetnie – prawie jak we wzorze!":sc>=70?"Dobrze. Popraw miejsca na czerwono.":sc>=50?"Nieźle, ale kształt jeszcze odbiega od wzoru.":"Spróbuj jeszcze raz – wolniej, po wzorze.";
-  if(!silent){buzz(sc>=70?12:20);if(sm==="hist"&&P.item)saveStat(P.item.key,sc)}
-  const st=sm==="hist"&&P.item?stats()[P.item.key]:null;
+  const msg=sc>=85?"Prawie jak we wzorze.":sc>=70?"Dobrze. Popraw miejsca na czerwono.":sc>=50?"Nieźle, ale kształt jeszcze odbiega od wzoru.":"Spróbuj jeszcze raz, wolniej i po wzorze.";
+  if(!silent){buzz(sc>=70?12:20);if(P.item)saveStat(P.item.key,sc)}
+  const st=P.item?stats()[P.item.key]:null;
   $("#hwres").innerHTML=`<div class="hwscore ${sc>=80?"ok":sc>=60?"mid":"low"}"><b>${sc}%</b><span>${msg}${res.length>1?` <small>(średnio z ${res.length} prób w linii)</small>`:""}</span></div>
-    <p class="note">Zielone – zgodne ze wzorem, czerwone – poza linią wzoru, niebieskie – wzór.${st?` Najlepszy wynik: ${st.best}% · średnio: ${st.avg}% · prób: ${st.n}.`:""}</p>`}
+    <p class="note">Zielone: zgodne ze wzorem. Czerwone: poza linią wzoru. Niebieskie: wzór.${st?` Najlepszy wynik: ${st.best}% · średnio: ${st.avg}% · prób: ${st.n}.`:""}</p>`}
 
 
 /* ---------- Kartka A4 na pełnym ekranie (5.21): swobodne pisanie i przepisywanie newsów ---------- */
@@ -263,10 +260,9 @@ const PAPERS=[["propisi","Прописи"],["lines","W linie"],["grid","W kratk�
 const NMODES=[["trace","Po wzorze"],["under","Pod tekstem"],["free","Swobodnie"]];
 const paperOf=p=>PAPERS.some(x=>x[0]===(p&&p.paper))?p.paper:(PAPERS.some(x=>x[0]===S().hwPaper)?S().hwPaper:"lines");
 const newPage=()=>{const l=K.doc.pages[K.doc.pages.length-1];return {st:[],bl:[],next:0,paper:K.doc.paper,elem:l&&l.elem||undefined}};
-const nmode=()=>NMODES.some(m=>m[0]===S().hwNewsMode)?S().hwNewsMode:"under";
 const splitSent=t=>String(t||"").replace(/\s+/g," ").split(/(?<=[.!?…])\s+(?=[«„"А-ЯЁ0-9—–-])/).map(s=>s.trim()).filter(s=>(s.match(/[А-Яа-яЁё]/g)||[]).length>=3);
 function newDoc(src){return {id:Date.now().toString(36),t:src?src.title:"Kartka",src:src?src.src||"":"",sents:src?splitSent(src.text).slice(0,120):[],si:0,
-  pages:[{st:[],bl:[],next:0,paper:S().hwPaper||"lines"}],paper:S().hwPaper||"lines",mode:src?nmode():"free",d:Date.now()}}
+  pages:[{st:[],bl:[],next:0,paper:S().hwPaper||"lines"}],paper:S().hwPaper||"lines",mode:src?"under":"free",d:Date.now()}}
 function notes(){const n=store.get("hw:notes",[]);return Array.isArray(n)?n:[]}
 let saveT=0,saveWarn=false;
 function saveDoc(now){if(!K.doc||S().hwSave===false&&!K.doc.sl)return;clearTimeout(saveT);const go=()=>{const d=K.doc;d.d=Date.now();
@@ -276,7 +272,7 @@ function saveDoc(now){if(!K.doc||S().hwSave===false&&!K.doc.sl)return;clearTimeo
     if(!d.pages.some(p=>p.st.length)&&!notes().some(n=>n.id===d.id))return;
     const l=notes().filter(n=>n.id!==d.id);l.unshift(pack);
     for(let k=l.length;k>=1;k--){try{store.set("hw:notes",l.slice(0,Math.min(k,30)));if(store.get("hw:notes",[]).length)return}catch(e){}}
-    if(!saveWarn){saveWarn=true;toast("Brak miejsca na zapis kartek – usuń stare w „Kartki A4”","alert")}};
+    if(!saveWarn){saveWarn=true;toast("Brak miejsca na kartki. Usuń stare w „Kartki A4”","alert")}};
   now?go():(saveT=setTimeout(go,700))}
 /* geometria strony: wszystko w jednostkach szerokości strony (1 = szerokość), wysokość A4 = 1.4142 */
 function kGeo(pg){const d=K.doc,m=measureFont(),H={s:.02,m:.025,l:.031}[S().hwKSize||S().hwSize]||.025,pp=paperOf(pg||d.pages[K.pi]);
@@ -300,7 +296,7 @@ function kPaper(ctx,g,s,forImg){const pp=g.pp,W=s,Hh=1.4142*s;ctx.fillStyle="#FD
     if(pp==="lines"){ctx.strokeStyle=fa;ctx.beginPath();ctx.moveTo(0,b);ctx.lineTo(W,b);ctx.stroke()}
     if(pp==="propisi"){ctx.strokeStyle=ln;[b-H*(g.m.cr/g.m.xr),b+H*(g.m.dr/g.m.xr)].forEach(y=>{ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()});
       ctx.strokeStyle=fa;[b,b-H].forEach((y,i)=>{ctx.setLineDash(i?[6,5]:[]);ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()});ctx.setLineDash([]);
-      if(S().hwGuides!==false){ctx.strokeStyle=ln;const sl=SLANT[style()],t=b-H*(g.m.cr/g.m.xr),bo=b+H*(g.m.dr/g.m.xr);for(let x=-200;x<W+200;x+=H*.9){ctx.beginPath();ctx.moveTo(x-(bo-b)*sl,bo);ctx.lineTo(x+(b-t)*sl,t);ctx.stroke()}}}});
+      {ctx.strokeStyle=ln;const sl=SLANT[style()],t=b-H*(g.m.cr/g.m.xr),bo=b+H*(g.m.dr/g.m.xr);for(let x=-200;x<W+200;x+=H*.9){ctx.beginPath();ctx.moveTo(x-(bo-b)*sl,bo);ctx.lineTo(x+(b-t)*sl,t);ctx.stroke()}}}});
   if(pp!=="blank"&&pp!=="grid"){ctx.strokeStyle="rgba(198,42,31,.35)";ctx.beginPath();ctx.moveTo(g.mar*s*.6,0);ctx.lineTo(g.mar*s*.6,Hh);ctx.stroke()}}
 function kDraw(){if(!K.on||!K.ctx)return;const p=K.doc.pages[K.pi],g=kLY(p),ctx=K.ctx,s=K.s;
   ctx.clearRect(0,0,s,1.4142*s);kPaper(ctx,g,s,true);
@@ -314,7 +310,7 @@ function eZones(p,g){const s=K.s,e=ELEMS.find(x=>x.id===p.elem);if(!e)return [];
 function eStrip(){const el=$("#kstrip");if(!el)return;const d=K.doc,p=d.pages[K.pi],e=ELEMS.find(x=>x.id===p.elem)||ELEMS[0];el.classList.toggle("min",!!K.min);
   el.innerHTML=K.min?`<div class="kminrow"><button type="button" class="kmini" id="kunfold">${esc(e.t)}</button><button type="button" class="kb" id="kchk" aria-label="Sprawdź">${icon("check")}</button><button type="button" class="kb" id="ken" aria-label="Następny szlaczek">${icon("right")}</button></div><div class="hwres kres" id="hwres"></div>`
    :`<div class="khead"><span class="ks">Szlaczek: <b>${esc(e.t)}</b></span><div class="seg" id="kmode">${[["trace","Po wzorze"],["under","Obok wzoru"]].map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${d.mode===v}">${l}</button>`).join("")}</div></div>
-    <div class="kacts"><button type="button" class="btn small" id="kchk">${icon("check")}<span>${scoreMode()==="view"?"Porównaj":"Sprawdź"}</span></button><button type="button" class="btn primary small" id="ken"><span>Następny szlaczek</span>${icon("right")}</button></div>
+    <div class="kacts"><button type="button" class="btn small" id="kchk">${icon("check")}<span>Sprawdź</span></button><button type="button" class="btn primary small" id="ken"><span>Następny szlaczek</span>${icon("right")}</button></div>
     <div class="hwres kres" id="hwres" aria-live="polite"></div>`}
 /* 8.67: kartka jak w aplikacji do pisania na tablecie – jasny papier, pływający pasek narzędzi (pióro z kolorem i grubością, zakreślacz, gumka, cofnij, ponów), odtwarzacz jako kapsuła, powiększanie dwoma palcami */
 const PENC=[["k","#1D2230","Czarny"],["b","#2747B8","Niebieski"],["r","#D0463E","Czerwony"],["g","#2C7A4B","Zielony"]],PENW=[[1,.7,"Cienko"],[2,1,"Średnio"],[3,1.6,"Grubo"]];
@@ -384,7 +380,7 @@ function kMount(){kUnmount();K.on=true;K.min=!!store.get("hw:kmin",false);K.z={k
     if(b.id==="kfold"||b.id==="kunfold"){K.min=!K.min;store.set("hw:kmin",K.min);const f=$("#kfold");if(f){f.classList.toggle("on",K.min);f.setAttribute("aria-label",K.min?"Pokaż tekst newsa":"Schowaj tekst newsa")}kStrip();kSize();return}
     if(b.id==="kset"){const p=$("#ksetp");p.hidden=!p.hidden;kSize();return}
     if(b.closest("#kpaper")){d.paper=b.dataset.v;$$("#kpaper button").forEach(x=>x.setAttribute("aria-pressed",x===b));const pg=d.pages[K.pi];
-      if(!pg.st.length&&!pg.bl.length)pg.paper=d.paper;else{toast("Nowy rodzaj kartki – na nowej stronie","info");d.pages.push(newPage());K.pi=d.pages.length-1}
+      if(!pg.st.length&&!pg.bl.length)pg.paper=d.paper;else{toast("Nowy rodzaj kartki zacznie się na nowej stronie","info");d.pages.push(newPage());K.pi=d.pages.length-1}
       kSize();saveDoc();return}
     kStripClick(e,b)};
   const eb=$("#ker");let et=0;eb.onpointerdown=()=>{clearTimeout(et);et=setTimeout(()=>{erHeld=true;const m=erMode()==="stroke"?"part":"stroke";store.set("hw:erm",m);K.er=true;kToolsSync();buzz(12);toast(m==="stroke"?"Gumka: cała kreska":"Gumka: fragment pod gumką","info")},500)};
@@ -412,7 +408,7 @@ function kPlay(id){const d=K.doc;if(!d||!d.say)return;const ss=String(d.say).spl
   if(buzz)buzz(6);if(was||id!=="kp0")kPlayGo();else kPlayLbl()}
 function kUnmount(){if(KP.on)kPlayStop();const o=$("#kart");if(o){o.remove();document.body.classList.remove("locked");kFull(false)}K.on=false;K.ctx=null;if(K.doc)saveDoc(true)}
 function kSize(cb){if(!K.on)return;const pg=$("#kpage");if(!pg)return;const r=pg.getBoundingClientRect(),full=S().hwKFull!==false;let aw=r.width-24;const ah=window.innerHeight-r.top-84;
-  const fingersOff=(S().hwPen||"auto")==="pen"||((S().hwPen||"auto")==="auto"&&penSeen());
+  const fingersOff=penSeen();
   /* tablet poziomo albo pisanie rysikiem na całym ekranie: strona na szerokość ekranu, przewijana palcem */
   const wide=aw>ah/1.4142*1.3||(full&&fingersOff);pg.classList.toggle("wide",wide);pg.classList.toggle("kfull",wide&&full);if(wide&&full)aw=r.width-8;
   const s=Math.floor(Math.max(260,wide?Math.min(aw,1400):Math.min(aw,ah/1.4142)));
@@ -447,7 +443,7 @@ function kZoom(k,x,y,anim){const cv=K.cv;if(!cv)return;K.z={k,x,y};cv.style.tran
 function bindK(cv){let cur=null,pid=null,erase=false,erLast=null,G=null,pan=null;const tp=new Map();
   const pos=e=>{const r=cv.getBoundingClientRect();return [(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.width]};
   const okType=e=>{if(e.pointerType==="pen"){store.set("hw:pen",true);return true}
-    if(e.pointerType==="touch"){const m=S().hwPen||"auto";if(m==="pen")return false;if(m==="auto"&&penSeen())return false;if((e.width||0)>45||(e.height||0)>45)return false}return true};
+    if(e.pointerType==="touch"){if(penSeen())return false;if((e.width||0)>45||(e.height||0)>45)return false}return true};
   const cancelStroke=()=>{if(pid==null)return;if(cur){kUndo();K.redo.pop()}else if(erase){const u=K.undo[K.undo.length-1];if(u&&u.er&&u.hit){kUndo();K.redo.pop()}else if(u&&u.er)K.undo.pop()}pid=null;cur=null;erase=false;kDraw()};
   const gStart=()=>{const [a,b]=[...tp.values()],r=cv.getBoundingClientRect(),z=K.z;G={d0:Math.hypot(a.x-b.x,a.y-b.y)||1,m0:{x:(a.x+b.x)/2,y:(a.y+b.y)/2},z0:Object.assign({},z),bx:r.left-z.x,by:r.top-z.y}};
   cv.onpointerdown=e=>{if(e.pointerType==="touch"){tp.set(e.pointerId,{x:e.clientX,y:e.clientY});if(tp.size===2){if(pid!=null&&cur)cancelStroke();else if(pid!=null)cancelStroke();pan=null;gStart();e.preventDefault();return}}
@@ -480,14 +476,14 @@ function kStrip(){if(isElemDoc())return eStrip();const el=$("#kstrip");if(!el)re
   if(K.min){el.innerHTML=`<div class="kminrow"><button type="button" class="kmini" id="kunfold" lang="ru"><span class="ks">${d0.si+1}/${d0.sents.length}</span> ${esc(d0.sents[d0.si]||"")}</button>
       ${d0.mode!=="free"?`<button type="button" class="kb" id="kchk" aria-label="Sprawdź">${icon("check")}</button>`:""}<button type="button" class="kb" id="ksn" aria-label="Następne zdanie">${icon("right")}</button></div>
     <div class="hwres kres" id="hwres" aria-live="polite"></div>`;return}
-  const d=K.doc,sent=d.sents[d.si]||"",nw=S().hwNewHi!==false?newWords(sent):[],nm=new Map(nw.map(x=>[x.w.toLowerCase(),x]));
+  const d=K.doc,sent=d.sents[d.si]||"",nw=newWords(sent),nm=new Map(nw.map(x=>[x.w.toLowerCase(),x]));
   const body=esc(sent).replace(/[А-Яа-яЁё]+(?:-[А-Яа-яЁё]+)*/g,w=>{const x=nm.get(w.toLowerCase());
     return x?`<span class="kw new" data-w="${esc(w)}">${x.r?`<small>${esc(x.r.pl.split(/[;,]/)[0].slice(0,28))}</small>`:""}${esc(w)}</span>`:`<span class="kw" data-w="${esc(w)}">${esc(w)}</span>`});
   el.innerHTML=`<div class="khead"><span class="ks">${esc(d.src||"News")} · zdanie ${d.si+1} z ${d.sents.length}</span>
       <div class="seg" id="kmode">${NMODES.map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${d.mode===v}">${l}</button>`).join("")}</div></div>
     <p class="ktext" lang="ru">${body}</p>
     <div class="kacts"><button type="button" class="btn small" id="ksp">${icon("left")}<span>Poprzednie</span></button>
-      ${d.mode!=="free"?`<button type="button" class="btn small" id="kchk">${icon("check")}<span>${scoreMode()==="view"?"Porównaj":"Sprawdź"}</span></button>`:""}
+      ${d.mode!=="free"?`<button type="button" class="btn small" id="kchk">${icon("check")}<span>Sprawdź</span></button>`:""}
       <button type="button" class="btn primary small" id="ksn"><span>Następne zdanie</span>${icon("right")}</button></div>
     <div class="hwres kres" id="hwres" aria-live="polite"></div>`;
   $("#ksp").disabled=d.si===0}
@@ -498,23 +494,12 @@ function kStripClick(e,b){const d=K.doc;
     return}
   if(b.closest("#kmode")){d.mode=b.dataset.v;const f=blockFor(d.si);if(f)f.b.mode=d.mode;kRes("");kStrip();kDraw();saveDoc();return}
   if(b.id==="ksp"&&d.si>0){d.si--;goBlock();return}
-  if(b.id==="ksn"){if(S().hwQuiz!==false&&!K.quizDone){const q=newWords(d.sents[d.si]).filter(x=>x.r);if(q.length){quiz(q.slice(0,3));return}}K.quizDone=false;
-    if(d.si<d.sents.length-1){d.si++;goBlock()}else{const z=nextSentence();if(z){d.sents.push(z[0]);if(d.si===d.sents.length-2&&!d.more){d.more=1;toast(d.src&&/News|Słuchanie|Moje/.test(d.src)?"Koniec newsa – dalej kolejne zdania":"Kolejne zdanie","info")}d.si++;goBlock();return}}if(0)toast("To było ostatnie zdanie tego newsa","info");return}
-  if(b.id==="kchk"){kCheck();return}
-  if(b.id==="kqadd"){api.news.add((K.qwords||[]).map(x=>({ru:x.r.ru,pl:x.r.pl,s:d.sents[d.si],t:d.src})));toast("Dodano do fiszek – są w „Moich plikach”");b.disabled=true;return}
-  if(b.id==="kqnext"){K.quizDone=true;kStrip();$("#ksn").click();return}
-  if(b.dataset.qa!=null){const q=K.quiz[+b.dataset.qi],ok=b.dataset.qa===q.ok;b.classList.add(ok?"okp":"badp");
-    b.parentNode.querySelectorAll("button").forEach(x=>{x.disabled=true;if(x.dataset.qa===q.ok)x.classList.add("okp")});buzz(ok?10:20);
-    K.qleft--;if(!K.qleft)$("#kqend").hidden=false;return}}
-function kWordTap(e){const w=e.target.closest(".kw");if(!w||S().hwTapWord===false||!api.news)return false;api.news.pop(w.dataset.w,K.doc.sents[K.doc.si],{src:K.doc.src});return true}
+  if(b.id==="ksn"){
+    if(d.si<d.sents.length-1){d.si++;goBlock()}else{const z=nextSentence();if(z){d.sents.push(z[0]);if(d.si===d.sents.length-2&&!d.more){d.more=1;toast(d.src&&/News|Słuchanie|Moje/.test(d.src)?"Koniec newsa. Dalej kolejne zdania":"Kolejne zdanie","info")}d.si++;goBlock();return}}if(0)toast("To było ostatnie zdanie tego newsa","info");return}
+  if(b.id==="kchk"){kCheck();return}}
+function kWordTap(e){const w=e.target.closest(".kw");if(!w||!api.news)return false;api.news.pop(w.dataset.w,K.doc.sents[K.doc.si],{src:K.doc.src});return true}
 document.addEventListener("click",e=>{if(K.on&&e.target.closest("#kstrip .kw"))kWordTap(e)});
 function goBlock(){const f=blockFor(K.doc.si);if(f)K.pi=f.pi;else K.pi=K.doc.pages.length-1;kRes("");kStrip();kSize();saveDoc()}
-function quiz(words){if(K.min){K.min=false;const f=$("#kfold");if(f)f.classList.remove("on")}const el=$("#kstrip");el.classList.remove("min");const pool=api.news.distract(30);K.quiz=words.map(x=>{const ok=x.r.pl.split(/[;]/)[0].slice(0,40);
-    const opts=shuf([ok,...shuf(pool.filter(p=>p!==ok)).slice(0,3)]);return {w:x.w,ok,opts}});K.qleft=K.quiz.length;K.qwords=words;
-  el.innerHTML=`<div class="khead"><span class="ks">Szybki test – nowe słowa z tego zdania</span></div>
-    ${K.quiz.map((q,i)=>`<div class="kq"><b lang="ru">${esc(q.w)}</b><div class="kqo">${q.opts.map(o=>`<button type="button" class="btn small" data-qi="${i}" data-qa="${esc(o)}">${esc(o)}</button>`).join("")}</div></div>`).join("")}
-    <div class="kacts" id="kqend" hidden><button type="button" class="btn small" id="kqadd">${icon("plus")}<span>Dodaj te słowa do fiszek</span></button><button type="button" class="btn primary small" id="kqnext"><span>Dalej</span>${icon("right")}</button></div>`;
-  kSize()}
 function kCheck(){const d=K.doc,f=blockFor(d.si);if(!f)return;
   const run=()=>{const g=kLY(d.pages[f.pi]),sc=K.s;LY.zones=kZones(f.b,g);P.strokes=inkSt(d.pages[K.pi]).map(st=>st.map(([x,y])=>[x*sc,y*sc]));P.item=null;P.mode=f.b.mode;check(false);K.checked=true};
   if(f.pi!==K.pi){K.pi=f.pi;kSize(run)}else run()}

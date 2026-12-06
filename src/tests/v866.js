@@ -22,7 +22,7 @@ ok("Ekran ładowania: odręczne С na marginesie (od 10.0)",await p.evaluate(()=
 await ready(p);await p.waitForTimeout(500);
 const st=await p.evaluate(()=>{const r=document.documentElement,cs=getComputedStyle(r);return {av:r.classList.contains('av'),uj:r.classList.contains('uj'),acc:r.dataset.acc,set:JSON.parse(localStorage.settings),
   bg:cs.getPropertyValue('--bg').trim(),red:cs.getPropertyValue('--red').trim(),sans:getComputedStyle(document.body).fontFamily,map:!!document.getElementById('ujmap')||!!window.EURAZJA}});
-ok("Po aktualizacji: Awangarda zamiast Uniwersyteckiego",st.av&&!st.uj&&st.acc==="av"&&!("design" in st.set)&&st.set.accentC==="av",JSON.stringify([st.acc,st.set.design]));
+ok("Po aktualizacji: Awangarda zamiast Uniwersyteckiego",st.av&&!st.uj&&st.acc==="av"&&!("design" in st.set),JSON.stringify([st.acc,st.set.design]));
 ok("Ciemny: nocny granat, czerwień marginesu (od 10.0)",st.bg==="#0F1218"&&st.red==="#E26A62",st.bg+" "+st.red);
 ok("Bez mapy i medalionów UJ",!st.map);
 ok("Tekst w kroju Onest",/^"AV Sans"/.test(st.sans),st.sans);

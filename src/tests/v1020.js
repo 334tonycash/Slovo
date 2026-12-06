@@ -1,0 +1,51 @@
+// 10.2: mniej ustawień i elementów, teksty bez dublowania – OK / BŁĄD
+const {chromium}=require('playwright');
+const U=process.env.APP_URL||'http://localhost:8790/index.html';
+const GONE="bgMove homeChrome resPlain devMode orbPos gearPos groupCount homeProgress selfDot loadWait loadSkip start accentC deckBar fsBtn wChips exNav exLevels tab_teoria cardTag counter fsSwipe optCount exSort hwAnim hwGuides hwScore hwPen hwNewsMode hwNewHi hwTapWord hwQuiz".split(" ");
+(async()=>{const b=await chromium.launch();const errs=[];let fails=0;
+const ok=(n,c,info)=>{if(!c)fails++;console.log((c?"OK   ":"BŁĄD ")+n+(info?" – "+info:""))};
+const c=await b.newContext({viewport:{width:430,height:900},hasTouch:true});await c.route(/^https?:\/\/(?!localhost)/,r=>r.abort());
+await c.addInitScript(k=>{if(sessionStorage.i)return;sessionStorage.i=1;localStorage.setItem('intro:done','true');const s={v868:true,start:"resume",gearPos:"bottom",fsSwipe:"nav",deckBar:true,accentC:"red"};k.forEach(x=>{if(!(x in s))s[x]=true});localStorage.setItem('settings',JSON.stringify(s))},GONE);
+const p=await c.newPage();p.on('pageerror',e=>errs.push(e.message));await p.goto(U);await p.waitForFunction(()=>!document.getElementById('splash'),null,{timeout:25000});
+const go=async(h,ms=900)=>{await p.evaluate(x=>location.hash=x,h);await p.waitForTimeout(ms)};
+try{
+const st=await p.evaluate(()=>JSON.parse(localStorage.getItem('settings')||"{}"));
+const left=GONE.filter(k=>k in st);
+ok("Migracja v1020 usuwa stare ustawienia",st.v1020===true&&!left.length,left.join(","));
+await go('',800);
+ok("Start: menu z kółkami mimo starego „start: resume”",!!(await p.$('.home3')));
+ok("Zębatka w nagłówku",!!(await p.$('header #gear, .appbar #gear, #gear')));
+const txt={};for(const pg of ["wyglad","tlo","menu","fisz","cw","pismo","adv","tts","ai","sync","bk","dzo","dzadv"]){await go('ustawienia/'+pg,500);txt[pg]=await p.evaluate(()=>document.querySelector('main, #app').innerText+" "+[...document.querySelectorAll('[data-info]')].map(e=>e.dataset.info).join(" "))}
+const all=Object.values(txt).join("\n");
+for(const w of ["Układ","Kolor akcentu","Przy uruchomieniu","Ekran ładowania","Wygląd ekranów","Sekcje tematu","Licznik","Czym piszesz","Przepisywanie newsów"])ok("Brak ustawienia „"+w+"”",!all.includes(w));
+ok("Bez „jak dotąd”",!/jak dotąd/.test(all));
+ok("Informacje: czcionki PT Serif i Onest",/PT Serif/.test(txt.adv)&&/Onest/.test(txt.adv)&&!/PT Sans/.test(txt.adv));
+ok("Motyw automatyczny bez opisu „jak w telefonie”",!/jak w telefonie/.test(txt.wyglad));
+await go('ekonomia',1200);
+ok("Temat: bez paska talii, przycisku pełnego ekranu i filtrów słówek",!(await p.$('#deckbtn'))&&!(await p.$('#ffull'))&&!(await p.$('#wsrc')));
+ok("Temat: zakładki sekcji zawsze widoczne",(await p.$$('.tab')).length>=4);
+await go('ekonomia/full',1400);
+ok("Pełny ekran fiszek: ocenianie Umiem / Nie umiem",!!(await p.$('.ovl.open #fsyes, .ovl.open [id^=fs][id$=yes], #fsyes'))||(await p.evaluate(()=>/Umiem/.test(document.body.innerText))));
+await p.keyboard.press('Escape');await go('',600);
+await go('pismo',2500);
+const inf=await p.$$eval('.appbar-in [data-info]',e=>e.map(x=>x.dataset.info));
+ok("Pismo ręczne: jedno ⓘ bez powtórzonego tekstu",inf.length===1&&inf[0].split("Pisz rysikiem").length===2,JSON.stringify(inf));
+await go('pliki',1200);
+const pl=await p.evaluate(()=>document.body.innerHTML.split("Kartki A4 pisane rysikiem").length-1);
+ok("Moje pliki: opis kartek najwyżej raz",pl<=1,String(pl));
+const lsub=await p.evaluate(()=>document.body.innerText.includes("na zawsze"));
+ok("Moje pliki: bez „na zawsze”",!lsub);
+await go('ustawienia',900);
+const hs=await p.$$eval('main h3.ios-h',e=>e.map(x=>x.textContent.trim()));
+ok("Ustawienia: bez grup z jednym wierszem o tej samej nazwie",!hs.includes("Asystent AI")&&!hs.includes("Kopia i zaawansowane")&&hs.includes("Więcej"),hs.join("|"));
+const lg=await p.evaluate(()=>{const ab=[...document.querySelectorAll('#app .appbar')].pop();return ab.classList.contains('lgt')&&getComputedStyle(ab.querySelector('.appbar-title b')).opacity==="0"});
+ok("Tytuł paska schowany, gdy pod spodem ten sam nagłówek",lg);
+await p.mouse.wheel(0,700);await p.waitForTimeout(500);
+ok("Tytuł paska wraca po przewinięciu nagłówka",await p.evaluate(()=>[...document.querySelectorAll('#app .appbar')].pop().classList.contains('past')));
+await go('ekonomia',1200);await p.click('.tab[data-tab="cwiczenia"]');await p.waitForTimeout(800);
+ok("Ćwiczenia: bez widocznego nagłówka powtarzającego zakładkę",await p.evaluate(()=>{const h=document.querySelector('#cwiczenia .sechead h2');return !!h&&h.getBoundingClientRect().height<2}));
+await go('nadzis/fiszki',1200);
+ok("Fiszki dnia: nazwa nie powtarza się w podtytule i liście",await p.evaluate(()=>!/Fiszki dnia ·/.test(document.querySelector('.lsub').textContent)&&!document.querySelector('#wres .group h3')));
+}catch(e){ok("wyjątek",false,e.message)}
+ok("Bez błędów JS",!errs.length,errs.slice(0,3).join(" | "));
+await b.close();console.log(fails?"BŁĘDY: "+fails:"WSZYSTKO OK");process.exit(fails?1:0)})();

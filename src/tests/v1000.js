@@ -30,7 +30,7 @@ ok("Bez klinów i wchodzenia kart po kolei",await p.evaluate(()=>getComputedStyl
 await go(p,'odmiana',1000);
 ok("Gra: nagłówek na liniaturze, bez numeru i etykiety",await p.evaluate(()=>{const g=document.querySelector('.gq2');return !!g&&/repeating-linear-gradient/.test(getComputedStyle(g).backgroundImage)&&!g.querySelector('.gnum,.gkick')&&getComputedStyle(g,'::before').content==="none"}));
 await go(p,'ustawienia/adv',1000);
-ok("Kolor akcentu „Atrament” domyślny",await p.evaluate(()=>{const s=document.querySelector('.swatch[data-v="av"]');return !!s&&s.getAttribute('aria-pressed')==="true"&&/Atrament/.test(s.getAttribute('aria-label')||s.title||s.textContent)}));
+ok("Akcent „Atrament” (#2747B8)",await p.evaluate(()=>document.documentElement.dataset.acc==="av"&&/2747b8/i.test(getComputedStyle(document.documentElement).getPropertyValue('--acc'))));
 const d=await page('dark');await ready(d);await d.waitForTimeout(400);
 const dk=await d.evaluate(()=>{const cs=getComputedStyle(document.documentElement);return ['--bg','--surface','--ink','--accent','--on-accent'].map(k=>cs.getPropertyValue(k).trim())});
 ok("Ciemny: nocny granat i jasny atrament",JSON.stringify(dk)===JSON.stringify(["#0F1218","#171B23","#E7EAF2","#8EA6FF","#0F1218"]),JSON.stringify(dk));

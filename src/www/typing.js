@@ -225,7 +225,7 @@ function view(mode){
     <div style="height:calc(88px + env(safe-area-inset-bottom,0px))"></div>`;
   const statsH=`<div class="setgroup">
       ${best.length?`<h3>Rekordy</h3><div class="opts">${best.slice(0,8).map(([k,v])=>`<div class="opt" style="cursor:default"><span class="ot"><b>${v.cpm} zn/min</b><small>${esc(recLabel(k))} · poprawność ${v.acc}% · ${new Date(v.date).toLocaleDateString("pl-PL")}</small></span></div>`).join("")}</div>`
-        :`<div class="emptybox"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg><b>Jeszcze nie ma rekordów</b><p>Zrób pierwszą rundę – wynik i rekordy pojawią się tutaj.</p><a class="btn primary small" href="#pisanie/runda">Zacznij pierwszą rundę</a></div>`}
+        :`<div class="emptybox"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg><b>Jeszcze nie ma rekordów</b><p>Tu pojawią się wyniki i rekordy.</p><a class="btn primary small" href="#pisanie/runda">Zacznij pierwszą rundę</a></div>`}
       ${stats.hist.length?`<h3>Ostatnie rundy</h3><div class="opts">${stats.hist.slice(-5).reverse().map(h=>`<div class="opt" style="cursor:default"><span class="ot"><b>${h.cpm} zn/min · ${h.acc}%</b><small>${esc(recLabel(h.k))} · ${h.items} ${plural(h.items,"pozycja","pozycje","pozycji")} · ${fmtClock(h.ms)}</small></span></div>`).join("")}</div>`:""}
       ${topLetters.length?`<h3>Litery, w których mylisz się najczęściej</h3><div class="chips">${topLetters.map(([l,n])=>`<span class="pill warnp" style="font-size:1.0625rem">${esc(l)} <span style="font-weight:400">${n}</span></span>`).join("")}</div>`:""}
       ${missN?`<p class="note">Słowa do powtórki: <b>${missN}</b></p>`:""}
@@ -236,7 +236,7 @@ function view(mode){
   if(mode==="stats")return `<div class="sechead"><h2>Statystyki</h2></div>`+statsH;
   const rec=best[0],last=stats.hist[stats.hist.length-1];
   const sq=(ic,c)=>`<span class="sq" style="background:${c}">${icon(ic)}</span>`;
-  return `<div class="sechead"><h2>Klawiatura</h2></div>
+  return `<div class="sechead tabhead"><h2>Klawiatura</h2></div>
     <div class="tyhero" role="radiogroup" aria-label="Zadanie">
       <button type="button" class="tytile" role="radio" data-task="copy" aria-checked="${cfg.task==="copy"}" style="--oc:var(--c-pis)"><span class="tyem" lang="ru">Аа</span><b>Przepisuj</b><small>Widzisz rosyjski – piszesz to samo</small>${icon("check","tyok")}</button>
       <button type="button" class="tytile" role="radio" data-task="translate" aria-checked="${cfg.task==="translate"}" style="--oc:var(--c-dzis)"><span class="tyem">PL<span>→</span><span lang="ru">РУ</span></span><b>Pisz z polskiego</b><small>Widzisz polski – piszesz po rosyjsku</small>${icon("check","tyok")}</button>
@@ -254,7 +254,7 @@ function paramHTML(){
   if(cfg.mode==="count")return chipsHTML("tcnt",[["10","10"],["20","20"],["50","50"]],String(cfg.cnt));
   return `<p class="note">Słowa lecą bez przerwy. Kończysz przyciskiem „Zakończ”.</p>`;
 }
-const KIND_D={words:"Pojedyncze słowa, np. суд, приговор, тюрьма.",phrases:"Krótkie wyrażenia, np. вынести приговор.",sentences:"Całe zdania ze spacjami i znakami interpunkcyjnymi.",mix:"Na zmianę: raz słowo, raz wyrażenie, raz zdanie – w losowej kolejności.",auto:"Zaczynasz od krótkich słów. Gdy piszesz szybko i bez błędów, aplikacja sama przechodzi do dłuższych słów, wyrażeń i zdań – a gdy idzie gorzej, wraca poziom niżej."};
+const KIND_D={words:"Pojedyncze słowa, np. суд, приговор, тюрьма.",phrases:"Krótkie wyrażenia, np. вынести приговор.",sentences:"Całe zdania ze spacjami i znakami interpunkcyjnymi.",mix:"Słowa, wyrażenia i zdania na zmianę, w losowej kolejności.",auto:"Zaczynasz od krótkich słów. Gdy piszesz szybko i bez błędów, aplikacja sama przechodzi do dłuższych słów, wyrażeń i zdań – a gdy idzie gorzej, wraca poziom niżej."};
 const HARD_D={off:"Wszystkie słowa losują się tak samo.",more:"Słowa z wybranymi trudnościami pojawiają się kilka razy częściej, ale łatwe też się zdarzają.",only:"Tylko słowa z wybranymi trudnościami. Pod słowem w trakcie rundy widać, co w nim trudnego."};
 const STRICT_D={0:"Litery ё i е są równoważne, wielkość liter nie ma znaczenia, a przecinki, kropki i myślniki aplikacja wpisuje za Ciebie.",1:"Każdy znak z klawiatury musi się zgadzać: ё, wielkie litery, przecinki i kropki. Znaki, których nie ma na klawiaturze (« » — :), aplikacja wpisuje sama."};
 
@@ -272,7 +272,7 @@ function render(root,mode){
     const base=cfg.kind==="auto"||cfg.kind==="mix"?P.words.concat(P.phrases,P.sentences):P[cfg.kind];
     HARD_IDS.forEach(id=>{const el=$(`[data-cn="${id}"]`);if(el)el.textContent=base.filter(x=>catsOf(x).includes(id)).length});
     const hardN=base.filter(x=>hardScore(x)>0).length;
-    const st=$("#tstart");st.disabled=!n||(cfg.hard==="only"&&!hardN);$("#tstartsub").textContent=n?`${MODE_L[cfg.mode]}${cfg.mode==="time"?" · "+fmtDur(cfg.dur):cfg.mode==="count"?" · "+cfg.cnt:""} · ${KIND_L[cfg.kind]}${cfg.hard==="only"?` · tylko trudne (${hardN})`:cfg.hard==="more"?" · częściej trudne":""}`:"Brak pozycji – włącz źródło słów";
+    const st=$("#tstart");st.disabled=!n||(cfg.hard==="only"&&!hardN);$("#tstartsub").textContent=n?`${MODE_L[cfg.mode]}${cfg.mode==="time"?" · "+fmtDur(cfg.dur):cfg.mode==="count"?" · "+cfg.cnt:""} · ${KIND_L[cfg.kind]}${cfg.hard==="only"?` · tylko trudne (${hardN})`:cfg.hard==="more"?" · częściej trudne":""}`:"Brak pozycji. Włącz źródło słów";
     if(n&&cfg.hard==="only"&&!hardN)$("#tstartsub").textContent="Brak słów z wybranymi trudnościami";
     bindParam()};
   const bindParam=()=>{const d=$("#tdur"),c=$("#tcnt");
@@ -573,7 +573,7 @@ function finish(early){
       <div><b>${R.errors}</b><span>${plural(R.errors,"błąd","błędy","błędów")}</span></div>
       <div><b>${fmtClock(ms)}</b><span>czas</span></div>
     </div>
-    ${!valid?`<p class="note" style="text-align:center">Runda była za krótka, żeby zapisać wynik.</p>`:early&&cfg.mode!=="endless"?`<p class="note" style="text-align:center">Runda przerwana – wynik zapisany w historii, ale nie liczy się do rekordu.</p>`:!recOk?`<p class="note" style="text-align:center">Rekordy liczą się od 30 sekund albo 5 pozycji.</p>`:""}
+    ${!valid?`<p class="note" style="text-align:center">Runda była za krótka, żeby zapisać wynik.</p>`:early&&cfg.mode!=="endless"?`<p class="note" style="text-align:center">Runda przerwana. Wynik trafił do historii, ale nie liczy się do rekordu.</p>`:!recOk?`<p class="note" style="text-align:center">Rekordy liczą się od 30 sekund albo 5 pozycji.</p>`:""}
     ${R.skipped?`<p class="note" style="text-align:center">Pominięte: ${R.skipped}</p>`:""}
     ${errs.length?`<div class="block"><span class="label">Słowa z błędami${cfg.repeat?" – wrócą częściej":""}</span><div class="list">${errs.map(x=>`<div class="wrow"><div class="wmain"><span class="ru" lang="ru">${esc(x.ru)}</span><span class="pl">${esc(x.pl||(x.lpl?x.lem+" – "+x.lpl:""))}</span></div></div>`).join("")}</div></div>`:""}
     <div class="acts"><button type="button" class="btn" id="tback">Zmień ustawienia</button><button type="button" class="btn primary" id="tagain">Jeszcze raz</button></div>

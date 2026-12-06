@@ -24,7 +24,7 @@ const store={get(k,d){try{const v=localStorage.getItem(k);if(!v)return d;const x
     if(d&&typeof d==="object")return x&&typeof x==="object"&&!Array.isArray(x)?x:d;
     if(typeof d==="string"||typeof d==="number"||typeof d==="boolean")return typeof x===typeof d?x:d;
     return x==null?d:x}catch(e){return d}},
-  set(k,v){try{localStorage.setItem(k,JSON.stringify(v));if(SYNC_HOOK)SYNC_HOOK(k)}catch(e){if(!store._warned){store._warned=true;setTimeout(()=>{try{toast("Nie udało się zapisać postępu – pamięć telefonu może być pełna","alert")}catch(_){}},0)}}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v));if(SYNC_HOOK)SYNC_HOOK(k)}catch(e){if(!store._warned){store._warned=true;setTimeout(()=>{try{toast("Nie udało się zapisać postępu. Pamięć telefonu może być pełna","alert")}catch(_){}},0)}}},
   del(k){try{localStorage.removeItem(k);if(SYNC_HOOK)SYNC_HOOK(k)}catch(e){}}};
 let SYNC_HOOK=null,VIEW_T0=Date.now();/* 8.38: synchronizacja zapisuje, kiedy zmienił się każdy klucz postępu */
 const PERS=["я","ты","он / она / оно","мы","вы","они"];
@@ -50,17 +50,19 @@ function highlight(text,q){
 
 /* ---------- Ustawienia ---------- */
 /* domyślne ustawienia po instalacji (8.42: zestaw Oskara z 28.11.2026, bez zdjęcia tła) */
-const DEFAULTS={"voice":"piper","pvoice":"dmitri","aiTr":true,"aiWhy":true,"nfDone":"ok","odmKind":"std","odmSteps":"case","odmCases":"all","odmC1":true,"odmC2":true,"odmC3":true,"odmC4":true,"odmC5":true,"ntSound":"dzwonek","ntProv":true,"ntFact":true,"ntAkt":true,"homeChrome":"faint","resPlain":true,"dateLang":"ru","dateNum":"both","loadWait":"limit","loadSkip":true,"hz":"max","bg":"tram","bgWhere":"start","bgMove":true,"bgDim":"h","bgBlur":"s","histDays":"30","calDays":"30","notif":true,"ntOn1":true,"ntOn2":true,"ntOn3":true,"ntT1":"08:00","ntT2":"14:00","ntT3":"20:00","ntWeather":true,"ntWord":true,"start":"menu","flip":"flip","cardTag":"hide","homeProgress":false,"fsSwipe":"judge","counter":"split","theme":"dark","textSize":"s","accents":true,"ttsRate":"n","exKbd":true,"fquiz":false,"gearPos":"top","orbPos":"center","ansMode":"click","pickMode":"form","showTyping":true,"showDykt":true,"showDaily":true,"groupCount":false,"selfDot":false,"tab_teoria":true,"tab_slowka":true,"tab_teksty":true,"tab_czasowniki":true,"tab_cwiczenia":true,"tab_fiszki":true,"umiem":false,"games":false,"txTasks":false,"ctxCard":false,"exam":false,"examLen":"30","exLevels":true,"exSort":"level","exRule":true,"exSelf":true,"drillOn":true,"optCount":"6","tileFakes":true,"slMode":"pen","hwStyle":"adult","hwTrace":true,"hwCopy":true,"hwMem":true,"hwAnim":true,"hwScore":"hist","hwPen":"auto","hwSize":"m","hwGuides":true,"hwPaper":"lines","hwNewsMode":"trace","hwNewHi":true,"hwTapWord":true,"hwQuiz":false,"hwSave":true,"hwKSize":"m","hwKFull":true,"hwKGuard":true,"accentC":"av","lkPrep":"topic","lkLong":"first","sound":true,"haptics":true,"celebrate":true,"showStreak":true,"odmMode":"click","odmLevel":"hard","streakFisz":true,"streakOdm":true,"streakNews":true,"streakSluch":false,"wChips":false,"deckBar":false,"fsBtn":false,"exNav":false,"v60":true,"dailyN":"25","newsN":"3","srcMeduza":true,"srcSwoboda":true,"showFiles":true,"showStudia":true,"showNauka":true,"showGram":true,"offDays":"7","devMode":"auto","showBadges":true,"goalC":"20","goalR":"1","goalW":"1","v29":true,"v31":true,"v41":true,"v51":true,"v511":true,"order1":["files","sec:N","sec:S"],"v612":true,"v616":true};
+const DEFAULTS={"voice":"piper","pvoice":"dmitri","aiTr":true,"aiWhy":true,"nfDone":"ok","odmKind":"std","odmSteps":"case","odmCases":"all","odmC1":true,"odmC2":true,"odmC3":true,"odmC4":true,"odmC5":true,"ntSound":"dzwonek","ntProv":true,"ntFact":true,"ntAkt":true,"dateLang":"ru","dateNum":"both","hz":"max","bg":"tram","bgWhere":"start","bgDim":"h","bgBlur":"s","histDays":"30","calDays":"30","notif":true,"ntOn1":true,"ntOn2":true,"ntOn3":true,"ntT1":"08:00","ntT2":"14:00","ntT3":"20:00","ntWeather":true,"ntWord":true,"flip":"flip","theme":"dark","textSize":"s","accents":true,"ttsRate":"n","exKbd":true,"fquiz":false,"ansMode":"click","pickMode":"form","showTyping":true,"showDykt":true,"showDaily":true,"umiem":false,"games":false,"txTasks":false,"ctxCard":false,"exam":false,"examLen":"30","exRule":true,"exSelf":true,"drillOn":true,"tileFakes":true,"slMode":"pen","hwStyle":"adult","hwTrace":true,"hwCopy":true,"hwMem":true,"hwSize":"m","hwPaper":"lines","hwSave":true,"hwKSize":"m","hwKFull":true,"hwKGuard":true,"lkPrep":"topic","lkLong":"first","sound":true,"haptics":true,"celebrate":true,"showStreak":true,"odmMode":"click","odmLevel":"hard","streakFisz":true,"streakOdm":true,"streakNews":true,"streakSluch":false,"v60":true,"dailyN":"25","newsN":"3","srcMeduza":true,"srcSwoboda":true,"showFiles":true,"showStudia":true,"showNauka":true,"showGram":true,"offDays":"7","showBadges":true,"goalC":"20","goalR":"1","goalW":"1","v29":true,"v31":true,"v41":true,"v51":true,"v511":true,"order1":["files","sec:N","sec:S"],"v612":true,"v616":true};
 let S=Object.assign({},DEFAULTS,store.get("settings",{}));
 /* migracje z wersji 2.9–5.27 usunięte w 7.6 – wszystkie urządzenia je przeszły */
 /* 6.0: czysty wygląd z projektu także w zainstalowanej aplikacji (postęp i pozostałe ustawienia zostają) */
-if(!S.v60){Object.assign(S,{exLevels:false,cardTag:"hide",counter:"split",groupCount:false,homeProgress:false,selfDot:false,umiem:false,games:false,txTasks:false,wChips:false,deckBar:false,fsBtn:false,exNav:false,gearPos:"top",orbPos:"center",v60:true});store.set("settings",S)}
+if(!S.v60){Object.assign(S,{umiem:false,games:false,txTasks:false,v60:true});store.set("settings",S)}
 /* 6.16: Słuchanie dnia nie jest potrzebne do serii */
 if(!S.v616){S.streakSluch=false;S.v616=true;store.set("settings",S)}
 /* 8.57: Słuchanie dnia – notatka rysikiem na kartce A4 jako domyślna */
 if(!S.v857){S.slMode="pen";S.v857=true;store.set("settings",S)}
 /* 8.68: Awangarda jedynym stylem, akcent czerwony */
-if(!S.v868){S.bgWhere="start";S.accentC="av";["design","bgAll","bgBlobs","orbStyle","v863","v864","v866"].forEach(k=>delete S[k]);S.v868=true;store.set("settings",S)}
+if(!S.v868){S.bgWhere="start";["design","bgAll","bgBlobs","orbStyle","v863","v864","v866"].forEach(k=>delete S[k]);S.v868=true;store.set("settings",S)}
+/* 10.2: usunięte ustawienia – jedna stała wersja zamiast wyboru */
+if(!S.v1020){"bgMove homeChrome resPlain devMode orbPos gearPos groupCount homeProgress selfDot loadWait loadSkip start accentC deckBar fsBtn wChips exNav exLevels tab_teoria tab_slowka tab_teksty tab_czasowniki tab_cwiczenia tab_fiszki cardTag counter fsSwipe optCount exSort hwAnim hwGuides hwScore hwPen hwNewsMode hwNewHi hwTapWord hwQuiz".split(" ").forEach(k=>delete S[k]);S.v1020=true;store.set("settings",S)}
 /* 8.65: głos bez czekania – jednorazowo nagrywa się wszystko, potem otwarte tematy; długie teksty od pierwszego zdania */
 if(!S.v865){S.lkPrep="topic";S.lkLong="first";S.v865=true;store.set("settings",S)}
 /* 6.12: trudniejsza Odmiana dnia jako domyślna */
@@ -72,7 +74,7 @@ function detectDevice(){const mm=q=>{try{return matchMedia(q).matches}catch(e){r
   const coarse=mm("(pointer:coarse)"),hover=mm("(hover:hover)")&&mm("(pointer:fine)"),sw=Math.min(screen.width||innerWidth,screen.height||innerHeight),w=innerWidth;
   if(window.AndroidApp||coarse||/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&!hover))return sw>=600?"tablet":"phone";
   return w<600?"phone":hover||w>=1100?"desktop":"tablet"}
-function applyDevice(){const r=document.documentElement,d=["phone","tablet","desktop"].includes(S.devMode)?S.devMode:detectDevice();
+function applyDevice(){const r=document.documentElement,d=detectDevice();
   r.dataset.dev=d;r.dataset.orient=innerWidth>innerHeight?"land":"port";r.dataset.input=matchMedia("(hover:hover) and (pointer:fine)").matches?"mouse":"touch";DEV=d}
 let DEV="phone";
 addEventListener("resize",()=>{const o=DEV;applyDevice();if(o!==DEV&&VIEW==="home"&&OL)orbit(OL.lv,OL.gi,OL.si)});
@@ -88,7 +90,7 @@ let bgObs=null;
 function bgSync(){const a=document.getElementById("app");document.documentElement.classList.toggle("bghome",!!(a&&a.querySelector(":scope > .screen.home3")))}
 function applyBg(){
   const r=document.documentElement,b=document.body;if(!b)return;
-  r.classList.remove("hc-glass","hc-faint");if(S.homeChrome==="glass"||S.homeChrome==="faint")r.classList.add("hc-"+S.homeChrome);r.classList.toggle("res-plain",!!S.resPlain);
+  
   let k=BG_DIM[S.bg]?S.bg:"none",src=k==="photo"?bgPhoto():k==="none"?"":BG_DIR+k+".webp";
   let L=document.getElementById("bgl");
   {const app=document.getElementById("app");if(!bgObs&&app){bgObs=new MutationObserver(bgSync);bgObs.observe(app,{childList:true})}bgSync()}
@@ -99,7 +101,7 @@ function applyBg(){
   L.style.setProperty("--blur",k==="photo"?(BG_BLUR[S.bgBlur]??12)+"px":"0px");
   const bi=L.children[0];if(bi._src!==src){bi.style.backgroundImage=`url("${src}")`;bi._src=src}
   const tw=L.children[1];if(!tw.childElementCount){let h="";const R=Math.random;for(let i=0;i<36;i++)h+=`<i style="left:${(R()*100).toFixed(1)}%;top:${(R()*60).toFixed(1)}%;--t:${(3+R()*5).toFixed(1)}s;--dl:-${(R()*8).toFixed(1)}s;--s:${(.6+R()*.9).toFixed(2)}"></i>`;tw.innerHTML=h}
-  r.classList.add("hasbg");r.classList.toggle("bgmove",S.bgMove!==false);const w=S.bgWhere||"start";r.classList.toggle("bgall",w!=="start");r.classList.toggle("bgsoft",w==="soft");
+  r.classList.add("hasbg");const w=S.bgWhere||"start";r.classList.toggle("bgall",w!=="start");r.classList.toggle("bgsoft",w==="soft");
   bgSync()}
 /* Android: wybór zdjęcia/pliku albo „Zapisz jako” – start(A) otwiera okno systemu, cb(wynik) albo cb(null) po anulowaniu */
 function pickWait(start,cb){const A=window.AndroidPick;try{start(A)}catch(e){cb(null);return}
@@ -126,7 +128,7 @@ function bgShrink(url,cb){const im=new Image();im.onload=()=>{const M=1100,sc=Ma
   const c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").drawImage(im,0,0,w,h);let u="";try{u=c.toDataURL("image/jpeg",.8)}catch(e){}cb(u)};im.onerror=()=>cb("");im.src=url}
 function bgPick(after){
   const done=d=>{if(!d){toast("Nie udało się wczytać zdjęcia","alert");return}bgShrink(d,u=>{if(!u){toast("Nie udało się wczytać zdjęcia","alert");return}
-    try{localStorage.setItem("bg:photo",u)}catch(e){toast("Zdjęcie się nie zmieściło – wybierz inne","alert");return}
+    try{localStorage.setItem("bg:photo",u)}catch(e){toast("Zdjęcie się nie zmieściło. Wybierz inne","alert");return}
     S.bg="photo";saveSettings();applyBg();buzz(6);if(after)after()})};
   if(window.AndroidPick){pickWait(A=>A.pick(),d=>{if(d!=null)done(d)});return}
   const i=document.createElement("input");i.type="file";i.accept="image/*";i.style.display="none";document.body.appendChild(i);
@@ -196,7 +198,7 @@ const TTS_RATE={s:.7,n:.9,f:1.05};
 const LK=()=>window.SlovoLektor;let LK_FAIL=false;
 const lkOn=()=>S.voice==="piper"&&!LK_FAIL&&!!LK()&&LK().hasVoice(S.pvoice);
 const lkLs=()=>.9/(TTS_RATE[S.ttsRate]||.9);
-function lkSay(text,done,fallback){LK().say(text,{voice:S.pvoice,ls:lkLs(),fast:S.lkLong!=="whole"},done,e=>{if(e&&e.message==="stop")return;LK_FAIL=true;toast("Naturalny głos nie działa na tym urządzeniu – czyta syntezator telefonu","alert");fallback()})}
+function lkSay(text,done,fallback){LK().say(text,{voice:S.pvoice,ls:lkLs(),fast:S.lkLong!=="whole"},done,e=>{if(e&&e.message==="stop")return;LK_FAIL=true;toast("Naturalny głos nie działa na tym urządzeniu. Czyta syntezator telefonu","alert");fallback()})}
 /* rosyjski głos: najpierw zapisany w urządzeniu (działa bez internetu) */
 /* 8.65: głos bez czekania – nagrania przygotowane w tle i zapisane na stałe w telefonie.
    Przy pierwszym uruchomieniu – całe słownictwo (raz), potem przy każdym starcie treści dnia i otwierane tematy (S.lkPrep „all” – zawsze wszystko);
@@ -235,7 +237,7 @@ function lkStatus(){const st=LK().stored(),mb=st.bytes/1048576;
 function ruVoice(ss){const v=(ss||window.speechSynthesis).getVoices().filter(x=>/^ru/i.test(x.lang));return v.find(x=>x.localService)||v[0]}
 function ttsOfflineNote(){if(lkOn()){const v=LK().VOICES.find(x=>x[0]===S.pvoice);return `✓ Naturalny głos „${esc(v?v[1]:S.pvoice)}” – działa bez internetu.`}try{const A=window.AndroidApp;
     if(A){const v=A.voiceOffline?A.voiceOffline():-1;
-      if(v===1)return "✓ Rosyjski głos jest w telefonie – czytanie działa bez internetu.";
+      if(v===1)return "✓ Rosyjski głos jest w telefonie, czytanie działa bez internetu.";
       if(v===0)return "Głos potrzebuje internetu. Offline: Ustawienia telefonu → Zamiana tekstu na mowę → Google → Zainstaluj dane głosowe → rosyjski.";
       return "Działa bez internetu, jeśli w telefonie jest pobrany rosyjski głos syntezatora mowy."}
     if(!window.speechSynthesis)return "Wymowa nie jest dostępna w tej przeglądarce.";
@@ -250,7 +252,7 @@ function speakSys(text){
   try{
     if(window.AndroidApp){let st=AndroidApp.ttsStatus();if(st===2&&AndroidApp.recheck)st=AndroidApp.recheck();
       if(st===1){AndroidApp.speak(text,rate);return}
-      if(st===0){toast("Syntezator mowy się uruchamia – spróbuj za chwilę","info");return}
+      if(st===0){toast("Syntezator mowy się uruchamia. Spróbuj za chwilę","info");return}
       if(st===2){openVoiceHelp();return}
       toast("Syntezator mowy nie działa w tym telefonie","alert");return}
     if(window.speechSynthesis){const ss=window.speechSynthesis,v=ruVoice(ss);
@@ -380,7 +382,6 @@ function loadSrs(t){
   if(!u||!Array.isArray(u.pl)||!Array.isArray(u.ru)){const o=store.get("unk:"+t.id,[]).filter(x=>typeof x==="string");u={pl:o.slice(),ru:o.slice()};store.set("unk2:"+t.id,u)}
   return {s,u};
 }
-function topicProgress(t){const cards=uniqCards(deckOf(t)),m=loadSrs(t).s.pl;return cards.length?cards.filter(c=>m[c.id]&&m[c.id][0]>0).length/cards.length:0}
 const exKey=t=>"ex:"+t.id;
 
 /* ---------- Komunikat (snackbar na dole): nie przerywa; czas zależy od długości tekstu (2,5–6 s) ---------- */
@@ -410,7 +411,7 @@ function goBack(){history.length>1?history.back():(location.hash="")}
    EKRAN TEMATÓW – tylko tematy (postęp/numery do włączenia w Ustawieniach)
    ====================================================================== */
 const GROUPS=["Studia eurazjatyckie","Rosjoznawstwo","Gramatyka"];
-const VERSION="10.1";
+const VERSION="10.2";
 function greeting(){const h=new Date().getHours();return h>=5&&h<18?"Добрый день":"Добрый вечер"}
 /* ---------- Menu główne: kółka na orbicie ----------
    poziom 0: „Начать”; 1: Studia / Nauka / Moje pliki (#o); 2: sekcja (#o/S, #o/N); 3: tematy kierunku (#o/<nr>); 4: podgrupa (#o/<nr>/<nr>). */
@@ -430,14 +431,14 @@ function home(lv,gi,si){
     closeOverlays(true);VIEW="home";T=null;saveLast();
     const anim=enterClass(0);
     document.title="Slovo";document.body.classList.add("nonav");
-    const gt=S.gearPos==="top",gear=`<button class="gearbtn" id="gear" aria-label="Ustawienia">${icon("gear")}<span>Ustawienia</span></button>`,sk=streak6();
+    const gear=`<button class="gearbtn" id="gear" aria-label="Ustawienia">${icon("gear")}<span>Ustawienia</span></button>`,sk=streak6();
     /* 8.3: przycisk zadań dnia – pierścień postępu wokół płomienia, licznik i seria */
     const pill=S.showStreak===false?"<span></span>":(()=>{let dt={items:[],n:0,all:false};try{dt=dayTasks()}catch(e){}const n=dt.items.length,d=dt.n,all=n&&dt.all,p=n?Math.round(d/n*100):0;
       return `<button type="button" class="streakpill taskpill${all?" done":""}${sk.n?"":" cold"}" id="spill" aria-label="${all?"Dzień zaliczony":"Zadania dnia"}: ${d} z ${n}, seria ${sk.n} ${plural(sk.n,"dzień","dni","dni")}. Otwórz Na dziś">
         <span class="tring" style="--p:${p}"><span class="fl">${icon("flame")}</span></span><span class="tt"><b>${all?"Dzień zaliczony":"Zadania dnia"}</b><small>${d} z ${n} · seria ${sk.n} ${plural(sk.n,"dzień","dni","dni")}</small></span>${icon("chev","tch")}</button>`})();
-    $("#app").innerHTML=`<div class="screen home3${gt?" gtop":""}${S.orbPos==="low"?" olow":""} ${anim}"><header class="h3head">${pill}${gt?gear:""}</header>
+    $("#app").innerHTML=`<div class="screen home3 ${anim}"><header class="h3head">${pill}${gear}</header>
       <main class="h3main"><div class="stage" id="stage"></div><div class="h3below" id="h3below"></div></main>
-      <footer class="h3foot"><div class="h3ver"><span>Wersja ${VERSION}</span><span>Made by Tony Cash</span>${location.protocol==="https:"?`<span><a href="polityka-prywatnosci.html">Prywatność</a> · <a href="warunki.html">Warunki</a></span>`:""}</div>${gt?"":gear}</footer>
+      <footer class="h3foot"><div class="h3ver"><span>Wersja ${VERSION}</span><span>Made by Tony Cash</span>${location.protocol==="https:"?`<span><a href="polityka-prywatnosci.html">Prywatność</a> · <a href="warunki.html">Warunki</a></span>`:""}</div></footer>
     </div>`;
     $("#gear").onclick=()=>{location.hash="ustawienia"};
     const sp=$("#spill");if(sp)sp.onclick=()=>{buzz(8);hpush("nadzis");route()};
@@ -500,7 +501,7 @@ function orbit(lv,gi,si){{const aw=(lv||0)>0;["spill","gear"].forEach(id=>{const
     const L1={"sec:S":{k:"sec:S",cls:"col",oc:"var(--c-studia)",html:`${icon("grad")}<b>Studia</b>`},"sec:N":{k:"sec:N",cls:"col",oc:"var(--c-nauka)",html:`${icon("pen")}<b>Nauka</b>`},"files":{k:"files",cls:"col",oc:"var(--c-pliki)",html:`${icon("folder")}<b>Moje pliki</b>`}};
     items=menuOrder("order1").filter(k=>L1[k]).map(k=>L1[k])}
   else if(lv===2){const nm=gi==="S"?"Studia":"Nauka";center={html:`${icon("back")}<b>Wstecz</b><small>${nm}</small>`,cls:"c-back c-group"+(gi==="N"?" c-gram":""),label:"Wstecz – "+nm};
-    const grp=(g,i)=>({k:"g"+i,cls:"col",oc:gCol(g),html:`${g==="Gramatyka"?icon("book"):""}<b>${esc(g)}</b>${g==="Gramatyka"||!S.groupCount?"":`<small>${TOPICS.filter(t=>gOf(t)===g).length} ${plural(TOPICS.filter(t=>gOf(t)===g).length,"temat","tematy","tematów")}</small>`}`});
+    const grp=(g,i)=>({k:"g"+i,cls:"col",oc:gCol(g),html:`${g==="Gramatyka"?icon("book"):""}<b>${esc(g)}</b>`});
     items=gi==="S"?G.map((g,i)=>[g,i]).filter(([g])=>secOfGroup(g)==="S").map(([g,i])=>grp(g,i))
       :(()=>{const N={typing:{k:"typing",cls:"col",oc:"var(--c-pis)",html:`${icon("keyboard")}<b>Pisanie cyrylicą</b>`},gry:{k:"gry",cls:"col",oc:"#AC8E68",html:`${icon("play")}<b>Gry</b><small>${GRY.length} ${plural(GRY.length,"gra","gry","gier")}</small>`},daily:{k:"daily",cls:"col",oc:"var(--c-dzis)",html:`${icon("calendar")}<b>Na dziś</b>`}};
         G.forEach((g,i)=>{if(secOfGroup(g)==="N")N["g:"+g]=grp(g,i)});
@@ -509,11 +510,10 @@ function orbit(lv,gi,si){{const aw=(lv||0)>0;["spill","gear"].forEach(id=>{const
     center=lv===4?{html:`${icon("back")}<b>Wstecz</b><small>${esc(sb)}</small>`,cls:"c-back c-group"+(g==="Gramatyka"?" c-gram":""),label:"Wstecz – "+g}:{html:`${icon("back")}<b>Wstecz</b><small>${esc(g)}</small>`,cls:"c-back c-group"+(g==="Gramatyka"?" c-gram":""),label:"Wstecz – "+(secOfGroup(g)==="N"?"Nauka":"Studia")};
     const seen=new Set;
     items=TOPICS.filter(t=>gOf(t)===g&&(lv===4?t.sub===sb:true)).filter(t=>{if(lv===4||!t.sub)return true;if(seen.has(t.sub))return false;seen.add(t.sub);return true}).map((t,i)=>{
-      if(lv===3&&t.sub){const k=subs.indexOf(t.sub),cnt=TOPICS.filter(x=>gOf(x)===g&&x.sub===t.sub).length;
-        return {k:"s"+gi+"/"+k,cls:"col",oc:gCol(g),html:`<b>${esc(t.sub)}</b>${S.groupCount?`<small>${cnt} ${plural(cnt,"temat","tematy","tematów")}</small>`:""}`}}
-      const p=S.homeProgress?Math.round(topicProgress(t)*100):null,au=(t.texts||[]).some(x=>x.audio);
-      const sr=store.get("self:"+t.id,0);
-      return {k:"t:"+t.id,cls:"b-topic"+(p!=null?" ring":""),oc:gCol(g),p,html:`<b lang="ru">${esc(t.ru)}</b><small>${esc(t.pl)}${au?" · nagrania":""}</small>${p!=null?`<em>${p}%</em>`:""}${sr&&S.selfDot?`<span class="sdot s${sr}" aria-label="Moja ocena: ${SELF_L[sr]}"></span>`:""}`}})}
+      if(lv===3&&t.sub){const k=subs.indexOf(t.sub);
+        return {k:"s"+gi+"/"+k,cls:"col",oc:gCol(g),html:`<b>${esc(t.sub)}</b>`}}
+      const au=(t.texts||[]).some(x=>x.audio);
+      return {k:"t:"+t.id,cls:"b-topic",oc:gCol(g),html:`<b lang="ru">${esc(t.ru)}</b><small>${esc(t.pl)}${au?" · nagrania":""}</small>`}})}
   const n=items.length;
   /* rozmiary: środek i satelity tak duże, jak pozwala koło – satelity nie nachodzą na siebie ani na środek */
   const c=Math.round(S0*(lv===0?.42:.18));
@@ -525,7 +525,7 @@ function orbit(lv,gi,si){{const aw=(lv||0)>0;["spill","gear"].forEach(id=>{const
   st.className="stage lv"+lv+(fwd?" fwd":" back");
   st.innerHTML=`<button type="button" class="orb center ${center.cls}" id="ocenter" aria-label="${center.label}">${center.html}</button>`+
     items.map((it,i)=>{const a=(n===2?-Math.PI*.75:-Math.PI/2)+i*2*Math.PI/n,x=Math.round(Math.cos(a)*R),y=Math.round(Math.sin(a)*R);
-      return `<button type="button" class="orb sat ${it.cls}" data-k="${esc(it.k)}" style="--x:${x}px;--y:${y}px;--i:${i}${it.p!=null?`;--p:${it.p}`:""}${it.oc?`;--oc:${it.oc}`:""}">${it.html}</button>`}).join("");
+      return `<button type="button" class="orb sat ${it.cls}" data-k="${esc(it.k)}" style="--x:${x}px;--y:${y}px;--i:${i}${it.oc?`;--oc:${it.oc}`:""}">${it.html}</button>`}).join("");
   /* dopasuj napisy: każdy wiersz tekstu musi leżeć wewnątrz koła (sprawdzane geometrycznie), czcionka maleje razem dla tytułu i podpisu */
   st.querySelectorAll(".orb").forEach(el=>fitOrb(el,el.classList.contains("center")?c:b));
   /* jednakowa wielkość napisów na wszystkich satelitach – wygląda spokojniej (mniejsza zawsze się mieści) */
@@ -824,9 +824,9 @@ function splash(){
   const end=()=>{if(LD.over)return;ldStep(1);LD.over=true;
     setTimeout(()=>{d.classList.add("out");SPLASH_UNTIL=0;const st=$("#stage");if(st)st.classList.add("on");setTimeout(()=>d.remove(),600);LD.fns.splice(0).forEach(f=>{try{f()}catch(e){}})},LD.p>=1?260:0)};
   LD.end=()=>setTimeout(end,Math.max(0,1000-(Date.now()-LD.t0)));
-  if(S.loadWait!=="all")setTimeout(end,Math.max(1000,4000-(Date.now()-LD.t0)));
+  setTimeout(end,Math.max(1000,4000-(Date.now()-LD.t0)));
   setTimeout(end,90000);
-  let taps=[];d.addEventListener("pointerdown",()=>{if(S.loadSkip===false)return;const n=Date.now();taps=taps.filter(t=>n-t<700);taps.push(n);if(taps.length>=3){buzz(8);end()}})}
+  let taps=[];d.addEventListener("pointerdown",()=>{const n=Date.now();taps=taps.filter(t=>n-t<700);taps.push(n);if(taps.length>=3){buzz(8);end()}})}
 
 /* ======================================================================
    USTAWIENIA – pogrupowane; każda opcja mówi, co się stanie
@@ -903,7 +903,7 @@ function setHilite(app){const t=SET_HL;SET_HL="";if(!t)return;
 const LK_SMP=["https://rhasspy.github.io/piper-samples/","https://raw.githubusercontent.com/rhasspy/piper-samples/master/"];let LK_AU=null;
 function lkSample(v,b){const stop=()=>{if(LK_AU){LK_AU.pause();LK_AU=null}$$(".lksmp button").forEach(x=>{x.classList.remove("on");x.setAttribute("aria-pressed","false")})};
   const was=b&&b.classList.contains("on");stop();if(was)return;if(!isOnline()){toast("Próbki głosów potrzebują internetu","alert");return}
-  stopSpeak();const go=i=>{if(i>=LK_SMP.length){stop();toast("Nie udało się odtworzyć próbki – spróbuj później","alert");return}
+  stopSpeak();const go=i=>{if(i>=LK_SMP.length){stop();toast("Nie udało się odtworzyć próbki. Spróbuj później","alert");return}
     const a=new Audio(LK_SMP[i]+"samples/ru/ru_RU/"+v+"/medium/speaker_0.mp3");LK_AU=a;a.onended=stop;a.onerror=()=>{if(LK_AU===a)go(i+1)};
     a.play().catch(()=>{if(LK_AU===a)go(i+1)})};
   if(b){b.classList.add("on");b.setAttribute("aria-pressed","true")}buzz(6);go(0)}
@@ -920,34 +920,29 @@ function lkPick(v){const L=LK(),V=L.VOICES.find(x=>x[0]===v),re=()=>{if(VIEW==="
   o.querySelector("#lkyes").onclick=()=>{closeLocal();re();
     L.download(v,(g,t)=>{const e=document.getElementById("lkp-"+v);if(e)e.textContent=`${V[2]} · pobieram… ${t?Math.round(g/t*100):0}%`})
       .then(()=>{S.pvoice=v;S.voice="piper";saveSettings();LK_FAIL=false;toast(`Głos „${V[1]}” gotowy`);re();L.warm(v).then(ok=>{if(ok&&S.pvoice===v&&VIEW==="settings")sayRaw("Добрый день! Это мой голос.",()=>{})})})
-      .catch(()=>{toast("Nie udało się pobrać głosu – spróbuj jeszcze raz","alert");re()})}}
+      .catch(()=>{toast("Nie udało się pobrać głosu. Spróbuj jeszcze raz","alert");re()})}}
 const sq=(ic,c)=>`<span class="sq" style="background:${c}">${icon(ic)}</span>`;
 const SETPAGES={
   "":{t:"Ustawienia",groups:[
-    {h:"Konto i synchronizacja",items:[{go:"sync",val:()=>syncOn()?"Włączona":"Wyłączona"}]},
+    {h:"Postęp i synchronizacja",items:[{go:"sync",val:()=>syncOn()?"Włączona":"Wyłączona"},{go:"bk"}]},
     {h:"Wygląd",items:[{go:"wyglad",val:()=>({system:"Automatyczny",light:"Jasny",dark:"Ciemny"})[S.theme]||"Automatyczny"},{go:"tlo",val:()=>(BGS.find(x=>x[0]===S.bg)||BGS[0])[1]},
       {go:"menu"}]},
-    {h:"Na dziś",items:[{go:"dzf",val:()=>S.dailyN+" słówek"},{go:"dzo",val:()=>S.odmKind==="train"?"Trening":"Zwykła"},{go:"dzn",val:()=>S.newsN+" dziennie"},{go:"dzs",val:()=>({pen:"Kartka A4",kbd:"W aplikacji",paper:"Na kartce"})[S.slMode]||""},{go:"motyw"},{go:"dzadv",val:()=>histDays()+" dni"}]},
+    {h:"Na dziś",items:[{go:"dzf",val:()=>S.dailyN+" słówek"},{go:"dzo",val:()=>S.odmKind==="train"?"Trening":"Zwykła"},{go:"dzn",val:()=>S.newsN+" dziennie"},{go:"dzs",val:()=>({pen:"Kartka A4",kbd:"W aplikacji",paper:"Na kartce"})[S.slMode]||""},{go:"motyw"},{go:"dzadv",val:()=>histDays()+" dni"},{go:"przyp",val:()=>S.notif&&ntSlots().length?ntSlots().length+"× dziennie":"Wyłączone"}]},
     {h:"Nauka",items:[{go:"fisz"},{go:"cw"},{go:"gry"}]},
     {h:"Pisanie",items:[{go:"typ"},{go:"pismo"}]},
     {h:"Głos i wymowa",items:[{go:"tts",val:()=>S.voice==="piper"&&lkOn()?"Naturalny":"Syntezator"},{s:"sound",l:"Dźwięki",ic:["sound","#FF3B30"]},{s:"haptics",l:"Wibracje",ic:["vib","#FF9500"]}]},
-    {h:"Asystent AI",items:[{go:"ai",val:()=>aiOn()?"Włączony":"Wyłączony"}]},
-    {h:"Przypomnienia",when:()=>!!window.AndroidNotif,items:[{go:"przyp",val:()=>S.notif&&ntSlots().length?ntSlots().length+"× dziennie":"Wyłączone"}]},
-    {h:"Kopia i zaawansowane",items:[{go:"bk"},{go:"adv"}]}]},
+    {h:"Więcej",items:[{go:"ai",val:()=>aiOn()?"Włączony":"Wyłączony"},{go:"adv"}]}]},
   wyglad:{t:"Motyw",ic:"moon",c:"#A2845E",up:"",groups:[
-    {items:[{r:"theme",o:[["system","Automatyczny","Jasny albo ciemny – jak w telefonie."],["light","Jasny"],["dark","Ciemny"]]}]},
-    {h:"Data na górze",items:[{seg:"dateLang",o:[["ru","Po rosyjsku"],["pl","Po polsku"]]},{seg:"dateNum",o:[["both","Cyframi i słownie"],["digits","Tylko cyframi"]]}],hi:"Data i napis „Dziś” na ekranie Na dziś. • Słownie: pod datą, np. „двадцать восьмое ноября”. • Kreski akcentu – gdy włączone Akcenty."},
-    {h:"Układ",items:[{r:"devMode",o:[["auto","Automatyczny","Aplikacja sama rozpoznaje, czy to telefon, tablet czy komputer."],["phone","Telefon"],["tablet","Tablet"],["desktop","Komputer"]]}],f:()=>`Teraz: ${({phone:"telefon",tablet:"tablet",desktop:"komputer"})[detectDevice()]} (rozpoznany automatycznie).`},
+    {items:[{r:"theme",o:[["system","Automatyczny"],["light","Jasny"],["dark","Ciemny"]]}]},
+    {h:"Data na górze",items:[{seg:"dateLang",o:[["ru","Po rosyjsku"],["pl","Po polsku"]]},{seg:"dateNum",o:[["both","Cyframi i słownie"],["digits","Tylko cyframi"]]}],hi:"Data na ekranie Na dziś. • Słownie: pod datą, np. „двадцать восьмое ноября”. • Kreski akcentu pojawią się, gdy włączysz Akcenty."},
     {items:[{go:"tekst",val:()=>({s:"Mały",m:"Standard",l:"Duży",xl:"Bardzo duży",xxl:"Ogromny"})[S.textSize]||"Standard"},
-      {s:"accents",l:"Akcenty",ic:["text","#FF9500"],d:"Kreska nad akcentem, np. тво́рчество. • Przy wpisywaniu akcentów się nie pisze."}]}]},
+      {s:"accents",l:"Akcenty",ic:["text","#FF9500"],d:"Kreska nad akcentowaną sylabą, np. тво́рчество. • Przy wpisywaniu akcentów nie piszesz."}]}]},
   tlo:{t:"Tło",ic:"image",c:"#30B0C7",up:"",groups:[
-    {h:"Tło",hi:"Obraz pod menu z kółkami. • Zawsze przyciemniony, żeby kółka były czytelne. • „Moje zdjęcie” – dowolne zdjęcie z galerii. • „Pobierz obecne tło” zapisuje ustawiony obraz jako plik (własne zdjęcie – w wersji zmniejszonej, takiej jak w aplikacji).",items:[{html:()=>bgPicker()+(bgPhoto()?`<button type="button" class="irow" data-act="photo"><span class="lb" style="color:var(--accent)">Zmień moje zdjęcie</span>${icon("chev","chv")}</button>`:"")+(bgCur()?`<button type="button" class="irow" data-act="bgsave"><span class="lb" style="color:var(--accent)">Pobierz obecne tło</span>${icon("download","chv")}</button>`:"")}]},
+    {h:"Tło",hi:"Obraz pod menu z kółkami, zawsze przyciemniony. • „Moje zdjęcie” wybierasz z galerii. • „Pobierz obecne tło” zapisuje obraz do pliku (własne zdjęcie w zmniejszonej wersji).",items:[{html:()=>bgPicker()+(bgPhoto()?`<button type="button" class="irow" data-act="photo"><span class="lb" style="color:var(--accent)">Zmień moje zdjęcie</span>${icon("chev","chv")}</button>`:"")+(bgCur()?`<button type="button" class="irow" data-act="bgsave"><span class="lb" style="color:var(--accent)">Pobierz obecne tło</span>${icon("download","chv")}</button>`:"")}]},
     {h:"Przyciemnienie",when:()=>S.bg&&S.bg!=="none",items:[{seg:"bgDim",o:[["n","Prawie wcale"],["l","Lżej"],["m","Średnio"],["h","Mocniej"]]}]},
     {h:"Rozmycie zdjęcia",when:()=>S.bg==="photo",items:[{seg:"bgBlur",o:[["n","Bez"],["s","Lekkie"],["m","Średnie"],["h","Mocne"]]}]},
-    {h:"Gdzie tło",when:()=>S.bg&&S.bg!=="none",items:[{r:"bgWhere",o:[["start","Ekran startowy","Pełne tło pod kołem „Начать” i w menu z kółkami; na innych ekranach spokojny papier."],["soft","Start i delikatnie wszędzie","Na innych ekranach tło mocno przygaszone."],["all","Wszędzie","To samo tło pod każdym ekranem."]]}]},
-    {items:[{s:"bgMove",l:"Ruch tła",d:"Tło bardzo wolno się przesuwa. • Zorza faluje, gwiazdy migoczą."}]},
-    {h:"Przyciski menu głównego",hi:"Zadania dnia, ustawienia, Kontynuuj, domek i kółko ze strzałką do cofania.",items:[{r:"homeChrome",o:[["glass","Matowe szkło","Półprzezroczyste, z rozmytym tłem pod spodem."],["faint","Prawie niewidoczne","Bardzo lekkie tło – widać głównie tekst i ikony."],["full","Pełne","Jednolite tło, jak w starszych wersjach."]]},
-      {s:"resPlain",l:"Wtopiona strzałka w „Kontynuuj”",d:"Strzałka w kolorze akcentu na przezroczystym tle zamiast kolorowego kwadratu."}]}],
+    {h:"Gdzie tło",when:()=>S.bg&&S.bg!=="none",items:[{r:"bgWhere",o:[["start","Ekran startowy","Pełne tło pod kołem „Начать” i w menu z kółkami. Inne ekrany mają czysty papier."],["soft","Start i delikatnie wszędzie","Na innych ekranach tło mocno przygaszone."],["all","Wszędzie","To samo tło pod każdym ekranem."]]}]},
+    ],
     after:()=>applyBg(),
     acts:{bg:b=>{const v=b.dataset.v,re=()=>{const y=scrollY;settingsView("tlo");scrollTo(0,y)};
         if(v==="photo"&&!bgPhoto()){bgPick(re);return}
@@ -957,133 +952,117 @@ const SETPAGES={
     {items:[{r:"textSize",o:[["s","Mały"],["m","Standard"],["l","Duży"],["xl","Bardzo duży"],["xxl","Ogromny"]]}]},
     {h:"Podgląd",items:[{html:()=>`<div class="irow static"><span class="lb"><span lang="ru" class="ru" style="font-weight:600">${ruH("суд приговорил обвиняемого")}</span><small>sąd skazał oskarżonego</small></span></div>`}]}]},
   motyw:{t:"Seria i motywacja",ic:"star",c:"#FFCC00",up:"",groups:[
-    {items:[{s:"celebrate",l:"Konfetti po zestawie",d:"Podsumowanie z konfetti po talii lub zestawie. • Złote – bez błędu."},
-      {s:"showStreak",l:"Seria dni",d:"Licznik dni z rzędu w menu i w „Na dziś”. • 1 opuszczony dzień w tygodniu nie przerywa serii."}]},
+    {items:[{s:"celebrate",l:"Konfetti po zestawie",d:"Po talii albo zestawie. • Złote, gdy nie było błędu."},
+      {s:"showStreak",l:"Seria dni",d:"Licznik dni z rzędu w menu i w „Na dziś”. • Jeden opuszczony dzień w tygodniu nie przerywa serii."}]},
     {h:"Do serii trzeba zrobić",items:[{s:"streakFisz",l:"Fiszki dnia"},{s:"streakOdm",l:"Odmianę dnia"},{s:"streakNews",l:"Newsy dnia"},{s:"streakSluch",l:"Słuchanie dnia"}],f:"Dzień liczy się do serii, gdy zrobisz wszystkie zaznaczone."}]},
   menu:{t:"Menu i kółka",ic:"grid",c:"#007AFF",up:"",groups:[
-    {h:"Kółka w menu",items:[{html:()=>ordRows("order1",{"sec:S":"Studia","sec:N":"Nauka","files":"Moje pliki"})}],f:"Strzałki – kolejność. • Przełącznik – pokaż / ukryj kółko."},
+    {h:"Kółka w menu",items:[{html:()=>ordRows("order1",{"sec:S":"Studia","sec:N":"Nauka","files":"Moje pliki"})}],f:"Strzałki zmieniają kolejność, przełącznik chowa kółko."},
     {h:"Kółka w „Nauka”",items:[{html:()=>ordRows("orderN",{"gry":"Gry","g:Gramatyka":"Gramatyka","daily":"Na dziś"})}]},
-    {h:"Położenie kółek",items:[{r:"orbPos",o:[["center","Na środku"],["low","Niżej","Kółka bliżej dołu ekranu – łatwiej sięgnąć kciukiem."]]}]},
-    {h:"Przycisk ustawień",items:[{r:"gearPos",o:[["top","Na górze"],["bottom","Na dole"]]}]},
-    {h:"Na kółkach",items:[{s:"groupCount",l:"Liczba tematów",d:"Podpis „5 tematów” na kółkach kierunków i podgrup."},{s:"homeProgress",l:"Postęp tematu",d:"Zielony pierścień: ile fiszek tematu umiesz."},{s:"selfDot",l:"Kropka z moją oceną",d:"Kropka z Twoją oceną tematu: słabo / średnio / dobrze."}]}],
+    ],
     acts:{up:b=>ordMove(b,-1),down:b=>ordMove(b,1),vis:b=>{const k=b.dataset.k,on=S[k]===false;S[k]=on;b.setAttribute("aria-checked",on);saveSettings();buzz(6)}}},
   fisz:{t:"Fiszki",ic:"cards",c:"#FF9500",up:"",groups:[
     {h:"Po stuknięciu karty",items:[{r:"flip",o:[["flip","Karta się obraca"],["below","Tłumaczenie pod słowem"]]}]},
-    {h:"Na karcie",items:[{r:"cardTag",o:[["show","Słowo z kategorią","Etykieta z kategorią u góry karty, np. „Postępowanie i śledztwo”."],["hide","Samo słowo"]]},{s:"ctxCard",l:"Zdanie na odwrocie",d:"Pod tłumaczeniem zdanie z tym słowem, z lektorem."}]},
-    {h:"Przesuwanie na pełnym ekranie",items:[{r:"fsSwipe",o:[["judge","Prawo – umiem, lewo – nie umiem"],["nav","Lewo – następna, prawo – poprzednia","Przeglądasz talię, a kartę oceniasz przyciskiem."]]}],f:"W zwykłym widoku zawsze: w prawo – umiem, w lewo – nie umiem."},
-    {h:"Licznik",items:[{r:"counter",o:[["split","Umiem i Nie umiem"],["both","Oba liczniki"],["total","Jeden licznik"]]}]}]},
+    {items:[{s:"ctxCard",l:"Zdanie na odwrocie",d:"Pod tłumaczeniem zdanie z tym słowem, z lektorem."}]}]},
   cw:{t:"Ćwiczenia",ic:"ex",c:"#34C759",up:"",groups:[
-    {h:"Odpowiadanie",items:[{r:"ansMode",o:[["click","Klikanie","Wybierasz formę albo układasz zdanie z kafelków – bez klawiatury."],["type","Wpisywanie","Wpisujesz odpowiedź – jak na kolokwium."]]}]},
+    {h:"Odpowiadanie",items:[{r:"ansMode",o:[["click","Klikanie","Wybierasz formę albo układasz zdanie z kafelków, bez klawiatury."],["type","Wpisywanie","Wpisujesz odpowiedź jak na kolokwium."]]}]},
     {h:"Przy jednym słowie",items:[{r:"pickMode",o:[["mix","Na zmianę"],["form","Cała forma","Np. стола / столу / столом."],["end","Końcówka","Np. стол + -а / -у / -ом."]]}]},
-    {h:"Liczba odpowiedzi",items:[{r:"optCount",o:[["3","3"],["4","4"],["6","6"]]}]},
-    {h:"Pomoce",items:[{s:"tileFakes",l:"Fałszywe kafelki",d:"Wśród kafelków są podobne formy-pułapki."},{s:"exRule",l:"Reguła przy błędzie"},{s:"exSelf",l:"„Umiałem / Nie umiałem”",d:"Po „Pokaż odpowiedź” sam oceniasz, czy umiałeś."},{s:"drillOn",l:"Trening losowy"},{s:"exKbd",l:"Rosyjska klawiatura w aplikacji",d:"Klawiatura ЙЦУКЕН w aplikacji – bez instalowania rosyjskiej w telefonie."}]},
-    {h:"Kolejność zestawów",items:[{r:"exSort",o:[["level","Od najłatwiejszych"],["cards","Jak w materiałach"]]}]},
+    {h:"Pomoce",items:[{s:"tileFakes",l:"Fałszywe kafelki",d:"Wśród kafelków są podobne formy-pułapki."},{s:"exRule",l:"Reguła przy błędzie"},{s:"exSelf",l:"„Umiałem / Nie umiałem”",d:"Po „Pokaż odpowiedź” sam oceniasz, czy umiałeś."},{s:"drillOn",l:"Trening losowy"},{s:"exKbd",l:"Rosyjska klawiatura w aplikacji",d:"Klawiatura ЙЦУКЕН w aplikacji. Nie musisz instalować rosyjskiej w telefonie."}]},
     {h:"Sprawdzian",items:[{s:"exam",l:"Sprawdzian",d:"Losowe zadania bez podpowiedzi, wynik na końcu. • Karta na początku Ćwiczeń."},{r:"examLen",o:[["10","10 zadań"],["20","20 zadań"],["30","30 zadań"]]}]}]},
   dzf:{t:"Fiszki dnia",ic:"cards",c:"#FF9500",up:"",groups:[
     {h:"Fiszki dnia",items:[{r:"dailyN",o:[["10","10 słówek"],["25","25 słówek"],["40","40 słówek"]]}],f:"Zmiana działa od jutra."}]},
   dzo:{t:"Odmiana dnia",ic:"words",c:"#AC8E68",up:"",after:k=>{if(k==="odmKind"||k==="odmCases"){const y=scrollY;settingsView("dzo");scrollTo(0,y)}},groups:[
-    {h:"Odmiana dnia – tryb",hi:"Zwykła – jak dotąd: 10 zdań, odmieniasz rzeczownik z przymiotnikiem. • Trening przypadków – najpierw rozpoznajesz przypadek (i powód), potem odmieniasz; błędy wracają jeszcze tego dnia i po 1, 3, 7 dniach; pod zadaniem statystyki przypadków. • Zmiana trybu przed pierwszą odpowiedzią = nowe zdania na dziś.",
+    {h:"Odmiana dnia – tryb",hi:"Zwykła: 10 zdań, odmieniasz rzeczownik z przymiotnikiem. • Trening przypadków: najpierw rozpoznajesz przypadek (i powód), potem odmieniasz. Błędy wracają jeszcze tego dnia i po 1, 3 i 7 dniach, a pod zadaniem widać statystyki przypadków. • Zmiana trybu przed pierwszą odpowiedzią daje nowe zdania na dziś.",
       items:[{r:"odmKind",o:[["std","Zwykła"],["train","Trening przypadków"]]}]},
     {h:"Trening – kroki w zdaniu",when:()=>S.odmKind==="train",items:[{r:"odmSteps",o:[["case","Przypadek, potem forma","Stukasz przypadek, widzisz powód, potem odmieniasz."],["reason","Przypadek, powód i forma","Do tego wskazujesz powód: przyimek, czasownik, нет, przynależność."],["form","Tylko forma","Odmieniasz od razu, po odpowiedzi widzisz przypadek i powód."]]}]},
     {h:"Trening – przypadki",when:()=>S.odmKind==="train",items:[{r:"odmCases",o:[["all","Wszystkie wymieszane"],["pick","Wybrane"],["auto","Więcej tych, w których się mylisz","Liczone ze statystyk pod Odmianą dnia."]]}]},
-    {h:"Trening – wybrane przypadki",when:()=>S.odmKind==="train"&&S.odmCases==="pick",hi:"Zaznacz co najmniej jeden. • Mianownika nie ma – to forma podstawowa.",items:["Dopełniacz","Celownik","Biernik","Narzędnik","Miejscownik"].map((l,i)=>({s:"odmC"+(i+1),l}))},
-    {h:"Odmiana dnia – poziom",items:[{r:"odmLevel",o:[["easy","Łatwiejszy","Krótkie zdania, tylko liczba pojedyncza."],["hard","Trudniejszy","Dłuższe zdania, rzadsze przyimki (без, благодаря, на фоне…), liczba mnoga."]]}],f:"Zmiana poziomu = nowe zdania na dziś."},
+    {h:"Trening – wybrane przypadki",when:()=>S.odmKind==="train"&&S.odmCases==="pick",hi:"Zaznacz co najmniej jeden. • Mianownika nie ma, bo to forma podstawowa.",items:["Dopełniacz","Celownik","Biernik","Narzędnik","Miejscownik"].map((l,i)=>({s:"odmC"+(i+1),l}))},
+    {h:"Odmiana dnia – poziom",items:[{r:"odmLevel",o:[["easy","Łatwiejszy","Krótkie zdania, tylko liczba pojedyncza."],["hard","Trudniejszy","Dłuższe zdania, rzadsze przyimki (без, благодаря, на фоне…), liczba mnoga."]]}],f:"Po zmianie poziomu dostajesz nowe zdania na dziś."},
     {h:"Odmiana dnia – odpowiadanie",items:[{r:"odmMode",o:[["click","Klikam formę","Wybierasz poprawną formę spośród kilku."],["type","Wpisuję końcówki","Dopisujesz końcówki przymiotnika i rzeczownika."]]}]}]},
   dzn:{t:"Newsy dnia",ic:"text",c:"#FF3B30",up:"",groups:[
-    {h:"Ile dziennie",items:[{r:"newsN",o:[["1","1"],["3","3"],["5","5"]]}],hi:"Tyle newsów do przeczytania (Newsy dnia) i do wysłuchania (Słuchanie dnia), żeby zaliczyć dzień."},
-    {h:"Zaliczenie",hi:"Gdy oznaczysz ☆ słowa w newsach, robią się z nich Fiszki z newsów dnia (na dole Newsów dnia). • Ich zrobienie zalicza Newsy dnia. • Bez oznaczonych słów zalicza przeczytanie wszystkich artykułów.",items:[{r:"nfDone",o:[["ok","Wszystkie na „Umiem”","Karty „Nie umiem” wracają, aż każdą będziesz umieć."],["seen","Każda karta raz","Wystarczy ocenić każdą kartę raz – „Umiem” albo „Nie umiem”."]]}]},
+    {h:"Ile dziennie",items:[{r:"newsN",o:[["1","1"],["3","3"],["5","5"]]}],hi:"Tyle newsów przeczytasz (Newsy dnia) i wysłuchasz (Słuchanie dnia), żeby zaliczyć dzień."},
+    {h:"Zaliczenie",hi:"Ze słów oznaczonych ☆ powstają Fiszki z newsów dnia (na dole Newsów dnia). Zrobienie ich zalicza Newsy dnia. • Jeśli nic nie oznaczysz, wystarczy przeczytać wszystkie artykuły.",items:[{r:"nfDone",o:[["ok","Wszystkie na „Umiem”","Karty „Nie umiem” wracają, aż każdą będziesz umieć."],["seen","Każda karta raz","Wystarczy raz ocenić każdą kartę: „Umiem” albo „Nie umiem”."]]}]},
     {h:"Źródła",items:[{s:"srcSwoboda",l:"Radio Swoboda"},{s:"srcMeduza",l:"Meduza"}]}]},
   dzs:{t:"Słuchanie dnia",ic:"headphones",c:"#34C759",up:"",groups:[
     {h:"Notatka",items:[{r:"slMode",o:[["pen","Rysikiem na kartce A4","Przycisk kartki obok Play – piszesz rysikiem, lektor czyta (odtwarzacz na kartce). • „Rozpoznaj pismo” – odczytuje AI (gdy jest klucz AI) albo rozpoznawanie pisma Google. • Odczytany tekst możesz poprawić, potem porównanie z oryginałem. • Kartka zapisuje się w historii dnia."],["kbd","W aplikacji","Notatka w aplikacji. • Po pokazaniu tekstu newsa zaznaczy słowa, które trafiłeś."],["paper","Na kartce"]]}]},
     {h:"Ile dziennie",hi:"Te same co w Newsach dnia.",items:[{r:"newsN",o:[["1","1 news"],["3","3 newsy"],["5","5 newsów"]]}]},
-    {items:[{s:"slCut",l:"Krótsze newsy",d:"Lektor czyta tylko początek artykułu – ok. 650 znaków (mniej więcej minuta). • Wyłączone – czyta cały news. • Działa od kolejnych newsów."}]}]},
+    {items:[{s:"slCut",l:"Krótsze newsy",d:"Lektor czyta tylko początek artykułu, ok. 650 znaków (około minuty). • Wyłączone: czyta cały news. • Zmiana działa od kolejnych newsów."}]}]},
   przyp:{t:"Przypomnienia",ic:"bell",c:"#FF3B30",up:"",when:()=>!!window.AndroidNotif,groups:[
     {items:[{s:"notif",l:"Przypomnienia o nauce",ic:["bell","#FF3B30"]}],f:()=>ntPermNote()},
-    {h:"Godziny",hi:"Stuknij godzinę, żeby ją zmienić. • Przychodzi tylko, gdy coś zostało z zadań dnia. • Android może je przesunąć o kilka minut, żeby oszczędzać baterię.",items:[{html:()=>[1,2,3].map(ntRow).join("")}]},
-    {h:"W treści",hi:"Każda godzina ma inny tekst: pora dnia, dzień tygodnia, seria dni, co zostało. • Teksty, przysłowia i ciekawostki nie powtarzają się, dopóki się nie skończą. • Bez internetu albo bez świeżej prognozy powiadomienie nie wspomina o pogodzie.",items:[
+    {h:"Godziny",hi:"Stuknij godzinę, żeby ją zmienić. • Przypomnienie przychodzi tylko wtedy, gdy zostało coś z zadań dnia. • Android może je opóźnić o kilka minut, żeby oszczędzać baterię.",items:[{html:()=>[1,2,3].map(ntRow).join("")}]},
+    {h:"W treści",hi:"Każda godzina ma inny tekst: pora dnia, dzień tygodnia, seria, co zostało. • Teksty, przysłowia i ciekawostki nie powtarzają się, dopóki się nie skończą. • Bez internetu albo świeżej prognozy powiadomienie pomija pogodę.",items:[
       {s:"ntWeather",l:"Pogoda w Krakowie",d:"Tekst dopasowany do pogody, z rosyjskim słówkiem (дождь, снег…). • Prognoza z internetu (Open-Meteo), tylko na najbliższe 2 doby."},{s:"ntWord",l:"Słowo dnia"},
       {s:"ntProv",l:"Przysłowia i powiedzonka",d:"Rosyjskie przysłowie z polskim odpowiednikiem."},{s:"ntFact",l:"Ciekawostki",d:"Język, kultura, historia i geografia Rosji."},
-      {s:"ntAkt",l:"Aktualne: gospodarka i polityka",d:"Krótkie fakty z datą (np. stopa procentowa, wybory). • Pojawiają się zamiast części ciekawostek. • Gdy się zdezaktualizują, przestają się pokazywać."}]},
-    {h:"Dźwięk",hi:"Po wybraniu usłyszysz dźwięk. • Głośność ustawiasz w telefonie (głośność powiadomień).",items:[{r:"ntSound",o:[["dzwonek","Miękki dzwoneczek","Dwie ciepłe nuty w górę."],["marimba","Marimba","Trzy krótkie drewniane nuty."],["struna","Struna","Dwa szarpnięcia struny – jak bałałajka."]]}]},
+      {s:"ntAkt",l:"Aktualne: gospodarka i polityka",d:"Krótkie fakty z datą (np. stopa procentowa, wybory) zamiast części ciekawostek. • Nieaktualne znikają."}]},
+    {h:"Dźwięk",hi:"Po wybraniu usłyszysz dźwięk. • Głośność ustawiasz w telefonie (głośność powiadomień).",items:[{r:"ntSound",o:[["dzwonek","Miękki dzwoneczek","Dwie ciepłe nuty w górę."],["marimba","Marimba","Trzy krótkie drewniane nuty."],["struna","Struna","Dwa szarpnięcia struny, jak na bałałajce."]]}]},
     {items:[{html:()=>`<button type="button" class="irow" data-act="test"><span class="lb" style="color:var(--accent)">Wyślij próbne powiadomienie</span>${icon("bell","chv")}</button>`}]}],
     after:k=>{if(/^ntOn\d$/.test(k)){const i=$(`input.ntime[data-i="${k.slice(4)}"]`);if(i)i.disabled=!S[k]}
       if(k==="notif"){if(S.notif)ntAsk(true);const f=$("#ntperm");if(f)f.outerHTML=ntPermNote()}
       if(k==="ntWeather"&&S.ntWeather)wxRefresh();if(k==="ntSound")ntSoundPlay();ntSync(true)},
-    acts:{test:()=>loadNt(()=>{const m=ntSample();try{if(AndroidNotif.setSound)AndroidNotif.setSound(ntSnd());AndroidNotif.test(m.ti,m.b)}catch(e){}toast("Wysłane – zobacz u góry ekranu","info")}),perm:()=>ntAsk(true)},
+    acts:{test:()=>loadNt(()=>{const m=ntSample();try{if(AndroidNotif.setSound)AndroidNotif.setSound(ntSnd());AndroidNotif.test(m.ti,m.b)}catch(e){}toast("Wysłane. Zobacz u góry ekranu","info")}),perm:()=>ntAsk(true)},
     bind:app=>{app.querySelectorAll("input.ntime").forEach(inp=>{inp.onclick=e=>e.stopPropagation();
       inp.onchange=()=>{if(!/^\d\d?:\d\d$/.test(inp.value))return;const i=inp.dataset.i;S["ntT"+i]=inp.value;saveSettings();const l=inp.closest(".irow").querySelector(".lb");if(l)l.textContent=ntPhaseName(inp.value);buzz(6);ntSync(true)}})}},
   dzadv:{t:"Historia i zapas offline",ic:"calendar",c:"#8E8E93",up:"",groups:[
-    {h:"Zapas newsów na offline",hi:"Z internetem zawsze najświeższe newsy. • Zapas przydaje się bez sieci – aplikacja wtedy zapyta. • Co dzień przy starcie najstarsze wymieniają się na nowe.",items:[{r:"offDays",o:[["7","7 dni"],["14","14 dni"],["30","30 dni"]]}],f:()=>{setTimeout(()=>{poolFill(true);poolInfo(i=>{const p=document.getElementById("poolst");if(p)p.textContent=poolText(i)+(i.n?` (ok. ${i.kb<1024?i.kb+" KB":(i.kb/1024).toFixed(1).replace(".",",")+" MB"}).`:"")})},0);
+    {h:"Zapas newsów na offline",hi:"Z internetem dostajesz najświeższe newsy. • Bez sieci aplikacja zapyta, czy użyć zapasu. • Codziennie przy starcie najstarsze newsy z zapasu wymieniają się na nowe.",items:[{r:"offDays",o:[["7","7 dni"],["14","14 dni"],["30","30 dni"]]}],f:()=>{setTimeout(()=>{poolFill(true);poolInfo(i=>{const p=document.getElementById("poolst");if(p)p.textContent=poolText(i)+(i.n?` (ok. ${i.kb<1024?i.kb+" KB":(i.kb/1024).toFixed(1).replace(".",",")+" MB"}).`:"")})},0);
       return `<span id="poolst"></span>`}},
-    {h:"Historia dni",items:[{r:"histDays",o:[["7","7 dni"],["14","14 dni"],["30","30 dni"],["60","60 dni"]]}],f:"Ile dni pamiętać zadania, newsy, słuchanie, fiszki i odmianę z wynikami. • Starsze usuwa przy starcie. • Moje pliki nie znikają nigdy."},
-    {h:"Kalendarz – jak daleko wstecz",items:[{r:"calDays",o:[["7","7 dni"],["14","14 dni"],["30","30 dni"],["60","60 dni"]]}],hi:"📅 w karcie serii w „Na dziś” i na dole Newsów, Słuchania i Odmiany. • Nie dalej niż przechowywana historia.",f:()=>calDays()<(+S.calDays||30)?`Teraz najwyżej ${calDays()} dni.`:""}]},
+    {h:"Historia dni",items:[{r:"histDays",o:[["7","7 dni"],["14","14 dni"],["30","30 dni"],["60","60 dni"]]}],f:"Tyle dni aplikacja pamięta zadania, newsy, słuchanie, fiszki i odmianę z wynikami. Starsze usuwa przy starcie. • Moje pliki zostają zawsze."},
+    {h:"Kalendarz – jak daleko wstecz",items:[{r:"calDays",o:[["7","7 dni"],["14","14 dni"],["30","30 dni"],["60","60 dni"]]}],hi:"Kalendarz 📅 jest w karcie serii w „Na dziś” i na dole Newsów, Słuchania i Odmiany. • Sięga najwyżej tak daleko jak historia dni.",f:()=>calDays()<(+S.calDays||30)?`Teraz najwyżej ${calDays()} dni.`:""}]},
   gry:{t:"Gry",ic:"play",c:"#FF2D55",up:"",groups:[
     {h:"Gra: Imiesłowy",items:[{html:()=>gqSetRows("im")}]},
-    {h:"Gra: Rozkaz",items:[{html:()=>gqSetRows("rz")}],hi:"Zakres zadań wybierasz na ekranie gry. • Zadania od AI – gdy jest klucz AI (Asystent AI)."}],
+    {h:"Gra: Rozkaz",items:[{html:()=>gqSetRows("rz")}],hi:"Zakres zadań wybierasz na ekranie gry. • Zadania od AI wymagają klucza (Asystent AI)."}],
     acts:{gqs:b=>{const k=b.dataset.k,c=store.get("gq:"+k+":cfg",{})||{};if(b.dataset.f==="ai")c.ai=!gqCfg(k).ai;else c.mode=b.dataset.v;store.set("gq:"+k+":cfg",c);buzz(6);const y=scrollY;settingsView("gry");scrollTo(0,y)}}},
   typ:{t:"Klawiatura",ic:"keyboard",c:"#30B0C7",up:"",groups:[
     {h:"Sprawdzanie",items:[{r:"typeStrict",o:[["0","Pobłażliwe","ё = е, wielkość liter bez znaczenia, interpunkcja wpisuje się sama."],["1","Ścisłe","Każdy znak musi się zgadzać."]]}]}]},
   pismo:{t:"Pismo ręczne",ic:"pen",c:"#00A6A0",up:"",groups:[
     {h:"Wzór pisma",items:[{r:"hwStyle",o:[["school","Szkolne (прописи)"],["adult","Dorosłe","Swobodniejsze i mniej pochylone."]]}]},
-    {h:"Tryby",items:[{s:"hwTrace",l:"Po wzorze"},{s:"hwCopy",l:"Obok wzoru"},{s:"hwMem",l:"Z pamięci"},{s:"hwAnim",l:"Pokaz, jak pisać"},{s:"hwGuides",l:"Ukośne linie pomocnicze"}]},
-    {h:"Ocena",items:[{r:"hwScore",o:[["pct","Procent i kolory"],["view","Tylko porównanie"],["hist","Procent i historia"]]}]},
-    {h:"Czym piszesz",items:[{r:"hwPen",o:[["auto","Automatycznie","Gdy aplikacja wykryje rysik, palce przestają rysować."],["pen","Tylko rysik"],["any","Rysik i palec","Dla rysików z gumową końcówką."]]}]},
+    {h:"Tryby",items:[{s:"hwTrace",l:"Po wzorze"},{s:"hwCopy",l:"Obok wzoru"},{s:"hwMem",l:"Z pamięci"}]},
     {h:"Wielkość liter – ćwiczenia",items:[{r:"hwSize",o:[["s","Mała"],["m","Średnia"],["l","Duża"]]}]},
     {h:"Kartka A4",items:[{r:"hwPaper",o:[["propisi","Liniatura прописи"],["lines","W linie"],["grid","W kratkę"],["blank","Czysta"]]},{r:"hwKSize",o:[["s","Małe litery"],["m","Średnie litery"],["l","Duże litery"]]},
-      {s:"hwKFull",l:"Na cały ekran",d:"Chowa paski telefonu na czas pisania. • Piszesz rysikiem – strona na całą szerokość, przewijasz palcem."},
-      {s:"hwKGuard",l:"Ochrona przed przypadkowym dotknięciem",d:"Gdy rysik jest przy ekranie, przyciski nie reagują na dłoń ani palce. • Duży dotyk (dłoń) nigdy nie wciska przycisków."}]},
-    {h:"Przepisywanie newsów",items:[{r:"hwNewsMode",o:[["trace","Po szarym wzorze"],["under","Pod tekstem"],["free","Swobodnie, bez oceny"]]},
-      {s:"hwNewHi",l:"Nowe słowa wyróżnione"},{s:"hwTapWord",l:"Stuknij słowo – tłumaczenie"},{s:"hwQuiz",l:"Szybki test po zdaniu"},
+      {s:"hwKFull",l:"Na cały ekran",d:"Chowa paski telefonu na czas pisania. • Gdy piszesz rysikiem, strona zajmuje całą szerokość, a przewijasz palcem."},
+      {s:"hwKGuard",l:"Ochrona przed przypadkowym dotknięciem",d:"Gdy rysik jest przy ekranie, przyciski nie reagują na dłoń ani palce. • Duży dotyk (dłoń) nigdy nie wciska przycisków."},
       {s:"hwSave",l:"Zapisuj kartki w Moich plikach",d:"Kartka trafia do Moich plików. • Możesz do niej wrócić albo zapisać jako obrazek."}]}]},
   tts:{t:"Lektor",ic:"speaker",c:"#A2845E",up:"",groups:[
-    {h:"Głos lektora",hi:"Naturalny – sieć neuronowa w telefonie, brzmi jak człowiek i działa bez internetu. • Pobierasz raz: silnik ok. 29 MB i głos ok. 63 MB – najlepiej przez Wi-Fi. • Pierwsze czytanie po uruchomieniu aplikacji trwa chwilę dłużej. • Syntezator telefonu – głos systemowy, jak dotąd.",
+    {h:"Głos lektora",hi:"Naturalny: sieć neuronowa w telefonie, brzmi jak człowiek i działa bez internetu. • Pobierasz raz silnik (ok. 29 MB) i głos (ok. 63 MB), najlepiej przez Wi-Fi. • Pierwsze czytanie po uruchomieniu trwa chwilę dłużej. • Syntezator telefonu: głos systemowy.",
       items:[{r:"voice",o:[["piper","Naturalny (w telefonie)"],["sys","Syntezator telefonu"]]}]},
-    {h:"Naturalny głos",when:()=>S.voice==="piper"&&!!LK(),items:[{html:()=>lkRows()}],f:()=>LK_FAIL?"Naturalny głos nie uruchomił się na tym urządzeniu – czyta syntezator telefonu.":LK().hasVoice(S.pvoice)?"":"Wybierz głos, żeby go pobrać. Do tego czasu czyta syntezator telefonu."},
+    {h:"Naturalny głos",when:()=>S.voice==="piper"&&!!LK(),items:[{html:()=>lkRows()}],f:()=>LK_FAIL?"Naturalny głos nie uruchomił się na tym urządzeniu. Czyta syntezator telefonu.":LK().hasVoice(S.pvoice)?"":"Wybierz głos, żeby go pobrać. Do tego czasu czyta syntezator telefonu."},
     {h:"Tempo lektora",items:[{r:"ttsRate",o:[["s","Wolno"],["n","Normalnie"],["f","Szybko"]]}]},
-    {h:"Bez czekania",when:()=>lkOn(),hi:"Nagrania przygotowują się w tle i zostają w telefonie – stuknięcie czyta od razu, także bez internetu. • Pierwszy raz nagrywa się całe słownictwo aplikacji (ok. 3 godziny mowy, ok. 35 MB) – trwa to dłużej, wznawia się przy każdym uruchomieniu. • Otwarte tematy – potem przy każdym starcie: treści dnia i tematy, które otwierasz. • Wszystko – przy każdym starcie dogrywa wszystko, czego brakuje. • Nagrania, których aplikacja już nie użyje (stare newsy, inny głos albo tempo), usuwają się same.",
+    {h:"Bez czekania",when:()=>lkOn(),hi:"Aplikacja nagrywa w tle i trzyma nagrania w telefonie, więc stuknięcie czyta od razu, także bez internetu. • Za pierwszym razem nagrywa całe słownictwo (ok. 3 godziny mowy, 35 MB). Trwa to dłużej i wznawia się przy każdym uruchomieniu. • Otwarte tematy: potem przy starcie nagrywa treści dnia i tematy, które otwierasz. • Wszystko: przy każdym starcie dogrywa, czego brakuje. • Nagrania, których już nie użyje (stare newsy, inny głos albo tempo), usuwa sama.",
       items:[{seg:"lkPrep",o:[["topic","Otwarte tematy"],["all","Wszystko"]]},{html:()=>`<div class="irow static"><span class="lb"><small id="lkst">${lkStatus()}</small></span></div>`,l:"Gotowe nagrania"},
         {html:()=>`<button type="button" class="irow" data-act="lkall"><span class="lb" style="color:var(--accent)">Nagraj wszystko teraz</span></button><button type="button" class="irow" data-act="lkwipe"><span class="lb" style="color:var(--bad)">Usuń nagrania</span></button>`,l:"Nagraj wszystko teraz"}]},
-    {h:"Długie teksty",when:()=>lkOn(),hi:"Od pierwszego zdania – czytanie zaczyna się od razu, dalsze zdania nagrywają się w trakcie słuchania. • Cały tekst wcześniej – teksty i newsy nagrywane w całości z wyprzedzeniem (więcej miejsca).",
+    {h:"Długie teksty",when:()=>lkOn(),hi:"Od pierwszego zdania: czytanie startuje od razu, a dalsze zdania nagrywają się w trakcie. • Cały tekst wcześniej: teksty i newsy nagrywają się w całości z wyprzedzeniem (zajmują więcej miejsca).",
       items:[{seg:"lkLong",o:[["first","Od pierwszego zdania"],["whole","Cały tekst wcześniej"]]}]},
     {items:[{html:()=>`<button type="button" class="irow" data-act="tts"><span class="lb" style="color:var(--accent)">Posłuchaj: <span lang="ru">Добрый день</span></span>${icon("speaker","chv")}</button>`}],f:()=>ttsOfflineNote()}],
     after:k=>{if(k==="voice"){const y=scrollY;settingsView("tts");scrollTo(0,y)}if(k==="lkPrep"||k==="lkLong"||k==="ttsRate")lkPrepStart()},
-    acts:{tts:b=>ttsTap("test","Добрый день",b),lkall:()=>{try{localStorage.removeItem("glos:all")}catch(e){}lkPrepStart();toast("Nagrywam wszystko w tle – możesz korzystać z aplikacji","info")},
-      lkwipe:()=>confirmSheet("Usunąć gotowe nagrania?","Głos zostaje. • Słowa będą znowu przygotowywane przy stuknięciu i w tle.","Usuń",()=>{LK().wipe().then(()=>{try{localStorage.removeItem("glos:all")}catch(e){}const el=document.getElementById("lkst");if(el)el.innerHTML=lkStatus();toast("Usunięto nagrania","info")})}),lkpick:b=>lkPick(b.dataset.v),lksample:b=>lkSample(b.dataset.v,b),lkdel:()=>confirmSheet("Usunąć pobrane głosy?","Zwolni to ok. "+Math.round((LK().RT_KB+LK().VOICE_KB*LK().have().filter(x=>/^v:/.test(x)).length)/1024)+" MB. • Czytać będzie syntezator telefonu.","Usuń",async()=>{for(const x of LK().have())if(/^v:/.test(x))await LK().remove(x.slice(2));const y=scrollY;settingsView("tts");scrollTo(0,y)},true)}},
+    acts:{tts:b=>ttsTap("test","Добрый день",b),lkall:()=>{try{localStorage.removeItem("glos:all")}catch(e){}lkPrepStart();toast("Nagrywam wszystko w tle. Możesz dalej korzystać z aplikacji","info")},
+      lkwipe:()=>confirmSheet("Usunąć gotowe nagrania?","Głos zostaje. • Słowa nagrają się znowu, przy stuknięciu i w tle.","Usuń",()=>{LK().wipe().then(()=>{try{localStorage.removeItem("glos:all")}catch(e){}const el=document.getElementById("lkst");if(el)el.innerHTML=lkStatus();toast("Usunięto nagrania","info")})}),lkpick:b=>lkPick(b.dataset.v),lksample:b=>lkSample(b.dataset.v,b),lkdel:()=>confirmSheet("Usunąć pobrane głosy?","Zwolni to ok. "+Math.round((LK().RT_KB+LK().VOICE_KB*LK().have().filter(x=>/^v:/.test(x)).length)/1024)+" MB. • Czytać będzie syntezator telefonu.","Usuń",async()=>{for(const x of LK().have())if(/^v:/.test(x))await LK().remove(x.slice(2));const y=scrollY;settingsView("tts");scrollTo(0,y)},true)}},
   adv:{t:"Zaawansowane",ic:"sliders",c:"#8E8E93",up:"",after:k=>{if(k==="hz")setTimeout(()=>{if(VIEW==="settings"&&SET_PG==="adv"){const y=scrollY;settingsView("adv");scrollTo(0,y)}},600)},groups:[
-    {h:"Wygląd ekranów",items:[{s:"deckBar",l:"Karta talii nad fiszkami",d:"Talia, kierunek i liczniki nad kartą. • Talię zmienisz też w menu ⋯."},{s:"fsBtn",l:"Przycisk „Pełny ekran” pod fiszkami",d:"Pełny ekran jest też w menu ⋯."},{s:"wChips",l:"Filtry działów w Słówkach",d:"Bez nich dział wybierasz w menu ⋯."},{s:"exNav",l:"Spis zestawów w Ćwiczeniach"},{s:"exLevels",l:"Poziomy trudności nad zestawami"}]},
-    {h:"Sekcje tematu",items:[{s:"tab_teoria",l:"Teoria"},{s:"tab_slowka",l:"Słówka"},{s:"tab_teksty",l:"Teksty"},{s:"tab_czasowniki",l:"Czasowniki"},{s:"tab_cwiczenia",l:"Ćwiczenia"},{s:"tab_fiszki",l:"Fiszki"}],f:"Ukryte sekcje znikają z dolnego paska tematów."},
     {h:"Dodatki",items:[{s:"games",l:"Gry ze słówek",d:"„Który nie pasuje?” i „Do której grupy?” w Słówkach."},{s:"txTasks",l:"Zadania do tekstów",d:"Ogólny sens, prawda / fałsz i „Znajdź w tekście” pod tekstami."},{s:"umiem",l:"„Już umiem” i samoocena"}]},
-    {h:"Kolor akcentu",items:[{html:()=>`<div class="irow static hasic">${sq("palette","#FF2D55")}<span class="lb">Kolor</span><span class="swl" role="radiogroup" aria-label="Kolor akcentu">${ACCENTS.slice(0,7).map(a=>`<button type="button" class="swatch sm" data-act="acc" data-v="${a[0]}" style="--sw:${a[2]}" aria-pressed="${(S.accentC||"av")===a[0]}" aria-label="${a[1]}"></button>`).join("")}</span></div>`,l:"Kolor"}],hi:"Czerwień Awangardy pasuje do tła i logo. • Inny kolor zmienia przyciski, zaznaczenia i paski postępu."},
-    {h:"Przy uruchomieniu",items:[{r:"start",o:[["menu","Menu z kółkami"],["resume","Tam, gdzie skończyłem"]]}]},
     {h:"Płynność",when:()=>hzMax()>60,items:[{r:"hz",o:[["max","Najwyższa – "+hzMax()+" Hz","Animacje i przewijanie tak płynne, jak pozwala ekran. • Zużywa trochę więcej baterii."],["60","60 Hz","Oszczędza baterię."]]}],f:()=>{let n=0;try{n=AndroidHz.now()}catch(e){}return n?"Teraz: "+n+" Hz.":""}},
-    {h:"Ekran ładowania",hi:"Przy starcie aplikacja pobiera newsy i słuchanie na dziś i uzupełnia zapas na offline. • Pasek pokazuje postęp.",items:[{r:"loadWait",o:[["limit","Najwyżej 4 sekundy","Potem menu – reszta pobiera się w tle."],["all","Aż wszystko się pobierze","Przy słabym internecie może potrwać dłużej."]]},
-      {s:"loadSkip",l:"Pomijanie 3 stuknięciami",d:"Stuknij szybko 3 razy w ekran ładowania – od razu menu, reszta pobiera się w tle."}]},
-    {h:"Przenoszenie ustawień",hi:"Zapisz ustawienia do pliku i wczytaj go w Slovo na innym urządzeniu. • Postęp (fiszki, wyniki) nie przechodzi – do tego jest Kopia postępu.",items:[{html:()=>`<button type="button" class="irow hasic" data-act="setout">${sq("share","#34C759")}<span class="lb">Zapisz ustawienia do pliku</span>${icon("chev","chv")}</button><button type="button" class="irow hasic" data-act="setin">${sq("download","#007AFF")}<span class="lb">Wczytaj ustawienia z pliku</span>${icon("chev","chv")}</button>${store.get("setbk:prev",null)?`<button type="button" class="irow hasic" data-act="setundo">${sq("reset","#FF9500")}<span class="lb">Cofnij wczytanie ustawień</span>${icon("undo","chv")}</button>`:""}`}]},
+    {h:"Przenoszenie ustawień",hi:"Zapisz ustawienia do pliku i wczytaj go w Slovo na innym urządzeniu. • Postępu (fiszki, wyniki) to nie przenosi, do tego służy Kopia postępu.",items:[{html:()=>`<button type="button" class="irow hasic" data-act="setout">${sq("share","#34C759")}<span class="lb">Zapisz ustawienia do pliku</span>${icon("chev","chv")}</button><button type="button" class="irow hasic" data-act="setin">${sq("download","#007AFF")}<span class="lb">Wczytaj ustawienia z pliku</span>${icon("chev","chv")}</button>${store.get("setbk:prev",null)?`<button type="button" class="irow hasic" data-act="setundo">${sq("reset","#FF9500")}<span class="lb">Cofnij wczytanie ustawień</span>${icon("undo","chv")}</button>`:""}`}]},
     {items:[{html:()=>`<button type="button" class="irow" data-act="reset"><span class="lb" style="color:var(--bad)">Przywróć ustawienia domyślne</span></button>`}]},
-    {h:"Informacje",items:[{html:()=>`<div class="irow static"><span class="lb"><small>Słownik w newsach: Wikisłownik (pl.wiktionary.org), CC BY-SA 4.0. Tłumaczenie z internetu: Tłumacz Google (szybkie), MyMemory (zapas), z kluczem – Gemini. Artykuły pobierają się z Radia Swoboda i Meduzy tylko na tym urządzeniu. Wzory pisma: Marck Script (Denis Masharov) i Bad Script, SIL Open Font License 1.1. Czcionka PT Sans (ParaType), OFL.</small></span></div>`}]}],
-    acts:{acc:b=>{S.accentC=b.dataset.v;saveSettings();applyAccent();$$(".swatch").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v===b.dataset.v));buzz(6);sfx("ok")},setout:()=>setOut(),setin:()=>setIn(),setundo:()=>confirmSheet("Cofnąć wczytanie ustawień?","Wrócą ustawienia sprzed ostatniego wczytania pliku.","Cofnij",()=>{const p=store.get("setbk:prev",null);if(p&&setApply(p,false)){store.del("setbk:prev");setDone("Przywrócono poprzednie ustawienia")}},true),reset:()=>confirmSheet("Przywrócić ustawienia domyślne?","Ustawienia wrócą do stanu z pierwszego uruchomienia. • Postęp, fiszki i wyniki zostają.","Przywróć",()=>{S=Object.assign({},DEFAULTS,{v29:true,v31:true,v41:true,v51:true,v511:true});saveSettings();applyLook();applyAccent();try{typing().setStrict(true)}catch(e){}toast("Przywrócono ustawienia domyślne");setTimeout(()=>settingsView("adv"),250)},true)}},
+    {h:"Informacje",items:[{html:()=>`<div class="irow static"><span class="lb"><small>Słownik w newsach: Wikisłownik (pl.wiktionary.org), CC BY-SA 4.0. Tłumaczenie z internetu: Tłumacz Google (szybkie), MyMemory (zapas), z kluczem – Gemini. Artykuły pobierają się z Radia Swoboda i Meduzy tylko na tym urządzeniu. Wzory pisma: Marck Script (Denis Masharov) i Bad Script, SIL Open Font License 1.1. Czcionki PT Serif (ParaType) i Onest, SIL Open Font License.</small></span></div>`}]}],
+    acts:{setout:()=>setOut(),setin:()=>setIn(),setundo:()=>confirmSheet("Cofnąć wczytanie ustawień?","Wrócą ustawienia sprzed ostatniego wczytania pliku.","Cofnij",()=>{const p=store.get("setbk:prev",null);if(p&&setApply(p,false)){store.del("setbk:prev");setDone("Przywrócono poprzednie ustawienia")}},true),reset:()=>confirmSheet("Przywrócić ustawienia domyślne?","Ustawienia wrócą do stanu z pierwszego uruchomienia. • Postęp, fiszki i wyniki zostają.","Przywróć",()=>{S=Object.assign({},DEFAULTS,{v29:true,v31:true,v41:true,v51:true,v511:true});saveSettings();applyLook();applyAccent();try{typing().setStrict(true)}catch(e){}toast("Przywrócono ustawienia domyślne");setTimeout(()=>settingsView("adv"),250)},true)}},
   ai:{t:"Asystent AI",ic:"spark",c:"#AC8E68",up:"",groups:[
-    {h:"Klucz Gemini",hi:"Darmowy klucz od Google – AI działa prosto z telefonu, bez serwera. • Jak zdobyć: „Otwórz Google AI Studio” → zaloguj się kontem Google → „Create API key” → skopiuj klucz i wklej tutaj. • Darmowy limit wystarcza do nauki; gdy się wyczerpie, AI wraca po chwili. • Klucz zostaje w Twoim telefonie i przechodzi na inne urządzenia z synchronizacją.",
+    {h:"Klucz Gemini",hi:"Darmowy klucz od Google. AI łączy się prosto z telefonu, bez serwera. • Jak zdobyć: „Otwórz Google AI Studio” → zaloguj się kontem Google → „Create API key” → skopiuj klucz i wklej tutaj. • Darmowy limit wystarcza do nauki. Gdy się wyczerpie, AI wraca po chwili. • Klucz zostaje w telefonie, a z synchronizacją przechodzi na inne urządzenia.",
       items:[{html:()=>`<div class="irow static aifld"><label class="lb" for="aigkey">Klucz</label><input id="aigkey" class="aiin" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="AIza…" value="${esc(aiCfg().gkey)}"></div>
         <button type="button" class="irow hasic" data-act="aistudio">${sq("key","#4285F4")}<span class="lb">Otwórz Google AI Studio</span>${icon("chev","chv")}</button>
         <button type="button" class="irow hasic" data-act="aitest">${sq("check","#34C759")}<span class="lb">Sprawdź klucz</span>${icon("chev","chv")}</button>`}],f:()=>`<span id="aist">${aiSt()}</span>`},
-    {h:"Gdzie pomaga AI",hi:"Rozmowa po rosyjsku – w Nauka → Gry. • Zadania od AI – przełącznik w ustawieniach Gry: Imiesłowy i Gry: Rozkaz. • Odczyt pisma w Słuchaniu dnia. • Treści od AI mogą zawierać błędy.",
-      items:[{s:"aiTr",l:"Tłumaczenia",d:"Słowa i zdania spoza słownika (Newsy, Słuchanie) tłumaczy AI. • Gdy AI nie odpowie – zwykły tłumacz z internetu."},
-        {s:"aiWhy",l:"„Wyjaśnij” przy błędzie",d:"Przycisk pod złą odpowiedzią w ćwiczeniach, sprawdzianach i grach. • AI tłumaczy po polsku, dlaczego jest źle, i daje podobny przykład."}]}],
+    {h:"Gdzie pomaga AI",hi:"Rozmowa po rosyjsku: Nauka → Gry. • Zadania od AI: przełącznik w ustawieniach Gry: Imiesłowy i Gry: Rozkaz. • Odczyt pisma w Słuchaniu dnia. • AI może się pomylić.",
+      items:[{s:"aiTr",l:"Tłumaczenia",d:"Słowa i zdania spoza słownika (Newsy, Słuchanie) tłumaczy AI. • Gdy AI nie odpowie, tłumaczy zwykły tłumacz z internetu."},
+        {s:"aiWhy",l:"„Wyjaśnij” przy błędzie",d:"Przycisk pod złą odpowiedzią w ćwiczeniach, sprawdzianach i grach. • AI wyjaśnia po polsku, dlaczego jest źle, i daje podobny przykład."}]}],
     acts:{aistudio:()=>openExt("https://aistudio.google.com/apikey"),
       aitest:async b=>{aiSaveIn();const f=$("#aist");if(!aiOn()){toast("Wklej klucz z Google AI Studio","info");return}b.disabled=true;if(f)f.textContent="Sprawdzam…";
       try{const t=await aiAsk([{role:"user",content:"Ответь одним словом: привет"}],{max:20,timeout:30000});if(f)f.textContent="Działa. Odpowiedź AI: "+t.slice(0,60);toast("AI działa","")}
       catch(e){if(f)f.textContent=aiErr(e);toast(aiErr(e),"alert")}b.disabled=false}},
     bind:app=>{app.querySelectorAll("input.aiin").forEach(i=>{i.onclick=e=>e.stopPropagation();i.onchange=i.onblur=()=>{aiSaveIn();const f=$("#aist");if(f)f.textContent=aiSt()}})}},
   sync:{t:"Synchronizacja",ic:"share",c:"#5AC8FA",up:"",groups:[
-    {h:"Google Drive",hi:"Ten sam postęp i te same zadania dnia na telefonie, tablecie i w wersji z GitHuba. • Dane są w ukrytym folderze aplikacji na Twoim Dysku Google – Slovo nie widzi innych plików. • Synchronizuje się przy starcie, po zmianach i przy wyjściu. • Ustawienia przenosi się osobno (Zaawansowane).",
+    {h:"Google Drive",hi:"Ten sam postęp i te same zadania dnia na telefonie, tablecie i w wersji z GitHuba. • Dane leżą w ukrytym folderze aplikacji na Twoim Dysku Google. Slovo nie widzi innych plików. • Synchronizacja działa przy starcie, po zmianach i przy wyjściu. • Ustawienia przenosisz osobno (Zaawansowane).",
       items:[{html:()=>`<div class="irow static"><span class="lb"><small>${syncStatus()}</small></span></div>`+(syncOn()?`<button type="button" class="irow hasic" data-act="now">${sq("reset","#34C759")}<span class="lb">Synchronizuj teraz</span>${icon("chev","chv")}</button>${SY.err==="auth"&&(SYNC_DEV()||window.AndroidSync)?`<button type="button" class="irow hasic" data-act="on">${sq("share","#5AC8FA")}<span class="lb">Połącz ponownie</span>${icon("chev","chv")}</button>`:""}<button type="button" class="irow" data-act="off"><span class="lb" style="color:var(--bad)">Rozłącz to urządzenie</span></button>`
         :syncCfgOk()?`<button type="button" class="irow hasic" data-act="on">${sq("share","#5AC8FA")}<span class="lb">Połącz z Google Drive</span>${icon("chev","chv")}</button>`:"")}]}],
     acts:{on:()=>syncConnect(),now:async()=>{if(!window.AndroidSync&&!SY.tok&&!await syncToken(true)){toast("Nie udało się zalogować","alert");return}const f=$("#syncst");SY.busy=true;if(f)f.textContent="Synchronizuję…";SY.busy=false;const ok=await syncNow();toast(ok?"Zsynchronizowano":"Nie udało się zsynchronizować",ok?"":"alert")},
       off:()=>confirmSheet("Rozłączyć synchronizację?","To urządzenie przestanie się synchronizować. • Postęp w nim zostaje. • Dane na Dysku Google zostają dla innych urządzeń.","Rozłącz",()=>syncDisconnect(),true)}},
   bk:{t:"Kopia postępu",ic:"share",c:"#34C759",up:"",groups:[
     {items:[{html:()=>`<button type="button" class="irow hasic" data-act="out">${sq("share","#34C759")}<span class="lb">Zapisz kopię</span>${icon("chev","chv")}</button><button type="button" class="irow hasic" data-act="in">${sq("download","#007AFF")}<span class="lb">Wczytaj kopię</span>${icon("chev","chv")}</button>${store.get("backup:prev",null)?`<button type="button" class="irow hasic" data-act="undo">${sq("reset","#FF9500")}<span class="lb">Cofnij wczytanie</span>${icon("undo","chv")}</button>`:""}`}],
-      hi:"Postęp jest tylko w tym urządzeniu. • Kopia przenosi cały postęp: fiszki, ćwiczenia, Moje pliki, słowa z newsów, newsy i słuchanie, serię i kalendarz. • Zapisz ją do pliku (np. na Dysk Google) i wczytaj na nowym telefonie. • Ustawienia przenosi się osobno: Zaawansowane › Przenoszenie ustawień.",h:"Kopia"}],
+      hi:"Postęp jest tylko w tym urządzeniu. • Kopia przenosi cały postęp: fiszki, ćwiczenia, Moje pliki, słowa z newsów, newsy i słuchanie, serię i kalendarz. • Zapisz ją do pliku (np. na Dysk Google) i wczytaj na nowym telefonie. • Ustawienia przenosisz osobno: Zaawansowane › Przenoszenie ustawień.",h:"Kopia"}],
     acts:{out:()=>backupOut(),in:()=>{location.hash="ustawienia/kopia"},undo:()=>confirmSheet("Przywrócić postęp sprzed wczytania kopii?","Wróci stan z chwili przed ostatnim wczytaniem kopii.","Przywróć",()=>{const p=store.get("backup:prev",null);if(p&&p.data&&restoreData(p.data,false))histReplace(p.hist,()=>{toast("Przywrócono");setTimeout(()=>{location.hash="";location.reload()},700)})},true)}}
 };
 /* 8.57: ustawienia gier (te same co na ekranie gry) */
@@ -1122,24 +1101,24 @@ function backupIn(){const AP=!!(window.AndroidPick&&AndroidPick.pickFile);
     <textarea id="bktxt" class="bktxt" rows="5" placeholder="Wklej kopię tutaj" spellcheck="false" autocomplete="off"></textarea>
     ${AP?`<button type="button" class="btn bkpick" id="bkapick">${icon("folder")}<span id="bkfname">Wybierz plik z kopią</span></button>`:`<label class="btn bkpick">${icon("folder")}<span id="bkfname">Wybierz plik z kopią</span><input type="file" id="bkfile" accept=".json,application/json,text/plain" hidden></label>`}
     <div class="acts"><button type="button" class="btn" data-close>Anuluj</button><button type="button" class="btn danger" id="bkgo">Wczytaj</button></div>`,"Wczytaj kopię postępu");
-  let picked=null;const pick=(t,nm)=>{picked=t;const ta=o.querySelector("#bktxt");ta.value="";ta.placeholder="Wybrano plik – stuknij „Wczytaj”";o.querySelector("#bkfname").textContent=(nm||"Wybrano plik")+" ("+Math.max(1,Math.round(t.length/1024))+" KB)"};
+  let picked=null;const pick=(t,nm)=>{picked=t;const ta=o.querySelector("#bktxt");ta.value="";ta.placeholder="Wybrano plik. Stuknij „Wczytaj”";o.querySelector("#bkfname").textContent=(nm||"Wybrano plik")+" ("+Math.max(1,Math.round(t.length/1024))+" KB)"};
   const ap=o.querySelector("#bkapick");if(ap)ap.onclick=()=>pickWait(A=>A.pickFile(),t=>{if(t!=null)pick(t)});
   const f=o.querySelector("#bkfile");if(f)f.onchange=()=>{const x=f.files[0];if(!x)return;x.text().then(t=>pick(t,x.name),()=>toast("Nie udało się odczytać pliku","alert"))};
   o.querySelector("#bkgo").onclick=()=>{
     const typed=o.querySelector("#bktxt").value,raw=typed.trim()?typed:picked||"",a=raw.indexOf("{"),b=raw.lastIndexOf("}");
-    if(raw.includes(BK_TAG)&&(a<0||b<a)){toast("Kopia jest ucięta – wklej ją w całości","alert");return}
+    if(raw.includes(BK_TAG)&&(a<0||b<a)){toast("Kopia jest ucięta. Wklej ją w całości","alert");return}
     let d=null;try{d=JSON.parse(raw.slice(a,b+1))}catch(e){}
-    if(!d&&raw.includes(BK_TAG)){toast("Kopia jest ucięta albo uszkodzona – wklej ją w całości","alert");return}
+    if(!d&&raw.includes(BK_TAG)){toast("Kopia jest ucięta albo uszkodzona. Wklej ją w całości","alert");return}
     if(!d||d.app!==BK_TAG||!d.data||typeof d.data!=="object"||Array.isArray(d.data)){toast("To nie jest kopia postępu z tej aplikacji","alert");return}
     const keys=Object.keys(d.data).filter(k=>typeof d.data[k]==="string"),srs=keys.filter(k=>k.startsWith("srs:"));
-    if(!keys.some(k=>!notProgress(k))){toast("Ta kopia jest pusta – nie ma w niej postępu","alert");return}
+    if(!keys.some(k=>!notProgress(k))){toast("W tej kopii nie ma postępu","alert");return}
     let umiem=0;srs.forEach(k=>{try{const s=JSON.parse(d.data[k]);umiem+=Object.values(s.pl||{}).filter(e=>Array.isArray(e)&&e[0]>0).length}catch(e){}});
     const when=d.date?new Date(d.date):null,whenS=when&&!isNaN(when)?when.toLocaleDateString("pl-PL")+" "+when.toLocaleTimeString("pl-PL",{hour:"2-digit",minute:"2-digit"}):"nieznana data";
     const len=k=>{try{const v=JSON.parse(d.data[k]||"[]");return Array.isArray(v)?v.length:0}catch(e){return 0}},hd=Array.isArray(d.hist)?d.hist.length:0,
       more=[[len("saved"),"zapisany","zapisane","zapisanych"," w Moich plikach"],[len("hw:notes"),"kartka","kartki","kartek",""],[len("newsdeck"),"słowo","słowa","słów"," z newsów"],[hd,"dzień","dni","dni"," w kalendarzu"]].filter(x=>x[0]).map(([n,a,b,c,t])=>n+" "+plural(n,a,b,c)+t).join(", ");
     confirmSheet("Wczytać tę kopię?",`Kopia z ${whenS}: ${umiem} ${plural(umiem,"karta","karty","kart")} „Umiem” (PL → RU) w ${srs.length} ${plural(srs.length,"temacie","tematach","tematach")}${more?"; "+more:""}. Obecny postęp zostanie zastąpiony, ale możesz to cofnąć w Ustawieniach („Cofnij wczytanie”). • Ustawienia zostają bez zmian.`,"Wczytaj",()=>{
       backupFull(prev=>{
-        if(!restoreData(d.data,true)){toast("Nie udało się wczytać kopii – postęp bez zmian","alert");return}
+        if(!restoreData(d.data,true)){toast("Nie udało się wczytać kopii. Postęp się nie zmienił","alert");return}
         histReplace(d.hist,()=>{
           /* do cofnięcia: poprzedni postęp; kalendarz tylko, jeśli się zmieści w pamięci */
           const keep=h=>{try{localStorage.setItem("backup:prev",JSON.stringify({date:prev.date,data:prev.data,hist:h}));return true}catch(e){return false}};
@@ -1267,10 +1246,10 @@ function devLogin(){return new Promise(async res=>{let d=null;
   o.querySelector("#devgo").onclick=()=>{try{navigator.clipboard&&navigator.clipboard.writeText(d.user_code)}catch(e){}openExt(url)};
   o.querySelector("#devcp").onclick=()=>{try{navigator.clipboard.writeText(d.user_code);toast("Skopiowano kod","info")}catch(e){toast("Przepisz kod ręcznie","info")}};
   const t0=Date.now(),ttl=(+d.expires_in||1800)*1e3;let pt=0;
-  const poll=async()=>{if(over)return;if(!o.isConnected||o.classList.contains("closing")){end(false);return}if(Date.now()-t0>ttl){const s=document.getElementById("devst");if(s)s.textContent="Kod wygasł – zamknij i spróbuj jeszcze raz.";return}
+  const poll=async()=>{if(over)return;if(!o.isConnected||o.classList.contains("closing")){end(false);return}if(Date.now()-t0>ttl){const s=document.getElementById("devst");if(s)s.textContent="Kod wygasł. Zamknij i spróbuj jeszcze raz.";return}
     let j=null;try{const r=await fetch(OA_TOKEN,{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams({client_id:SYNC_CFG.tv,client_secret:SYNC_CFG.tvSecret,device_code:d.device_code,grant_type:"urn:ietf:params:oauth:grant-type:device_code"})});j=await r.json()}catch(e){}
     if(j&&j.access_token){if(j.refresh_token)store.set("sync:rt",j.refresh_token);SY.tok=j.access_token;SY.tokExp=Date.now()+(+j.expires_in||3600)*1e3;syncTokSave();end(true);return}
-    if(j&&(j.error==="access_denied"||j.error==="expired_token"||j.error==="invalid_client")){const s=document.getElementById("devst");if(s)s.textContent=j.error==="access_denied"?"Odmówiono dostępu w Google.":"Nie udało się – spróbuj jeszcze raz.";return}
+    if(j&&(j.error==="access_denied"||j.error==="expired_token"||j.error==="invalid_client")){const s=document.getElementById("devst");if(s)s.textContent=j.error==="access_denied"?"Odmówiono dostępu w Google.":"Nie udało się. Spróbuj jeszcze raz.";return}
     if(j&&j.error==="slow_down")iv+=5e3;pt=setTimeout(poll,iv)};
   const chk=()=>{if(over)return;if(!o.isConnected||o.classList.contains("closing"))end(false);else setTimeout(chk,500)};
   pt=setTimeout(poll,iv);setTimeout(chk,500)})}
@@ -1278,14 +1257,14 @@ async function syncConnect(){if(!syncCfgOk()){toast("Synchronizacja nie jest jes
   if(SYNC_DEV()){if(!isOnline()){toast("Do połączenia potrzebny jest internet","alert");return}if(!await devLogin()){toast("Nie połączono z Google","alert");return}}
   else if(window.AndroidSync){store.set("sync:pend",true);toast("Otwieram logowanie Google w przeglądarce…","info");const r=await andCall(A=>A.login(SYNC_CFG.android,SYNC_CFG.androidSecret));if(r!=="ok"){toast("Nie udało się zalogować"+(SY.err?" ("+SY.err+")":""),"alert");return}}
   else if(!await syncToken(true)){toast("Nie udało się zalogować","alert");return}
-  store.del("sync:pend");store.del("sync:last");store.set("sync:on",true);toast("Połączono z Google Drive – synchronizuję…","info");const ok=await syncNow();toast(ok?"Zsynchronizowano":"Nie udało się zsynchronizować",ok?"":"alert");
+  store.del("sync:pend");store.del("sync:last");store.set("sync:on",true);toast("Połączono z Google Drive. Synchronizuję…","info");const ok=await syncNow();toast(ok?"Zsynchronizowano":"Nie udało się zsynchronizować",ok?"":"alert");
   if(VIEW==="settings"&&SET_PG==="sync")settingsView("sync")}
-function syncDisconnect(){store.set("sync:on",false);SY.tok=null;SY.fileId=null;store.del("sync:tok");store.del("sync:rt");try{if(window.AndroidSync)AndroidSync.logout()}catch(e){}toast("Rozłączono – dane w tym urządzeniu zostają");settingsView("sync")}
+function syncDisconnect(){store.set("sync:on",false);SY.tok=null;SY.fileId=null;store.del("sync:tok");store.del("sync:rt");try{if(window.AndroidSync)AndroidSync.logout()}catch(e){}toast("Rozłączono. Dane w tym urządzeniu zostają");settingsView("sync")}
 /* wyjście z aplikacji – od razu; powrót po dłuższej chwili – pobierz zmiany z innych urządzeń */
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)syncRelink();if(!syncOn())return;if(document.hidden)syncNow();else if(Date.now()-store.get("sync:last",0)>60e3)syncNow()});
 setInterval(()=>{if(syncOn()&&!document.hidden)syncNow()},5*60e3);
 function syncStatus(){const last=+store.get("sync:last",0),ago=last?Math.round((Date.now()-last)/6e4):-1;
-  const txt=!syncCfgOk()?"Czeka na konfigurację logowania Google.":!syncOn()?"Wyłączona – postęp jest tylko w tym urządzeniu.":SY.busy?"Synchronizuję…":SY.err==="auth"?(SYNC_DEV()||window.AndroidSync?"Logowanie wygasło – połącz ponownie.":"Stuknij „Synchronizuj teraz”, żeby zalogować się ponownie."):SY.err?"Ostatnia próba się nie udała – spróbuję znowu.":last?"Zsynchronizowano "+(ago<1?"przed chwilą":ago<60?ago+" min temu":new Date(last).toLocaleString("pl-PL",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}))+".":"Jeszcze nie synchronizowano.";
+  const txt=!syncCfgOk()?"Czeka na konfigurację logowania Google.":!syncOn()?"Wyłączona. Postęp jest tylko w tym urządzeniu.":SY.busy?"Synchronizuję…":SY.err==="auth"?(SYNC_DEV()||window.AndroidSync?"Logowanie wygasło. Połącz ponownie.":"Stuknij „Synchronizuj teraz”, żeby zalogować się ponownie."):SY.err?"Ostatnia próba się nie udała. Aplikacja spróbuje znowu.":last?"Zsynchronizowano "+(ago<1?"przed chwilą":ago<60?ago+" min temu":new Date(last).toLocaleString("pl-PL",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}))+".":"Jeszcze nie synchronizowano.";
   return `<span id="syncst">${esc(txt)}</span>`}
 /* ---------- 8.28: przenoszenie samych ustawień (plik .json) – postęp zostaje ---------- */
 const SET_TAG="SLOVO-USTAWIENIA",SET_KEYS=["settings","hide","fdir","ford","recent:hide","bg:photo"];
@@ -1300,7 +1279,7 @@ function setOut(){const ph=bgPhoto();
   o.querySelector("#sbno").onclick=()=>{closeLocal();save(false)};o.querySelector("#sbyes").onclick=()=>{closeLocal();save(true)}}
 function setIn(){
   const got=raw=>{if(raw==null)return;let d=null;try{const a=raw.indexOf("{");d=JSON.parse(raw.slice(a,raw.lastIndexOf("}")+1))}catch(e){}
-    if(d&&d.app===BK_TAG){toast("To kopia postępu – wczytaj ją w „Kopia postępu”","alert");return}
+    if(d&&d.app===BK_TAG){toast("To kopia postępu. Wczytaj ją w „Kopia postępu”","alert");return}
     if(!d||d.app!==SET_TAG||!d.data||typeof d.data!=="object"||typeof d.data.settings!=="string"){toast("To nie jest plik z ustawieniami Slovo","alert");return}
     let ok=false;try{ok=!!JSON.parse(d.data.settings)}catch(e){}if(!ok){toast("Plik z ustawieniami jest uszkodzony","alert");return}
     const when=new Date(d.date),whenS=isNaN(when)?"":" z "+when.toLocaleDateString("pl-PL");
@@ -1312,7 +1291,7 @@ function setIn(){
 /* podmienia klucze ustawień (bez zdjęcia w pliku – zostaje obecne); przy błędzie wraca stan sprzed */
 function setApply(data,keepPhoto){const old=setSnap(true);
   try{SET_KEYS.forEach(k=>{if(k==="bg:photo"&&keepPhoto&&data[k]==null)return;if(typeof data[k]==="string")localStorage.setItem(k,data[k]);else localStorage.removeItem(k)});return true}
-  catch(e){try{SET_KEYS.forEach(k=>{if(old[k]!=null)localStorage.setItem(k,old[k]);else localStorage.removeItem(k)})}catch(e2){}toast("Nie udało się wczytać – za mało miejsca","alert");return false}}
+  catch(e){try{SET_KEYS.forEach(k=>{if(old[k]!=null)localStorage.setItem(k,old[k]);else localStorage.removeItem(k)})}catch(e2){}toast("Za mało miejsca, nie udało się wczytać","alert");return false}}
 function setDone(msg){toast(msg);setTimeout(()=>{location.hash="";location.reload()},700)}
 /* zapis „wszystko albo nic”: jeśli się nie uda, wraca poprzedni stan */
 function restoreData(data,keepPrev){
@@ -1347,7 +1326,6 @@ function judge(c,yes){
   saveSrs();srsSets();
   try{feel(yes);act("c");dayMark(c,yes)}catch(e){}
 }
-function unjudge(c){const dir=curDir(),m=SRS[dir];idsOf(c).forEach(id=>delete m[id]);saveSrs();srsSets()}
 /* Cofanie oceny: zapamiętujemy wpisy karty (i jej powtórzeń) sprzed oceny */
 function snapMarks(c){const dir=curDir(),m=SRS[dir];return {c,dir,ent:idsOf(c).map(id=>[id,m[id]?m[id].slice():null]),unk:UNK[dir].slice(),sy:SESS.y,sn:SESS.n}}
 function restoreMarks(h){const m=SRS[h.dir];h.ent.forEach(([id,e])=>{if(e)m[id]=e;else delete m[id]});UNK[h.dir]=h.unk;if(h.sy!=null){SESS.y=h.sy;SESS.n=h.sn;SESS.done=false}saveSrs();srsSets()}
@@ -1356,7 +1334,7 @@ const shortWord=c=>{const w=stripAcc(F.dir==="pl"?c.pl:c.ru);return w.length>28?
 
 /* T7: tematy bez ćwiczeń dostają dwa zestawy ze swoich słówek (klikane) */
 function autoSets(t){const cards=uniqCards(DECK).filter(c=>c.pl&&c.ru&&c.src!=="Zdania"&&stripAcc(c.ru).length<=40&&c.pl.length<=60);if(cards.length<8)return null;
-  const rng=klRng("auto|"+t.id),pick=klShuf(cards,rng).slice(0,15),n=Math.max(3,+S.optCount||4);
+  const rng=klRng("auto|"+t.id),pick=klShuf(cards,rng).slice(0,15),n=6;
   const pl1=c=>String(c.pl).split(/[;(]/)[0].trim(),ru1=c=>firstAlt(stripAcc(c.ru)).split(/\s+\/\s+/)[0];
   const others=(c,f)=>{const v=f(c),len=v.length;return klShuf(cards.filter(x=>x!==c&&f(x)!==v),rng).sort((a,b)=>Math.abs(f(a).length-len)-Math.abs(f(b).length-len)).slice(0,n-1).map(f)};
   return [{title:"Wybierz rosyjskie słowo",pl:true,note:"Wybierz rosyjskie słowo, które pasuje do polskiego.",items:pick.map(c=>({q:pl1(c),a:[ru1(c)],opts:[ru1(c),...others(c,ru1)]}))},
@@ -1369,7 +1347,7 @@ function topicView(t,tab,y){
   const anim=enterClass(1);
   document.title=t.pl+" · Slovo";document.body.classList.remove("nonav");
   const has={teoria:!!(t.theory&&t.theory.length),slowka:DECK.length>0,teksty:!!(t.texts&&t.texts.length),czasowniki:!!t.conj,cwiczenia:!!(t.gaps||(t.trans&&t.trans.length)||t.conj||(t.exsets&&t.exsets.length)),fiszki:DECK.length>0};
-  let tabs=TABS.filter(([id])=>has[id]&&S["tab_"+id]!==false);if(!tabs.length)tabs=TABS.filter(([id])=>has[id]);
+  let tabs=TABS.filter(([id])=>has[id]);
   /* 8.49: talie z newsów – same fiszki, bez zakładek Słówka i Ćwiczenia */
   if(t.only&&has[t.only])tabs=TABS.filter(([id])=>id===t.only);
   $("#app").innerHTML=`<div class="screen scr-topic ${anim}">
@@ -1391,7 +1369,7 @@ function topicView(t,tab,y){
   $("#back").onclick=()=>{if(!navLocked())goBack()};
   $("#more").onclick=e=>{e.stopPropagation();const it=[];
     if(curTab==="fiszki"){it.push({l:"Talia i kierunek",ic:"sliders",f:()=>openOverlay("talia")});if(F&&F.cur)it.push({l:"Pełny ekran",ic:"expand",f:()=>openOverlay("full")});it.push({l:"Zacznij od nowa",ic:"reset",red:1,f:()=>openOverlay("reset-fiszki")})}
-    if(curTab==="slowka"&&!S.wChips){const srcs=sourcesOf();if(srcs.length>1)it.push({l:"Dział: "+(W==="all"?"Wszystko":W),ic:"list",f:()=>{const b=$("#more");menuPop(b,[["all","Wszystko"],...srcs.map(x=>[x,x])].map(([v,l])=>({l:(W===v?"✓ ":"")+l,f:()=>{W=v;store.set("wsrc:"+T.id,W);segPressChips("wsrc",W);renderWords()}})))}})}
+    if(curTab==="slowka"){const srcs=sourcesOf();if(srcs.length>1)it.push({l:"Dział: "+(W==="all"?"Wszystko":W),ic:"list",f:()=>{const b=$("#more");menuPop(b,[["all","Wszystko"],...srcs.map(x=>[x,x])].map(([v,l])=>({l:(W===v?"✓ ":"")+l,f:()=>{W=v;store.set("wsrc:"+T.id,W);renderWords()}})))}})}
     if(curTab==="cwiczenia")it.push({l:"Zacznij od nowa",ic:"reset",red:1,f:()=>openOverlay("reset-cw")});
     if(!it.length)return;menuPop(e.currentTarget,it)};
   $$(".tab").forEach(b=>b.onclick=()=>{buzz(4);showTab(b.dataset.tab,true)});
@@ -1431,7 +1409,7 @@ function umiemBlock(tabs){const L=(window.ROSYJSKI_UMIEM||{})[T.id];if(!L||!tabs
   d.onchange=e=>{const i=+e.target.dataset.um;if(isNaN(i))return;let c=store.get("umiem:"+T.id,[]);c=e.target.checked?[...new Set([...c,i])]:c.filter(x=>x!==i);store.set("umiem:"+T.id,c);upd();buzz(6)};
   d.querySelector("#selfSeg").onclick=e=>{const v=+e.target.dataset.v;if(!v)return;const cur=store.get("self:"+T.id,0),nv=cur===v?0:v;store.set("self:"+T.id,nv);segPress("selfSeg",String(nv));upd();buzz(8)}}
 let LAZY=null;
-function showTab(id,user,fresh){VIEW_T0=Date.now();if(LAZY)LAZY(id);try{const mb=document.getElementById("more");if(mb){const tb=arguments[0];mb.hidden=!(tb==="fiszki"||tb==="cwiczenia"||(tb==="slowka"&&!S.wChips&&sourcesOf().length>1))}}catch(e){}
+function showTab(id,user,fresh){VIEW_T0=Date.now();if(LAZY)LAZY(id);try{const mb=document.getElementById("more");if(mb){const tb=arguments[0];mb.hidden=!(tb==="fiszki"||tb==="cwiczenia"||(tb==="slowka"&&sourcesOf().length>1))}}catch(e){}
   $$(".tab").forEach(b=>{if(b.dataset.tab===id)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
   $$("main section").forEach(s=>{s.hidden=s.id!==id;if(!s.hidden&&user){s.classList.remove("enter-fade");void s.offsetWidth;s.classList.add("enter-fade")}});
   curTab=id;if(T)store.set("tab:"+T.id,id);fzLock();if(id==="cwiczenia")setTimeout(()=>{try{exSetNow()}catch(e){}},60);
@@ -1439,6 +1417,8 @@ function showTab(id,user,fresh){VIEW_T0=Date.now();if(LAZY)LAZY(id);try{const mb
   const ty=id==="teksty"&&T&&!fresh?store.get("ty:"+T.id,0):0;scrollTo(0,0);if(ty>0)requestAnimationFrame(()=>scrollTo(0,ty));saveLast();mini();
 }
 const sechead=(title,right)=>`<div class="sechead"><h2>${title}</h2>${right||""}</div>`;
+/* nagłówek zakładki tematu: nazwę widać już na pasku zakładek – zostaje dla czytnika ekranu i jako miejsce na ⓘ */
+const tabhead=title=>`<div class="sechead tabhead"><h2>${title}</h2></div>`;
 function segHTML(id,opts,cur,cls){return `<div class="seg${cls?" "+cls:""}" id="${id}" role="group">${opts.map(([v,l])=>`<button type="button" data-v="${esc(v)}" aria-pressed="${cur===v}">${esc(l)}</button>`).join("")}</div>`}
 function segPress(id,v){const el=$("#"+id);if(el)el.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v))}
 function chipsHTML(id,opts,cur){return `<div class="chips" id="${id}" role="group">${opts.map(([v,l,n])=>`<button type="button" class="chip" data-v="${esc(v)}" aria-pressed="${cur===v}">${esc(l)}${n!=null?` <span class="n">${n}</span>`:""}</button>`).join("")}</div>`}
@@ -1473,15 +1453,14 @@ function wordGroups(){
   return out;
 }
 function renderSlowka(){
-  const el=$("#slowka"),srcs=sourcesOf(),secs=(T.words||[]).map(x=>x.fl||x.h),other=srcs.filter(x=>!secs.includes(x));
+  const el=$("#slowka"),srcs=sourcesOf();
   W=store.get("wsrc:"+T.id,"all");if(W!=="all"&&!srcs.includes(W))W="all";
   hide=store.get("hide","none");if(!["none","pl","ru"].includes(hide))hide="none";
-  const cnt=s=>s===T.wordsDeck?(T.words||[]).filter(x=>!x.nl).reduce((n,x)=>n+x.groups.reduce((m,g)=>m+g.items.length,0),0):DECK.filter(c=>inS(c,s)).length;
   const nAll=uniqCards(DECK).length;
-  el.innerHTML=`<div class="sechead"><h2 lang="ru">${esc(T.ru)}</h2></div><p class="lsub">${esc(T.pl)} · ${nAll} ${plural(nAll,"słowo","słowa","słów")}</p>`+`
+  el.innerHTML=`<div class="sechead"><h2 lang="ru">${esc(T.ru)}</h2></div><p class="lsub">${T.pl&&T.pl!==T.ru?esc(T.pl)+" · ":""}${nAll} ${plural(nAll,"słowo","słowa","słów")}</p>`+`
     <div class="search">${icon("search")}<input type="search" id="wq" placeholder="Szukaj po polsku lub rosyjsku" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Szukaj słówek">
       <button type="button" class="clear" id="wqx" aria-label="Wyczyść wyszukiwanie" hidden>${icon("close")}</button></div>
-    <div class="block wfil"><div class="chips scroll" id="wsrc" role="group" aria-label="Pokaż"${S.wChips?"":" hidden"}>${[["all","Wszystko",cnt("all")],...other.map(s=>[s,s,cnt(s)]),...(secs.length>1?secs.map(s=>[s,s,cnt(s)]):[])].map(([v,l,n])=>`<button type="button" class="chip" data-v="${esc(v)}" aria-pressed="${W===v}">${esc(l)} <span class="n">${n}</span></button>`).join("")}</div>
+    <div class="block wfil">
       ${segHTML("hideSeg",[["none","Wszystko"],["pl","Ukryj PL"],["ru","Ukryj RU"]],hide,"full")}</div>
     ${S.games&&gameCats().length?`<div class="games"><span>Gry:</span><button type="button" class="chip" id="g-odd">${icon("help","inl")} Który nie pasuje?</button><button type="button" class="chip" id="g-grp">${icon("list","inl")} Do której grupy?</button></div>`:""}
     <div id="wres" class="block" aria-live="polite"></div>`;
@@ -1489,8 +1468,6 @@ function renderSlowka(){
   const inp=$("#wq");inp.value=WQ;
   inp.oninput=()=>{WQ=inp.value;$("#wqx").hidden=!WQ;renderWords()};
   $("#wqx").onclick=()=>{WQ="";inp.value="";$("#wqx").hidden=true;renderWords();inp.focus()};
-  const pick=e=>{const b=e.target.closest(".chip");if(!b)return;W=b.dataset.v;store.set("wsrc:"+T.id,W);segPressChips("wsrc",W);renderWords()};
-  $("#wsrc").onclick=pick;
   $("#hideSeg").onclick=e=>{const v=e.target.dataset.v;if(!v)return;hide=v;store.set("hide",v);segPress("hideSeg",v);renderWords()};
   $("#wres").onclick=e=>{const b=e.target.closest("[data-del]");if(!b)return;const my=store.get("my:"+T.id,[]).filter(x=>Array.isArray(x)&&x[0]),x=my[+b.dataset.del];if(!x)return;
     my.splice(+b.dataset.del,1);store.set("my:"+T.id,my);refreshDeck();renderWords();toast("Usunięto: "+x[0],"info")};
@@ -1526,12 +1503,13 @@ function gameOpen(kind){const LV=gameCats(),R=klRng(Date.now()),G={kind,i:0,ok:0
   round()}
 function renderWords(){
   const q=fold(stripAcc(WQ.trim()));let html="",n=0,lastSec=null;
-  wordGroups().forEach(g=>{
+  const WG=wordGroups(),oneSec=new Set(WG.map(g=>g.sec)).size<2;
+  WG.forEach(g=>{
     if(W!=="all"&&g.src!==W&&!(g.grp&&g.grp===W))return;
     const items=q?g.items.filter(([r,p])=>fold(stripAcc(r)).includes(q)||fold(p).includes(q)):g.items;
     if(!items.length)return;
     n+=items.length;
-    const secTitle=g.sec!==lastSec?`<h3>${esc(g.sec)}</h3>`:"";lastSec=g.sec;
+    const secTitle=!oneSec&&g.sec!==lastSec?`<h3>${esc(g.sec)}</h3>`:"";lastSec=g.sec;
     html+=`<div class="group">${secTitle}<h4>${esc(g.title)}</h4>${rowsHTML(items,hide,q,{del:g.del&&!q})}</div>`;
     if(g.note&&!q)html+=`<p class="info">${icon("info")}<span>${esc(g.note)}</span></p>`;
   });
@@ -1559,8 +1537,8 @@ const TW_RE=/[А-Яа-яЁё]+(?:-[А-Яа-яЁё]+)*/g;
 const tokHTML=t=>esc(t).replace(TW_RE,w=>`<span class="tw">${esc(w)}</span>`);
 function renderTeksty(){
   const el=$("#teksty"),many=T.texts.length>1;
-  el.innerHTML=sechead("Teksty")+(many?`<nav class="tindex" aria-label="Spis tekstów">${T.texts.map((x,i)=>`<button type="button" class="tix" data-go="${i}"><span class="n">${i+1}</span><span class="t">${esc(x.t)}</span>${x.audio?icon("headphones","icsm"):""}</button>`).join("")}</nav>`:"")+
-    `<p class="note tip">Stuknij słowo – tłumaczenie i „Do fiszek”.</p>`+
+  el.innerHTML=tabhead("Teksty")+(many?`<nav class="tindex" aria-label="Spis tekstów">${T.texts.map((x,i)=>`<button type="button" class="tix" data-go="${i}"><span class="n">${i+1}</span><span class="t">${esc(x.t)}</span>${x.audio?icon("headphones","icsm"):""}</button>`).join("")}</nav>`:"")+
+    `<p class="note tip">Stuknij słowo, żeby zobaczyć tłumaczenie i dodać je do fiszek.</p>`+
     T.texts.map((x,i)=>`<article class="textcard" id="tx${i}">
       <h3>${esc(x.t)}</h3>
       ${x.audio?playerHTML(i,x):""}
@@ -1593,7 +1571,7 @@ function txTasks(xi){const Z=ZAD(xi);if(!Z||!S.txTasks)return "";const n=(Z.mc||
     ${(Z.mc||[]).slice(0,1).map(mc).join("")}
     ${(Z.tf||[]).length?`<h4>Prawda czy fałsz?</h4>`+Z.tf.map(([s],j)=>`<div class="tq" data-k="t${j}"><p>${esc(s)}</p><div class="tfrow"><button type="button" class="kopt" data-tf="${j}|1">Prawda</button><button type="button" class="kopt" data-tf="${j}|0">Fałsz</button></div><div class="tfb"></div></div>`).join(""):""}
     ${(Z.mc||[]).slice(1).map((m,j)=>mc(m,j+1)).join("")}
-    ${(Z.find||[]).length?`<h4>Znajdź w tekście</h4>`+Z.find.map((f,j)=>`<div class="tq" data-k="f${j}"><p>${esc(f.q)}</p><button type="button" class="btn" data-find="${j}">${icon("tap")}<span>Szukam – stuknę słowo w tekście</span></button><div class="tfb"></div></div>`).join(""):""}
+    ${(Z.find||[]).length?`<h4>Znajdź w tekście</h4>`+Z.find.map((f,j)=>`<div class="tq" data-k="f${j}"><p>${esc(f.q)}</p><button type="button" class="btn" data-find="${j}">${icon("tap")}<span>Stuknę słowo w tekście</span></button><div class="tfb"></div></div>`).join(""):""}
     <p class="tscore count"></p></details>`}
 function bindTasks(d){const xi=+d.dataset.x,Z=ZAD(xi),R={};
   const score=()=>{const v=Object.values(R),ok=v.filter(Boolean).length;d.querySelector(".tscore").textContent=v.length?`Dobrze: ${ok} z ${v.length}`:""};
@@ -1719,7 +1697,7 @@ function stemSplit(forms){
 }
 function renderCzas(){
   const C=T.conj,V=C.verbs,vs=Object.keys(V);
-  $("#czasowniki").innerHTML=sechead("Czasowniki")+`
+  $("#czasowniki").innerHTML=tabhead("Czasowniki")+`
     ${C.note?`<p class="info">${icon("info")}<span>${esc(C.note)}</span></p>`:""}${ttsAvailable()?`<p class="note tip">Stuknij formę, żeby ją usłyszeć.</p>`:""}
     <div class="verbs">${vs.map(v=>{const x=V[v],sp=stemSplit(x.pr),sa=x.pa?stemSplit(x.pa):null;
       return `<article class="verb"><header><b lang="ru">${ruH(v)}</b><span>${esc(x.pl)}</span>${sayBtn(v)}</header>
@@ -1745,7 +1723,7 @@ function thBlock(b){
   return ""}
 function renderTeoria(){
   const L=T.theory;
-  $("#teoria").innerHTML=sechead("Teoria")+`
+  $("#teoria").innerHTML=tabhead("Teoria")+`
     ${L.length>1?`<div class="chips scroll" id="thnav" role="navigation" aria-label="Lekcje">${L.map((l,i)=>`<button type="button" class="chip" data-go="les${i}">${i+1}. ${esc(l.h)}</button>`).join("")}</div>`:""}
     ${ttsAvailable()?`<p class="note tip">Stuknij przykład po rosyjsku, żeby go usłyszeć.</p>`:""}
     ${L.map((l,i)=>`<article class="lesson" id="les${i}"><h2 class="th2">${L.length>1?`<span class="n">${i+1}</span>`:""}${esc(l.h)}</h2>${l.blocks.map(thBlock).join("")}</article>`).join("")}`;
@@ -1839,7 +1817,7 @@ function klModel(id,K,q){
   if(K.opts){const r0=klRng((T?T.id:"")+"|"+id);return {mode:"pick",opts:klShuf(K.opts,r0)}}
   const main=klMain(K),toks=klToks(main),rng=klRng((typeof T!=="undefined"&&T?T.id:"")+"|"+id+"|"+main);
   if(toks.length===1){
-    const opts=klShuf([toks[0],...klDistract(toks[0],q,Math.max(1,(+S.optCount||4)-1),rng)],rng);
+    const opts=klShuf([toks[0],...klDistract(toks[0],q,5,rng)],rng);
     const pref=opts.reduce((p,o)=>p.slice(0,cplK(p,o.toLowerCase())),opts[0].toLowerCase());
     const endOk=pref.length>=Math.max(3,toks[0].length-4)&&opts.every(o=>o.length>pref.length);
     const pm=(typeof S!=="undefined"&&S.pickMode)||"mix",useEnd=endOk&&(pm==="end"||(pm==="mix"&&rng()<.5));
@@ -1945,16 +1923,15 @@ function renderCw(){
   let h="",n=0;
   if(T.gaps){n++;h+=`<div class="block"><h3 style="font-size:1.25rem">${n}. ${esc(T.gaps.title||"Uzupełnij luki")}</h3><p class="note">Literę ё możesz pisać jako е.</p></div>`;
     T.gaps.items.forEach((g,i)=>{const id="g"+i;KEYS[id]={a:g.a.flatMap(alts),k:g.k||g.a.map(firstAlt).join(" · "),pl:g.pl,rule:g.rule||T.gaps.rule||REG().gaps};h+=exBlock(id,(i+1)+".",g.q,true)})}
-  if(T.trans&&T.trans.length){n++;h+=`<div class="block"><h3 style="font-size:1.25rem">${n}. Przetłumacz na rosyjski</h3><p class="note">${KLIK()?"Ułóż zdanie z kafelków – uważaj, są wśród nich fałszywe formy. Szyk może się różnić.":"Szyk wyrazów może się różnić. Po pierwszym błędzie masz drugą próbę, potem aplikacja pokaże odpowiedź."}</p></div>`;
+  if(T.trans&&T.trans.length){n++;h+=`<div class="block"><h3 style="font-size:1.25rem">${n}. Przetłumacz na rosyjski</h3><p class="note">${KLIK()?"Ułóż zdanie z kafelków. Część z nich to fałszywe formy. Szyk może się różnić.":"Szyk wyrazów może się różnić. Po pierwszym błędzie masz drugą próbę, potem aplikacja pokaże odpowiedź."}</p></div>`;
     T.trans.forEach((t,i)=>{const id="t"+i;KEYS[id]={a:t[1].flatMap(alts),k:t[1].map(firstAlt).slice(0,3).join(" · "),free:true,rule:T.transRule||REG().trans};h+=exBlock(id,(i+1)+".",t[0],false)})}
-  exOrder().forEach(si=>{const set=T.exsets[si],lv=exLevel(set);n++;h+=`<div class="block exset" id="set${si}">${S.exLevels?`<p class="exlv lv${lv}">${["","Poziom 1 · forma","Poziom 2 · wyrażenie w zdaniu","Poziom 3 · tłumaczenie"][lv]}</p>`:""}<h3 style="font-size:1.25rem">${n}. ${esc(set.title)}</h3>${set.note&&exNote(set.note,lv)?`<p class="note">${esc(exNote(set.note,lv))}</p>`:""}</div>`;
+  exOrder().forEach(si=>{const set=T.exsets[si],lv=exLevel(set);n++;h+=`<div class="block exset" id="set${si}"><p class="exlv lv${lv}">${["","Poziom 1 · forma","Poziom 2 · wyrażenie w zdaniu","Poziom 3 · tłumaczenie"][lv]}</p><h3 style="font-size:1.25rem">${n}. ${esc(set.title)}</h3>${set.note&&exNote(set.note,lv)?`<p class="note">${esc(exNote(set.note,lv))}</p>`:""}</div>`;
     set.items.forEach((g,i)=>{const id="x"+si+"_"+i;KEYS[id]={a:g.a.flatMap(alts),k:g.k||firstAlt(g.a[0]),pl:g.pl,free:!!set.free,rule:g.rule||set.rule||(REG().sets||[])[si],opts:g.opts};h+=exBlock(id,(i+1)+".",g.q,!set.pl,g.sub)})});
-  if((T.conj||T.drill)&&S.drillOn){n++;h+=`<div class="block exset" id="setdr"><h3 style="font-size:1.25rem">${n}. ${T.drillTitle||(T.drill?"Trening: odmiana i imiesłowy":"Trening odmiany")}</h3><p class="note">${KLIK()?(T.drill?"Losowe zadanie – wybierz formę. Ile chcesz, tyle razy.":"Losowy czasownik i osoba – wybierz formę."):(T.drill?"Losowe zadanie – wpisz formę. Ile chcesz, tyle razy.":"Losowy czasownik i osoba – wpisz formę.")}</p></div><div class="ex drill" id="drill"></div>`}
-  const nav=S.exNav&&T.exsets&&T.exsets.length>2?`<div class="chips scroll exnav" id="exnav" role="navigation" aria-label="Zestawy ćwiczeń">${exOrder().map((si,j)=>`<button type="button" class="chip" data-go="set${si}">${j+1+(T.gaps?1:0)+(T.trans&&T.trans.length?1:0)}. ${esc(T.exsets[si].title.split(" – ")[0])}</button>`).join("")}${(T.conj||T.drill)&&S.drillOn?`<button type="button" class="chip" data-go="setdr">Trening</button>`:""}</div>`:"";
+  if((T.conj||T.drill)&&S.drillOn){n++;h+=`<div class="block exset" id="setdr"><h3 style="font-size:1.25rem">${n}. ${T.drillTitle||(T.drill?"Trening: odmiana i imiesłowy":"Trening odmiany")}</h3><p class="note">${KLIK()?(T.drill?"Losowe zadania bez limitu. Wybierz formę.":"Losowy czasownik i osoba. Wybierz formę."):(T.drill?"Losowe zadania bez limitu. Wpisz formę.":"Losowy czasownik i osoba. Wpisz formę.")}</p></div><div class="ex drill" id="drill"></div>`}
   EX=store.get(exKey(T),{a:{},dr:{ok:0,n:0}});if(!EX.a||typeof EX.a!=="object")EX.a={};if(!EX.dr||typeof EX.dr!=="object"||!(EX.dr.n>=0))EX.dr={ok:0,n:0};
   const el=$("#cwiczenia");
-  el.innerHTML=sechead("Ćwiczenia","")+`
-    <div class="progress exsticky" id="exstk" role="button" tabindex="0" aria-label="Postęp ćwiczeń – stuknij, żeby przejść do zestawu"><div class="row"><span class="count" id="exprog"></span><span class="exsetn" id="exsetn"></span></div><div class="pbar"><i id="exbar"></i></div></div>`+examCard()+nav+h;
+  el.innerHTML=tabhead("Ćwiczenia")+`
+    <div class="progress exsticky" id="exstk" role="button" tabindex="0" aria-label="Postęp ćwiczeń. Stuknij, żeby przejść do zestawu"><div class="row"><span class="count" id="exprog"></span><span class="exsetn" id="exsetn"></span></div><div class="pbar"><i id="exbar"></i></div></div>`+examCard()+h;
   if($("#exstart"))$("#exstart").onclick=examStart;
   el.oninput=e=>{const id=e.target.id;if(id&&id.startsWith("in-")&&id!=="in-drill"){const k=id.slice(3),p=EX.a[k]||{};EX.a[k]={v:e.target.value,s:"",n:p.n||0,h:p.h||0};saveEx();
     const b=$("#"+k);b.classList.remove("ok","bad");$("#fb-"+k).hidden=true;exProgress()}};
@@ -2011,7 +1988,7 @@ function examEnd(){const ok=EXM.res.filter(x=>x.ok).length,n=EXM.res.length,p=Ma
   $("#exagain").onclick=examStart;$("#exback").onclick=()=>{EXM=null;renderCw();scrollTo(0,0)};scrollTo(0,0)}
 /* stopnie trudności: najpierw pojedyncze formy, potem wyrażenia w zdaniu, na końcu tłumaczenia */
 function exLevel(set){if(set.pl)return 3;const one=set.items.filter(g=>klToks(firstAlt(g.a[0])).length===1).length;return one>=set.items.length/2?1:2}
-function exOrder(){return (T.exsets||[]).map((s,si)=>[S.exSort==="level"?exLevel(s):0,si]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[1])}
+function exOrder(){return (T.exsets||[]).map((s,si)=>[exLevel(s),si]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[1])}
 /* w trybie klikania notatki „wpisz…” zamieniają się na „wybierz…” */
 function exNote(t,lv){if(!KLIK())return t;const v=lv>=2?"Ułóż":"Wybierz";return String(t).replace(/\s*(Literę )?ё możesz pisać jako е\.?/g,"").replace(/\s*Po pierwszym błędzie[^.]*\./g,"").replace(/,? oddzielone przecinkami,?/g,"").replace(/\s*(Liczbę|Rok|Godzinę) możesz [^.]*\./g,"").replace(/\bWpisz\b/g,v).replace(/\bwpisz\b/g,v.toLowerCase()).replace(/Wybierz fragment z imiesłowem/g,"Ułóż fragment z imiesłowem").trim()}
 /* 7.6: pasek postępu przyklejony pod nagłówkiem – numer zestawu, spis zestawów po stuknięciu */
@@ -2045,7 +2022,7 @@ function check(id,restoring){const raw=$("#in-"+id).value,v=norm(raw),K=KEYS[id]
   fb.className="fb "+(ok?"ok":"bad");if(ok&&!restoring&&prev.s!=="ok")plusOne();
   if(ok)fb.innerHTML=`${icon("check")}<span><b>Dobrze${prev.h?" – z podpowiedzią":"!"}</b>${K.pl?` <span class="tr">${esc(K.pl)}</span>`:""}</span>`;
   else if(KLIK()){const corr=K.m&&K.m.mode!=="tiles"&&!/[a-ząćęłńóśźż]/i.test(K.k)?K.k:klMain(K);fb.innerHTML=`${icon("close")}<span><b>Nie.</b> Poprawnie: <span class="ans" lang="ru">${klDiff(v,corr)}</span>${K.pl?`<span class="tr">${esc(K.pl)}</span>`:""}${klRule(K)}${aiWhyBtn(raw,corr)}</span>`}
-  else if(tries<2){const fi=firstBad(v,K),rw=raw.replace(/[.,!?;:«»„“”"…–—\-()]/g," ").trim().split(/\s+/),fw=fi==null?null:(rw[fi]||v.split(" ")[fi]);fb.innerHTML=`${icon("close")}<span><b>Jeszcze nie – spróbuj jeszcze raz.</b>${fw?` Sprawdź słowo <span class="ans" lang="ru">${esc(fw)}</span>.`:""}</span>`}
+  else if(tries<2){const fi=firstBad(v,K),rw=raw.replace(/[.,!?;:«»„“”"…–—\-()]/g," ").trim().split(/\s+/),fw=fi==null?null:(rw[fi]||v.split(" ")[fi]);fb.innerHTML=`${icon("close")}<span><b>Jeszcze nie. Spróbuj ponownie.</b>${fw?` Sprawdź słowo <span class="ans" lang="ru">${esc(fw)}</span>.`:""}</span>`}
   else fb.innerHTML=`${icon("close")}<span><b>Jeszcze nie.</b> Poprawnie: <span class="ans" lang="ru">${klDiff(v,K.k)}</span>${klRule(K)}${aiWhyBtn(raw,K.k)}</span>`;
   if(KLIK()){klLock(box,raw,ok);const ks=box.querySelector(".kshow");if(ks)ks.hidden=true}
   if(!restoring){EX.a[id]={v:raw,s:ok?"ok":"bad",n:KLIK()?Math.max(tries,2):tries,h:prev.h||(!ok&&(KLIK()||tries>=2)?1:0)};saveEx();exProgress();buzz(ok?12:20);try{feel(ok);act("c");if(!ok){box.classList.remove("shake");void box.offsetWidth;box.classList.add("shake")}exSetDone(id)}catch(e){}}}
@@ -2058,7 +2035,7 @@ function exSetDone(id){if(!T||!EX)return;const m=id.match(/^(x\d+_|g|t)\d+$/);if
   const y=ids.filter(k=>EX.a[k].s==="ok"&&!EX.a[k].h).length,n=ids.length-y,si=pre[0]==="x"?+pre.slice(1,-1):-1;
   const title=si>=0?T.exsets[si].title:pre==="g"?(T.gaps.title||"Uzupełnij luki"):"Przetłumacz na rosyjski";
   const ord=exOrder(),nx=si>=0?ord[ord.indexOf(si)+1]:null;
-  setTimeout(()=>celebrate({ms:EXT[tk],title:n?"Zestaw ukończony!":"Bez żadnego błędu!",sub:title,y,n,yl:"dobrze",nl:"z błędem",perfect:!n,
+  setTimeout(()=>celebrate({ms:EXT[tk],title:n?"Zestaw ukończony":"Bez żadnego błędu!",sub:title,y,n,yl:"dobrze",nl:"z błędem",perfect:!n,
     again:nx!=null?"Następny zestaw":null,onAgain:()=>{const t=$("#set"+nx);if(t)scrollTo({top:t.getBoundingClientRect().top+scrollY-110,behavior:reduceMotion()?"auto":"smooth"})}}),700)}
 /* „Pokaż i oceń”: po odsłonięciu odpowiedzi sam oceniasz, czy umiałeś */
 function selfJudge(id,yes){EX.a[id]={v:"",s:yes?"ok":"key",n:0,h:yes?0:1,self:yes?1:0};saveEx();exProgress();selfMark(id,yes);buzz(yes?12:20);try{feel(yes);act("c");exSetDone(id)}catch(e){}}
@@ -2116,8 +2093,7 @@ const mastered=c=>known.has(c.id)||due.has(c.id);
 function counterHTML(){
   const tot=deckCards(),k=tot.filter(mastered).length,u=tot.filter(c=>unknown.has(c.id)&&!mastered(c)).length;
   let h="";
-  if(S.counter!=="total")h+=`<span class="pill warnp">${icon("close")}Nie umiem ${u}</span><span class="pill okp" title="Karty oznaczone „Umiem”">${icon("check")}Umiem ${k}</span>`;
-  if(S.counter!=="split")h+=`<span class="pill tot">${k} / ${tot.length}</span>`;
+  h+=`<span class="pill warnp">${icon("close")}Nie umiem ${u}</span><span class="pill okp" title="Karty oznaczone „Umiem”">${icon("check")}Umiem ${k}</span>`;
   return h;
 }
 /* 7.19 – liczniki sesji dokładnie pod przyciskami: nie umiem | zostało | umiem */
@@ -2129,15 +2105,13 @@ function renderFiszki(){
   let src=store.get("fsrc:"+T.id,"all");if(src!=="all"){const ok=src.split("||").filter(x=>srcs.includes(x));src=ok.length?ok.join("||"):"all"}
   F={src,dir:store.get("fdir","pl")==="ru"?"ru":"pl",ord:store.get("ford","seq")==="rnd"?"rnd":"seq",queue:[],cur:null,flip:false,hist:[]};
   srsSets();
-  $("#fiszki").innerHTML=`<div class="fprog2"><div class="fprow">${infoBtn("Stuknij kartę – obrót. • W prawo – umiem, w lewo – nie umiem. • ↶ – cofnij. • ⤢ na karcie – pełny ekran.","Jak działają fiszki")}</div><div class="fpl"><span id="fpos"></span><button type="button" class="fsbtn" id="ffull2" aria-label="Pełny ekran">${icon("expand")}<span>Pełny ekran</span></button></div></div>
-    <button type="button" class="deckbar" id="deckbtn"${S.deckBar?"":" hidden"}>${icon("sliders")}<span class="d"><span id="decksum"></span><span class="counter" id="fprog" aria-live="polite"></span></span><span class="go">Zmień</span><span class="dbar" aria-hidden="true"><i id="fbar"></i></span></button>
+  $("#fiszki").innerHTML=`<div class="fprog2"><div class="fprow">${infoBtn("Stuknij kartę, żeby ją obrócić. • W prawo: umiem, w lewo: nie umiem. • ↶ cofa. • ⤢ na karcie otwiera pełny ekran.","Jak działają fiszki")}</div><div class="fpl"><span id="fpos"></span><button type="button" class="fsbtn" id="ffull2" aria-label="Pełny ekran">${icon("expand")}<span>Pełny ekran</span></button></div></div>
     <div class="card" id="card" tabindex="0" role="button"></div>
     <div class="fquiz" id="fqz" hidden><input id="fqin" class="rukin" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Twoja odpowiedź"><div class="fb" id="fqfb" hidden></div></div>
     <div class="judge withundo" id="fjudge"><button type="button" class="btn warnb no" id="fno">${icon("close")}<span>Nie umiem</span></button>${undoBtn("fundo")}<button type="button" class="btn okb yes" id="fyes">${icon("check")}<span>Umiem</span></button></div>
     <div class="fsess" id="fsess" aria-live="polite"><span class="r" data-for="fno"><b id="fsn">0</b><small>nie umiem</small></span><span data-for="fundo"><b id="fsl">0</b><small>zostało</small></span><span class="g" data-for="fyes"><b id="fsy">0</b><small>umiem</small></span></div>
     <p class="kbdhint" aria-hidden="true"><kbd>Spacja</kbd> obróć · <kbd>←</kbd> nie umiem · <kbd>→</kbd> umiem · <kbd>Z</kbd> cofnij</p>
     <div class="ios-list fdeckrow"><button type="button" class="irow hasic" id="fdeckrow"><span class="sq" style="background:var(--c-dzis)">${icon("cards")}</span><span class="lb">Talia<small id="fdecksub"></small></span>${icon("chev","chv")}</button></div>
-    <button type="button" class="btn fsbig" id="ffull"${S.fsBtn?"":" data-off=\"1\""}>${icon("expand")}<span>Ucz się na pełnym ekranie</span></button>
     <p class="note" id="fnote"></p>`;
   try{if(FSESS_RO)FSESS_RO.disconnect();if(window.ResizeObserver){FSESS_RO=new ResizeObserver(()=>fsessAlign());FSESS_RO.observe($("#fjudge"));FSESS_RO.observe($("#fiszki"))}}catch(e){}requestAnimationFrame(fsessAlign);
   $("#card").addEventListener("click",e=>{if(e.target.closest(".fcfs")){e.stopPropagation();if(F.cur){buzz(8);openOverlay("full")}}},true);
@@ -2146,10 +2120,9 @@ function renderFiszki(){
   $("#card").onkeydown=e=>{if(e.target!==e.currentTarget)return;if(e.key==="Enter"||e.key===" "){e.preventDefault();flip()}};
   const remember=()=>{F.hist.push(Object.assign(snapMarks(F.cur),{queue:F.queue.slice()}));if(F.hist.length>50)F.hist.shift()};
   const tooFast=()=>{const n=Date.now();if(n-(F.lastJ||0)<220)return true;F.lastJ=n;return false};
-  F.judgeYes=()=>{if(tooFast())return;if(F.cur){remember();judge(F.cur,true);bump("#fprog .okp");buzz(12);pulse("#fyes")}next()};
-  F.judgeNo=()=>{if(tooFast())return;if(F.cur){remember();judge(F.cur,false);requeue(F.queue,F.cur,0);bump("#fprog .warnp");buzz(18)}next()};
+  F.judgeYes=()=>{if(tooFast())return;if(F.cur){remember();judge(F.cur,true);buzz(12);pulse("#fyes")}next()};
+  F.judgeNo=()=>{if(tooFast())return;if(F.cur){remember();judge(F.cur,false);requeue(F.queue,F.cur,0);buzz(18)}next()};
   $("#fundo").onclick=undoNormal;
-  $("#ffull").onclick=()=>{if(F.cur)openOverlay("full")};
   $("#ffull2").onclick=()=>{if(F.cur){buzz(8);openOverlay("full")}};
   $("#fdeckrow").onclick=()=>openOverlay("talia");
   /* fiszki z wpisywaniem odpowiedzi */
@@ -2164,12 +2137,9 @@ function renderFiszki(){
   $("#fyes").onclick=()=>{if(S.fquiz&&F.cur)F.quizMain();else flyBtn(true,F.judgeYes)};
   $("#fno").onclick=()=>{if(S.fquiz&&F.cur){if(F.quizRes==null)qcheck(true)}else flyBtn(false,F.judgeNo)};
   $("#fqin").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();F.quizMain()}};
-  $("#deckbtn").onclick=()=>openOverlay("talia");
   bindSwipe($("#card"),()=>{F.judgeYes();pulse("#fyes")},()=>{F.judgeNo();pulse("#fno")},()=>!!F&&!!F.cur&&!S.fquiz&&!$("#card").classList.contains("done"));
   if(!fqRestore())buildQueue();
 }
-function deckSummary(){const srcL=srcLabel(F.src),n=deckCards().length;
-  return `<small class="dk">Wybrana talia</small><b class="dname">${esc(srcL)}</b><small>${n} ${plural(n,"karta","karty","kart")} · ${DIR_L[F.dir]} · ${ORD_L[F.ord]}${S.fquiz?" · wpisuję":""}</small>`}
 /* odpowiedź wpisana na fiszce: PL→RU porównanie jak w Ćwiczeniach; RU→PL – którekolwiek z polskich znaczeń */
 function quizOk(c,v){
   if(F.dir==="pl"){const nv=norm(v);return alts(stripAcc(c.ru)).some(a=>[a,...a.split(/\s+\/\s+|,\s*/)].some(x=>{const n=norm(x.replace(/\([^)]*\)/g,""));return n&&(n===nv||dropPron(n)===nv)}))}
@@ -2194,24 +2164,21 @@ function fqRestore(){const s=store.get("fq:"+T.id,null);if(!s||s.src!==F.src||s.
   const inq=new Set(q.map(c=>c.id));cards.forEach(c=>{if(!known.has(c.id)&&!inq.has(c.id))q.push(c)});/* nowe słowa dopisane w międzyczasie – na koniec */
   F.hist=[];F.today=new Set;F.newOk=true;F.day=DAY();F.queue=q;sessReset();SESS.y=s.y|0;SESS.n=s.n|0;next();return true}
 function drawCard(){
-  const tot=deckCards(),k=tot.filter(c=>known.has(c.id)).length;
-  $("#decksum").innerHTML=deckSummary();
-  $("#fprog").innerHTML=counterHTML();$("#fbar").style.width=(tot.length?k/tot.length*100:0)+"%";
+  const tot=deckCards();
   {const kk=tot.filter(mastered).length,b2=$("#fbar2");if(b2)b2.style.width=(tot.length?kk/tot.length*100:0)+"%";const f2=$("#ffull2");if(f2)f2.hidden=!F.cur||(!F.newOk&&isNewCard(F.cur));
    const q=x=>$(x);if(q("#fsy")){q("#fsy").textContent=SESS.y;q("#fsn").textContent=SESS.n;q("#fsl").textContent=F.queue.length+(F.cur?1:0)}
    const ds=$("#fdecksub");if(ds)ds.textContent=`${srcLabel(F.src)} · ${DIR_L[F.dir]} · ${ORD_L[F.ord]}`;}
   const card=$("#card");
   const gate=F.cur&&!F.newOk&&isNewCard(F.cur);
-  $("#ffull").hidden=!F.cur||gate||!!$("#ffull").dataset.off;
   $("#fqz").hidden=true;
   if(!F.cur||gate){
     card.className="card done";card.removeAttribute("role");card.tabIndex=-1;
     const left=gate?[F.cur,...F.queue].filter(isNewCard).length:0;
     if(gate)card.innerHTML=`${icon("check")}<div class="front">Powtórki na dziś zrobione</div><p>Następne są nowe karty (${left}). Możesz się ich uczyć teraz albo wrócić jutro.</p>
       <div class="row" style="flex-wrap:wrap;justify-content:center"><button type="button" class="btn" id="fdeck2">Zmień talię</button><button type="button" class="btn primary" id="fnew">Ucz się nowych</button></div>`;
-    else{const all=tot.length&&k===tot.length;
-      if(SESS.y+SESS.n>0&&!SESS.done){SESS.done=true;const y=SESS.y,n=SESS.n;setTimeout(()=>celebrate({title:all?"Umiesz całą talię!":"Talia przerobiona!",sub:(T.ru||"")+" · "+tot.length+" "+plural(tot.length,"karta","karty","kart"),y,n,perfect:!n,again:n?"Powtórz trudne":null,onAgain:()=>{F.newOk=true;buildQueue()}}),250)}
-      card.innerHTML=`${icon("check")}<div class="front">${all?"Brawo! Umiesz całą talię.":"Talia przerobiona."}</div><p>${tot.length} ${plural(tot.length,"karta","karty","kart")} w talii „${esc(srcLabel(F.src))}”. Możesz wybrać inną talię albo zacząć ją od nowa.</p>
+    else{const all=tot.length&&tot.filter(mastered).length===tot.length;
+      if(SESS.y+SESS.n>0&&!SESS.done){SESS.done=true;const y=SESS.y,n=SESS.n;setTimeout(()=>celebrate({title:all?"Umiesz całą talię":"Talia przerobiona",sub:(T.ru||"")+" · "+tot.length+" "+plural(tot.length,"karta","karty","kart"),y,n,perfect:!n,again:n?"Powtórz trudne":null,onAgain:()=>{F.newOk=true;buildQueue()}}),250)}
+      card.innerHTML=`${icon("check")}<div class="front">${all?"Umiesz całą talię.":"Talia przerobiona."}</div><p>${tot.length} ${plural(tot.length,"karta","karty","kart")} w talii „${esc(srcLabel(F.src))}”. Możesz wybrać inną talię albo zacząć ją od nowa.</p>
       <div class="row" style="flex-wrap:wrap;justify-content:center"><button type="button" class="btn primary" id="fdeck2">Zmień talię</button><button type="button" class="btn text" id="fagain">Zacznij od nowa…</button></div>`}
     $("#fjudge").hidden=!F.hist.length;$("#fjudge").classList.add("onlyundo");$("#fno").hidden=$("#fyes").hidden=true;$("#fundo").disabled=!F.hist.length;
     $("#fdeck2").onclick=()=>openOverlay("talia");
@@ -2231,7 +2198,7 @@ function quizLook(){const q=!!S.fquiz,y=$("#fyes"),n=$("#fno");if(!y)return;
   y.className="btn "+(q?"primary yes":"okb yes");n.className="btn "+(q?"no q":"warnb no");n.style.visibility="";
   y.innerHTML=q?`${icon("check")}<span>Sprawdź</span>`:`${icon("check")}<span>Umiem</span>`;
   n.innerHTML=q?`<span>Nie wiem</span>`:`${icon("close")}<span>Nie umiem</span>`;
-  const fn=$("#fnote");fn.textContent=q?"Dobra odpowiedź liczy się jak „Umiem”, błędna lub „Nie wiem” – jak „Nie umiem”.":"";fn.hidden=!q}
+  const fn=$("#fnote");fn.textContent=q?"Dobra odpowiedź liczy się jak „Umiem”, a błędna lub „Nie wiem” jak „Nie umiem”.":"";fn.hidden=!q}
 function bump(sel){const el=$(sel);if(el&&!reduceMotion()){el.classList.remove("bump");void el.offsetWidth;el.classList.add("bump")}}
 const seenFlip=()=>{if(!store.get("hint:flip",false))store.set("hint:flip",true)};
 
@@ -2255,7 +2222,6 @@ function paintCard(el,c,flipped,extra){
   extra=extra||"";
   const pl=F.dir==="pl",front=pl?esc(c.pl):ruH(c.ru),back=pl?ruH(c.ru):esc(c.pl),fl=pl?"pl":"ru",bl=pl?"ru":"pl";
   const fs=sizeCls(pl?c.pl:c.ru),bs=sizeCls(pl?c.ru:c.pl);
-  const tag=S.cardTag==="show"?`<div class="tagline"><span>${esc(c.tag)}</span></div>`:"";
   const hint="";
   const syn=pl?synonyms(c):[];let synH=syn.length?`<div class="syn">też: <span lang="ru">${syn.map(ruH).join(", ")}</span></div>`:"";
   const sayF=pl?"":sayBtn(c.ru,"oncard"),sayB=pl?sayBtn(c.ru,"oncard"):"";
@@ -2263,11 +2229,11 @@ function paintCard(el,c,flipped,extra){
   const fsB=el.id==="card"&&F&&!(F.newOk===false&&typeof isNewCard==="function"&&isNewCard(c))?`<button type="button" class="fcfs" aria-label="Pełny ekran" title="Pełny ekran">${icon("expand")}</button>`:"";
   if(S.flip==="flip"){
     el.className="card flipcard"+(flipped?" flipped":"");
-    el.innerHTML=`<div class="fc-inner"><div class="fc-face"${flipped?' aria-hidden="true"':""}>${tag}${sayF}${fsB}<div class="front${fs}" lang="${fl}">${front}</div>${hint}${extra}</div>
-      <div class="fc-face fc-back"${flipped?"":' aria-hidden="true"'}>${tag.replace("tagline","tagline")}${sayB}<div class="backside${bs}" lang="${bl}">${back}</div>${synH}${extra}</div></div>`;
+    el.innerHTML=`<div class="fc-inner"><div class="fc-face"${flipped?' aria-hidden="true"':""}>${sayF}${fsB}<div class="front${fs}" lang="${fl}">${front}</div>${hint}${extra}</div>
+      <div class="fc-face fc-back"${flipped?"":' aria-hidden="true"'}>${sayB}<div class="backside${bs}" lang="${bl}">${back}</div>${synH}${extra}</div></div>`;
   }else{
     el.className="card";
-    el.innerHTML=`${tag}${pl?(flipped?sayB:""):sayF}${flipped?"":fsB}<div class="front${fs}" lang="${fl}">${front}</div>${flipped?`<div class="backside${bs}" lang="${bl}">${back}</div>${synH}`:hint}${extra}`;
+    el.innerHTML=`${pl?(flipped?sayB:""):sayF}${flipped?"":fsB}<div class="front${fs}" lang="${fl}">${front}</div>${flipped?`<div class="backside${bs}" lang="${bl}">${back}</div>${synH}`:hint}${extra}`;
   }
   fitCard(el);
 }
@@ -2350,8 +2316,8 @@ document.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey)return
   const full=$("#full"),inF=!!full,act=sel=>{const b=$(sel);if(b&&!b.disabled&&b.offsetParent!==null){e.preventDefault();b.click();return true}return false};
   if(!inF&&!(VIEW==="topic"&&curTab==="fiszki"))return;
   if(e.key===" "||e.key==="Enter"){if(t&&t.tagName==="BUTTON"&&e.key==="Enter")return;const c=inF?$("#fscard"):$("#card");if(c){e.preventDefault();c.click()}return}
-  if(e.key==="ArrowRight")return void(act(inF?"#fsyes":"#fyes")||act("#fsnext"));
-  if(e.key==="ArrowLeft")return void(act(inF?"#fsno":"#fno")||act("#fsprev"));
+  if(e.key==="ArrowRight")return void act(inF?"#fsyes":"#fyes");
+  if(e.key==="ArrowLeft")return void act(inF?"#fsno":"#fno");
   if(e.key==="z"||e.key==="Z"||e.key==="Backspace")act(inF?"#fsundo":"#fundo")});
 
 /* Arkusz „Talia” – kilka wyborów naraz, więc zamyka się dopiero na „Gotowe” albo stuknięcie obok */
@@ -2403,64 +2369,53 @@ function sheetResetCw(){
 }
 
 /* ---------- Pełny ekran ----------
-   Tryb „judge”: w prawo = umiem, w lewo = nie umiem. Tryb „nav”: w lewo = następna, w prawo = poprzednia.
+   W prawo = umiem, w lewo = nie umiem.
    Przyciski robią to samo co gesty (gest to skrót, nie jedyna droga). Stuknięcie obraca kartę od razu (touchend). */
 let FS=null;
 const SPRING="cubic-bezier(.34,1.56,.64,1)";
 const deckIdx=c=>DECK.indexOf(c);
 function orderRest(list,from){const rest=list.slice(from);if(F.ord==="rnd")shuffle(rest);else rest.sort((a,b)=>deckIdx(a)-deckIdx(b));return list.slice(0,from).concat(rest)}
-const isKnown=c=>known.has(c.id);
 function openFull(){
   if(FS||!F||!F.cur)return;
-  FS={list:[F.cur,...F.queue],i:0,flip:false,mode:S.fsSwipe,hist:[]};
-  const jm=FS.mode==="judge";FS.gate=!F.newOk;
-  const o=document.createElement("div");o.id="full";if(jm)o.className="judge-mode";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-label","Fiszki na pełnym ekranie");
-  o.innerHTML=`<div class="bar fstop"><div class="fsl"><button type="button" class="fsx" id="fsclose" aria-label="Zamknij">${icon("close")}</button></div><div class="fsr"><button type="button" class="fsx" data-info="${jm?"Stuknij kartę – obrót. • W prawo – umiem, w lewo – nie umiem. • ↶ – cofnij. • 🔀 – losowa kolejność.":"Stuknij kartę – obrót. • W lewo – następna, w prawo – poprzednia. • „Umiem” – oznacz kartę. • 🔀 – losowa kolejność."}" aria-label="Jak to działa">${icon("info")}</button><button type="button" class="fsx" id="fsord" aria-pressed="${F.ord==="rnd"}" aria-label="Losowa kolejność">${icon("shuffle")}</button></div></div>
+  FS={list:[F.cur,...F.queue],i:0,flip:false,hist:[]};FS.gate=!F.newOk;
+  const o=document.createElement("div");o.id="full";o.className="judge-mode";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-label","Fiszki na pełnym ekranie");
+  o.innerHTML=`<div class="bar fstop"><div class="fsl"><button type="button" class="fsx" id="fsclose" aria-label="Zamknij">${icon("close")}</button></div><div class="fsr"><button type="button" class="fsx" data-info="Stuknij kartę, żeby ją obrócić. • W prawo: umiem, w lewo: nie umiem. • ↶ cofa. • 🔀 miesza kolejne karty." aria-label="Jak to działa">${icon("info")}</button><button type="button" class="fsx" id="fsord" aria-pressed="${F.ord==="rnd"}" aria-label="Losowa kolejność">${icon("shuffle")}</button></div></div>
     <div class="bar c"><div class="counter" id="fscount" aria-live="polite"></div></div>
     <div class="bar fsbar"><div class="fsprog"><div class="pbar" aria-hidden="true"><i id="fspbar"></i></div><span class="pos" id="fspos"></span></div></div>
     <div class="stage" id="fsstage"><span class="lean lean-no" id="leanNo">${icon("close")}Nie umiem</span><span class="lean lean-yes" id="leanYes">${icon("check")}Umiem</span><div class="card" id="fscard" tabindex="0" role="button"></div></div>
-    ${jm?`<div class="judge withundo" id="fsjudge"><button type="button" class="btn warnb no" id="fsno">${icon("close")}<span>Nie umiem</span></button>${undoBtn("fsundo")}<button type="button" class="btn okb yes" id="fsyes">${icon("check")}<span>Umiem</span></button></div>
-      <div class="fsess" id="fsess2" aria-live="polite"><span class="r" data-for="fsno"><b id="fs2n">0</b><small>nie umiem</small></span><span data-for="fsundo"><b id="fs2l">0</b><small>zostało</small></span><span class="g" data-for="fsyes"><b id="fs2y">0</b><small>umiem</small></span></div>`
-    :`<div class="navrow"><button type="button" class="btn" id="fsprev" aria-label="Poprzednia karta">${icon("left")}</button><button type="button" class="btn okb" id="fsknow">Umiem</button><button type="button" class="btn" id="fsnext" aria-label="Następna karta">${icon("right")}</button></div>`}`;
+    <div class="judge withundo" id="fsjudge"><button type="button" class="btn warnb no" id="fsno">${icon("close")}<span>Nie umiem</span></button>${undoBtn("fsundo")}<button type="button" class="btn okb yes" id="fsyes">${icon("check")}<span>Umiem</span></button></div>
+      <div class="fsess" id="fsess2" aria-live="polite"><span class="r" data-for="fsno"><b id="fs2n">0</b><small>nie umiem</small></span><span data-for="fsundo"><b id="fs2l">0</b><small>zostało</small></span><span class="g" data-for="fsyes"><b id="fs2y">0</b><small>umiem</small></span></div>`;
   document.body.appendChild(o);document.body.classList.add("locked","fs");setInert(true);
   $("#fsclose").onclick=goBack;
   $("#fsord").onclick=e=>{const v=F.ord==="rnd"?"seq":"rnd";F.ord=v;store.set("ford",v);e.currentTarget.setAttribute("aria-pressed",v==="rnd");buzz(6);
     FS.list=orderRest(FS.list,FS.i+1);drawFull();toast(v==="rnd"?"Kolejne karty w losowej kolejności":"Kolejne karty po kolei")};
-  if(jm){$("#fsyes").onclick=()=>fsJudge(true);$("#fsno").onclick=()=>fsJudge(false);$("#fsundo").onclick=fsUndo}
-  else{
-    $("#fsprev").onclick=()=>fsGo(-1);$("#fsnext").onclick=()=>fsGo(1);
-    $("#fsknow").onclick=()=>{const c=FS.list[FS.i];
-      if(isKnown(c))unjudge(c);else{judge(c,true);buzz(12);if(FS.i<FS.list.length-1){fsGo(1);return}}
-      drawFull()};
-  }
+  $("#fsyes").onclick=()=>fsJudge(true);$("#fsno").onclick=()=>fsJudge(false);$("#fsundo").onclick=fsUndo;
   const card=$("#fscard"),stage=$("#fsstage");
-  const flipNow=()=>{const c=FS.list[FS.i];if(!c||fsGate())return;FS.flip=!FS.flip;flipCard(card,FS.flip,c,badge());seenFlip();buzz(5)};
+  const flipNow=()=>{const c=FS.list[FS.i];if(!c||fsGate())return;FS.flip=!FS.flip;flipCard(card,FS.flip,c);seenFlip();buzz(5)};
   card.onclick=flipNow;
   card.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();flipNow()}};
-  o.onkeydown=e=>{if(jm){if(e.key==="ArrowRight")fsJudge(true);if(e.key==="ArrowLeft")fsJudge(false);if(e.key==="Backspace"||((e.ctrlKey||e.metaKey)&&e.key==="z"))fsUndo()}else{if(e.key==="ArrowRight")fsGo(1);if(e.key==="ArrowLeft")fsGo(-1)}};
+  o.onkeydown=e=>{if(e.key==="ArrowRight")fsJudge(true);if(e.key==="ArrowLeft")fsJudge(false);if(e.key==="Backspace"||((e.ctrlKey||e.metaKey)&&e.key==="z"))fsUndo()};
   let sx=0,sy=0,dx=0,dy=0,moving=false,touching=false,vx=0,lx=0,lt=0,armed=false;
-  const lean=v=>{const y=$("#leanYes"),n=$("#leanNo");y.style.opacity=jm&&v>0?Math.min(1,v/90):0;n.style.opacity=jm&&v<0?Math.min(1,-v/90):0;
-    card.dataset.lean=!jm||Math.abs(v)<40?"":(v>0?"yes":"no")};
+  const lean=v=>{const y=$("#leanYes"),n=$("#leanNo");y.style.opacity=v>0?Math.min(1,v/90):0;n.style.opacity=v<0?Math.min(1,-v/90):0;
+    card.dataset.lean=Math.abs(v)<40?"":(v>0?"yes":"no")};
   stage.addEventListener("touchstart",e=>{if(e.target.closest("button")){touching=false;return}hideCoach();const t=e.touches[0];sx=lx=t.clientX;sy=t.clientY;lt=e.timeStamp;dx=dy=vx=0;moving=false;armed=false;touching=true;card.style.transition="none"},{passive:true});
   stage.addEventListener("touchmove",e=>{if(!touching||!FS||!FS.list.length||fsGate())return;const t=e.touches[0];dx=t.clientX-sx;dy=t.clientY-sy;
     const dt=e.timeStamp-lt;if(dt>0){vx=.7*((t.clientX-lx)/dt)+.3*vx;lx=t.clientX;lt=e.timeStamp}
     if(!moving&&Math.hypot(dx,dy)>8)moving=true;
     if(!moving)return;
-    const edge=!jm&&((dx>0&&FS.i===0)||(dx<0&&FS.i===FS.list.length-1)),x=edge?dx/3:dx;
+    const x=dx;
     card.style.transform=`translate(${x}px,${dy*.15}px) rotate(${x/22}deg) scale(1.02)`;lean(dx);
-    const over=Math.abs(dx)>90;if(over&&!armed){armed=true;if(jm)buzz(8)}else if(!over)armed=false},{passive:true});
+    const over=Math.abs(dx)>90;if(over&&!armed){armed=true;buzz(8)}else if(!over)armed=false},{passive:true});
   stage.addEventListener("touchend",e=>{if(!touching)return;touching=false;
     if(e.cancelable)e.preventDefault();   /* bez opóźnionego „click” */
     if(!moving){if(e.target.closest("#fscard"))flipNow();return}
     const far=Math.abs(dx)>90||(Math.abs(dx)>30&&Math.abs(vx)>.45&&Math.sign(vx)===Math.sign(dx));
-    if(jm&&far){fsJudge(dx>0);return}
-    const dir=dx<0?1:-1;
-    if(!jm&&far&&FS.list[FS.i+dir]){fsGo(dir);return}
+    if(far){fsJudge(dx>0);return}
     lean(0);card.style.transition=reduceMotion()?"none":`transform .49s ${SPRING}`;card.style.transform=""},{passive:false});
   stage.addEventListener("touchcancel",()=>{touching=false;lean(0);card.style.transition=`transform .39s ${SPRING}`;card.style.transform=""});
   drawFull();
   /* podpowiedź gestu – raz, przy pierwszym otwarciu */
-  if(jm&&!store.get("hint:swipe",false)){
+  if(!store.get("hint:swipe",false)){
     const c=document.createElement("div");c.className="coach";c.id="coach";
     c.innerHTML=`<span class="cn">${icon("left")}<small>nie umiem</small></span><span class="cy">${icon("right")}<small>umiem</small></span>`;
     stage.appendChild(c);store.set("hint:swipe",true);setTimeout(hideCoach,4200);
@@ -2468,28 +2423,23 @@ function openFull(){
   card.focus({preventScroll:true});
 }
 function hideCoach(){const c=$("#coach");if(c)c.remove()}
-function badge(){const c=FS.list[FS.i];return c&&FS.mode==="nav"&&isKnown(c)?`<div class="okmark">${icon("check")}umiesz</div>`:""}
 const fsGate=()=>FS&&FS.gate&&FS.list[FS.i]&&isNewCard(FS.list[FS.i]);
 function drawFull(){
   const c=FS.list[FS.i],gate=fsGate();
   $("#fscount").innerHTML=counterHTML();$("#full").classList.toggle("ended",!c||gate);
   {const tot=deckCards(),kk=tot.filter(mastered).length,pb=$("#fspbar");if(pb)pb.style.width=(tot.length?kk/tot.length*100:0)+"%"}
-  if(FS.mode==="judge"){
+  {
     $("#fspos").textContent=FS.list.length?`Zostało: ${FS.list.length}`:"";
     {const q=x=>$(x);if(q("#fs2l")){q("#fs2l").textContent=FS.list.length;q("#fs2y").textContent=SESS.y;q("#fs2n").textContent=SESS.n;requestAnimationFrame(()=>fsessAlign("#fsess2"))}}
     $("#fsyes").disabled=$("#fsno").disabled=!c;$("#fsundo").disabled=!FS.hist.length;
-  }else{
-    $("#fspos").textContent=`${FS.i+1} / ${FS.list.length}`;
-    $("#fsprev").disabled=FS.i===0;$("#fsnext").disabled=FS.i===FS.list.length-1;
-    $("#fsknow").textContent=c&&isKnown(c)?"✓ Umiem – stuknij, żeby cofnąć":"Umiem";
   }
   const card=$("#fscard");card.dataset.lean="";
   if(gate){const left=FS.list.slice(FS.i).filter(isNewCard).length;card.className="card done";
     card.innerHTML=`${icon("check")}<div class="front">Powtórki na dziś zrobione</div><p>Następne są nowe karty (${left}).</p><div class="row" style="flex-wrap:wrap;justify-content:center"><button type="button" class="btn" id="fsend">Zamknij</button><button type="button" class="btn primary" id="fsnew">Ucz się nowych</button></div>`;
     $("#fsend").onclick=goBack;$("#fsnew").onclick=()=>{F.newOk=true;FS.gate=false;drawFull()};return}
-  if(!c&&SESS.y+SESS.n>0&&!SESS.done){SESS.done=true;const y=SESS.y,n=SESS.n;setTimeout(()=>celebrate({title:"Talia przerobiona!",sub:T?T.ru:"",y,n,perfect:!n}),300)}
+  if(!c&&SESS.y+SESS.n>0&&!SESS.done){SESS.done=true;const y=SESS.y,n=SESS.n;setTimeout(()=>celebrate({title:"Talia przerobiona",sub:T?T.ru:"",y,n,perfect:!n}),300)}
   if(!c){card.className="card done";card.innerHTML=`${icon("check")}<div class="front">Talia przerobiona.</div><button type="button" class="btn primary" id="fsend">Zamknij pełny ekran</button>`;$("#fsend").onclick=goBack;return}
-  paintCard(card,c,FS.flip,badge());
+  paintCard(card,c,FS.flip);
 }
 /* Odlot: animuje się kopia karty (widać, dokąd poszła), a prawdziwa karta od razu pokazuje następną */
 function flyGhost(card,dirX){
@@ -2533,13 +2483,6 @@ function fsUndo(){
     card.style.transition=`transform .44s ${SPRING}, opacity .2s ease-out`;card.style.transform="";card.style.opacity="1"}
   buzz(8);toast("Cofnięto: "+shortWord(h.c),"info");
 }
-function fsGo(dir){
-  if(!FS)return;const n=FS.i+dir;if(n<0||n>=FS.list.length)return;
-  const card=$("#fscard");
-  hideCoach();flyGhost(card,dir>0?-1:1);
-  FS.i=n;FS.flip=false;drawFull();popIn(card);
-  ["leanYes","leanNo"].forEach(id=>$("#"+id).style.opacity=0);
-}
 function closeFull(silent){
   if(!FS)return;
   const before=FS.list.slice(0,FS.i),rest=FS.list.slice(FS.i);
@@ -2575,7 +2518,7 @@ function pismoView(){
     <header class="appbar"><div class="appbar-in">
       <button class="backbtn" id="back" aria-label="Wstecz">${icon("back")}<span>Nauka</span></button>
       <div class="appbar-title"><b>Pisanie cyrylicą</b><span id="pissub">Pismo ręczne</span></div>
-      <button type="button" class="morebtn" data-info="Pisz rysikiem jak w rosyjskim zeszycie do kaligrafii: wybierz ćwiczenie i prowadź rysik po wzorze. Wzór pisma (szkolne albo dorosłe) zmienisz w Ustawieniach → Pisanie → Pismo ręczne." aria-label="Wyjaśnienie">${icon("info")}</button></div></header>
+      <button type="button" class="morebtn" data-info="Pisz rysikiem jak w rosyjskim zeszycie do kaligrafii. Wybierz ćwiczenie i prowadź rysik po wzorze. Wzór pisma (szkolne albo dorosłe) zmienisz w Ustawieniach → Pisanie → Pismo ręczne." aria-label="Wyjaśnienie">${icon("info")}</button></div></header>
     ${twSwitch("pen")}<main class="wrap section" id="pismo"></main>
   </div>`;
   $("#back").onclick=goBack;bindTwSwitch();
@@ -2680,7 +2623,7 @@ function slTranslate(text,p){const full="full:"+text,hit=trGet(full);if(hit&&hit
   p.textContent="Tłumaczę…";const ss=String(text).split(/(?<=[.!?…])\s+/).filter(Boolean),out=[];let i=0,aiR=null;
   const note=()=>aiOn()&&S.aiTr!==false&&!aiR?"\n\nAI poprawia tłumaczenie…":"";
   const go=()=>{if(aiR)return;if(i>=ss.length){p.textContent=out.join(" ")+note();return}
-    netTranslate(ss[i++].slice(0,480),r=>{if(aiR)return;if(r==null&&!out.length){p.textContent=isOnline()?"Nie udało się przetłumaczyć – spróbuj za chwilę.":"Brak internetu.";i=ss.length+1;return}out.push(r||"…");p.textContent=out.join(" ")+(i<ss.length?" …":note());go()},{quick:true})};go();
+    netTranslate(ss[i++].slice(0,480),r=>{if(aiR)return;if(r==null&&!out.length){p.textContent=isOnline()?"Nie udało się przetłumaczyć. Spróbuj za chwilę.":"Brak internetu.";i=ss.length+1;return}out.push(r||"…");p.textContent=out.join(" ")+(i<ss.length?" …":note());go()},{quick:true})};go();
   if(aiOn()&&S.aiTr!==false&&isOnline())aiTranslate(text).then(r=>{if(!r){if(i>=ss.length&&out.length)p.textContent=out.join(" ");return}aiR=r;trSave(full,r,true);p.textContent=r;p.classList.add("aidone")})}
 function openExt(url){try{if(window.AndroidApp&&AndroidApp.openUrl){AndroidApp.openUrl(url);return}}catch(e){}try{window.open(url,"_blank","noopener")}catch(e){}}
 
@@ -2746,7 +2689,7 @@ function ncatMove(i,done){const l=newsDeck(),x=l[i];if(!x)return;const cur=x.k||
   const o=sheet(`<h2>Kategoria słowa</h2><p class="pw" lang="ru" style="margin:0 0 10px">${ruH(x.ru)} <small>– ${esc(x.pl||"")}</small></p>
     <div class="ios-list">${all.map(c=>`<button type="button" class="irow" data-k="${esc(c)}"><span class="lb">${esc(c)}</span>${c===cur?icon("check","chk"):""}</button>`).join("")}</div>
     <div class="ncnew"><input id="ncin" class="wpl" type="text" maxlength="30" placeholder="Nowa kategoria, np. Na egzamin" autocomplete="off" aria-label="Nowa kategoria"><button type="button" class="btn primary" id="ncadd">${icon("plus")}<span>Dodaj</span></button></div>
-    <p class="note tip">Słowo zostaje w tej kategorii na stałe – aplikacja nie zmieni jej sama.</p>`,"Kategoria słowa",true);
+    <p class="note tip">Słowo zostanie w tej kategorii na stałe.</p>`,"Kategoria słowa",true);
   const set=k=>{const L=newsDeck(),y=L[i];if(!y)return;y.k=k;y.km=1;store.set("newsdeck",L);closeLocal();toast(`Przeniesiono do „${k}”`);done&&done()};
   o.addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(b){set(b.dataset.k);return}
     if(e.target.closest("#ncadd")){const v=(o.querySelector("#ncin").value||"").trim().replace(/[\/#]/g," ").replace(/\s+/g," ").trim();if(!v){toast("Wpisz nazwę kategorii","info");return}
@@ -2830,7 +2773,7 @@ const poolDays=()=>[7,14,30].includes(+S.offDays)?+S.offDays:7;
 const poolPerDay=()=>ndN()*2;/* newsy + słuchanie */
 function poolInfo(cb){poolAll(a=>{const days=Math.floor(a.length/poolPerDay());
   cb({n:a.length,days,until:days?new Date(Date.now()+days*864e5).toLocaleDateString("pl-PL",{day:"numeric",month:"long"}):"",kb:Math.round(JSON.stringify(a).length*2/1024)})})}
-function poolText(i){return i.n?`Zapas offline: ${i.n} ${plural(i.n,"artykuł","artykuły","artykułów")}${i.days?` · wystarczy do ${i.until}`:" · na mniej niż dzień"}`:"Zapas offline jest pusty – uzupełni się, gdy telefon będzie miał internet."}
+function poolText(i){return i.n?`Zapas offline: ${i.n} ${plural(i.n,"artykuł","artykuły","artykułów")}${i.days?` · wystarczy do ${i.until}`:" · na mniej niż dzień"}`:"Zapas offline jest pusty. Uzupełni się, gdy telefon połączy się z internetem."}
 let POOL_BUSY=false;
 /* rotK > 0: dobierz dodatkowo tyle świeżych i usuń tyle samo najstarszych (wymiana zapasu przy starcie) */
 function poolFill(force,rotK,cb){rotK=rotK||0;const end=ok=>{cb&&cb(ok)};if(POOL_BUSY||!isOnline()){end(false);return}const last=+store.get("pool:t",0)||0;if(!force&&Date.now()-last<30*60e3){end(false);return}
@@ -2928,7 +2871,7 @@ function slFetchNet(done,tok,keep){keep=keep||[];
     next()}}
 function dySluch(el){const t=slToday(),notes=slNotes();el.onclick=null;
   const list=t?t.list:[];
-  el.innerHTML=`<p class="note">• Lektor czyta cały news – słuchasz, ile razy chcesz. • Zapisujesz po rosyjsku, co zrozumiałeś. • Potem porównujesz z oryginałem. • 💾 na górze – zapis w Moich plikach.</p>
+  el.innerHTML=`<p class="note">• Lektor czyta cały news, możesz go słuchać wiele razy. • Zapisz po rosyjsku, co zrozumiałeś, i porównaj z oryginałem. • 💾 na górze zapisuje w Moich plikach.</p>
     ${t&&t.mem?offBanner("Wiadomości do słuchania"):""}
     <div class="dkstat"><span id="slst">${t?`${list.filter(a=>notes[a.id]&&notes[a.id].r).length} z ${list.length} zrobionych`:"Pobieram…"}</span></div>
     <div class="dyarts">${list.map((a,k)=>{const n=notes[a.id];return `<button type="button" class="dyart" data-s="${k}"><span class="s">News ${k+1} · ${esc(a.src)} · ok. ${Math.max(20,Math.round(String(a.text||"").length/13/10)*10)} s${memChip(a)}</span><b>${n&&n.r?`<span lang="ru">${esc(a.title)}</span>`:n&&n.note?"Dokończ notatkę":"Posłuchaj i zapisz"}</b><span class="slst ${n&&n.r?"done":n&&n.note?"half":""}">${n&&n.r?icon("check"):icon("play")}</span></button>`}).join("")}</div>`;
@@ -2938,7 +2881,7 @@ function dySluch(el){const t=slToday(),notes=slNotes();el.onclick=null;
     if(r===null){const s=$("#slst");if(s)s.textContent=isOnline()?"Nie udało się pobrać":"Brak internetu";
       if(offOk()){toast("Zapas w pamięci jest pusty. Wiadomości pojawią się, gdy telefon połączy się z siecią.","alert");return}
       offlineAsk("sl",()=>slRefresh(rr=>{if(VIEW==="daily"&&DY.sub==="sluch"){if(rr==="mem")dySluch(el);else toast("Zapas w pamięci jest pusty. Wiadomości pojawią się, gdy telefon połączy się z siecią.","alert")}},true),()=>dySluch(el));return}
-    if(r==="none"){const s=$("#slst");if(s)s.textContent="Brak nowych wiadomości – spróbuj później";return}
+    if(r==="none"){const s=$("#slst");if(s)s.textContent="Brak nowych wiadomości. Spróbuj później";return}
     dySluch(el)});
   else if(t.mem&&isOnline())freshen(ch=>{if(ch&&VIEW==="daily"&&DY.sub==="sluch")dySluch(el)})}
 let SLPCUR=null;const SL_UP=new Set();
@@ -2949,7 +2892,7 @@ function sayRaw(text,done){text=stripAcc(String(text));if(lkOn()){lkSay(text,don
    Głos telefonu: duże bloki zdań (Android do 3000 znaków), bieżące zdanie liczone z czasu */
 let SYS_TOK=0;
 function sayLong(sents,from,onIdx,done){const ps=sents.slice(from).map(x=>stripAcc(String(x)));
-  if(lkOn()){LK().say("",{voice:S.pvoice,ls:lkLs(),fast:S.lkLong!=="whole",parts:ps,onPart:k=>onIdx(from+k)},done,e=>{if(e&&e.message==="stop")return;LK_FAIL=true;toast("Naturalny głos nie działa na tym urządzeniu – czyta syntezator telefonu","alert");sysLong(sents,from,onIdx,done)});return}
+  if(lkOn()){LK().say("",{voice:S.pvoice,ls:lkLs(),fast:S.lkLong!=="whole",parts:ps,onPart:k=>onIdx(from+k)},done,e=>{if(e&&e.message==="stop")return;LK_FAIL=true;toast("Naturalny głos nie działa na tym urządzeniu. Czyta syntezator telefonu","alert");sysLong(sents,from,onIdx,done)});return}
   sysLong(sents,from,onIdx,done)}
 function sysLong(sents,from,onIdx,done){const tok=++SYS_TOK,max=window.AndroidApp?3000:900,cps=14*(TTS_RATE[S.ttsRate]||.9)/.9;let i=from;
   const step=()=>{if(tok!==SYS_TOK)return;if(i>=sents.length){done();return}const b0=i,ends=[];let txt="";
@@ -3003,9 +2946,9 @@ function dySluchOne(el,k){const t=slToday(),a=t&&t.list[k];el.onclick=null;
       <button type="button" class="slbig" id="slp" aria-label="Odsłuchaj" style="--p:0"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" class="bg"/><circle cx="50" cy="50" r="46" class="fg" pathLength="100"/></svg><span class="ico">${icon("play")}</span></button>
       <button type="button" class="slside" id="slk" aria-label="Pisz na kartce">${icon("sheet")}</button></div>
     ${kbd?`<textarea id="slnote" class="slnote" rows="8" lang="ru" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false" placeholder="Twoja notatka po rosyjsku…">${esc(n.note||"")}</textarea>
-      <p class="note slhint">Rysikiem: w klawiaturze włącz pismo ręczne i język rosyjski (Gboard – ikona pióra; klawiatura Samsunga – ikona pisma odręcznego).</p>`
+      <p class="note slhint">Rysikiem: w klawiaturze włącz pismo ręczne i język rosyjski (Gboard: ikona pióra, klawiatura Samsunga: ikona pisma odręcznego).</p>`
       :pen?`<div class="slpen" id="slpen">${slPenHTML(a,n)}</div>`
-      :`<p class="note tip">Zapisz notatkę rysikiem w swoich notatkach albo na kartce. Gdy skończysz, stuknij „Pokaż tekst newsa” i porównaj sam.</p>`}
+      :`<p class="note tip">Zapisz notatkę rysikiem w swoich notatkach albo na kartce. Gdy skończysz, stuknij „Pokaż tekst newsa” i porównaj.</p>`}
     <div class="acts"><button type="button" class="btn${shown?"":" primary"}" id="slshow" aria-pressed="${open}">${icon("text")}<span>${open?"Ukryj tekst newsa":"Pokaż tekst newsa"}</span></button></div>
     <div id="slorig"${open?"":" hidden"}></div>`;
   const box=$("#slorig");
@@ -3015,7 +2958,7 @@ function dySluchOne(el,k){const t=slToday(),a=t&&t.list[k];el.onclick=null;
     const sents=a.text.split(/(?<=[.!?…])\s+(?=[«„"А-ЯЁ0-9—–-])/);
     const body=sents.map(s=>`<span class="sn">${mark(s)}</span>`).join(" ");
     box.innerHTML=`<div class="slorig"><h3 lang="ru" class="dyt">${tokHTML(a.title)}</h3><p class="ru dybody" lang="ru">${body}</p>
-      ${cmp&&note.trim()?`<p class="slhit">${icon("check")}<span>W notatce masz ${hit} z ${all} dłuższych słów z oryginału – są podkreślone na zielono.</span></p>`:""}
+      ${cmp&&note.trim()?`<p class="slhit">${icon("check")}<span>W notatce masz ${hit} z ${all} dłuższych słów z oryginału (podkreślone na zielono).</span></p>`:""}
       ${cmp&&note.trim()&&aiOn()?`<div class="acts"><button type="button" class="btn small" id="slai">${icon("spark")}<span>${nn.ai?"Oceń jeszcze raz (AI)":"Ocena AI"}</span></button></div>`:""}<div id="slaibox">${cmp&&nn.ai?slAiHTML(nn.ai):""}</div>
       <div class="nwlinks"><button type="button" class="btn small" id="sltr" aria-pressed="false"${isOnline()||trCached(a.text.split(/(?<=[.!?…])\s+/)[0].slice(0,480))?"":" disabled"}>Tłumaczenie (maszynowe)</button><button type="button" class="btn small" data-ext="${esc(a.link)}"${isOnline()?"":" disabled"}>Cały artykuł</button></div>
       <div id="sltrpl" class="nwsent" hidden></div>
@@ -3042,7 +2985,7 @@ function dySluchOne(el,k){const t=slToday(),a=t&&t.list[k];el.onclick=null;
   const rePen=()=>{const p=$("#slpen");if(p){p.innerHTML=slPenHTML(a,slNotes()[a.id]||{});bindNote()}if(shown)showOrig()};
   const slOcr=b=>{const ink=slInks()[a.id];if(!ink)return;const st=$("#slocrst"),ta=$("#slnote");st.hidden=false;st.textContent=aiOn()?"AI czyta Twoje pismo…":"Rozpoznaję pismo…";b.disabled=true;buzz(6);
       slRecognize(ink).then(r=>{b.disabled=false;ta.hidden=false;
-        if(!r){st.textContent=isOnline()?"Nie udało się odczytać pisma – napisz wyraźniej albo wpisz notatkę poniżej.":"Do rozpoznawania pisma potrzebny jest internet. Możesz wpisać notatkę poniżej.";return}
+        if(!r){st.textContent=isOnline()?"Nie udało się odczytać pisma. Napisz wyraźniej albo wpisz notatkę poniżej.":"Do rozpoznawania pisma potrzebny jest internet. Możesz wpisać notatkę poniżej.";return}
         slSaveNote(a.id,{note:r.t,by:r.by,ed:0});rePen()})};
   const slKart=()=>{pismo().startKartka(null,null,{t:slLbl,say:a.text,src:a.src,sl:a.id,ink:slInks()[a.id]});location.hash="pismo/kartka"};
   el.onclick=e=>{const b=e.target.closest("button");
@@ -3065,7 +3008,7 @@ function dySluchOne(el,k){const t=slToday(),a=t&&t.list[k];el.onclick=null;
     if(b&&b.dataset.ext){openExt(b.dataset.ext);return}
     if(b&&b.id==="sltr"){const p=$("#sltrpl"),on=p.hidden;p.hidden=!on;b.setAttribute("aria-pressed",on);b.textContent=on?"Ukryj tłumaczenie":"Tłumaczenie (maszynowe)";if(on&&!p.dataset.done){p.dataset.done=1;slTranslate(a.text,p)}return}
     if(b&&b.dataset.v&&b.closest("#slr")){const r=b.dataset.v;slSaveNote(a.id,{r});try{checkDay()}catch(e){}$$("#slr button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v===r));buzz(8);
-      toast(k+1<t.list.length?"Zapisano – czas na następny news":"Wszystkie newsy na dziś zrobione","info");return}
+      toast(k+1<t.list.length?"Zapisano. Czas na następny news":"Wszystkie newsy na dziś zrobione","info");return}
     const w=e.target.closest(".slorig .tw");if(!w)return;const sn=w.closest(".sn,.dyt");
     document.querySelectorAll(".tw.on").forEach(x=>x.classList.remove("on"));w.classList.add("on");
     newsWordPop(stripAcc(w.textContent),sn?stripAcc(sn.textContent).trim():"",a,w)}}
@@ -3133,7 +3076,7 @@ function plikiRender(sub){const el=$("#pliki");if(!el)return;const nd=newsDeck()
   const sl=$("#back span");if(sl)sl.textContent=sub?"Moje pliki":"Menu";{const sv=$("#appsave");if(sv)sv.remove()}
   /* 7.34: zapisane newsy i słuchanie */
   if(sub==="nw"||sub==="sw"){const kind=sub==="sw"?"sl":"news";
-    el.innerHTML=`<div class="sechead"><h2>${kind==="sl"?"Zapisane ze słuchania":"Zapisane newsy"}</h2></div><p class="lsub">Zostają tutaj na zawsze – usuwasz je tylko Ty.</p>${savedListHTML(kind)}`;
+    el.innerHTML=`<div class="sechead"><h2>${kind==="sl"?"Zapisane ze słuchania":"Zapisane newsy"}</h2></div>${savedListHTML(kind)}`;
     el.onclick=e=>{const g=e.target.closest("[data-goto]");if(g){location.hash=g.dataset.goto;return}const d=e.target.closest("[data-svd]");if(d){e.stopPropagation();savedDel(+d.dataset.svd,()=>plikiRender(sub));return}
       const v=e.target.closest("[data-sv]");if(v)location.hash="pliki/v"+v.dataset.sv};
     el.onkeydown=e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches("[role=button]")){e.preventDefault();e.target.click()}};return}
@@ -3170,7 +3113,7 @@ function plikiRender(sub){const el=$("#pliki");if(!el)return;const nd=newsDeck()
     <h3 class="ios-h">Moje zestawy ${infoBtn("Twoje foldery ze słowami z newsów. • Każdy działa jak temat: lista, fiszki, ćwiczenia.")}</h3>
     <div class="ios-list">${zs.map((z,i)=>`<div class="irow hasic" role="button" tabindex="0" data-zs="${esc(z.id)}">${sq("folder",COL[i%COL.length])}<span class="lb">${esc(z.n)}</span><span class="val">${z.w.length}</span><button type="button" class="infob" data-zse="${esc(z.id)}" aria-label="Edytuj zestaw ${esc(z.n)}">${icon("pen")}</button><button type="button" class="infob" data-zsd="${esc(z.id)}" aria-label="Usuń zestaw ${esc(z.n)}" style="color:var(--bad)">${icon("trash")}</button>${icon("chev","chv")}</div>`).join("")}
       <button type="button" class="irow hasic" id="zsnew">${sq("plus","#34C759")}<span class="lb" style="color:var(--accent)">Nowy zestaw</span></button></div>
-    <h3 class="ios-h">Kartki z pisania ${infoBtn("Kartki A4 pisane rysikiem w ćwiczeniach pisma.")}</h3>
+    <h3 class="ios-h">Kartki z pisania</h3>
     <div class="ios-list">${nl.length?nl.map(k=>`<div class="irow hasic" role="button" tabindex="0" data-kn="${esc(k.id)}">${sq("text","#00A6A0")}<span class="lb">${esc(k.t)}<small>${new Date(k.d).toLocaleDateString("pl-PL",{day:"numeric",month:"short",year:"numeric"})} · ${k.pages.length} ${plural(k.pages.length,"strona","strony","stron")}</small></span><button type="button" class="infob" data-kd="${esc(k.id)}" aria-label="Usuń kartkę" style="color:var(--bad)">${icon("trash")}</button>${icon("chev","chv")}</div>`).join("")
       :`</div>${emptyBox("pen","Brak kartek","Kartki A4 pisane rysikiem w ćwiczeniach pisma.")}<div>`}</div>`;
   el.onclick=e=>{const g=e.target.closest("[data-goto]");if(g){location.hash=g.dataset.goto;return}
@@ -3237,7 +3180,7 @@ function dyHome(el){try{checkDay()}catch(e){}const set=dailySet(),n=set.done.len
     </div>
     <div class="daycard">
       ${S.showStreak===false?"":`<div class="dch"><span class="fire${sk.n?"":" cold"}">${icon("flame")}</span><span class="dcn"><b>${sk.n}</b> ${plural(sk.n,"dzień","dni","dni")} z rzędu</span>${infoBtn("• Dzień się liczy, gdy zrobisz wszystkie zadania dnia (wybierasz je w Ustawienia → Na dziś → Seria i motywacja). • 1 opuszczony dzień w tygodniu nie przerywa serii (niebieska kropka). • 📅 w rogu – poprzednie dni (do "+calDays()+").","Jak działa seria")}</div>
-      <p class="dcs">${sk.today?"Dziś zaliczone – wróć jutro":`Zadania dnia: ${dt.n} z ${dt.items.length} – zrób wszystkie, żeby zaliczyć dzień`}</p>
+      <p class="dcs">${sk.today?"Dziś zaliczone. Wróć jutro":`Zadania dnia: ${dt.n} z ${dt.items.length} – zrób wszystkie, żeby zaliczyć dzień`}</p>
       <div class="dweek" aria-label="Ten tydzień">${L.map((l,i)=>{const d=mon+i,on=sk.on(d),fr=sk.frozen.has(d);return `<span class="${on?"on":fr?"fr":""}${d===t?" td":""}${d>t?" fut":""}" aria-label="${l}${on?" – zaliczony":fr?" – zamrożony":""}"><i>${on?icon("check"):fr?"❄":""}</i><em>${l}</em></span>`}).join("")}</div>`}
       <div class="dcstats"><span><b>${a.c}</b> ${plural(a.c,"odpowiedź","odpowiedzi","odpowiedzi")}</span><span><b>${a.r}</b> czytanie i słuchanie</span><span><b>${a.w}</b> pisanie</span><button type="button" class="dcal" id="dcal" aria-label="Kalendarz – poprzednie dni" title="Poprzednie dni">${icon("calendar")}</button></div>
     </div>`;
@@ -3253,21 +3196,21 @@ function dyNews(el){const nt=ndToday();el.onclick=null;
   const row=(a,k)=>`<button type="button" class="dyart" data-a="${k}"><span class="s">${esc(a.src)} · ${a.pd?new Date(a.pd).toLocaleDateString("pl-PL",{day:"numeric",month:"short"}):""}${memChip(a)}</span><b lang="ru">${esc(a.title)}</b></button>`;
   DY.arts=list.slice();
   try{nfdSync()}catch(e){}
-  el.innerHTML=`<p class="note">• Codziennie świeże artykuły ze Swobody i Meduzy. • Stuknij słowo – tłumaczenie, „Do fiszek”, ☆ oznaczenie. • Słowa oznaczone ☆ tworzą Fiszki z newsów dnia na dole – ich zrobienie zalicza Newsy dnia. • 💾 w artykule – zapis w Moich plikach. • Poprzednie dni – w kalendarzu.</p>
+  el.innerHTML=`<p class="note">• Codziennie nowe artykuły ze Swobody i Meduzy. • Stuknij słowo, żeby zobaczyć tłumaczenie, dodać je do fiszek albo oznaczyć ☆. • Ze słów z ☆ powstają Fiszki z newsów dnia na dole. Zrobienie ich zalicza Newsy dnia. • 💾 w artykule zapisuje go w Moich plikach. • Poprzednie dni są w kalendarzu.</p>
     ${nt&&nt.mem?offBanner("Newsy na dziś"):""}
     <div class="dkstat"><span id="ndst">${nt?(nt.mem?"Z pamięci telefonu":`Pobrano ${new Date(nt.t).toLocaleTimeString("pl-PL",{hour:"2-digit",minute:"2-digit"})}`):"Pobieram…"}</span><button type="button" class="btn text small" id="ndref">${icon("reset")}<span>Pobierz nowe</span></button></div>
     <div class="dyarts">${list.map((a,i)=>row(a,i)).join("")||""}</div>
     <div id="nfbox">${nfRow(DAY())}</div>`;
   nfdTranslate(DAY(),()=>{const b=$("#nfbox");if(b&&DY.sub==="newsy")b.innerHTML=nfRow(DAY())});
   el.onclick=e=>{const b=e.target.closest("[data-a]");if(b){location.hash="nadzis/a"+b.dataset.a;return}
-    const nf=e.target.closest("[data-nf]");if(nf){PENDING_TAB="fiszki";location.hash="nf-"+nf.dataset.nf;return}if(e.target.closest("#ndref")){if(!isOnline()){toast("Jesteś offline – nowe newsy pobiorą się, gdy wróci internet.","info");return}go(true)}};
+    const nf=e.target.closest("[data-nf]");if(nf){PENDING_TAB="fiszki";location.hash="nf-"+nf.dataset.nf;return}if(e.target.closest("#ndref")){if(!isOnline()){toast("Jesteś offline. Nowe newsy pobiorą się, gdy wróci internet.","info");return}go(true)}};
   const go=force=>{const s=$("#ndst");if(s)s.textContent="Pobieram newsy…";
     ndRefresh(force,r=>{if(VIEW!=="daily"||DY.sub!=="newsy")return;
       if(r===null){const s=$("#ndst");if(s)s.textContent=isOnline()?"Nie udało się pobrać":"Brak internetu";
-        if(ndToday()){toast("Nie udało się pobrać nowszych newsów – zostają obecne.","alert");return}
+        if(ndToday()){toast("Nie udało się pobrać nowszych newsów. Zostają obecne.","alert");return}
         if(offOk()){toast("Zapas w pamięci jest pusty. Newsy pojawią się, gdy telefon połączy się z siecią.","alert");return}
         offlineAsk("news",()=>{const s2=$("#ndst");if(s2)s2.textContent="Biorę z pamięci…";ndRefresh(false,rr=>{if(VIEW==="daily"&&DY.sub==="newsy"){if(rr==="mem")dyNews(el);else{const s3=$("#ndst");if(s3)s3.textContent="Zapas pusty";toast("Zapas w pamięci jest pusty. Newsy pojawią się, gdy telefon połączy się z siecią.","alert")}}},true)},()=>go(false));return}
-      if(r==="none"){const s=$("#ndst");if(s)s.textContent="Brak nowszych artykułów";if(force)toast("Brak nowszych artykułów – spróbuj później","info");return}
+      if(r==="none"){const s=$("#ndst");if(s)s.textContent="Brak nowszych artykułów";if(force)toast("Brak nowszych artykułów. Spróbuj później","info");return}
       if(r!=="cached"||force)dyNews(el)})};
   if(!nt)go(false);
   /* są newsy z pamięci, a internet wrócił → podmień na świeże */
@@ -3392,8 +3335,8 @@ function syncTyping(sub){
    świętowanie (konfetti), menu ⋯ i opisy pod ⓘ
    ====================================================================== */
 /* --- kolor akcentu --- */
-const ACCENTS=[["av","Atrament","#2747B8","#8EA6FF"],["blue","Niebieski","#007AFF","#0A84FF"],["green","Zielony","#34C759","#30D158"],["orange","Pomarańczowy","#FF9500","#FF9F0A"],["pink","Różowy","#FF2D55","#FF375F"],["purple","Fioletowy","#00A6A0","#63E6E2"],["teal","Morski","#30B0C7","#40C8E0"],["indigo","Indygo","#A2845E","#AC8E68"],["red","Czerwony","#FF3B30","#FF453A"]];
-function applyAccent(){const a=ACCENTS.find(x=>x[0]===S.accentC)||ACCENTS[0],r=document.documentElement;r.dataset.acc=a[0];r.style.setProperty("--acc",a[2]);r.style.setProperty("--acc-d",a[3])}
+const ACCENTS=[["av","Atrament","#2747B8","#8EA6FF"]];
+function applyAccent(){const a=ACCENTS[0],r=document.documentElement;r.dataset.acc=a[0];r.style.setProperty("--acc",a[2]);r.style.setProperty("--acc-d",a[3])}
 applyAccent();
 
 /* --- dźwięki: krótkie, delikatne tony syntezowane na miejscu (bez plików) --- */
@@ -3513,8 +3456,8 @@ function ntRow(i){const t=String(S["ntT"+i]||"08:00"),on=S["ntOn"+i]!==false;
   return `<div class="irow static ntrow"><span class="lb">${esc(ntPhaseName(t))}</span><input type="time" class="ntime" data-i="${i}" value="${esc(t)}"${on?"":" disabled"} aria-label="Godzina przypomnienia ${i}">
     <span class="switch" role="switch" tabindex="0" data-sw="ntOn${i}" aria-checked="${on}" aria-label="Przypomnienie ${i}"><span class="tr"></span></span></div>`}
 function ntPermNote(){let p=1;try{p=NTN()?NTN().perm():1}catch(e){}
-  if(S.notif&&p===0)return `<span id="ntperm">Telefon blokuje powiadomienia z Slovo. <button type="button" class="lnk" data-act="perm">Zezwól na powiadomienia</button></span>`;
-  return `<span id="ntperm">${S.notif?"Włączone. Przychodzą o godzinach poniżej.":"Wyłączone – nic nie przyjdzie."}</span>`}
+  if(S.notif&&p===0)return `<span id="ntperm">Telefon blokuje powiadomienia ze Slovo. <button type="button" class="lnk" data-act="perm">Zezwól na powiadomienia</button></span>`;
+  return `<span id="ntperm">${S.notif?"Włączone. Przychodzą o godzinach poniżej.":"Wyłączone."}</span>`}
 function ntAsk(orSettings){try{const n=NTN();if(n){if(n.perm()===1)return;n.ask(!!orSettings);setTimeout(()=>{const f=$("#ntperm");if(f)f.outerHTML=ntPermNote()},4000)}}catch(e){}}
 
 /* --- pogoda dla Krakowa (Open-Meteo, bez klucza); prognoza w pamięci na 3 godziny --- */
@@ -3737,7 +3680,7 @@ function offlineAsk(kind,onUse,onRetry){const nm=kind==="sl"?"wiadomości do sł
     <p>${isOnline()?"Serwery z newsami nie odpowiadają, więc nie mogę pobrać nowych "+nm+".":"Telefon nie ma dostępu do internetu, więc nie mogę pobrać nowych "+nm+"."} Możesz skorzystać z ${nm} zapisanych wcześniej w pamięci telefonu.</p>
     <p class="small" id="offpool"></p>
     <div class="acts"><button type="button" class="btn" id="offretry">${icon("reset")}<span>Spróbuj ponownie</span></button><button type="button" class="btn primary" id="offuse">Użyj zapisanych</button></div></div>`,"Brak internetu",true);
-  poolInfo(i=>{const p=o.querySelector("#offpool");if(p)p.textContent=i.n?`W pamięci: ${i.n} ${plural(i.n,"artykuł","artykuły","artykułów")}.`:"Zapas w pamięci jest pusty – uzupełni się, gdy wróci internet."});
+  poolInfo(i=>{const p=o.querySelector("#offpool");if(p)p.textContent=i.n?`W pamięci: ${i.n} ${plural(i.n,"artykuł","artykuły","artykułów")}.`:"Zapas w pamięci jest pusty. Uzupełni się, gdy wróci internet."});
   o.querySelector("#offuse").onclick=()=>{store.set("nd:offok",true);closeLocal();setTimeout(onUse,60)};
   o.querySelector("#offretry").onclick=()=>{closeLocal();setTimeout(onRetry,60)}}
 
@@ -3817,7 +3760,7 @@ function dyHist(el,day){el.onclick=null;el.innerHTML=`<p class="lsub">Wczytuję�
     const SLL=Object.fromEntries(SL_R);
     el.innerHTML=`${sechead(esc(dayLong(day)),"")}
       <div class="hday ${r.all?"ok":""}"><span class="fire${r.all?"":" cold"}">${icon("flame")}</span><span><b>${r.all?"Dzień zaliczony":day===DAY()?"Dzień w toku":"Dzień niezaliczony"}</b><small>${tk.filter(x=>x.done).length} z ${tk.length} zadań${lateN?` · nadrobione ${lateN}`:""}${r.all&&r.streak?` · seria ${r.streak} ${plural(r.streak,"dzień","dni","dni")}`:""}</small></span></div>
-      <div class="ios-list htasks">${tk.map(x=>{const lt=!x.done&&lateDone(r,x.k);return `<div class="irow static"><span class="hck ${x.done?"y":lt?"l":"n"}">${icon(x.done||lt?"check":"close")}</span><span class="lb">${esc(x.l)}${lt?`<small class="hlate">nadrobione – nie liczy się do serii</small>`:""}</span></div>`}).join("")}</div>
+      <div class="ios-list htasks">${tk.map(x=>{const lt=!x.done&&lateDone(r,x.k);return `<div class="irow static"><span class="hck ${x.done?"y":lt?"l":"n"}">${icon(x.done||lt?"check":"close")}</span><span class="lb">${esc(x.l)}${lt?`<small class="hlate">nadrobione, nie liczy się do serii</small>`:""}</span></div>`}).join("")}</div>
       <div class="dcstats hstats"><span><b>${a.c||0}</b> ${plural(a.c||0,"odpowiedź","odpowiedzi","odpowiedzi")}</span><span><b>${a.r||0}</b> czytanie i słuchanie</span><span><b>${a.w||0}</b> pisanie</span></div>
       ${(r.news||[]).length?`<h3 class="dyh">Newsy dnia</h3><div class="dyarts">${r.news.map((x,i)=>`<button type="button" class="dyart" data-ha="${i}"><span class="s">${esc(x.src)}${x.read?` · <span class="hread">${icon("check")}przeczytany</span>`:LN[x.id]?` · <span class="hread late">${icon("check")}przeczytany później</span>`:past?` · <span class="hread todo">do przeczytania</span>`:""}</span><b lang="ru">${esc(x.title)}</b></button>`).join("")}</div>`:""}
       ${nfdDay(day).w.length?nfRow(day):""}
@@ -3867,7 +3810,7 @@ function histTopic(id){const day=+id.slice(3),r=HIST_MEM[day];if(!r||!(r.cards||
 /* --- Moje pliki: zapisane newsy i słuchanie --- */
 function savedListHTML(kind){const all=savedList(),l=all.map((x,i)=>[x,i]).filter(([x])=>x.kind===kind);
   return l.length?`<div class="dyarts">${l.map(([x,i])=>{return `<div class="dyart svrow" role="button" tabindex="0" data-sv="${i}"><span class="s">${esc(x.src||"")} · zapisano ${new Date(x.saved).toLocaleDateString("pl-PL",{day:"numeric",month:"short",year:"numeric"})}</span><b lang="ru">${esc(x.title)}</b><button type="button" class="svdel" data-svd="${i}" aria-label="Usuń z Moich plików">${icon("trash")}</button></div>`}).join("")}</div>`
-    :emptyBox(kind==="sl"?"headphones":"text","Nic tu jeszcze nie ma",kind==="sl"?"W Słuchaniu dnia stuknij 💾 na górze.":"W newsie stuknij 💾 na górze – zapisze się z oznaczeniami.",kind==="sl"?"Słuchanie dnia":"Newsy dnia",`data-goto="nadzis/${kind==="sl"?"sluch":"newsy"}"`)}
+    :emptyBox(kind==="sl"?"headphones":"text","Nic tu jeszcze nie ma",kind==="sl"?"W Słuchaniu dnia stuknij 💾 na górze.":"W newsie stuknij 💾 na górze. Zapisze się razem z oznaczeniami.",kind==="sl"?"Słuchanie dnia":"Newsy dnia",`data-goto="nadzis/${kind==="sl"?"sluch":"newsy"}"`)}
 function savedDel(i,after){const l=savedList(),x=l[i];if(!x)return;confirmSheet("Usunąć z Moich plików?","„"+x.title+"” zniknie z Moich plików. Tego nie da się cofnąć.","Usuń",()=>{const m=savedList();m.splice(i,1);store.set("saved",m);toast("Usunięto");after&&after()},true)}
 
 /* --- seria trafień --- */
@@ -3948,7 +3891,12 @@ function infoize(root){if(!root)return;tipize(root);
   root.querySelectorAll("#nadzis,#pliki,#pismo").forEach(hoistNote);
   if(!infoize.mo&&$("#app")){infoize.mo=new MutationObserver(()=>{if(infoize.busy)return;const app=$("#app");if(!app||!app.querySelector("p.note:not(.msg)"))return;
     infoize.busy=1;try{document.querySelectorAll("#nadzis,#pliki,#pismo").forEach(hoistNote);infoBody(app)}finally{infoize.busy=0}});infoize.mo.observe($("#app"),{childList:true,subtree:true})}
-  infoBody(root)}
+  infoBody(root);lgInit()}
+/* tytuł w pasku = duży nagłówek pod spodem: w pasku pojawia się dopiero po przewinięciu nagłówka */
+function lgTitle(){lgTitle.f=0;const ab=[...document.querySelectorAll("#app .appbar")].pop();if(!ab)return;const b=ab.querySelector(".appbar-title b"),scr=ab.closest(".screen")||document,h=scr.querySelector("main h2");
+  const on=!!(b&&h&&h.offsetParent&&b.textContent.trim()===h.textContent.trim());ab.classList.toggle("lgt",on);if(on)ab.classList.toggle("past",h.getBoundingClientRect().bottom<ab.getBoundingClientRect().bottom+4)}
+function lgInit(){if(lgInit.on||!$("#app"))return;lgInit.on=1;const q=()=>{if(!lgTitle.f){lgTitle.f=1;requestAnimationFrame(lgTitle)}};
+  document.addEventListener("scroll",q,{passive:true,capture:true});addEventListener("resize",q);new MutationObserver(q).observe($("#app"),{childList:true,subtree:true});q()}
 /* wskazówki przy nagłówkach (Teoria, Ćwiczenia, sekcje) – też po ponownym narysowaniu */
 function infoBody(root){tipize(root);
   /* nota tuż pod nagłówkiem → ⓘ przy nagłówku; jeśli ⓘ już jest, tekst dopisuje się do niego */
@@ -4181,7 +4129,7 @@ function dyOdm(el,X){const d=DAY(),C=X?X.cfg:S;let st=X?X.st:odmState();
   const answer=(i,v,give)=>{const it=items[i];if(st.a[i])return;const k=st.k[i]||{},fok=!give&&low(v)===low(it.ans),ok=fok&&k.cok!==false&&k.rok!==false;
     st.a[i]={v,ok,f:fok};st.tt=(st.tt||0)+aGap("odm");stat(it,fok,k);review(it,ok);save();
     try{feel(ok);act("c")}catch(e){}buzz(ok?12:20);if(X){st.streak=ok?(st.streak||0)+1:0;st.nTot=(st.nTot||0)+1;if(ok)st.okTot=(st.okTot||0)+1;save()}redraw();
-    if(!X&&done()===N()){const y2=okN(),n=N();setTimeout(()=>celebrate({ms:st.tt||0,title:y2===n?"Bez żadnego błędu!":"Odmiana dnia zrobiona!",sub:n+" "+plural(n,"zdanie","zdania","zdań"),y:y2,n:n-y2,yl:"dobrze",nl:"z błędem",perfect:y2===n}),500)}};
+    if(!X&&done()===N()){const y2=okN(),n=N();setTimeout(()=>celebrate({ms:st.tt||0,title:y2===n?"Bez żadnego błędu!":"Odmiana dnia zrobiona",sub:n+" "+plural(n,"zdanie","zdania","zdań"),y:y2,n:n-y2,yl:"dobrze",nl:"z błędem",perfect:y2===n}),500)}};
   el.onclick=e=>{const b=e.target.closest("button");if(!b)return;
     if(b.dataset.oc!=null){const i=+b.dataset.oc,c=+b.dataset.v,ok=c===items[i].c;st.k[i]={c,cok:ok};save();buzz(ok?8:[10,40,10]);try{sfx(ok?"ok":"no")}catch(e2){}redraw();return}
     if(b.dataset.or!=null){const i=+b.dataset.or,ok=b.dataset.v===odWhy(items[i]).k;st.k[i]=Object.assign({},st.k[i],{r:b.dataset.v,rok:ok});save();buzz(ok?8:[10,40,10]);try{sfx(ok?"ok":"no")}catch(e2){}redraw();return}
@@ -4189,7 +4137,7 @@ function dyOdm(el,X){const d=DAY(),C=X?X.cfg:S;let st=X?X.st:odmState();
     const chk=b.dataset.chk||b.dataset.give;if(chk!=null){const i=+chk,ins=el.querySelectorAll(`input[data-i="${i}"]`),it=items[i];
       const sa=odStem(it.forms.map(f=>f[0])),sn=odStem(it.forms.map(f=>f[1]));
       /* 8.49: końcówka rzeczownika bywa pusta (книг, сестёр) – wymagana jest tylko końcówka przymiotnika */
-      if(b.dataset.chk!=null&&ins[0]&&!ins[0].value.trim()){toast("Wpisz końcówkę przymiotnika. Końcówka rzeczownika może być pusta – np. книг.","info");return}
+      if(b.dataset.chk!=null&&ins[0]&&!ins[0].value.trim()){toast("Wpisz końcówkę przymiotnika. Końcówka rzeczownika może być pusta, np. книг.","info");return}
       answer(i,sa+(ins[0]?ins[0].value.trim():"")+" "+sn+(ins[1]?ins[1].value.trim():""),b.dataset.give!=null)}};
   if(X)X.redraw=redraw;
   el.onkeydown=e=>{if(X&&e.key==="Enter"&&!e.target.matches("input")){const nx=el.querySelector("#oxnext");if(nx){e.preventDefault();nx.click();return}}if(e.key==="Enter"&&e.target.matches("input[data-i]")){e.preventDefault();const i=e.target.dataset.i;if(e.target.dataset.p==="a"){const n=el.querySelector(`input[data-i="${i}"][data-p="n"]`);if(n)n.focus()}else{const b=el.querySelector(`[data-chk="${i}"]`);if(b)b.click()}}};
@@ -4213,7 +4161,7 @@ function odxView(sub){closeOverlays(true);VIEW="odmx";T=null;saveLast();const ga
 function odxMenu(el){const c=odxCfg(),st=store.get("odx:st",null),cont=st&&st.sig===odxSig(c)&&(st.nTot||0)>0;
   const seg=(k,o)=>`<div class="iseg">${segHTML("ox-"+k,o,String(c[k]),"full")}</div>`;
   const row=(l,h)=>`<div class="gsrow"><span class="gsl">${l}</span>${h}</div>`;
-  el.innerHTML=`${gHero({t:"Odmiana",d:"Zdania jak w Odmianie dnia – bez limitu. Błędy i statystyki przypadków są wspólne z zadaniem dnia.",
+  el.innerHTML=`${gHero({t:"Odmiana",d:"Zdania jak w Odmianie dnia, ale bez limitu. Błędy i statystyki przypadków są wspólne z zadaniem dnia.",
       stats:cont?[[st.nTot,plural(st.nTot,"zdanie","zdania","zdań")],[st.okTot||0,"dobrze","g"],[st.streak||0,"z rzędu"]]:[],
       acts:`<button type="button" class="btn primary" id="oxgo">${icon("play")}<span>${cont?"Graj dalej":"Zacznij"}</span></button>${cont?`<button type="button" class="btn" id="oxnew">${icon("reset")}<span>Od zera</span></button>`:""}`})}
     <h3 class="ios-h">Ustawienia gry</h3><div class="gset">
@@ -4222,7 +4170,7 @@ function odxMenu(el){const c=odxCfg(),st=store.get("odx:st",null),cont=st&&st.si
       row("Przypadki",seg("odmCases",[["all","Wszystkie"],["auto","Gdzie się mylę"],["pick","Wybrane"]])+(c.odmCases==="pick"?`<div class="chips oxc">${[1,2,3,4,5].map(k=>`<button type="button" class="chip" data-oc="${k}" aria-pressed="${c["odmC"+k]!==false}">${OD_CASE[k]}</button>`).join("")}</div>`:"")):""}
     ${row("Zdania",seg("odmLevel",[["easy","Łatwiejsze"],["hard","Trudniejsze"]]))}
     ${row("Odpowiadanie",seg("odmMode",[["click","Klikam formę"],["type","Wpisuję końcówki"]]))}</div>
-    <p class="gsnote">Ustawienia zostają zapamiętane do następnej zmiany.</p>`;
+    `;
   el.onclick=e=>{const b=e.target.closest("button");if(!b)return;const cf=store.get("odx:cfg",{}),set=(k,v)=>{const now=odxCfg();now[k]=v;store.set("odx:cfg",Object.assign(cf,now));buzz(6);const y=scrollY;odxMenu(el);scrollTo(0,y)};
     const sg=b.closest(".seg");if(sg&&b.dataset.v!=null){set(sg.id.slice(3),b.dataset.v);return}
     if(b.dataset.oc){const k="odmC"+b.dataset.oc,now=odxCfg();if(now[k]!==false&&[1,2,3,4,5].filter(x=>now["odmC"+x]!==false).length<2){toast("Zostaw co najmniej jeden przypadek","info");return}set(k,now[k]===false);return}
@@ -4232,7 +4180,7 @@ function odxGame(el){const cfg=odxCfg(),sig=odxSig(cfg);let st=store.get("odx:st
   if(!st||st.sig!==sig||!Array.isArray(st.items))st={sig,seed:Date.now()%1e6,items:[],a:{},k:{},nTot:0,okTot:0,streak:0,view:0};
   const used=new Set(store.get("odx:used",[]));
   const pend=()=>st.items.findIndex((x,i)=>!st.a[i]);
-  const more=()=>{let i=pend();if(i<0){const it=odxGen(cfg,used);if(!it){toast("Nie udało się ułożyć zdania – zmień ustawienia","info");return}
+  const more=()=>{let i=pend();if(i<0){const it=odxGen(cfg,used);if(!it){toast("Nie udało się ułożyć zdania. Zmień ustawienia","info");return}
       used.add(it.uk);store.set("odx:used",[...used].slice(-600));st.items.push(it);i=st.items.length-1}
     /* starsze zdania nie są potrzebne – zostaje ostatnie (do podglądu) */
     if(i>20){const cut=i-1;st.items.splice(0,cut);const a={},k={};Object.keys(st.a).forEach(j=>{if(+j>=cut)a[j-cut]=st.a[j]});Object.keys(st.k).forEach(j=>{if(+j>=cut)k[j-cut]=st.k[j]});st.a=a;st.k=k;i-=cut;st.seed++}
@@ -4374,11 +4322,11 @@ function gqGen(kind,cfg,r){r=r||Math.random;const cats=cfg.cats.filter(c=>c==="f
   return null}
 /* ======================================================================
    Asystent AI: Google Gemini z kluczem użytkownika (Google AI Studio), wołany prosto z telefonu
-   Ustawienia → Asystent AI (klucz „ai:cfg” synchronizuje się jak postęp). Bez klucza wszystko działa jak dotąd.
+   Ustawienia → Asystent AI (klucz „ai:cfg” synchronizuje się jak postęp). Bez klucza AI jest wyłączone.
    ====================================================================== */
 const aiSaveIn=()=>{const g=$("#aigkey");if(g)store.set("ai:cfg",{gkey:g.value.trim()})};
 const aiCfg=()=>{const c=store.get("ai:cfg",{})||{};return {gkey:String(c.gkey||"").trim()}};
-const aiSt=()=>aiOn()?"Klucz zapisany.":"Bez klucza AI aplikacja działa jak dotąd.";
+const aiSt=()=>aiOn()?"Klucz zapisany.":"Bez klucza działa wszystko poza AI.";
 const aiOn=()=>aiCfg().gkey.length>=20;
 const GEM_URL="https://generativelanguage.googleapis.com/v1beta/models/",GEM_MODELS=["gemini-flash-latest","gemini-2.5-flash","gemini-2.0-flash"],GEM_FAST=["gemini-flash-lite-latest","gemini-2.5-flash-lite","gemini-2.0-flash"];let GEM_M=0,GEM_FM=0;
 /* wiadomości w stylu OpenAI → Gemini (system → systemInstruction, obrazki data: → inlineData) */
@@ -4395,7 +4343,7 @@ async function aiAsk(msgs,o){o=o||{};const c=aiCfg();if(!aiOn())throw new Error(
         const j=await r.json(),cd=j&&j.candidates&&j.candidates[0];out=((cd&&cd.content&&cd.content.parts)||[]).filter(x=>!x.thought).map(x=>x.text||"").join("");break}
     out=String(out).replace(/<think>[\s\S]*?<\/think>/g,"").trim();if(!out)throw new Error("empty");return out}
   finally{clearTimeout(tm)}}
-const aiErr=e=>{const m=e&&e.message;return m==="cfg"?"Najpierw wklej klucz AI (Ustawienia → Asystent AI).":m==="offline"?"Brak internetu.":m==="auth"?"Klucz AI nie działa – sprawdź go w ustawieniach.":m==="limit"?"Na teraz wyczerpany darmowy limit AI – spróbuj za chwilę.":e&&e.name==="AbortError"?"AI nie odpowiedziało na czas.":"Nie udało się połączyć z AI."};
+const aiErr=e=>{const m=e&&e.message;return m==="cfg"?"Najpierw wklej klucz AI (Ustawienia → Asystent AI).":m==="offline"?"Brak internetu.":m==="auth"?"Klucz AI nie działa. Sprawdź go w ustawieniach.":m==="limit"?"Darmowy limit AI chwilowo się wyczerpał. Spróbuj za chwilę.":e&&e.name==="AbortError"?"AI nie odpowiedziało na czas.":"Nie udało się połączyć z AI."};
 /* JSON z odpowiedzi modelu (bywa w ```json … ``` albo z tekstem wokół) */
 function aiJSON(t){const s=String(t||"").replace(/```(?:json)?/gi,""),a=s.indexOf("["),b=s.indexOf("{"),i=a<0?b:b<0?a:Math.min(a,b);if(i<0)return null;
   try{return JSON.parse(s.slice(i,(s[i]==="["?s.lastIndexOf("]"):s.lastIndexOf("}"))+1))}catch(e){return null}}
@@ -4445,7 +4393,7 @@ function chatRender(){const el=$("#chat");if(!el)return;
   const msg=(m,i)=>m.r==="u"?`<div class="cmsg u"><p lang="ru">${esc(m.t)}</p>${m.fix?`<div class="cfix">${icon("pen")}<span><span class="ans" lang="ru">${klDiff(m.t,m.fix)}</span>${m.why?`<small>${esc(m.why)}</small>`:""}</span></div>`:""}</div>`
     :`<div class="cmsg a"><p lang="ru">${ruH(m.t)}</p><span class="cact"><button type="button" class="btn text small" data-say="${i}">${icon("speaker")}</button><button type="button" class="btn text small" data-tr="${i}">${m.pl?"Ukryj":"Po polsku"}</button></span>${m.pl&&m.pl!=="…"?`<small class="ctr">${esc(m.pl)}</small>`:m.pl==="…"?`<small class="ctr">…</small>`:""}</div>`;
   el.innerHTML=`${sechead("Rozmowa po rosyjsku","")}${c.m.length?`<p class="lsub">${c.top?`Temat: <b lang="ru">${esc(c.top)}</b> · `:""}Piszesz po rosyjsku – AI odpowiada i poprawia Twoje błędy.</p>`
-      :`<p class="lsub">Piszesz po rosyjsku – AI odpowiada i poprawia Twoje błędy. Wybierz temat, a AI zacznie rozmowę.</p><div class="chips gqc" id="chtop">${CHAT_TOP.map(([v,l])=>`<button type="button" class="chip" data-top="${esc(v)}">${esc(l)}</button>`).join("")}</div>`}
+      :`<p class="lsub">Piszesz po rosyjsku, a AI odpowiada i poprawia błędy. Wybierz temat, żeby zacząć.</p><div class="chips gqc" id="chtop">${CHAT_TOP.map(([v,l])=>`<button type="button" class="chip" data-top="${esc(v)}">${esc(l)}</button>`).join("")}</div>`}
     <div class="clog" id="clog">${c.m.map(msg).join("")}${busy?`<div class="cmsg a"><p class="aiload">Пишет…</p></div>`:""}</div>
     ${c.m.length?`<div class="cin"><input id="chin" class="rukin" autocomplete="off" autocapitalize="sentences" spellcheck="false" lang="ru" enterkeyhint="send" placeholder="Napisz po rosyjsku…" aria-label="Wiadomość po rosyjsku"${S.exKbd?' inputmode="none"':""}${busy?" disabled":""}><button type="button" class="btn primary" id="chsend" aria-label="Wyślij"${busy?" disabled":""}>${icon("right")}</button></div>
       <div class="acts" style="justify-content:center"><button type="button" class="btn text small" id="chnew">Nowa rozmowa</button></div>`:""}`;
@@ -4483,7 +4431,7 @@ function gryView(){closeOverlays(true);VIEW="gry";T=null;saveLast();const anim=e
   $("#app").innerHTML=`<div class="screen scr-gram ${anim}">
     <header class="appbar"><div class="appbar-in"><button class="backbtn" id="back" aria-label="Wstecz – Nauka">${icon("back")}<span>Nauka</span></button>
       <div class="appbar-title"><b>Gry</b></div></div></header>
-    <main class="wrap section" id="gry">${sechead("Gry","")}<p class="lsub">Bez końca – grasz, ile chcesz. Wyniki i błędy zapisują się w każdej grze.</p>
+    <main class="wrap section" id="gry">${sechead("Gry","")}<p class="lsub">Grasz bez limitu. Wyniki i błędy się zapisują.</p>
       <div class="ggrid">${GRY.map(([h,t,d,ic,c],i)=>{const ln=gryLine(h);return `<button type="button" class="gtile" data-h="${h}" style="--oc:${c}">${icon(ic)}<b>${esc(t.replace(/^Gra: /,""))}</b><small>${esc(d)}</small>${ln?`<small class="gln">${esc(ln)}</small>`:""}</button>`}).join("")}</div></main></div>`;
   $("#back").onclick=()=>{if(!navLocked())goBack()};
   $("#gry").onclick=e=>{const b=e.target.closest("[data-h]");if(!b)return;buzz(6);hpush(b.dataset.h);route()};scrollTo(0,0)}
@@ -4535,9 +4483,8 @@ function gqStatsHTML(kind){const G=GQ[kind],st=gqStat(kind),rows=G.types.filter(
     return `<div class="odst"><span>${esc(l)}</span><span class="odbar"><i style="width:${p}%;background:${p>=85?"var(--ok)":p>=60?"var(--warn)":"var(--bad)"}"></i></span><b>${p}%</b><small>${x[0]}/${x[1]}</small></div>`});
   return rows.length?`<h3 class="ios-h">Twoje wyniki</h3><div class="odstats gqst">${rows.join("")}</div>`:""}
 function gqMenu(el,kind){const G=GQ[kind],c=gqCfg(kind),n=gqPool(kind,c).length,ex=store.get("gq:"+kind+":exam",null),ses=store.get("gq:"+kind+":ses",null);
-  const hk=kind==="im"?"imgra":"rzgra";
   const chips=(f,L)=>`<div class="chips gqc">${L.map(([v,l])=>`<button type="button" class="chip" data-f="${f}" data-v="${v}" aria-pressed="${c[f].includes(v)}">${esc(l)}</button>`).join("")}</div>`;
-  el.innerHTML=`${gHero({t:G.t.replace(/^Gra: /,""),d:"Zadania bez końca i ćwiczenia z kart z zajęć. Po błędzie – rozwiązanie krok po kroku, a zadanie wraca po kilku następnych.",
+  el.innerHTML=`${gHero({t:G.t.replace(/^Gra: /,""),d:"Zadania bez końca i ćwiczenia z kart z zajęć. Po błędzie widzisz rozwiązanie krok po kroku, a zadanie wraca po kilku następnych.",
       stats:[ses&&ses.n?[ses.n,plural(ses.n,"zadanie","zadania","zadań")]:null,ses&&ses.n?[ses.ok,"dobrze","g"]:null,ex?[ex.p+"%","ostatni egzamin"]:null],
       acts:`<button type="button" class="btn primary" id="gqgo">${icon("play")}<span>${ses&&ses.n?"Graj dalej":"Graj"}</span></button><button type="button" class="btn" id="gqexam">${icon("check")}<span>Egzamin · 20 zadań</span></button>`})}
     <h3 class="ios-h">Ustawienia gry</h3><div class="gset">
@@ -4545,7 +4492,7 @@ function gqMenu(el,kind){const G=GQ[kind],c=gqCfg(kind),n=gqPool(kind,c).length,
       <div class="gsrow"><span class="gsl">Zakres</span>${chips("types",G.types)}</div>
       <div class="gsrow"><span class="gsl">Odpowiadanie</span>${segHTML("gq-mode",[["click","Klikam"],["type","Wpisuję"]],c.mode,"full")}</div>
       ${aiOn()?`<div class="gsrow"><span class="gsl">AI${infoBtn("Co kilka zadań – zdanie ułożone przez AI z wybranego zakresu. • AI przygotowuje zapas z wyprzedzeniem, więc grasz bez czekania. • Zadania od AI mogą zawierać błędy – są oznaczone.","Wyjaśnienie: AI")}</span><div class="chips gqc"><button type="button" class="chip" id="gqai" aria-pressed="${c.ai}">Zadania od AI</button></div></div>`:""}</div>
-    <p class="gsnote">Zadania generowane bez końca${n?` + ${n} z kart z zajęć`:""}. Ustawienia zostają zapamiętane.</p>
+    <p class="gsnote">Zadania generowane bez końca${n?` + ${n} z kart z zajęć`:""}.</p>
     ${gqStatsHTML(kind)}${Object.keys(gqStat(kind)).length?`<div class="acts" style="justify-content:center"><button type="button" class="btn text small" id="gqreset">Wyzeruj wyniki</button></div>`:""}`;
   el.onclick=e=>{const b=e.target.closest("button");if(!b||b.disabled)return;const cf=gqCfg(kind),re=()=>{store.set("gq:"+kind+":cfg",cf);store.del("gq:"+kind+":ses");buzz(6);const y=scrollY;gqMenu(el,kind);scrollTo(0,y)};
     if(b.dataset.f){const f=b.dataset.f,v=b.dataset.v,on=cf[f].includes(v);if(on&&cf[f].length<2){toast("Zostaw co najmniej jedno","info");return}cf[f]=on?cf[f].filter(x=>x!==v):[...cf[f],v];re();return}
@@ -4653,7 +4600,7 @@ function fzFit(){const s=$("#fiszki");if(!s||s.hidden||!document.body.classList.
   const top=s.getBoundingClientRect().top,nav=$(".tabnav"),nb=nav&&getComputedStyle(nav).display!=="none"?nav.getBoundingClientRect().height:0;
   s.style.setProperty("--fzh",Math.max(360,innerHeight-top-nb-14)+"px")}
 addEventListener("resize",()=>{if(document.body.classList.contains("fzlock"))fzFit()});
-function route(){setTimeout(()=>{try{tipize($("#app"))}catch(e){}},60);
+function route(){lgInit();setTimeout(()=>{try{tipize($("#app"))}catch(e){}},60);
   document.body.classList.remove("fzlock");
   if(HOME_RUN&&!homeStep())return;
   const h=decodeURIComponent(location.hash.slice(1)),[id,sub,sub2]=h.split("/");
@@ -4683,17 +4630,10 @@ window.Rosyjski={
   addTopic(t){TOPICS.push(t)},
   start(){
     addEventListener("hashchange",route);
-    const last=store.get("last",{}),t=last&&typeof last.t==="string"&&findTopic(last.t),goDay=/[?&]go=nadzis/.test(location.search);
+    const goDay=/[?&]go=nadzis/.test(location.search);
     history.replaceState(null,"",location.pathname);
     if(goDay){home(0);hpush("nadzis");route()}
-    else if(S.start==="resume"&&t){
-      /* historia jak przy wejściu z menu: Wstecz → tematy kierunku → kierunki → start → wyjście */
-      chainFor(t);
-      hpush(""+t.id);
-      topicView(t,typeof last.tab==="string"?last.tab:null,+last.y||0);
-    }else if(S.start==="resume"&&last&&last.v==="pisanie"){
-      history.replaceState(null,"","#");hpush("o");OBACK[1]=true;hpush("o/N");OBACK[2]=true;hpush("pisanie");typingView();
-    }else{SPLASH_UNTIL=Date.now()+3600e3;home(0)}
+    else{SPLASH_UNTIL=Date.now()+3600e3;home(0)}
     splash();
     try{localStorage.removeItem("intro:done")}catch(e){}
     ldAfter(()=>setTimeout(()=>{try{ntInit()}catch(e){}},1000));

@@ -37,7 +37,7 @@ ok("„Pobierz obecne tło” nie opuszcza aplikacji",sv===1&&p.url()===u0&&awai
 const src=fs.readFileSync(path.join(R,'www/app.js'),'utf8');
 ok("Węzły audio odłączane po odtworzeniu",(src.match(/onended=\(\)=>\{[a-z]\.disconnect\(\)/g)||[]).length>=4);
 ok("Bez nieużywanego popAt",!/function popAt\(/.test(src));
-ok("Wersja 10.1",/const VERSION="10\.1"/.test(src));
+ok("Wersja 10.1 lub nowsza",/const VERSION="10\.\d+"/.test(src));
 await p.context().close();
 const q=await page({rm:true});
 const rm=await q.evaluate(()=>{const d=document.createElement('div');d.className='avstamp';d.innerHTML='<b>5</b>';document.body.append(d);const b=getComputedStyle(d.querySelector('b'));const r=[b.clipPath,b.animationName];d.remove();return r});
