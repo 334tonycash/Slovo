@@ -50,7 +50,7 @@ function highlight(text,q){
 
 /* ---------- Ustawienia ---------- */
 /* domyślne ustawienia po instalacji (8.42: zestaw Oskara z 28.11.2026, bez zdjęcia tła) */
-const DEFAULTS={"voice":"piper","pvoice":"dmitri","aiTr":true,"aiWhy":true,"nfDone":"ok","odmKind":"std","odmSteps":"case","odmCases":"all","odmC1":true,"odmC2":true,"odmC3":true,"odmC4":true,"odmC5":true,"ntSound":"dzwonek","ntProv":true,"ntFact":true,"ntAkt":true,"dateLang":"ru","dateNum":"both","hz":"max","bg":"tram","bgWhere":"start","bgDim":"h","bgBlur":"s","histDays":"30","calDays":"30","notif":true,"ntOn1":true,"ntOn2":true,"ntOn3":true,"ntT1":"08:00","ntT2":"14:00","ntT3":"20:00","ntWeather":true,"ntWord":true,"flip":"flip","theme":"dark","textSize":"s","accents":true,"ttsRate":"n","exKbd":true,"fquiz":false,"ansMode":"click","pickMode":"form","showTyping":true,"showDykt":true,"showDaily":true,"umiem":false,"games":false,"txTasks":false,"ctxCard":false,"exam":false,"examLen":"30","exRule":true,"exSelf":true,"drillOn":true,"tileFakes":true,"slMode":"pen","hwStyle":"adult","hwTrace":true,"hwCopy":true,"hwMem":true,"hwSize":"m","hwPaper":"lines","hwSave":true,"hwKSize":"m","hwKFull":true,"hwKGuard":true,"lkPrep":"topic","lkLong":"first","sound":true,"haptics":true,"celebrate":true,"showStreak":true,"odmMode":"click","odmLevel":"hard","streakFisz":true,"streakOdm":true,"streakNews":true,"streakSluch":false,"v60":true,"dailyN":"25","newsN":"3","srcMeduza":true,"srcSwoboda":true,"showFiles":true,"showStudia":true,"showNauka":true,"showGram":true,"offDays":"7","showBadges":true,"goalC":"20","goalR":"1","goalW":"1","v29":true,"v31":true,"v41":true,"v51":true,"v511":true,"order1":["files","sec:N","sec:S"],"v612":true,"v616":true};
+const DEFAULTS={"voice":"piper","pvoice":"dmitri","aiTr":true,"aiWhy":true,"nfDone":"ok","odmKind":"std","odmSteps":"case","odmCases":"all","odmC1":true,"odmC2":true,"odmC3":true,"odmC4":true,"odmC5":true,"ntSound":"dzwonek","ntProv":true,"ntFact":true,"ntAkt":true,"dateLang":"ru","dateNum":"both","hz":"max","bg":"tram","bgWhere":"start","bgDim":"h","bgBlur":"s","histDays":"30","calDays":"30","notif":true,"ntOn1":true,"ntOn2":true,"ntOn3":true,"ntT1":"08:00","ntT2":"14:00","ntT3":"20:00","ntWeather":true,"ntWord":true,"flip":"flip","theme":"dark","textSize":"s","accents":true,"ttsRate":"n","exKbd":true,"fquiz":false,"ansMode":"click","pickMode":"form","showTyping":true,"ldBar":false,"showDykt":true,"showDaily":true,"umiem":false,"games":false,"txTasks":false,"ctxCard":false,"exam":false,"examLen":"30","exRule":true,"exSelf":true,"drillOn":true,"tileFakes":true,"slMode":"pen","hwStyle":"adult","hwTrace":true,"hwCopy":true,"hwMem":true,"hwSize":"m","hwPaper":"lines","hwSave":true,"hwKSize":"m","hwKFull":true,"hwKGuard":true,"lkPrep":"topic","lkLong":"first","sound":true,"haptics":true,"celebrate":true,"showStreak":true,"odmMode":"click","odmLevel":"hard","streakFisz":true,"streakOdm":true,"streakNews":true,"streakSluch":false,"v60":true,"dailyN":"25","newsN":"3","srcMeduza":true,"srcSwoboda":true,"showFiles":true,"showStudia":true,"showNauka":true,"showGram":true,"offDays":"7","showBadges":true,"goalC":"20","goalR":"1","goalW":"1","v29":true,"v31":true,"v41":true,"v51":true,"v511":true,"order1":["files","sec:N","sec:S"],"v612":true,"v616":true};
 let S=Object.assign({},DEFAULTS,store.get("settings",{}));
 /* migracje z wersji 2.9–5.27 usunięte w 7.6 – wszystkie urządzenia je przeszły */
 /* 6.0: czysty wygląd z projektu także w zainstalowanej aplikacji (postęp i pozostałe ustawienia zostają) */
@@ -411,7 +411,7 @@ function goBack(){history.length>1?history.back():(location.hash="")}
    EKRAN TEMATÓW – tylko tematy (postęp/numery do włączenia w Ustawieniach)
    ====================================================================== */
 const GROUPS=["Studia eurazjatyckie","Rosjoznawstwo","Gramatyka"];
-const VERSION="10.2";
+const VERSION="10.3";
 function greeting(){const h=new Date().getHours();return h>=5&&h<18?"Добрый день":"Добрый вечер"}
 /* ---------- Menu główne: kółka na orbicie ----------
    poziom 0: „Начать”; 1: Studia / Nauka / Moje pliki (#o); 2: sekcja (#o/S, #o/N); 3: tematy kierunku (#o/<nr>); 4: podgrupa (#o/<nr>/<nr>). */
@@ -607,9 +607,9 @@ function orbit(lv,gi,si){{const aw=(lv||0)>0;["spill","gear"].forEach(id=>{const
   /* 8.7 – zderzenia: odczepione kółko odbija się od pozostałych, a uderzone odskakuje jak bila i wraca na sprężynce; każde kółko ma swoją nutę */
   /* 8.26: dźwięk i podświetlenie tylko przy pierwszym dotknięciu – para, która się styka, gra znowu dopiero po rozdzieleniu (>150 ms bez kontaktu) */
   const TOUCH=new Map(),touch=k=>{const now=performance.now(),l=TOUCH.get(k);TOUCH.set(k,now);return l==null||now-l>150};
-  const ring=(j,v,soft)=>chimeF(NOTE(j),v*(soft||1)*MVOL);
+  const ring=(j,v,soft)=>tapF(NOTE(j),v*(soft||1)*MVOL);
   /* środkowe kółko ze strzałką: własna nuta i krótkie podświetlenie przy dotknięciu */
-  const cPing=v=>{const ce=st.querySelector(".orb.center");if(!ce)return;chimeF(MEL[0]*.75,v*MVOL);flash(ce)};
+  const cPing=v=>{const ce=st.querySelector(".orb.center");if(!ce)return;tapF(MEL[0]*.75,v*MVOL);flash(ce)};
   /* 8.25: realistyczne zderzenia – kulki na orbicie stoją, dopóki ich nic nie dotknie; uderzona dostaje pęd (masy wg wielkości),
      odbija się od strzałki, przycisków, brzegów ekranu i innych kulek, a potem wraca na swoje miejsce na miękkiej sprężynie */
   const VMAX=2.6,EB=.8;
@@ -659,7 +659,7 @@ function orbit(lv,gi,si){{const aw=(lv||0)>0;["spill","gear"].forEach(id=>{const
     .map(({e},k)=>{const r=e.getBoundingClientRect(),rad=Math.min(r.height/2,r.width/2,parseFloat(getComputedStyle(e).borderTopLeftRadius)||0);
       return {x1:r.left-cc.x+rad,y1:r.top-cc.y+rad,x2:r.right-cc.x-rad,y2:r.bottom-cc.y-rad,rad,el:e,k}})};
   /* 8.10: przycisk, w który uderzy kółko, podświetla się i gra nutę z melodii tego poziomu menu */
-  const wPing=(w,v)=>{if(!w||!w.el)return;const el=w.el.matches(".reswrap")?(w.el.querySelector("#resume")||w.el):w.el;chimeF(NOTE(sats.length+w.k),v*MVOL);flash(el)};
+  const wPing=(w,v)=>{if(!w||!w.el)return;const el=w.el.matches(".reswrap")?(w.el.querySelector("#resume")||w.el):w.el;tapF(NOTE(sats.length+w.k),v*MVOL);flash(el)};
   /* koło kontra zaokrąglony prostokąt: wypchnij na zewnątrz; zwraca normalną zderzenia */
   const hit=(x,y,rf,ws)=>{let nrm=null,hw=null;for(const w of ws){const px=Math.max(w.x1,Math.min(x,w.x2)),py=Math.max(w.y1,Math.min(y,w.y2)),dx=x-px,dy=y-py,d=Math.hypot(dx,dy),need=rf+w.rad;
       if(d>=need)continue;hw=w;
@@ -1035,7 +1035,7 @@ const SETPAGES={
     acts:{tts:b=>ttsTap("test","Добрый день",b),lkall:()=>{try{localStorage.removeItem("glos:all")}catch(e){}lkPrepStart();toast("Nagrywam wszystko w tle. Możesz dalej korzystać z aplikacji","info")},
       lkwipe:()=>confirmSheet("Usunąć gotowe nagrania?","Głos zostaje. • Słowa nagrają się znowu, przy stuknięciu i w tle.","Usuń",()=>{LK().wipe().then(()=>{try{localStorage.removeItem("glos:all")}catch(e){}const el=document.getElementById("lkst");if(el)el.innerHTML=lkStatus();toast("Usunięto nagrania","info")})}),lkpick:b=>lkPick(b.dataset.v),lksample:b=>lkSample(b.dataset.v,b),lkdel:()=>confirmSheet("Usunąć pobrane głosy?","Zwolni to ok. "+Math.round((LK().RT_KB+LK().VOICE_KB*LK().have().filter(x=>/^v:/.test(x)).length)/1024)+" MB. • Czytać będzie syntezator telefonu.","Usuń",async()=>{for(const x of LK().have())if(/^v:/.test(x))await LK().remove(x.slice(2));const y=scrollY;settingsView("tts");scrollTo(0,y)},true)}},
   adv:{t:"Zaawansowane",ic:"sliders",c:"#8E8E93",up:"",after:k=>{if(k==="hz")setTimeout(()=>{if(VIEW==="settings"&&SET_PG==="adv"){const y=scrollY;settingsView("adv");scrollTo(0,y)}},600)},groups:[
-    {h:"Dodatki",items:[{s:"games",l:"Gry ze słówek",d:"„Który nie pasuje?” i „Do której grupy?” w Słówkach."},{s:"txTasks",l:"Zadania do tekstów",d:"Ogólny sens, prawda / fałsz i „Znajdź w tekście” pod tekstami."},{s:"umiem",l:"„Już umiem” i samoocena"}]},
+    {h:"Dodatki",items:[{s:"games",l:"Gry ze słówek",d:"„Który nie pasuje?” i „Do której grupy?” w Słówkach."},{s:"txTasks",l:"Zadania do tekstów",d:"Ogólny sens, prawda / fałsz i „Znajdź w tekście” pod tekstami."},{s:"umiem",l:"„Już umiem” i samoocena"},{s:"ldBar",l:"Pasek ładowania",d:"Pasek postępu i opis etapu na dole ekranu powitania."}]},
     {h:"Płynność",when:()=>hzMax()>60,items:[{r:"hz",o:[["max","Najwyższa – "+hzMax()+" Hz","Animacje i przewijanie tak płynne, jak pozwala ekran. • Zużywa trochę więcej baterii."],["60","60 Hz","Oszczędza baterię."]]}],f:()=>{let n=0;try{n=AndroidHz.now()}catch(e){}return n?"Teraz: "+n+" Hz.":""}},
     {h:"Przenoszenie ustawień",hi:"Zapisz ustawienia do pliku i wczytaj go w Slovo na innym urządzeniu. • Postępu (fiszki, wyniki) to nie przenosi, do tego służy Kopia postępu.",items:[{html:()=>`<button type="button" class="irow hasic" data-act="setout">${sq("share","#34C759")}<span class="lb">Zapisz ustawienia do pliku</span>${icon("chev","chv")}</button><button type="button" class="irow hasic" data-act="setin">${sq("download","#007AFF")}<span class="lb">Wczytaj ustawienia z pliku</span>${icon("chev","chv")}</button>${store.get("setbk:prev",null)?`<button type="button" class="irow hasic" data-act="setundo">${sq("reset","#FF9500")}<span class="lb">Cofnij wczytanie ustawień</span>${icon("undo","chv")}</button>`:""}`}]},
     {items:[{html:()=>`<button type="button" class="irow" data-act="reset"><span class="lb" style="color:var(--bad)">Przywróć ustawienia domyślne</span></button>`}]},
@@ -1887,7 +1887,7 @@ function drillRule(lab){const t=typeof T!=="undefined"&&T?T:{};lab=String(lab||"
   return t.drillRule||REG().drill||""}
 const REG=()=>((window.ROSYJSKI_REGULY||{})[T&&T.id]||{});
 window.__kl=()=>KEYS;
-window.__fx=(k,a,b)=>k==="sfx"?sfx(a,b):k==="word"?newsWordPop(a,b||"",null):confetti(a,b);
+window.__fx=(k,a,b)=>k==="sfx"?sfx(a,b):k==="word"?newsWordPop(a,b||"",null):k==="combo"?comboPop(a):k==="hit"?(tapF(a||523,b||.6),flash(document.querySelector(".orb.center")||document.body)):confetti(a,b);
 
 /* ---------- Rosyjska klawiatura w aplikacji (Ćwiczenia, trening odmiany, fiszki z wpisywaniem) ----------
    Pole z klasą „rukin”: przy włączonej klawiaturze telefon nie pokazuje swojej (inputmode=none).
@@ -2918,7 +2918,7 @@ function slInkSet(id,pages){const o=slInks(),ids=new Set(((slToday()||{}).list||
   if(pages.some(p=>p.st&&p.st.length))o[id]=pages;else delete o[id];try{store.set("sl:ink",o)}catch(e){toast("Brak miejsca na zapis kartki","alert")}try{histSave()}catch(e){}}
 const slAiHTML=t=>`<div class="aibox"><b class="aih">${icon("spark")} Ocena AI</b><span>${aiHTML(t)}</span></div>`;
 function slPenHTML(a,n){const ink=slInks()[a.id],th=ink?pismo().inkImages(ink.slice(0,1),700)[0]:"",rd=!!(n.note&&(n.by==="ai"||n.by==="g"));
-  return `${th?`<button type="button" class="slthumb" id="slkart" aria-label="Wróć do kartki"><img src="${th}" alt="Twoja kartka"></button>`:`<p class="note slpenhint">${icon("sheet","inl")}<span>Kartka do notatki – przycisk obok odtwarzacza.</span></p>`}
+  return `${th?`<button type="button" class="slthumb" id="slkart" aria-label="Wróć do kartki"><img src="${th}" alt="Twoja kartka"></button>`:`<button type="button" class="slpaper" id="slkart"><span class="slpt">Notatka z odsłuchu</span><span class="slpg">${icon("pen")}<span>Pisz na kartce</span></span></button>`}
     ${ink||n.note?`<div class="acts slpacts"><button type="button" class="btn" id="slclr" aria-label="Wyczyść kartkę i tekst">${icon("trash")}<span>Wyczyść</span></button>${ink?`<button type="button" class="btn primary" id="slocr">${icon(rd?"reset":"text")}<span>${rd?"Odczytaj ponownie":"Rozpoznaj pismo"}</span></button>`:""}</div>`:""}
     <p class="note slocrst" id="slocrst"${n.note?"":" hidden"}>${n.note?(n.by==="ai"?"Odczytała AI":n.by==="g"?"Odczytane z ruchów rysika":"Twoja notatka")+" – popraw, jeśli coś się nie zgadza.":""}</p>
     <textarea id="slnote" class="slnote" rows="6" lang="ru" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false" placeholder="Tu pojawi się odczytany tekst…"${n.note?"":" hidden"}>${esc(n.note||"")}</textarea>`}
@@ -2941,16 +2941,17 @@ function dySluchOne(el,k){const t=slToday(),a=t&&t.list[k];el.onclick=null;
     const go=()=>{if(over)return;over=true;if(location.hash==="#nadzis/s"+k&&VIEW==="daily")dySluchOne(el,k)};slUpgrade(a,go);setTimeout(go,10000);return}
   const slLbl=`Słuchanie · News ${k+1} · ${a.src}`;
   const n=slNotes()[a.id]||{},pen=S.slMode==="pen",kbd=!pen&&S.slMode!=="paper",cmp=kbd||pen;let shown=!!n.r,open=shown;setTimeout(()=>saveBtn(a,"sl"),0);
-  el.innerHTML=`<p class="s slhead">News ${k+1} z ${t.list.length} · ${esc(a.src)}</p>
-    <div class="slplay2"><button type="button" class="slside" id="sls" aria-label="Od początku">${icon("reset")}</button>
+  const sn=slNotes();
+  el.innerHTML=`<div class="slwrap"><div class="slhead"><p class="s">News ${k+1} z ${t.list.length} · ${esc(a.src)}</p>${t.list.length>1?`<div class="slpips" role="group" aria-label="Newsy">${t.list.map((x,i)=>`<button type="button" class="slpip${i===k?" on":(sn[x.id]||{}).r?" done":""}" data-sli="${i}" aria-label="News ${i+1}"${i===k?' aria-current="true"':""}><i></i></button>`).join("")}</div>`:""}</div>
+    <div class="slcard"><div class="slplay2"><button type="button" class="slside" id="sls"><i>${icon("reset")}</i><span>Od początku</span></button>
       <button type="button" class="slbig" id="slp" aria-label="Odsłuchaj" style="--p:0"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" class="bg"/><circle cx="50" cy="50" r="46" class="fg" pathLength="100"/></svg><span class="ico">${icon("play")}</span></button>
-      <button type="button" class="slside" id="slk" aria-label="Pisz na kartce">${icon("sheet")}</button></div>
+      <button type="button" class="slside" id="slk"><i>${icon("sheet")}</i><span>Kartka</span></button></div></div>
     ${kbd?`<textarea id="slnote" class="slnote" rows="8" lang="ru" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false" placeholder="Twoja notatka po rosyjsku…">${esc(n.note||"")}</textarea>
       <p class="note slhint">Rysikiem: w klawiaturze włącz pismo ręczne i język rosyjski (Gboard: ikona pióra, klawiatura Samsunga: ikona pisma odręcznego).</p>`
       :pen?`<div class="slpen" id="slpen">${slPenHTML(a,n)}</div>`
       :`<p class="note tip">Zapisz notatkę rysikiem w swoich notatkach albo na kartce. Gdy skończysz, stuknij „Pokaż tekst newsa” i porównaj.</p>`}
-    <div class="acts"><button type="button" class="btn${shown?"":" primary"}" id="slshow" aria-pressed="${open}">${icon("text")}<span>${open?"Ukryj tekst newsa":"Pokaż tekst newsa"}</span></button></div>
-    <div id="slorig"${open?"":" hidden"}></div>`;
+    <div class="acts slacts"><button type="button" class="btn" id="slshow" aria-pressed="${open}">${icon("text")}<span>${open?"Ukryj tekst newsa":"Pokaż tekst newsa"}</span></button></div>
+    <div id="slorig"${open?"":" hidden"}></div></div>`;
   const box=$("#slorig");
   const showOrig=()=>{shown=true;const nn=slNotes()[a.id]||{},note=cmp?(($("#slnote")||{}).value||nn.note||""):"";
     const nt=(note.match(TW_RE)||[]).map(lowE),hitW=w=>{const x=lowE(w);if(x.length<4)return false;const p=x.slice(0,Math.max(4,Math.min(6,x.length-2)));return nt.some(y=>y.startsWith(p))};
@@ -2963,8 +2964,7 @@ function dySluchOne(el,k){const t=slToday(),a=t&&t.list[k];el.onclick=null;
       <div class="nwlinks"><button type="button" class="btn small" id="sltr" aria-pressed="false"${isOnline()||trCached(a.text.split(/(?<=[.!?…])\s+/)[0].slice(0,480))?"":" disabled"}>Tłumaczenie (maszynowe)</button><button type="button" class="btn small" data-ext="${esc(a.link)}"${isOnline()?"":" disabled"}>Cały artykuł</button></div>
       <div id="sltrpl" class="nwsent" hidden></div>
       <h3 class="dyh">Ile zrozumiałeś?</h3><div class="seg full" id="slr">${SL_R.map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${n.r===v}">${l}</button>`).join("")}</div>
-      <p class="note tip">Stuknij słowo: tłumaczenie, „Do fiszek” (talia „Z newsów”) i ☆ – Fiszki ze słuchania dnia.</p></div>`;applyMarks(box,a.id);tipize(box);
-    $("#slshow").classList.remove("primary")};
+      <p class="note tip">Stuknij słowo: tłumaczenie, „Do fiszek” (talia „Z newsów”) i ☆ – Fiszki ze słuchania dnia.</p></div>`;applyMarks(box,a.id);tipize(box)};
   const setOpen=v=>{open=v;box.hidden=!v;const b=$("#slshow");b.setAttribute("aria-pressed",v);b.querySelector("span").textContent=v?"Ukryj tekst newsa":"Pokaż tekst newsa"};
   /* odtwarzacz (8.61: czyta jednym ciągiem): 1× – start, 2× – pauza (wznawia od bieżącego zdania), 3× szybko – stop i od początku */
   const SLP={i:0,on:false,taps:[],tok:0,sents:a.text.split(/(?<=[.!?…])\s+/).filter(Boolean)};SLPCUR=SLP;
@@ -2995,6 +2995,7 @@ function dySluchOne(el,k){const t=slToday(),a=t&&t.list[k];el.onclick=null;
       if(!SLP.started)actOnce("s"+a.id,"r","listen");
       slpPlay();return}
     if(b&&b.id==="sls"){slpReset();return}
+    if(b&&b.dataset.sli){if(+b.dataset.sli!==k){buzz(6);location.replace("#nadzis/s"+b.dataset.sli)}return}
     if(b&&b.id==="slk"){if(pen)slKart();else{pismo().startKartka(null,null,{t:slLbl,say:a.text,src:a.src});location.hash="pismo/kartka"}return}
     if(b&&b.id==="slkart"){slKart();return}
     if(b&&b.id==="slocr"){const nn=slNotes()[a.id]||{};if(nn.ed&&nn.note&&nn.note.trim()){confirmSheet("Odczytać kartkę od nowa?","Twoje poprawki w tekście zastąpi nowy odczyt całej kartki.","Odczytaj",()=>slOcr(b),true);return}slOcr(b);return}
@@ -3374,7 +3375,8 @@ function popBuf(c,back){const kk=typeof back==="number"?back:(back?.84:1),key="k
 function orbPop(k){if(S.sound===false)return;try{const c=actx();if(!c)return;const s=c.createBufferSource(),g=c.createGain();g.gain.value=.85;s.buffer=popBuf(c,k);s.connect(g);g.connect(bus(c));s.start(c.currentTime+.003)}catch(e){}}
 /* 8.7: szklana nuta zderzenia kółek – każde kółko inna nuta akordu (pentatonika), głośność od siły uderzenia */
 /* krótkie podświetlenie elementu – przez Web Animations, żeby nie restartować jego własnych animacji CSS */
-function flash(el){try{if(el._fl)el._fl.cancel();el._fl=el.animate([{outline:"2px solid color-mix(in srgb,var(--red) 85%,transparent)",outlineOffset:"0px"},{outline:"1px solid color-mix(in srgb,var(--red) 0%,transparent)",outlineOffset:"14px"}],{duration:560,easing:"cubic-bezier(.2,.7,.3,1)"})}catch(e){}}
+/* uderzenie kółka: kropla atramentu – cienki obrys w kolorze atramentu rozchodzi się i blednie */
+function flash(el){try{if(el._fl)el._fl.cancel();el._fl=el.animate([{outline:"2.5px solid color-mix(in srgb,var(--accent) 70%,transparent)",outlineOffset:"-1px"},{outline:"1.5px solid color-mix(in srgb,var(--accent) 28%,transparent)",outlineOffset:"9px",offset:.55},{outline:"1px solid color-mix(in srgb,var(--accent) 0%,transparent)",outlineOffset:"16px"}],{duration:reduceMotion()?1:620,easing:"cubic-bezier(.23,1,.32,1)"})}catch(e){}}
 /* każdy poziom menu ma swoją melodię (pentatonika w innej tonacji) */
 const MELS=[[293.66,369.99,440,493.88,587.33,739.99,880,987.77],   /* start – D-dur (oktawę niżej, ciszej) */
   [523.25,659.26,783.99,880,1046.5,1174.66,1318.51,1567.98],             /* Studia / Nauka / Pliki – C-dur */
@@ -3382,10 +3384,13 @@ const MELS=[[293.66,369.99,440,493.88,587.33,739.99,880,987.77],   /* start – 
   [698.46,783.99,880,1046.5,1174.66,1396.91,1567.98,1760],              /* kierunki – F-dur */
   [622.25,698.46,783.99,932.33,1046.5,1244.51,1396.91,1567.98]];        /* podgrupy – Es-dur */
 const melFor=lv=>MELS[Math.max(0,Math.min(MELS.length-1,lv|0))];
-function chimeF(f,v){if(S.sound===false)return;try{const c=actx();if(!c)return;const t=c.currentTime+.002,vol=Math.max(.012,Math.min(.085,.014+v*.045));
-  const out=c.createGain();out.gain.value=1;out.connect(bus(c));
-  [[1,1,1.1],[2.76,.32,.45],[5.4,.1,.22]].forEach(([m,a,d])=>{const o=c.createOscillator(),g=c.createGain();o.type="sine";o.frequency.value=f*m;
-    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol*a,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(out);o.start(t);o.stop(t+d+.05)})}catch(e){}}
+/* uderzenie kółka: stuk ołówka o blat – krótki szum z drewnianym „ciałem”; wysokość ciała idzie za nutą melodii */
+function tapF(f,v){if(S.sound===false)return;try{const c=actx();if(!c)return;const t=c.currentTime+.002,vol=Math.max(.02,Math.min(.11,.02+v*.06));
+  noise(.002,.022,vol*1.6,2600,1500,1.4,.03);
+  let b=f;while(b>380)b/=2;while(b<170)b*=2;
+  const o=c.createOscillator(),g=c.createGain();o.type="triangle";o.frequency.setValueAtTime(b*1.25,t);o.frequency.exponentialRampToValueAtTime(b,t+.03);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.003);g.gain.exponentialRampToValueAtTime(.0001,t+.07);
+  o.connect(g);g.connect(bus(c));o.onended=()=>{o.disconnect();g.disconnect()};o.start(t);o.stop(t+.09)}catch(e){}}
 /* 8.66: dźwięki – miękkie, krótkie, dotykowe: wspólna szyna (lekki kompresor i ciepły filtr), marimba z miękką pałeczką, bańka przy stuknięciu */
 let BUS=null;
 function bus(c){if(BUS&&BUS.context===c)return BUS;const cm=c.createDynamicsCompressor(),lp=c.createBiquadFilter();

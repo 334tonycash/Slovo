@@ -20,7 +20,7 @@ try{
 /* --- Słuchanie dnia: odtwarzacz i przyciski --- */
 let p=await page({slMode:"pen"},{tr:true});await go(p,'nadzis/s0',1200);
 ok("Bez licznika odsłuchań i zdań",await p.evaluate(()=>!document.getElementById('slcnt')&&!/Odsłuchano|Najpierw posłuchaj|Zdanie \d+ z/.test(document.getElementById('dy')?.textContent||document.body.textContent)));
-ok("Obok Play przycisk kartki (zamiast pełnego ekranu)",await p.evaluate(()=>!!document.querySelector('#slk .ic')&&!document.getElementById('slfs')&&/Pisz na kartce/.test(document.getElementById('slk').getAttribute('aria-label'))));
+ok("Obok Play przycisk kartki (zamiast pełnego ekranu)",await p.evaluate(()=>!!document.querySelector('#slk .ic')&&!document.getElementById('slfs')&&/Kartka/.test(document.getElementById('slk').textContent)));
 ok("Bez przycisku „Pisz na kartce A4”",await p.evaluate(()=>!/Pisz na kartce A4/.test(document.body.textContent)&&!document.getElementById('slkart2')));
 ok("Przycisk „Pokaż tekst newsa”",await p.evaluate(()=>document.getElementById('slshow').textContent.trim()==="Pokaż tekst newsa"&&document.getElementById('slorig').hidden));
 await p.click('#slshow');await p.waitForTimeout(500);

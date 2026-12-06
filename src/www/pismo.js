@@ -412,7 +412,7 @@ function kSize(cb){if(!K.on)return;const pg=$("#kpage");if(!pg)return;const r=pg
   /* tablet poziomo albo pisanie rysikiem na całym ekranie: strona na szerokość ekranu, przewijana palcem */
   const wide=aw>ah/1.4142*1.3||(full&&fingersOff);pg.classList.toggle("wide",wide);pg.classList.toggle("kfull",wide&&full);if(wide&&full)aw=r.width-8;
   const s=Math.floor(Math.max(260,wide?Math.min(aw,1400):Math.min(aw,ah/1.4142)));
-  K.cv.style.touchAction=wide&&fingersOff?"pan-y":"none";const ks=$("#kscroll");if(ks)ks.hidden=!wide||fingersOff;K.s=s;const cv=K.cv;DPR=Math.min(2.5,window.devicePixelRatio||1);
+  K.cv.style.touchAction="none";const ks=$("#kscroll");if(ks)ks.hidden=!wide||fingersOff;K.s=s;const cv=K.cv;DPR=Math.min(2.5,window.devicePixelRatio||1);
   cv.width=s*DPR;cv.height=Math.round(1.4142*s)*DPR;cv.style.width=s+"px";cv.style.height=Math.round(1.4142*s)+"px";K.ctx=cv.getContext("2d");K.ctx.setTransform(DPR,0,0,DPR,0,0);CTX=K.ctx;
   const d=K.doc;if(isElemDoc()&&!K.checked)eStrip();$("#kpn").textContent=`${K.pi+1} / ${d.pages.length}`;$("#kprev").disabled=K.pi===0;$("#knext").disabled=K.pi>=d.pages.length-1;
   const go=()=>{if(d.sents.length&&!blockFor(d.si)){const f=ensureBlock();if(f&&f.pi!==K.pi){K.pi=f.pi;kSize(typeof cb==="function"?cb:null);return}}kDraw();if(typeof cb==="function")cb()};
@@ -440,7 +440,12 @@ function erAt(a,b){const pg=K.doc.pages[K.pi],zk=(K.z&&K.z.k)||1,r=14/(K.s*zk),p
 /* powiększenie: transformacja płótna (k = 1…4), przesunięcie w pikselach ekranu */
 function kZoom(k,x,y,anim){const cv=K.cv;if(!cv)return;K.z={k,x,y};cv.style.transition=anim?"transform .25s cubic-bezier(.22,1,.36,1)":"";cv.style.transform=k===1&&!x&&!y?"":`translate(${x}px,${y}px) scale(${k})`;
   const z=$("#kzoom");if(z){z.hidden=k<=1.02;z.textContent=Math.round(k*100)+"%"}}
-function bindK(cv){let cur=null,pid=null,erase=false,erLast=null,G=null,pan=null;const tp=new Map();
+function bindK(cv){let cur=null,pid=null,erase=false,erLast=null,G=null,pan=null,scr=null,fly=0;const tp=new Map();
+  /* przewijanie szerokiej strony palcem – ręcznie, żeby rysik i dłoń nigdy nie ruszały kartki w trakcie pisania */
+  const pgEl=()=>cv.closest(".kpage"),palm=e=>PEN_DOWN||Date.now()-PEN_T<900||(e.width||0)>45||(e.height||0)>45;
+  const flyStop=()=>{cancelAnimationFrame(fly);fly=0};
+  const flyGo=v=>{const pg=pgEl();if(!pg||Math.abs(v)<.05)return;let last=performance.now();const st=now=>{const dt=Math.min(32,now-last);last=now;pg.scrollTop-=v*dt;v*=Math.pow(.995,dt);if(Math.abs(v)>.02)fly=requestAnimationFrame(st);else fly=0};fly=requestAnimationFrame(st)};
+  const writing=on=>{const o=$("#kart");if(!o)return;clearTimeout(writing.t);if(on)o.classList.add("writing");else writing.t=setTimeout(()=>o.classList.remove("writing"),650)};
   const pos=e=>{const r=cv.getBoundingClientRect();return [(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.width]};
   const okType=e=>{if(e.pointerType==="pen"){store.set("hw:pen",true);return true}
     if(e.pointerType==="touch"){if(penSeen())return false;if((e.width||0)>45||(e.height||0)>45)return false}return true};
@@ -448,7 +453,10 @@ function bindK(cv){let cur=null,pid=null,erase=false,erLast=null,G=null,pan=null
   const gStart=()=>{const [a,b]=[...tp.values()],r=cv.getBoundingClientRect(),z=K.z;G={d0:Math.hypot(a.x-b.x,a.y-b.y)||1,m0:{x:(a.x+b.x)/2,y:(a.y+b.y)/2},z0:Object.assign({},z),bx:r.left-z.x,by:r.top-z.y}};
   cv.onpointerdown=e=>{if(e.pointerType==="touch"){tp.set(e.pointerId,{x:e.clientX,y:e.clientY});if(tp.size===2){if(pid!=null&&cur)cancelStroke();else if(pid!=null)cancelStroke();pan=null;gStart();e.preventDefault();return}}
     if(pid!=null||G)return;
-    if(!okType(e)){if(e.pointerType==="touch"&&K.z.k>1.02){pan={id:e.pointerId,x:e.clientX,y:e.clientY,z:Object.assign({},K.z)};e.preventDefault()}return}
+    flyStop();
+    if(!okType(e)){if(e.pointerType!=="touch")return;e.preventDefault();if(K.z.k>1.02){pan={id:e.pointerId,x:e.clientX,y:e.clientY,z:Object.assign({},K.z)};return}
+      const pg=pgEl();if(pg&&pg.classList.contains("wide")&&!palm(e))scr={id:e.pointerId,y:e.clientY,top:pg.scrollTop,t:performance.now(),v:0};return}
+    writing(true);
     e.preventDefault();pid=e.pointerId;if(e.pointerType==="pen"){PEN_DOWN=true;PEN_T=Date.now()}try{cv.setPointerCapture(pid)}catch(x){}if(K.checked){K.checked=false;kDraw()}$("#kart").classList.remove("opts");
     erase=!!K.er||e.button===5||(e.buttons&32)===32;
     if(erase){kSnap();K.undo[K.undo.length-1].er=1;erLast=pos(e);erAt(erLast,erLast);return}
@@ -457,6 +465,7 @@ function bindK(cv){let cur=null,pid=null,erase=false,erLast=null,G=null,pan=null
     if(G&&tp.size>=2){e.preventDefault();const [a,b]=[...tp.values()],d=Math.hypot(a.x-b.x,a.y-b.y),m={x:(a.x+b.x)/2,y:(a.y+b.y)/2},k=Math.max(1,Math.min(4,G.z0.k*d/G.d0));
       const px=(G.m0.x-G.bx-G.z0.x)/G.z0.k,py=(G.m0.y-G.by-G.z0.y)/G.z0.k;kZoom(k,m.x-G.bx-px*k,m.y-G.by-py*k);return}
     if(pan&&e.pointerId===pan.id){e.preventDefault();kZoom(K.z.k,pan.z.x+e.clientX-pan.x,pan.z.y+e.clientY-pan.y);return}
+    if(scr&&e.pointerId===scr.id){e.preventDefault();if(PEN_DOWN){scr=null;return}const pg=pgEl(),now=performance.now(),dy=e.clientY-scr.y;if(pg){const prev=pg.scrollTop;pg.scrollTop=scr.top-dy;const dt=now-scr.t;if(dt>0)scr.v=.6*scr.v+.4*((prev-pg.scrollTop)/dt);scr.t=now}return}
     if(e.pointerId!==pid)return;
     if(erase){e.preventDefault();const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];evs.forEach(ev=>{const p=pos(ev);erAt(erLast,p);erLast=p});return}
     if(!cur)return;e.preventDefault();const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e],ctx=K.ctx,s=K.s,pg=K.doc.pages[K.pi],m=pg.sm[pg.sm.length-1],hl=m==="h",zk=K.z.k;
@@ -464,7 +473,8 @@ function bindK(cv){let cur=null,pid=null,erase=false,erLast=null,G=null,pan=null
       if(hl)return;const c=(PENC.find(x=>x[0]===m[0])||PENC[0])[1],w=(PENW.find(x=>x[0]===+m[1])||PENW[1])[1];
       ctx.strokeStyle=c;ctx.lineWidth=LY.thick*w;ctx.lineCap="round";ctx.beginPath();ctx.moveTo(l[0]*s,l[1]*s);ctx.lineTo(p[0]*s,p[1]*s);ctx.stroke()});if(hl)kDraw()};
   const up=e=>{if(tp.delete(e.pointerId)&&G&&tp.size<2){G=null;if(K.z.k<1.05)kZoom(1,0,0,true)}if(pan&&e.pointerId===pan.id)pan=null;
-    if(e.pointerType==="pen"){PEN_DOWN=false;PEN_T=Date.now()}if(e.pointerId!==pid)return;pid=null;cur=null;if(erase){erase=false;erLast=null;const u=K.undo[K.undo.length-1];if(u&&u.er&&!u.hit)K.undo.pop()}kDraw();saveDoc();kToolsSync()};
+    if(scr&&e.pointerId===scr.id){const v=performance.now()-scr.t<80?scr.v:0;scr=null;if(e.type==="pointerup")flyGo(v)}
+    if(e.pointerType==="pen"){PEN_DOWN=false;PEN_T=Date.now()}if(e.pointerId!==pid)return;writing(false);pid=null;cur=null;if(erase){erase=false;erLast=null;const u=K.undo[K.undo.length-1];if(u&&u.er&&!u.hit)K.undo.pop()}kDraw();saveDoc();kToolsSync()};
   cv.onpointerup=up;cv.onpointercancel=up;cv.oncontextmenu=e=>e.preventDefault()}
 function kRes(h){const r=$("#hwres");if(r)r.innerHTML=h}
 /* pasek z tekstem newsa: nowe słowa wyróżnione, z tłumaczeniem; stuknięte słowo → tłumaczenie i „Do fiszek” */

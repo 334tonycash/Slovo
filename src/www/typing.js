@@ -155,9 +155,14 @@ function same(a,b){
 let actx=null;
 function beep(){
   try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();
-    const o=actx.createOscillator(),g=actx.createGain();o.type="square";o.frequency.value=196;
-    g.gain.setValueAtTime(.06,actx.currentTime);g.gain.exponentialRampToValueAtTime(.0001,actx.currentTime+.12);
-    o.connect(g).connect(actx.destination);o.start();o.stop(actx.currentTime+.13)}catch(e){}
+    /* zła litera: krótkie skreślenie ołówkiem – szum przez pasmo ~1,4 kHz i miękkie, opadające „tup” */
+    const c=actx,t=c.currentTime+.002,n=Math.floor(c.sampleRate*.07),buf=c.createBuffer(1,n,c.sampleRate),d=buf.getChannelData(0);
+    for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,1.6);
+    const s=c.createBufferSource(),bp=c.createBiquadFilter(),gn=c.createGain();s.buffer=buf;bp.type="bandpass";bp.Q.value=1.1;bp.frequency.setValueAtTime(1700,t);bp.frequency.exponentialRampToValueAtTime(900,t+.07);
+    gn.gain.value=.09;s.connect(bp).connect(gn).connect(c.destination);s.start(t);
+    const o=c.createOscillator(),g=c.createGain();o.type="triangle";o.frequency.setValueAtTime(190,t);o.frequency.exponentialRampToValueAtTime(120,t+.08);
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.05,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+.1);
+    o.connect(g).connect(c.destination);o.start(t);o.stop(t+.12)}catch(e){}
 }
 
 /* ---------- Statystyki ---------- */
