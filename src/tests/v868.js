@@ -41,11 +41,10 @@ await p.click('.swatch[data-v="av"]');await p.waitForTimeout(200);
 /* bez pasków przewijania */
 const sb=await p.evaluate(()=>{const d=document.createElement('div');d.style.cssText='width:100px;height:100px;overflow:scroll;position:absolute;top:0';d.innerHTML='<div style="width:300px;height:300px"></div>';document.body.appendChild(d);const w=d.offsetWidth-d.clientWidth,h=d.offsetHeight-d.clientHeight;d.remove();return [w,h]});
 ok("Bez pasków przewijania",sb[0]===0&&sb[1]===0,JSON.stringify(sb));
-/* animacje: elementy wchodzą po kolei, czerwone cięcie pod paskiem tytułu */
+/* od 10.0: ekran wchodzi jednym ruchem – bez kart wchodzących po kolei i bez cięcia pod paskiem tytułu */
 await p.evaluate(()=>{location.hash="nadzis"});await p.waitForTimeout(90);
-const an=await p.evaluate(()=>({n:document.querySelectorAll('.avin').length,cut:getComputedStyle(document.querySelector('.screen>.appbar'),'::after').animationName}));
-ok("Nowy ekran: karty wchodzą po kolei, klin przecina pasek",an.n>=3&&an.cut==="avcut",JSON.stringify(an));
-await p.waitForTimeout(1500);ok("Po animacji nic nie zostaje",await p.evaluate(()=>document.querySelectorAll('.avin').length===0));
+const an=await p.evaluate(()=>({n:document.querySelectorAll('.avin').length,cut:getComputedStyle(document.querySelector('.screen>.appbar'),'::after').animationName,scr:getComputedStyle(document.querySelector('.screen.enter-fwd>.sec,.screen.enter-fwd>main,.screen.enter-fwd>:not(.appbar)')||document.body).animationName}));
+ok("Nowy ekran: bez kart po kolei i bez cięcia",an.n===0&&an.cut==="none",JSON.stringify(an));
 await p.ctx.close();
 /* ciemny motyw: nocna wersja; „Jasny” i „Bez obrazu” */
 for(const [v,re] of [["night",/zorza\.webp/]]){

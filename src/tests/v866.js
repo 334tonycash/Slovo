@@ -18,25 +18,25 @@ ok("Nowe ikony aplikacji (Android i PWA)",icons.every(f=>fs.existsSync(f)&&fs.st
 /* użytkownik z wyglądem „Uniwersytecki” – po aktualizacji Awangarda */
 let p=await page({settings:{design:"uj",accentC:"uj",theme:"dark",v864:true}});
 await p.waitForTimeout(500);
-ok("Ekran ładowania: znak С z klinem",await p.evaluate(()=>!!document.querySelector('#splash .avlogo .w')&&getComputedStyle(document.querySelector('#splash .avlogo')).display!=="none"));
+ok("Ekran ładowania: odręczne С na marginesie (od 10.0)",await p.evaluate(()=>!!document.querySelector('#splash .avlogo .c')&&!!document.querySelector('#splash .avlogo .m')&&getComputedStyle(document.querySelector('#splash .avlogo')).display!=="none"));
 await ready(p);await p.waitForTimeout(500);
 const st=await p.evaluate(()=>{const r=document.documentElement,cs=getComputedStyle(r);return {av:r.classList.contains('av'),uj:r.classList.contains('uj'),acc:r.dataset.acc,set:JSON.parse(localStorage.settings),
   bg:cs.getPropertyValue('--bg').trim(),red:cs.getPropertyValue('--red').trim(),sans:getComputedStyle(document.body).fontFamily,map:!!document.getElementById('ujmap')||!!window.EURAZJA}});
 ok("Po aktualizacji: Awangarda zamiast Uniwersyteckiego",st.av&&!st.uj&&st.acc==="av"&&!("design" in st.set)&&st.set.accentC==="av",JSON.stringify([st.acc,st.set.design]));
-ok("Ciemny: grafit i jedna czerwień",st.bg==="#141415"&&st.red==="#E5483B",st.bg+" "+st.red);
+ok("Ciemny: nocny granat, czerwień marginesu (od 10.0)",st.bg==="#0F1218"&&st.red==="#E26A62",st.bg+" "+st.red);
 ok("Bez mapy i medalionów UJ",!st.map);
 ok("Tekst w kroju Onest",/^"AV Sans"/.test(st.sans),st.sans);
-const fonts=await p.evaluate(async()=>{const r=[];for(const [f,ws] of [["AV Sans",[400,500,600]],["AV Display",[400,500]]])for(const w of ws){const L=await document.fonts.load(w+' 16px "'+f+'"','Начать Zażółć').catch(()=>[]);r.push(L.length>=3&&L.every(x=>x.status==="loaded"))}return r});
-ok("Czcionki Onest i Unbounded wczytane (łacina z polskimi znakami i cyrylica)",fonts.every(Boolean),JSON.stringify(fonts));
+const fonts=await p.evaluate(async()=>{const r=[];for(const [f,ws] of [["AV Sans",[400,500,600]],["ZS Serif",[400,700]]])for(const w of ws){const L=await document.fonts.load(w+' 16px "'+f+'"','Начать Zażółć').catch(()=>[]);r.push(L.length>=3&&L.every(x=>x.status==="loaded"))}return r});
+ok("Czcionki Onest i PT Serif wczytane (łacina z polskimi znakami i cyrylica)",fonts.every(Boolean),JSON.stringify(fonts));
 const cs=await p.evaluate(()=>{const c=document.querySelector('.c-start'),a=getComputedStyle(c,'::after');return {bg:getComputedStyle(c).backgroundColor,ff:getComputedStyle(c.querySelector('b')).fontFamily,w:a.backgroundColor,clip:a.clipPath,anim:getComputedStyle(c).animationName}});
-ok("„Начать” – koło przecięte czerwonym klinem, napis Unbounded, bez pulsowania",cs.bg==="rgb(237, 237, 237)"&&/AV Display/.test(cs.ff)&&cs.w==="rgb(229, 72, 59)"&&/polygon/.test(cs.clip)&&cs.anim==="none",JSON.stringify(cs));
+ok("„Начать” – kleks atramentu, napis odręczny, bez klina i pulsowania (od 10.0)",cs.bg==="rgb(142, 166, 255)"&&/Marck Script/.test(cs.ff)&&cs.w==="rgba(0, 0, 0, 0)"&&cs.anim==="none",JSON.stringify(cs));
 await shot(p,"home_dark");
 await p.click('.c-start');await p.waitForTimeout(1000);
 const orb=await p.evaluate(()=>{const o=[...document.querySelectorAll('.orb.col')].find(x=>!x.classList.contains('c-start')&&!x.classList.contains('center'));if(!o)return null;const c=getComputedStyle(o);return {bg:c.backgroundColor,ic:getComputedStyle(o.querySelector('.ic')).color}});
-ok("Kółka menu płaskie, ikony w kolorze tekstu",orb&&orb.bg==="rgb(28, 28, 30)"&&orb.ic==="rgb(237, 237, 237)",JSON.stringify(orb));
+ok("Kółka menu płaskie, ikony w kolorze tekstu",orb&&orb.bg==="rgb(23, 27, 35)"&&orb.ic==="rgb(231, 234, 242)",JSON.stringify(orb));
 await go(p,'nadzis',1000);
 const wd=await p.evaluate(()=>{const w=document.querySelector('.wotd');if(!w)return null;const a=getComputedStyle(w,'::after');return {ff:getComputedStyle(w.querySelector('b')).fontFamily,wedge:a.backgroundColor,h2:getComputedStyle(document.querySelector('.sechead h2')).fontFamily}});
-ok("Słowo dnia jak mały plakat: Unbounded i czerwony klin; tytuły w Unbounded",wd&&/AV Display/.test(wd.ff)&&wd.wedge==="rgb(229, 72, 59)"&&/AV Display/.test(wd.h2),JSON.stringify(wd));
+ok("Słowo dnia odręcznie na liniaturze, tytuły w PT Serif (od 10.0)",wd&&/Marck Script/.test(wd.ff)&&wd.wedge==="rgba(0, 0, 0, 0)"&&/ZS Serif/.test(wd.h2),JSON.stringify(wd));
 await shot(p,"nadzis_dark");
 /* dźwięki: wszystkie przez wspólną szynę z kompresorem, bez błędów */
 const snd=await p.evaluate(()=>{const C=window.AudioContext;let comp=0,osc=0;const P1=C.prototype.createDynamicsCompressor,P2=C.prototype.createOscillator;
@@ -53,7 +53,7 @@ ok("Pasek i konfetti znikają same",await p.evaluate(()=>!document.querySelector
 /* jasny: papier i czerwień z białym napisem */
 p=await page({settings:{theme:"light"}},'light');await ready(p);await p.waitForTimeout(500);
 const lt=await p.evaluate(()=>{const cs=getComputedStyle(document.documentElement),c=getComputedStyle(document.querySelector('.c-start'));return {bg:cs.getPropertyValue('--bg').trim(),acc:cs.getPropertyValue('--accent').trim(),on:cs.getPropertyValue('--on-accent').trim(),start:c.backgroundColor}});
-ok("Jasny: papier, czarne koło, czerwień z białym napisem",lt.bg==="#F4F1EA"&&lt.start==="rgb(28, 26, 23)"&&lt.on==="#fff",JSON.stringify(lt));
+ok("Jasny: papier zeszytu, kleks atramentu z białym napisem (od 10.0)",lt.bg==="#F4F6F9"&&lt.start==="rgb(39, 71, 184)"&&lt.on==="#fff",JSON.stringify(lt));
 await shot(p,"home_light");
 /* gumka na kartce */
 await p.evaluate(()=>{__pis().startKartka(null,null,{t:"Notatka",say:"Тест."});location.hash="pismo/kartka"});await p.waitForTimeout(1200);

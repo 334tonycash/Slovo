@@ -158,7 +158,7 @@ function applyLook0(){
   r.style.setProperty("--ts",TEXT_SCALE[S.textSize]||1);
   r.classList.toggle("isdark",dark);
   /* paski systemowe w kolorze tła aplikacji */
-  try{if(A&&A.setBars)A.setBars(dark?0xFF141415|0:0xFFF4F1EA|0,dark)}catch(e){}
+  try{if(A&&A.setBars)A.setBars(dark?0xFF0F1218|0:0xFFF4F6F9|0,dark)}catch(e){}
   try{applyBg()}catch(e){}
   try{const hm=S.hz!=="60";if(window.AndroidHz&&applyLook._hz!==hm){applyLook._hz=hm;AndroidHz.set(hm)}}catch(e){}
 }
@@ -405,7 +405,7 @@ function goBack(){history.length>1?history.back():(location.hash="")}
    EKRAN TEMATÓW – tylko tematy (postęp/numery do włączenia w Ustawieniach)
    ====================================================================== */
 const GROUPS=["Studia eurazjatyckie","Rosjoznawstwo","Gramatyka"];
-const VERSION="9.1";
+const VERSION="10.0";
 function greeting(){const h=new Date().getHours();return h>=5&&h<18?"Добрый день":"Добрый вечер"}
 /* ---------- Menu główne: kółka na orbicie ----------
    poziom 0: „Начать”; 1: Studia / Nauka / Moje pliki (#o); 2: sekcja (#o/S, #o/N); 3: tematy kierunku (#o/<nr>); 4: podgrupa (#o/<nr>/<nr>). */
@@ -3387,7 +3387,7 @@ function syncTyping(sub){
    świętowanie (konfetti), menu ⋯ i opisy pod ⓘ
    ====================================================================== */
 /* --- kolor akcentu --- */
-const ACCENTS=[["av","Awangarda","#C62A1F","#E5483B"],["blue","Niebieski","#007AFF","#0A84FF"],["green","Zielony","#34C759","#30D158"],["orange","Pomarańczowy","#FF9500","#FF9F0A"],["pink","Różowy","#FF2D55","#FF375F"],["purple","Fioletowy","#00A6A0","#63E6E2"],["teal","Morski","#30B0C7","#40C8E0"],["indigo","Indygo","#A2845E","#AC8E68"],["red","Czerwony","#FF3B30","#FF453A"]];
+const ACCENTS=[["av","Atrament","#2747B8","#8EA6FF"],["blue","Niebieski","#007AFF","#0A84FF"],["green","Zielony","#34C759","#30D158"],["orange","Pomarańczowy","#FF9500","#FF9F0A"],["pink","Różowy","#FF2D55","#FF375F"],["purple","Fioletowy","#00A6A0","#63E6E2"],["teal","Morski","#30B0C7","#40C8E0"],["indigo","Indygo","#A2845E","#AC8E68"],["red","Czerwony","#FF3B30","#FF453A"]];
 function applyAccent(){const a=ACCENTS.find(x=>x[0]===S.accentC)||ACCENTS[0],r=document.documentElement;r.dataset.acc=a[0];r.style.setProperty("--acc",a[2]);r.style.setProperty("--acc-d",a[3])}
 applyAccent();
 
@@ -3878,18 +3878,12 @@ function avStamp(t,sub){try{const d=document.createElement("div");d.className="a
   a.finished.then(()=>setTimeout(()=>{const b=d.animate([{opacity:1},{opacity:0,transform:"translateY(-8px)"}],{duration:380,fill:"forwards",easing:"ease-in"});b.finished.then(()=>d.remove(),()=>d.remove())},1300),()=>d.remove())}catch(e){}}
 function avConf(gold){if(reduceMotion())return;const c=document.createElement("canvas");c.className="avconf";document.body.appendChild(c);
   const k=devicePixelRatio||1,W=c.width=innerWidth*k,H=c.height=innerHeight*k,x=c.getContext("2d"),cs=getComputedStyle(document.documentElement);
-  const red=cs.getPropertyValue("--red").trim()||"#C62A1F",ink=cs.getPropertyValue("--ink").trim()||"#1C1A17",cols=[red,red,ink];
+  const acc=cs.getPropertyValue("--accent").trim()||"#2747B8",red=cs.getPropertyValue("--margin").trim()||"#D0463E",cols=[acc,acc,red];
   const P=Array.from({length:gold?64:40},()=>{const a=Math.random()*Math.PI*2,v=(5+Math.random()*9)*k;return {x:W/2,y:H*.42,vx:Math.cos(a)*v,vy:Math.sin(a)*v-5*k,s:(5+Math.random()*7)*k,t:Math.random()*4|0,r:Math.random()*6,vr:(Math.random()-.5)*.2,c:cols[Math.random()*cols.length|0]}});
   const t0=performance.now();let lt=t0;const step=t=>{const el=t-t0,f=Math.min(3,Math.max(0,(t-lt)/16.667));lt=t;x.clearRect(0,0,W,H);
     P.forEach(p=>{p.vy+=.32*k*f;p.vx*=Math.pow(.985,f);p.x+=p.vx*f;p.y+=p.vy*f;p.r+=p.vr*f;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.globalAlpha=Math.max(0,Math.min(1,(2400-el)/600));x.fillStyle=p.c;
       if(p.t===0){x.beginPath();x.arc(0,0,p.s*.55,0,7);x.fill()}else if(p.t===1)x.fillRect(-p.s/2,-p.s/2,p.s,p.s);else if(p.t===2){x.beginPath();x.moveTo(-p.s,-p.s*.35);x.lineTo(p.s,0);x.lineTo(-p.s,p.s*.35);x.fill()}else x.fillRect(-p.s,-p.s*.16,p.s*2,p.s*.32);x.restore()});
     if(el<2400)requestAnimationFrame(step);else c.remove()};requestAnimationFrame(step)}
-/* 8.68: nowy ekran – karty i wiersze wchodzą po kolei (tylko te widoczne od razu) */
-const AV_ITEMS=".ios-list>.irow,.ios-list>button,.ios-list>div,.dgrid>*,.ggrid>*,.dycard,.dyart,.ex,.tytile,.hwtile,.emptybox,.wotd,.kopts>*,.gtile,.dwid,.card:not(.flipcard)";
-function avStagger(scr){if(reduceMotion()||!scr||scr.classList.contains("home3"))return;requestAnimationFrame(()=>{let i=0;const H=innerHeight;
-  for(const el of scr.querySelectorAll(AV_ITEMS)){if(i>=18)break;const r=el.getBoundingClientRect();if(!r.height||r.top>H||r.bottom<0)continue;
-    el.style.setProperty("--ai",i++);el.classList.add("avin");el.addEventListener("animationend",function f(e){if(e.target!==el)return;el.classList.remove("avin");el.style.removeProperty("--ai");el.removeEventListener("animationend",f)})}})}
-function avMotion(){const app=document.getElementById("app");if(!app||avMotion.o)return;avMotion.o=new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1&&n.classList.contains("screen"))avStagger(n)})));avMotion.o.observe(app,{childList:true})}
 /* liczby w podsumowaniu dobiegają do wyniku */
 function countUp(el,ms){const v=+el.textContent;if(!isFinite(v)||v<=0||reduceMotion())return;const t0=performance.now(),d=ms||700;el.textContent="0";
   const st=t=>{const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);el.textContent=String(Math.round(v*e));if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)}
@@ -4204,7 +4198,7 @@ function odxView(sub){closeOverlays(true);VIEW="odmx";T=null;saveLast();const ga
 function odxMenu(el){const c=odxCfg(),st=store.get("odx:st",null),cont=st&&st.sig===odxSig(c)&&(st.nTot||0)>0;
   const seg=(k,o)=>`<div class="iseg">${segHTML("ox-"+k,o,String(c[k]),"full")}</div>`;
   const row=(l,h)=>`<div class="gsrow"><span class="gsl">${l}</span>${h}</div>`;
-  el.innerHTML=`${gHero({num:gNum("odmiana"),t:"Odmiana",d:"Zdania jak w Odmianie dnia – bez limitu. Błędy i statystyki przypadków są wspólne z zadaniem dnia.",
+  el.innerHTML=`${gHero({t:"Odmiana",d:"Zdania jak w Odmianie dnia – bez limitu. Błędy i statystyki przypadków są wspólne z zadaniem dnia.",
       stats:cont?[[st.nTot,plural(st.nTot,"zdanie","zdania","zdań")],[st.okTot||0,"dobrze","g"],[st.streak||0,"z rzędu"]]:[],
       acts:`<button type="button" class="btn primary" id="oxgo">${icon("play")}<span>${cont?"Graj dalej":"Zacznij"}</span></button>${cont?`<button type="button" class="btn" id="oxnew">${icon("reset")}<span>Od zera</span></button>`:""}`})}
     <h3 class="ios-h">Ustawienia gry</h3><div class="gset">
@@ -4464,10 +4458,9 @@ const GRY=[["pisanie","Gra: Cyrylica","Pisanie na klawiaturze","keyboard","#30B0
   ["imgra","Gra: Imiesłowy","Причастия","book","#FF2D55"],["rzgra","Gra: Rozkaz","Tryb rozkazujący","alert","#E07000"],["rozmowa","Rozmowa","Po rosyjsku z AI","chat","#34C759"]];
 /* 9.0: nagłówek ekranu gry – numer na klinie, tytuł, ostatnie wyniki, Graj / drugi przycisk */
 function gHero(o){const st=(o.stats||[]).filter(Boolean);
-  return `<section class="gq2"><span class="gnum" aria-hidden="true">${o.num}</span><p class="gkick">Gra</p><h2 class="gtitle">${esc(o.t)}</h2><p class="gdesc">${o.d}</p>
+  return `<section class="gq2"><h2 class="gtitle">${esc(o.t)}</h2><p class="gdesc">${o.d}</p>
     ${st.length?`<div class="gstats">${st.map(([v,l,c])=>`<div${c?` class="${c}"`:""}><b>${v}</b><span>${l}</span></div>`).join("")}</div>`:""}
     <div class="gbtns">${o.acts}</div></section>`}
-const gNum=h=>String(GRY.findIndex(x=>x[0]===h)+1).padStart(2,"0");
 function gryLine(h){const g=k=>store.get(k,null);
   if(h==="imgra"||h==="rzgra"){const k=h==="imgra"?"im":"rz",s=g("gq:"+k+":ses"),ex=g("gq:"+k+":exam");return [s&&s.n?`${s.ok}/${s.n} dobrze`:"",ex?`egzamin ${ex.p}%`:""].filter(Boolean).join(" · ")}
   if(h==="odmiana"){const s=g("odx:st");return s&&s.nTot?`${s.okTot||0}/${s.nTot} dobrze`:""}return ""}
@@ -4476,7 +4469,7 @@ function gryView(){closeOverlays(true);VIEW="gry";T=null;saveLast();const anim=e
     <header class="appbar"><div class="appbar-in"><button class="backbtn" id="back" aria-label="Wstecz – Nauka">${icon("back")}<span>Nauka</span></button>
       <div class="appbar-title"><b>Gry</b></div></div></header>
     <main class="wrap section" id="gry">${sechead("Gry","")}<p class="lsub">Bez końca – grasz, ile chcesz. Wyniki i błędy zapisują się w każdej grze.</p>
-      <div class="ggrid">${GRY.map(([h,t,d,ic,c],i)=>{const ln=gryLine(h);return `<button type="button" class="gtile" data-h="${h}" style="--oc:${c}">${icon(ic)}<span class="gn" aria-hidden="true">${String(i+1).padStart(2,"0")}</span><b>${esc(t.replace(/^Gra: /,""))}</b><small>${esc(d)}</small>${ln?`<small class="gln">${esc(ln)}</small>`:""}</button>`}).join("")}</div></main></div>`;
+      <div class="ggrid">${GRY.map(([h,t,d,ic,c],i)=>{const ln=gryLine(h);return `<button type="button" class="gtile" data-h="${h}" style="--oc:${c}">${icon(ic)}<b>${esc(t.replace(/^Gra: /,""))}</b><small>${esc(d)}</small>${ln?`<small class="gln">${esc(ln)}</small>`:""}</button>`}).join("")}</div></main></div>`;
   $("#back").onclick=()=>{if(!navLocked())goBack()};
   $("#gry").onclick=e=>{const b=e.target.closest("[data-h]");if(!b)return;buzz(6);hpush(b.dataset.h);route()};scrollTo(0,0)}
 /* ---------- 8.51: Gry egzaminacyjne – Imiesłowy i Tryb rozkazujący (bez końca + Egzamin) ----------
@@ -4529,7 +4522,7 @@ function gqStatsHTML(kind){const G=GQ[kind],st=gqStat(kind),rows=G.types.filter(
 function gqMenu(el,kind){const G=GQ[kind],c=gqCfg(kind),n=gqPool(kind,c).length,ex=store.get("gq:"+kind+":exam",null),ses=store.get("gq:"+kind+":ses",null);
   const hk=kind==="im"?"imgra":"rzgra";
   const chips=(f,L)=>`<div class="chips gqc">${L.map(([v,l])=>`<button type="button" class="chip" data-f="${f}" data-v="${v}" aria-pressed="${c[f].includes(v)}">${esc(l)}</button>`).join("")}</div>`;
-  el.innerHTML=`${gHero({num:gNum(hk),t:G.t.replace(/^Gra: /,""),d:"Zadania bez końca i ćwiczenia z kart z zajęć. Po błędzie – rozwiązanie krok po kroku, a zadanie wraca po kilku następnych.",
+  el.innerHTML=`${gHero({t:G.t.replace(/^Gra: /,""),d:"Zadania bez końca i ćwiczenia z kart z zajęć. Po błędzie – rozwiązanie krok po kroku, a zadanie wraca po kilku następnych.",
       stats:[ses&&ses.n?[ses.n,plural(ses.n,"zadanie","zadania","zadań")]:null,ses&&ses.n?[ses.ok,"dobrze","g"]:null,ex?[ex.p+"%","ostatni egzamin"]:null],
       acts:`<button type="button" class="btn primary" id="gqgo">${icon("play")}<span>${ses&&ses.n?"Graj dalej":"Graj"}</span></button><button type="button" class="btn" id="gqexam">${icon("check")}<span>Egzamin · 20 zadań</span></button>`})}
     <h3 class="ios-h">Ustawienia gry</h3><div class="gset">
@@ -4692,7 +4685,6 @@ window.Rosyjski={
     ldAfter(()=>setTimeout(loadAcc,30));
     ldAfter(()=>setTimeout(syncAsk,2500));
     try{smInit()}catch(e){}
-    try{avMotion()}catch(e){}
     ldStep(.08);
     setTimeout(()=>{try{startupDaily(ldStep,()=>LD.end())}catch(e){LD.end()}},60);
   }

@@ -317,7 +317,7 @@ function eStrip(){const el=$("#kstrip");if(!el)return;const d=K.doc,p=d.pages[K.
     <div class="kacts"><button type="button" class="btn small" id="kchk">${icon("check")}<span>${scoreMode()==="view"?"Porównaj":"Sprawdź"}</span></button><button type="button" class="btn primary small" id="ken"><span>Następny szlaczek</span>${icon("right")}</button></div>
     <div class="hwres kres" id="hwres" aria-live="polite"></div>`}
 /* 8.67: kartka jak w aplikacji do pisania na tablecie – jasny papier, pływający pasek narzędzi (pióro z kolorem i grubością, zakreślacz, gumka, cofnij, ponów), odtwarzacz jako kapsuła, powiększanie dwoma palcami */
-const PENC=[["k","#1C1A17","Czarny"],["b","#1F4FA8","Niebieski"],["r","#C62A1F","Czerwony"],["g","#2C7A4B","Zielony"]],PENW=[[1,.7,"Cienko"],[2,1,"Średnio"],[3,1.6,"Grubo"]];
+const PENC=[["k","#1D2230","Czarny"],["b","#2747B8","Niebieski"],["r","#D0463E","Czerwony"],["g","#2C7A4B","Zielony"]],PENW=[[1,.7,"Cienko"],[2,1,"Średnio"],[3,1.6,"Grubo"]];
 const penC=()=>PENC.some(x=>x[0]===store.get("hw:pc","k"))?store.get("hw:pc","k"):"k",penW=()=>[1,2,3].includes(+store.get("hw:pw",2))?+store.get("hw:pw",2):2;
 const kTool=()=>K.er?"er":K.tool==="hl"?"hl":"pen";
 function kToolsHTML(){const t=kTool();return `<div class="ktools" id="ktools" role="toolbar" aria-label="Narzędzia">

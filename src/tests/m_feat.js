@@ -28,7 +28,7 @@ for(const bg of ["cyr","zorza","miasto","mgla","brzozy","mapa"]){const p=await p
 {const p=await page({bg:"zorza"});ok("„Ruch tła” włączony – tło się porusza",/bgpan/.test(await p.evaluate(()=>getComputedStyle(document.querySelector('#bgl .bgi')).animationName)));await p.ctx.close()}
 // --- ustawienia Tło + własne zdjęcie ---
 {const p=await page({});await go(p,'ustawienia/tlo',1200);
-  ok("Ustawienia → Tło: 9 kafelków tła",await p.evaluate(()=>document.querySelectorAll(".bgt").length)===9);
+  ok("Ustawienia → Tło: 8 kafelków tła (bez Tramwaju)",await p.evaluate(()=>document.querySelectorAll(".bgt").length)===8);
   ok("Przyciemnienie ukryte przy „Brak”",await p.evaluate(()=>!document.getElementById('sg-bgDim')));
   await p.click('.bgt[data-v="miasto"]');await p.waitForTimeout(700);
   ok("Wybór „Miasto” zmienia tło i pokazuje przyciemnienie",await p.evaluate(()=>JSON.parse(localStorage.settings).bg==="miasto"&&!!document.getElementById('sg-bgDim')));

@@ -96,14 +96,14 @@ ok("„Posłuchaj: Добрый день” – bez pulsowania",await p.evaluate
 await shot(p,"probki");await p.ctx.close();
 /* gry */
 p=await page({ansMode:"click"});await p.evaluate(()=>{localStorage.setItem('gq:rz:ses',JSON.stringify({n:14,ok:11,streak:3,pend:[],recent:[]}));localStorage.setItem('gq:rz:exam',JSON.stringify({p:85}))});
-await go(p,'gry',1000);ok("Gry: kafelki z numerami i wynikiem",await p.evaluate(()=>document.querySelectorAll('.gtile .gn').length===5&&/11\/14 dobrze · egzamin 85%/.test(document.querySelector('[data-h="rzgra"]').textContent)));
+await go(p,'gry',1000);ok("Gry: kafelki z wynikiem, bez numerów (od 10.0)",await p.evaluate(()=>document.querySelectorAll('.gtile').length===5&&!document.querySelector('.gtile .gn')&&/11\/14 dobrze · egzamin 85%/.test(document.querySelector('[data-h="rzgra"]').textContent)));
 await go(p,'rzgra',1000);
 ok("Gra: nagłówek z tytułem, wynikami i dwoma przyciskami",await p.evaluate(()=>document.querySelector('.gq2 .gtitle').textContent==="Rozkaz"&&document.querySelectorAll('.gq2 .gstats>div').length===3&&!!document.querySelector('.gq2 #gqgo')&&!!document.querySelector('.gq2 #gqexam')&&!document.querySelector('#gq .sechead')));
 await shot(p,"rzgra");
 await p.click('#gqgo');await p.waitForTimeout(1200);await p.click('.kopt');await p.waitForTimeout(500);
 ok("W grze: „Następne” na całą szerokość",await p.evaluate(()=>{const b=document.getElementById('gqnext'),a=document.getElementById('gqnx');return b.offsetWidth>=a.offsetWidth-2}));
 await go(p,'odmiana',1000);ok("Odmiana: ten sam nagłówek gry",await p.evaluate(()=>document.querySelector('.gq2 .gtitle').textContent==="Odmiana"&&!!document.getElementById('oxgo')));
-ok("Wersja 9.x",/const VERSION="9\.\d+"/.test(fs.readFileSync(path.join(__dirname,'../www/app.js'),'utf8')));
+ok("Wersja 9.x lub nowsza",/const VERSION="(9|1\d)\.\d+"/.test(fs.readFileSync(path.join(__dirname,'../www/app.js'),'utf8')));
 await p.ctx.close();
 /* fiszki: obrót – jeden dźwięk, bez cienia „karty pod spodem”, tył nie prześwituje */
 p=await page({sound:true});await p.ctx.addInitScript(()=>{window.__snd=0;[AudioBufferSourceNode,OscillatorNode].forEach(C=>{const P=C.prototype,o=P.start;P.start=function(){window.__snd++;return o.apply(this,arguments)}})});
@@ -115,10 +115,10 @@ ok("Obrót fiszki – bez cienia drugiej karty, bez przeskoku",await p.evaluate(
 await p.ctx.close();
 /* powiadomienia: ikona С z klinem, bez emoji */
 const ic=fs.readFileSync(path.join(__dirname,'../android/res/drawable/ic_notif.xml'),'utf8');
-ok("Ikona powiadomień: С z klinem",/M80,25L86,47L47,50Z/.test(ic)&&/strokeWidth="15"/.test(ic));
+ok("Ikona powiadomień: odręczne С (od 10.0)",/Zeszyt/.test(ic)&&/fillColor="#FFFFFFFF"/.test(ic)&&!/strokeWidth/.test(ic));
 const nt=fs.readFileSync(path.join(__dirname,'../www/data/powiadomienia.js'),'utf8');
 ok("Treści powiadomień bez emoji",!/[\u{1F000}-\u{1FAFF}☀-➿⌀-⏿]/u.test(nt));
-ok("Kolor powiadomień – czerwień Awangardy",/-0x39d5e1/.test(fs.readFileSync(path.join(__dirname,'../android/smali/pl/oskar/rosyjski/Notif.smali'),'utf8')));
+ok("Kolor powiadomień – atrament (od 10.0)",/-0xd8b848/.test(fs.readFileSync(path.join(__dirname,'../android/smali/pl/oskar/rosyjski/Notif.smali'),'utf8')));
 }catch(e){fails++;console.log("BŁĄD wyjątek: "+e.message)}
 ok("Brak błędów JS",errs.length===0,errs.slice(0,3).join(" | "));
 await b.close();console.log(fails?`\n${fails} błędów`:"\nWSZYSTKO OK");process.exit(fails?1:0)})();

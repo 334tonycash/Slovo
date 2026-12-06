@@ -2,6 +2,8 @@
 <html lang="pl" class="av">
 <head>
 <meta charset="utf-8">
+<meta name="theme-color" content="#F4F6F9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1218" media="(prefers-color-scheme: dark)">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=3, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>Slovo</title>
@@ -1994,39 +1996,40 @@ to{filter:hue-rotate(22deg) saturate(1.3)}
 @font-face{font-family:"AV Sans";src:url(fonts/onest-latin-600-normal.woff2) format("woff2");font-weight:550 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"AV Sans";src:url(fonts/onest-latin-ext-600-normal.woff2) format("woff2");font-weight:550 900;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:"AV Sans";src:url(fonts/onest-cyrillic-600-normal.woff2) format("woff2");font-weight:550 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-@font-face{font-family:"AV Display";src:url(fonts/unbounded-latin-400-normal.woff2) format("woff2");font-weight:300 449;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:"AV Display";src:url(fonts/unbounded-latin-ext-400-normal.woff2) format("woff2");font-weight:300 449;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:"AV Display";src:url(fonts/unbounded-cyrillic-400-normal.woff2) format("woff2");font-weight:300 449;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-@font-face{font-family:"AV Display";src:url(fonts/unbounded-latin-500-normal.woff2) format("woff2");font-weight:450 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:"AV Display";src:url(fonts/unbounded-latin-ext-500-normal.woff2) format("woff2");font-weight:450 900;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:"AV Display";src:url(fonts/unbounded-cyrillic-500-normal.woff2) format("woff2");font-weight:450 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 
-/* paleta: papier drukarski (jasny) i grafit (ciemny), jedna czerwień; kategorie bez własnych kolorów */
-html.av{--sans:"AV Sans","RuSans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif;--disp:"AV Display","AV Sans",system-ui,sans-serif;--serif:var(--sans);
-  --bg:#F4F1EA;--surface:#FCFAF6;--surface-2:#ECE7DD;--fill:rgba(28,26,23,.06);--fill-2:rgba(28,26,23,.11);
-  --ink:#1C1A17;--muted:#5E574D;--faint:#7B7368;--line:rgba(28,26,23,.10);--line-strong:rgba(28,26,23,.20);
-  --red:#C62A1F;--wedge:#C62A1F;--gold:var(--red);
+@font-face{font-family:"ZS Serif";src:url(fonts/pt-serif-latin-400-normal.woff2) format("woff2");font-weight:300 549;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"ZS Serif";src:url(fonts/pt-serif-latin-ext-400-normal.woff2) format("woff2");font-weight:300 549;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"ZS Serif";src:url(fonts/pt-serif-cyrillic-400-normal.woff2) format("woff2");font-weight:300 549;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"ZS Serif";src:url(fonts/pt-serif-latin-700-normal.woff2) format("woff2");font-weight:550 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"ZS Serif";src:url(fonts/pt-serif-latin-ext-700-normal.woff2) format("woff2");font-weight:550 900;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"ZS Serif";src:url(fonts/pt-serif-cyrillic-700-normal.woff2) format("woff2");font-weight:550 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+
+/* 10.0 „Zeszyt”: papier zeszytu i grafit (jasny), nocny granat (ciemny); atrament jako jedyny akcent, czerwień marginesu tylko jako znak i błędy */
+html.av{--sans:"AV Sans","RuSans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif;--disp:"ZS Serif",Georgia,"Times New Roman",serif;--serif:var(--disp);--hand:"Marck Script",cursive;
+  --bg:#F4F6F9;--surface:#FFFFFF;--surface-2:#E9EDF3;--fill:rgba(29,34,48,.05);--fill-2:rgba(29,34,48,.10);
+  --ink:#1D2230;--muted:#586073;--faint:#737B8E;--line:rgba(29,34,48,.09);--line-strong:rgba(29,34,48,.18);
+  --rule:rgba(39,71,184,.14);--margin:#D0463E;--red:#D0463E;--wedge:var(--accent);--gold:var(--red);
   --ok:#2C7A4B;--okf:#3A9460;--ok-soft:rgba(44,122,75,.11);--bad:#B3261E;--badf:#C9372C;--bad-soft:rgba(179,38,30,.09);
-  --warn:#94590A;--warnf:#B8761A;--warn-soft:rgba(184,118,26,.12);--inverse:#1C1A17;--on-inverse:#F4F1EA;--tonal:#1C1A17;--on-tonal:#F4F1EA;
-  --bar-bg:rgba(244,241,234,.88);--shadow:none;--radius:12px;--ease-out:cubic-bezier(.22,1,.36,1);
+  --warn:#94590A;--warnf:#B8761A;--warn-soft:rgba(184,118,26,.12);--inverse:#1D2230;--on-inverse:#F4F6F9;--tonal:#1D2230;--on-tonal:#F4F6F9;
+  --bar-bg:rgba(244,246,249,.9);--shadow:none;--radius:14px;--ease-out:cubic-bezier(.22,1,.36,1);
   --c-studia:var(--ink);--c-nauka:var(--ink);--c-pliki:var(--ink);--c-dzis:var(--ink);--c-news:var(--ink);--c-sluch:var(--ink);--c-pis:var(--ink);--c-gram:var(--ink);--c-eur:var(--ink)}
 html.av[data-theme]{--c-studia:var(--ink);--c-nauka:var(--ink);--c-pliki:var(--ink);--c-dzis:var(--ink);--c-news:var(--ink);--c-sluch:var(--ink);--c-pis:var(--ink);--c-gram:var(--ink);--c-eur:var(--ink)}
-html.av[data-theme="dark"]{--bg:#141415;--surface:#1C1C1E;--surface-2:#262628;--fill:rgba(237,237,237,.07);--fill-2:rgba(237,237,237,.12);
-  --ink:#EDEDED;--muted:#A1A1A6;--faint:#85858B;--line:rgba(237,237,237,.08);--line-strong:rgba(237,237,237,.16);
-  --red:#E5483B;--wedge:#E5483B;
+html.av[data-theme="dark"]{--bg:#0F1218;--surface:#171B23;--surface-2:#20252F;--fill:rgba(231,234,242,.06);--fill-2:rgba(231,234,242,.11);
+  --ink:#E7EAF2;--muted:#9FA6B7;--faint:#848B9C;--line:rgba(231,234,242,.08);--line-strong:rgba(231,234,242,.16);
+  --rule:rgba(142,166,255,.13);--margin:#E26A62;--red:#E26A62;
   --ok:#4CC38A;--okf:#4CC38A;--ok-soft:rgba(76,195,138,.13);--bad:#E5484D;--badf:#E5484D;--bad-soft:rgba(229,72,77,.13);
-  --warn:#E2A642;--warnf:#E2A642;--warn-soft:rgba(226,166,66,.13);--inverse:#EDEDED;--on-inverse:#141415;--tonal:#262628;--on-tonal:#EDEDED;
-  --scrim:rgba(0,0,0,.6);--bar-bg:rgba(20,20,21,.88);--shadow:none}
-/* czerwień: w jasnym biały napis, w ciemnym grafitowy (kontrast ≥ 4,5:1) */
+  --warn:#E2A642;--warnf:#E2A642;--warn-soft:rgba(226,166,66,.13);--inverse:#E7EAF2;--on-inverse:#0F1218;--tonal:#20252F;--on-tonal:#E7EAF2;
+  --scrim:rgba(0,0,0,.6);--bar-bg:rgba(15,18,24,.9);--shadow:none}
+/* atrament: w jasnym biały napis, w ciemnym granatowy (kontrast ≥ 4,5:1) */
 html.av[data-acc="av"]{--on-accent:#fff}
-html.av[data-theme="dark"][data-acc="av"]{--on-accent:#141415}
+html.av[data-theme="dark"][data-acc="av"]{--on-accent:#0F1218}
 html.av body{font-family:var(--sans);letter-spacing:0;font-feature-settings:"tnum" 0}
-html.av ::selection{background:color-mix(in srgb,var(--red) 22%,transparent)}
+html.av ::selection{background:color-mix(in srgb,var(--accent) 22%,transparent)}
 html.av :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
-/* typografia: tytuły w Unbounded, reszta w Onest; bez wersalików i bez kursywy */
-html.av .sechead h2,html.av .splash p,html.av .wotd b,html.av .celebr h2{font-family:var(--disp);font-weight:500;letter-spacing:-.02em}
-html.av .sechead h2{font-size:1.75rem;line-height:1.15}
+/* typografia: tytuły w PT Serif (krój podręcznika), treść w Onest, słowo dnia i „Начать” odręcznie */
+html.av .sechead h2,html.av .splash p,html.av .celebr h2{font-family:var(--disp);font-weight:700;letter-spacing:-.005em}
+html.av .sechead h2{font-size:1.875rem;line-height:1.15}
 html.av .appbar-title{font-family:var(--sans);font-weight:600;font-size:1rem;letter-spacing:0}
 html.av h2,html.av h3{font-family:var(--sans);font-weight:600}
 html.av .group h3,html.av .ios-h{font-family:var(--sans);font-weight:500;font-size:.875rem;color:var(--muted);text-transform:none;letter-spacing:0}
@@ -2040,11 +2043,11 @@ html.av b,html.av strong{font-weight:600}
 html.av .appbar{box-shadow:none;border-bottom:1px solid var(--line);background-image:none}
 html.av .tabnav{box-shadow:none;border-top:1px solid var(--line);background-image:none}
 html.av .appbar .backbtn{background:transparent;box-shadow:inset 0 0 0 1px var(--line)}
-/* aktywna karta: tekst w kolorze tuszu i czerwony klin nad ikoną */
-html.av .tab[aria-current="page"]{color:var(--ink);font-weight:600}
+/* aktywna karta: tekst w kolorze tuszu i krótka kreska atramentu nad ikoną */
+html.av .tab[aria-current="page"]{color:var(--accent);font-weight:600}
 html.av .tab[aria-current="page"] .pill{background:transparent;position:relative}
 html.av .tab[aria-current="page"] .pill .ic{fill:none}
-html.av .tab[aria-current="page"] .pill::after{content:"";position:absolute;left:50%;top:-6px;width:14px;height:5px;translate:-50% 0;background:var(--wedge);clip-path:polygon(0 0,100% 0,0 100%)}
+html.av .tab[aria-current="page"] .pill::after{content:"";position:absolute;left:50%;top:-7px;width:18px;height:3px;translate:-50% 0;border-radius:2px;background:var(--accent)}
 
 /* karty i listy: płaskie, cienka linia */
 html.av .card,html.av .daycard,html.av .ios-list,html.av .dwid,html.av .gtile,html.av .ghero,html.av .plcard,html.av .list,html.av .wotd{box-shadow:inset 0 0 0 1px var(--line)!important;border-radius:var(--radius);background:var(--surface)}
@@ -2066,15 +2069,15 @@ html.av #toast{font-family:var(--sans)}
 html.av .fire .ic,html.av .fl .ic{color:var(--red)}
 html.av .fire.cold .ic,html.av .taskpill.cold .fl .ic{color:var(--faint)}
 
-/* postęp: czerwony pasek ścięty klinem na końcu */
-html.av .pbar{background:var(--fill);border-radius:2px}
-html.av .pbar i,html.av .fsprog .pbar i{background:var(--wedge);border-radius:0;clip-path:polygon(0 0,100% 0,calc(100% - 6px) 100%,0 100%)}
-html.av .spbar i{background:var(--wedge)}
+/* postęp: zaokrąglony pasek atramentu */
+html.av .pbar{background:var(--fill);border-radius:99px}
+html.av .pbar i,html.av .fsprog .pbar i{background:var(--accent);border-radius:inherit}
+html.av .spbar i{background:var(--accent)}
 
-/* Słowo dnia – mały plakat: wielka cyrylica, czerwony klin w rogu */
-html.av .wotd{position:relative;overflow:hidden;padding:20px 20px 18px}
-html.av .wotd b{font-size:2rem;line-height:1.1;font-weight:500}
-html.av .wotd::after{content:"";position:absolute;right:0;top:0;width:76px;height:34px;background:var(--wedge);clip-path:polygon(100% 0,100% 100%,0 0);pointer-events:none}
+/* Słowo dnia – wpisane odręcznie w zeszycie: liniatura i czerwony margines */
+html.av .wotd{position:relative;overflow:hidden;padding:18px 20px 16px 40px;background-color:var(--surface);
+  background-image:linear-gradient(90deg,transparent 24px,color-mix(in srgb,var(--margin) 55%,transparent) 24px 25.5px,transparent 25.5px),repeating-linear-gradient(180deg,transparent 0 29px,var(--rule) 29px 30px);background-position:0 0,0 6px}
+html.av .wotd b{font-family:var(--hand);font-weight:400;font-size:2.5rem;line-height:1.1;color:var(--accent);letter-spacing:0;margin-top:22px}
 
 /* kółka menu: płaskie koła z cienką linią, ikona w kolorze tekstu */
 html.av .orb.col{background:var(--surface)!important;color:var(--ink);border:0!important;box-shadow:inset 0 0 0 1px var(--line-strong)!important}
@@ -2088,32 +2091,31 @@ html.av .b-topic small{color:var(--muted)}
 html.av .b-topic em{color:var(--ink);font-weight:500;font-variant-numeric:tabular-nums}
 html.av .b-topic.ring{border:3px solid transparent!important;box-shadow:none!important;background:linear-gradient(var(--surface),var(--surface)) padding-box,conic-gradient(var(--ink) calc(var(--p)*1%),var(--line-strong) 0) border-box!important}
 html.av .c-back .ic,html.av .orb.c-back .ic{color:var(--ink);stroke-width:1.8}
-/* „Начать” – koło przecięte czerwonym klinem, jak w logo */
-html.av .c-start,html.av .orb.col.c-start{background:var(--ink)!important;color:var(--bg)!important;box-shadow:none!important;overflow:visible;animation:none!important}
-html.av .orb.col.c-start b{font-family:var(--disp);font-weight:500;letter-spacing:-.01em;position:relative;z-index:1}
-html.av .orb.col.c-start small{color:var(--bg)!important;opacity:.72;font-weight:500;letter-spacing:0;position:relative;z-index:1}
-html.av .c-start::after{content:"";position:absolute;right:-10%;top:6%;width:52%;height:26%;background:var(--wedge);clip-path:polygon(100% 0,100% 72%,0 100%);transform-origin:100% 40%;pointer-events:none;transition:transform .45s var(--ease-out)}
-html.av .c-start:active::after{transform:translateX(-6%)}
+/* „Начать” – kleks atramentu z odręcznym napisem */
+html.av .c-start,html.av .orb.col.c-start{background:var(--accent)!important;color:var(--on-accent)!important;box-shadow:none!important;animation:none!important;transition:transform .2s var(--ease-out)}
+html.av .c-start:active{transform:scale(.96)}
+html.av .orb.col.c-start b{font-family:var(--hand);font-weight:400;font-size:1.9em;letter-spacing:0;line-height:1}
+html.av .orb.col.c-start small{color:var(--on-accent)!important;opacity:.78;font-weight:500;letter-spacing:0}
 html.av .c-back,html.av .gearbtn{background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)!important}
 html.av .streakpill,html.av .taskpill{background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
 
-/* ekran ładowania: znak С, klin wjeżdża w otwarcie */
-html.av .splash p{font-weight:500;font-size:clamp(2rem,9vw,3.5rem)}
-.avlogo{display:block;width:88px;height:88px;margin:0 auto 24px}
-.avlogo .w{transform-box:fill-box;transform-origin:100% 50%;animation:avwedge .7s .15s cubic-bezier(.22,1,.36,1) both}
-@keyframes avwedge{from{transform:translateX(70%);opacity:0}to{transform:none;opacity:1}}
-@media (prefers-reduced-motion:reduce){.avlogo .w{animation:none}}
+/* ekran ładowania: odręczne С na marginesie zeszytu, kreślone piórem */
+html.av .splash p{font-weight:700;font-size:clamp(2rem,9vw,3.25rem)}
+.avlogo{display:block;width:104px;height:104px;margin:0 auto 20px}
+.avlogo .c{fill:var(--accent);animation:zsink .9s .1s cubic-bezier(.22,1,.36,1) both}
+.avlogo .m{stroke:var(--margin);transform-box:fill-box;transform-origin:50% 0;animation:zsrule .5s cubic-bezier(.22,1,.36,1) both}
+@keyframes zsink{from{clip-path:inset(0 0 0 100%);opacity:.2}to{clip-path:inset(0);opacity:1}}
+@keyframes zsrule{from{transform:scaleY(0)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){.avlogo .c,.avlogo .m{animation:none}}
 
-/* ukończenie: czarny pasek z napisem przecięty klinem i geometryczne konfetti */
-.avstamp{position:fixed;left:50%;top:42%;z-index:400;pointer-events:none;translate:-50% -50%;display:grid;place-items:center;padding:20px 32px;min-width:min(72vw,280px);
-  background:var(--ink);color:var(--bg);font-family:var(--disp);text-align:center;rotate:-6deg}
-.avstamp::before{content:"";position:absolute;right:-18px;top:-14px;width:96px;height:40px;background:var(--wedge);clip-path:polygon(100% 0,100% 100%,0 70%)}
-.avstamp b{display:block;font-size:clamp(1.75rem,9vw,2.75rem);font-weight:500;line-height:1;letter-spacing:-.01em;position:relative}
-.avstamp small{display:block;margin-top:10px;font-size:.8125rem;font-family:var(--sans);font-weight:500;opacity:.7;position:relative}
+/* ukończenie: ocena nauczyciela – czerwony atrament na kartce, podkreślona */
+.avstamp{position:fixed;left:50%;top:42%;z-index:400;pointer-events:none;translate:-50% -50%;display:grid;place-items:center;padding:18px 30px 20px;min-width:min(72vw,260px);
+  background:var(--surface);color:var(--margin);border-radius:18px;box-shadow:0 0 0 1px var(--line),0 18px 40px rgba(15,18,24,.18);text-align:center;rotate:-4deg}
+.avstamp b{display:block;font-family:var(--hand);font-size:clamp(2.25rem,11vw,3.25rem);font-weight:400;line-height:1;position:relative;padding-bottom:6px;background:linear-gradient(currentColor,currentColor) 50% 100%/86% 2px no-repeat}
+.avstamp small{display:block;margin-top:10px;font-size:.8125rem;font-family:var(--sans);font-weight:500;color:var(--muted)}
 .avconf{position:fixed;inset:0;z-index:399;pointer-events:none}
-html.av .celebr .medal.avmedal,html.av .celebr.gold .medal.avmedal{width:112px;height:112px;border-radius:50%;background:var(--ink);color:var(--bg);position:relative;overflow:visible;box-shadow:none}
-html.av .celebr .avmedal b{font-family:var(--disp);font-weight:500;font-size:1.0625rem;letter-spacing:0;position:relative;z-index:1}
-html.av .celebr .avmedal::after{content:"";position:absolute;right:-12px;top:14px;width:62px;height:30px;background:var(--wedge);clip-path:polygon(100% 0,100% 72%,0 100%)}
+html.av .celebr .medal.avmedal,html.av .celebr.gold .medal.avmedal{width:112px;height:112px;border-radius:50%;background:transparent;color:var(--margin);position:relative;box-shadow:inset 0 0 0 3px var(--margin);rotate:-6deg}
+html.av .celebr .avmedal b{font-family:var(--hand);font-weight:400;font-size:1.5rem;letter-spacing:0}
 html.av .celebr h2{font-size:1.5rem}
 /* 8.68: spokojne sterowanie – przełączniki i wybrane chipy w kolorze tekstu, informacje (i) wyciszone, czerwień zostaje dla głównych akcji */
 html.av .switch[aria-checked="true"] .tr{background:var(--ink)}
@@ -2128,20 +2130,12 @@ html.av .judge .btn.yes,html.av #full .judge .btn.yes{color:var(--ok)}
 html.av .coach .cn,html.av .coach .cy{background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
 html.av .coach .cn{color:var(--bad)}
 html.av .coach .cy{color:var(--ok)}
-/* 8.68: animacje Awangardy – płynne wejścia ekranów z czerwonym cięciem, elementy po kolei, sprężyste odpowiedzi i fiszki */
+/* animacje: płynne wejścia ekranów, sprężyste odpowiedzi i fiszki */
 html.av{--avease:cubic-bezier(.2,.8,.2,1);--avspring:cubic-bezier(.34,1.42,.5,1)}
 html.av .screen.enter-fwd>:not(.tabnav):not(.startbar):not(.mini):not(.totop):not(.appbar),html.av .enter-fwd:not(.screen){animation:avfwd .46s var(--avease) backwards}
 html.av .screen.enter-back>:not(.tabnav):not(.startbar):not(.mini):not(.totop):not(.appbar),html.av .enter-back:not(.screen){animation:avback .46s var(--avease) backwards}
 @keyframes avfwd{from{transform:translateX(36px);opacity:0}to{transform:none;opacity:1}}
 @keyframes avback{from{transform:translateX(-28px);opacity:0}to{transform:none;opacity:1}}
-/* cięcie: czerwony klin przebiega pod paskiem tytułu przy wejściu na ekran */
-html.av .screen>.appbar::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--wedge);clip-path:polygon(0 35%,100% 0,100% 100%,0 65%);opacity:0;pointer-events:none;transform-origin:0 50%}
-html.av .screen.enter-fwd>.appbar::after{animation:avcut .62s var(--avease) .04s}
-html.av .screen.enter-back>.appbar::after{transform-origin:100% 50%;animation:avcut .62s var(--avease) .04s}
-@keyframes avcut{0%{transform:scaleX(0);opacity:1}55%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
-/* elementy ekranu wchodzą po kolei */
-html.av .avin{animation:avin .44s var(--avease) backwards;animation-delay:calc(var(--ai,0)*32ms + 60ms)}
-@keyframes avin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 /* przyciski i wiersze: miękkie wciśnięcie */
 html.av .irow:not(.static){transition:background-color .18s var(--avease),transform .18s var(--avease)}
 html.av .irow:not(.static):active{background:var(--fill);transform:scale(.985)}
@@ -2169,7 +2163,7 @@ html.av .celebr .cstats>div:nth-child(3){animation-delay:.16s}
 /* kółka: wyraźniejsza sprężyna przy rozchodzeniu się na orbitę */
 html.av .stage.on .sat{transition-timing-function:var(--avspring),var(--avspring),ease,ease}
 @media (prefers-reduced-motion:reduce){
-html.av .avin,html.av .screen>.appbar::after,html.av .kopt.right,html.av .kopt.chosen,html.av .ex.ok,html.av .celebr .cstats>div{animation:none!important}
+html.av .kopt.right,html.av .kopt.chosen,html.av .ex.ok,html.av .celebr .cstats>div{animation:none!important}
 html.av .screen.enter-fwd>*,html.av .screen.enter-back>*{animation:none!important}
 }
 html.av .infob,html.av .infob .ic{color:var(--faint)}
@@ -2189,16 +2183,14 @@ html.av .bgt.no .th{background:var(--surface-2)!important}
 .lksmp .chip .ic{width:14px;height:14px}
 .kart{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .kpage.kfull{padding-left:4px;padding-right:4px}
-/* 9.0: gry – nagłówek z klinem i numerem, karta ustawień, wyniki sesji jako liczby, duże „Następne” */
+/* gry – nagłówek na liniaturze, karta ustawień, wyniki sesji jako liczby, duże „Następne” */
 .gq2{position:relative;overflow:hidden;margin:8px 0 8px;padding:24px 20px 20px;border-radius:20px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
-.gq2::before{content:"";position:absolute;top:0;right:0;width:132px;height:132px;background:var(--wedge);clip-path:polygon(18% 0,100% 0,100% 82%)}
-.gq2 .gnum{position:absolute;top:14px;right:16px;font-family:var(--disp);font-size:1.5rem;line-height:1;color:#fff;font-variant-numeric:tabular-nums}
-.gq2 .gkick{margin:0;font-size:.8125rem;color:var(--muted)}
-.gq2 .gtitle{margin:2px 0 8px;padding-right:96px;font-family:var(--disp);font-weight:500;font-size:2rem;line-height:1.05;letter-spacing:-.01em}
+.gq2{background-image:linear-gradient(90deg,transparent 12px,color-mix(in srgb,var(--margin) 55%,transparent) 12px 13.5px,transparent 13.5px),repeating-linear-gradient(180deg,transparent 0 27px,var(--rule) 27px 28px);background-position:0 0,0 11px;padding-left:32px}
+.gq2 .gtitle{margin:2px 0 8px;font-family:var(--disp);font-weight:700;font-size:2rem;line-height:1.1}
 .gq2 .gdesc{margin:0;max-width:56ch;color:var(--muted);font-size:.9375rem;line-height:1.45}
 .gstats{display:flex;gap:8px;margin-top:18px}
 .gstats>div{flex:1;min-width:0;padding:10px 12px;border-radius:12px;background:var(--fill)}
-.gstats b{display:block;font-family:var(--disp);font-weight:500;font-size:1.375rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.gstats b{display:block;font-family:var(--sans);font-weight:600;font-size:1.375rem;line-height:1.1;font-variant-numeric:tabular-nums}
 .gstats span{font-size:.75rem;color:var(--muted)}
 .gstats .g b{color:var(--ok)}
 .gbtns{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:20px}
@@ -2214,17 +2206,14 @@ html.av .bgt.no .th{background:var(--surface-2)!important}
 .gsrow .iseg,#odmx .gsrow .iseg{padding:0;margin:0}
 .oxst{display:flex;gap:8px;margin:4px 0 14px}
 .oxst>span{flex:1;min-width:0;display:flex;flex-direction:column;padding:10px 12px;border-radius:12px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);font-size:.75rem;color:var(--muted)}
-.oxst b{font-family:var(--disp);font-weight:500;font-size:1.375rem;line-height:1.15}
+.oxst b{font-family:var(--sans);font-weight:600;font-size:1.375rem;line-height:1.15}
 .acts.gqnext{display:flex;justify-content:stretch;margin-top:14px}
 .acts.gqnext[hidden]{display:none}
 .acts.gqnext .btn{flex:1;min-height:52px;justify-content:center}
-.gtile .gn{position:absolute;top:14px;right:16px;font-family:var(--disp);font-size:1rem;color:var(--muted);font-variant-numeric:tabular-nums}
 html.av .gtile{color:var(--ink);min-height:148px}
-html.av .gtile b{font-family:var(--disp);font-weight:500;font-size:1.125rem;letter-spacing:-.01em}
+html.av .gtile b{font-family:var(--disp);font-weight:700;font-size:1.1875rem}
 html.av .gtile small{color:var(--muted);opacity:1}
 html.av .gtile .gln{margin-top:4px;color:var(--ink)}
-html.av .gtile::after{content:"";position:absolute;left:16px;bottom:0;width:40px;height:4px;background:var(--wedge);clip-path:polygon(0 0,100% 50%,100% 100%,0 100%);transition:width .3s var(--avease)}
-html.av .gtile:hover::after,html.av .gtile:focus-visible::after{width:72px}
 @media (max-width:480px){.gbtns{grid-template-columns:1fr}}
 @media (max-width:380px){.gq2 .gtitle{font-size:1.625rem}.gstats b{font-size:1.125rem}}
 /* 9.0: przyciski obok siebie zawsze z odstępem */
@@ -2235,10 +2224,14 @@ html.av .gtile:hover::after,html.av .gtile:focus-visible::after{width:72px}
 .card.flipcard .fc-back{transform:rotateY(180deg) translateZ(.1px)}
 .card.flipcard .fc-inner{will-change:transform}
 html.av .tytile .tyem,html.av .tytile .tyok{color:var(--bg)}
+/* 10.0: widoczny fokus w polach bez obramowania, tytuły bez wdów */
+.setsearch:focus-within,.aifld:focus-within{box-shadow:inset 0 0 0 2px var(--accent)}
+.cin input:focus-visible{border-color:var(--accent)}
+html.av .sechead h2,.gq2 .gtitle,html.av .celebr h2{text-wrap:balance}
 </style>
 </head>
 <body>
-<div class="splash in" id="splash"><div class="spin"><svg class="avlogo" viewBox="0 0 100 100" aria-hidden="true"><path d="M66.5 31.6A27 27 0 1 0 66.5 68.4" fill="none" stroke="currentColor" stroke-width="15"/><path class="w" d="M80 25 L86 47 L47 50Z" fill="var(--wedge)"/></svg><p lang="ru" id="splg">Добрый день</p></div><div class="spfoot"><div class="spbar" aria-hidden="true"><i id="spbar"></i></div><small id="spst">Przygotowuję aplikację…</small></div></div>
+<div class="splash in" id="splash"><div class="spin"><svg class="avlogo" viewBox="0 0 100 100" aria-hidden="true"><path class="m" d="M12 6V94" fill="none" stroke-width="2.5" stroke-linecap="round"/><path class="c" transform="translate(9 0)" d="M69.53894080996885 18.000000000000007Q73.22741433021807 18.000000000000007 75.27102803738318 20.043613707165118Q77.31464174454828 22.08722741433023 77.31464174454828 25.57632398753895Q77.31464174454828 33.35202492211839 68.04361370716511 39.98130841121496Q58.77258566978193 46.61059190031153 46.90965732087227 46.61059190031153Q41.72585669781931 46.61059190031153 35.94392523364486 45.1152647975078Q32.15576323987539 51.29595015576325 32.15576323987539 58.52336448598132Q32.15576323987539 65.75077881619939 36.14330218068535 70.18691588785047Q40.13084112149532 74.62305295950156 47.80685358255452 74.62305295950156Q61.56386292834891 74.62305295950156 65.85046728971963 58.57320872274144H70.53582554517133Q69.4392523364486 67.84423676012462 61.81308411214953 74.9221183800623Q54.18691588785046 82.0 41.72585669781931 82.0Q35.14641744548287 82.0 29.46417445482866 77.16510903426791Q23.781931464174455 72.33021806853583 23.781931464174455 63.1588785046729Q23.781931464174455 53.987538940809976 30.7601246105919 43.121495327102814Q25.67601246105919 40.13084112149534 22.685358255451714 35.74454828660437L25.376947040498443 32.75389408099689Q26.074766355140188 33.451713395638635 27.271028037383175 34.847352024922124Q29.56386292834891 37.53894080996886 33.45171339563863 39.53271028037384Q39.33333333333333 31.358255451713404 50.548286604361365 24.679127725856706Q61.7632398753894 18.000000000000007 69.53894080996885 18.000000000000007ZM46.610591900311526 42.623052959501564Q55.283489096573206 42.623052959501564 61.862928348909655 38.53582554517135Q68.4423676012461 34.44859813084113 68.4423676012461 28.965732087227423Q68.4423676012461 27.07165109034269 67.09657320872273 25.925233644859823Q65.75077881619937 24.778816199376955 63.65732087227414 24.778816199376955Q57.57632398753894 24.778816199376955 50.099688473520246 29.61370716510904Q42.62305295950156 34.44859813084113 38.23676012461059 41.227414330218075Q41.82554517133956 42.623052959501564 46.610591900311526 42.623052959501564Z"/></svg><p lang="ru" id="splg">Добрый день</p></div><div class="spfoot"><div class="spbar" aria-hidden="true"><i id="spbar"></i></div><small id="spst">Przygotowuję aplikację…</small></div></div>
 <script>(function(){var h=new Date().getHours();document.getElementById("splg").textContent=h>=5&&h<18?"Добрый день":"Добрый вечер"})()</script>
 <div id="app"></div>
 <div id="toast" role="status" aria-live="polite"></div>

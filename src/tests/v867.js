@@ -55,7 +55,7 @@ await p.waitForFunction(()=>/Zdanie od AI/.test(document.getElementById('nwsentp
 ok("Zdanie: potem wersja AI",/Zdanie · AI\s*Zdanie od AI\./.test(await p.evaluate(()=>document.getElementById('nwsentpl').textContent)));
 const btn=await p.evaluate(()=>{const g=[...document.querySelectorAll('.wpop .nwlinks .btn')].map(x=>getComputedStyle(x)),pr=getComputedStyle(document.getElementById('nwadd')),cl=getComputedStyle(document.querySelector('.wpop [data-close]'));
   const sur=document.createElement('i');sur.style.color='var(--surface)';document.body.appendChild(sur);const s=getComputedStyle(sur).color;sur.remove();return {sec:g.map(x=>x.backgroundColor).concat(cl.backgroundColor),s,pr:pr.backgroundColor}});
-ok("Okienko słowa: przyciski spokojne, tylko „Do fiszek” czerwony",btn.sec.every(x=>x===btn.s)&&/229, 72, 59/.test(btn.pr),JSON.stringify(btn));
+ok("Okienko słowa: przyciski spokojne, tylko „Do fiszek” w kolorze atramentu",btn.sec.every(x=>x===btn.s)&&/142, 166, 255/.test(btn.pr),JSON.stringify(btn));
 await shot(p,"slowo_ai");
 /* drugi raz – z pamięci, od razu wersja AI */
 await p.evaluate(()=>document.querySelector('.wpop [data-close]').click());await p.waitForTimeout(500);gemBody=null;
