@@ -98,6 +98,7 @@
 
   // ---------- model (Web Worker) ----------
   let worker = null, wState = "off", wDevice = "", wProg = 0, wErr = "", busy = null;
+  let noAuto = false; // po awarii: model wczytuje się dopiero na wyraźne polecenie
 
   function startWorker() {
     if (worker) return;
@@ -114,13 +115,14 @@
     return null;
   }
   function loadModel() {
+    noAuto = false;
     if (wState === "loading" || wState === "ready") return;
     const why = tooBig(cfg.model);
     if (why) { wState = "error"; wErr = why + ". Wybierz mniejszy model w ustawieniach"; return refresh(); }
     startWorker();
     wState = "loading"; wProg = 0; wErr = "";
     // znacznik: jeśli proces strony padnie przy wczytywaniu, po odbudowie wiadomo, który model był za duży
-    localStorage.setItem("wy:loading", cfg.model);
+    A.prefSet("loading", cfg.model);
     worker.postMessage({ type: "load", model: MODELS[cfg.model].id, gpu: cfg.gpu, big: !!MODELS[cfg.model].big });
     refresh();
   }
@@ -129,10 +131,10 @@
   function onWorker(e) {
     const m = e.data;
     if (m.type === "progress") { wProg = m.total ? m.loaded / m.total : 0; paintProgress(); }
-    else if (m.type === "ready") { localStorage.removeItem("wy:loading"); wState = "ready"; wDevice = m.device; localStorage.setItem("wy:ok:" + cfg.model, "1"); refresh(); pump(); }
+    else if (m.type === "ready") { A.prefSet("loading", ""); wState = "ready"; wDevice = m.device; localStorage.setItem("wy:ok:" + cfg.model, "1"); refresh(); pump(); }
     else if (m.type === "text") done(m.id, clean(m.text), m.lang);
     else if (m.type === "error") {
-      if (m.op === "load") { localStorage.removeItem("wy:loading"); wState = "error"; wErr = /fetch|network/i.test(m.message) ? "brak internetu" : m.message; refresh(); }
+      if (m.op === "load") { A.prefSet("loading", ""); wState = "error"; wErr = /fetch|network/i.test(m.message) ? "brak internetu" : m.message; refresh(); }
       else done(m.id, null);
     } else if (m.type === "warn") console.warn(m.message);
   }
@@ -152,7 +154,7 @@
     const job = busy ? null : nextJob();
     A.keepAwake(!!(busy || job));
     if (!job) return;
-    if (wState !== "ready") { if (wState === "off") loadModel(); return; }
+    if (wState !== "ready") { if (wState === "off" && !noAuto) loadModel(); return; }
     const { L, s } = job;
     busy = { lec: L.id, i: s.i };
     const pcm = readPcm(L.id, s.s0, s.s1 - s.s0);
@@ -459,6 +461,8 @@
   // --- start ---
   function modelCard() {
     const M = MODELS[cfg.model], has = localStorage.getItem("wy:ok:" + cfg.model);
+    if (wState === "off" && noAuto && nextJob()) return `<section class="card note"><div class="ntext"><b>Rozpoznawanie wstrzymane</b><span>Po błędzie model nie wczytuje się sam. Model: „${M.name}”</span></div>
+      <button class="btn tonal" id="prep">Wznów</button></section>`;
     if (wState === "ready" || (wState === "off" && has)) return "";
     if (wState === "loading") return `<section class="card note"><div class="ntext"><b>Pobieram model „${M.name}”</b><span id="mprog">${Math.round(wProg * 100)}% z ${M.size}</span></div>
       <div class="lin"><i id="mbar" style="transform:scaleX(${wProg})"></i></div></section>`;
@@ -505,7 +509,7 @@
     $("#toset").onclick = () => show("set");
     $$("[data-lang]").forEach((b) => (b.onclick = () => { cfg.lang = b.dataset.lang; saveCfg(); refresh(); }));
     $$("[data-open]").forEach((b) => (b.onclick = () => show("lec", b.dataset.open)));
-    $("#prep") && ($("#prep").onclick = loadModel);
+    $("#prep") && ($("#prep").onclick = () => { loadModel(); pump(); });
     $("#retry") && ($("#retry").onclick = retry);
     $("#tomodel") && ($("#tomodel").onclick = () => { resetWorker(); show("set"); });
   }
@@ -519,6 +523,7 @@
     if (busy && busy.i === s.i && busy.lec === cur) return "rozpoznaję…";
     const L = lecs.get(cur);
     if (L && L.live && cfg.mode === "after") return "tekst po zakończeniu";
+    if (wState === "off" && noAuto) return "wstrzymane";
     return wState === "error" ? "czeka na model" : "w kolejce";
   }
   const visibleSegs = (L) => L.segs.filter((s) => s.st !== "ok" || s.text);
@@ -527,6 +532,7 @@
     const n = pendingOf(L), total = L.segs.filter((s) => s.st !== "ok" || s.text).length;
     if (!n) return "";
     if (wState === "error") return `<div class="status err">Model się nie wczytał: ${esc(wErr)} ${tooBig(cfg.model) ? "" : `<button class="btn text" id="retry2">Ponów</button>`}</div>`;
+    if (wState === "off" && noAuto) return `<div class="status err">Rozpoznawanie wstrzymane po błędzie <button class="btn text" id="resume">Wznów</button></div>`;
     if (wState === "loading") return `<div class="status">Pobieram model… ${Math.round(wProg * 100)}%<div class="lin"><i id="mbar" style="transform:scaleX(${wProg})"></i></div></div>`;
     if (L.live && cfg.mode === "after") return `<div class="status">Tekst powstanie po zakończeniu nagrania</div>`;
     const doneN = total - n;
@@ -583,6 +589,7 @@
   }
   function bindStatus() {
     $("#retry2") && ($("#retry2").onclick = retry);
+    $("#resume") && ($("#resume").onclick = () => { loadModel(); pump(); });
   }
   function bindSegs(L) {
     $$(".seg .tx[contenteditable]").forEach((el) => {
@@ -765,18 +772,30 @@
   window.__toast = snack;
 
   // ---------- start ----------
-  // proces strony padł (Android odbudował widok z ?crash=1): jeśli wczytywał się model, był za duży
+  // proces strony padł (Android odbudował widok z ?crash=N, N = awarie w ciągu 3 minut)
   function afterCrash() {
-    if (!/[?&]crash=1/.test(location.search)) return;
+    const m = /[?&]crash=(\d+)/.exec(location.search);
+    const k = A.prefGet("loading");
+    A.prefSet("loading", "");
+    if (!m) return;
     history.replaceState(null, "", location.pathname);
-    const k = localStorage.getItem("wy:loading");
-    localStorage.removeItem("wy:loading");
-    if (!k || !MODELS[k]) return snack("Aplikacja wznowiła działanie po błędzie");
-    localStorage.setItem("wy:big:" + k, "1");
-    localStorage.removeItem("wy:ok:" + k);
-    const down = k === "turbo" ? "small" : "base";
-    if (cfg.model === k) { cfg.model = down; saveCfg(); }
-    ask(`Model „${MODELS[k].name}” jest za duży`, `Telefonowi zabrakło pamięci przy jego wczytywaniu. Wróciłem do modelu „${MODELS[cfg.model].name}”. Nagrania i tekst są bezpieczne.`, "OK", true);
+    noAuto = true;
+    // który model był za duży: zapisany znacznik, a bez niego – wybrany, jeśli nie jest najmniejszy
+    const bad = MODELS[k] ? k : cfg.model !== "base" ? cfg.model : "";
+    if (!bad) return snack("Aplikacja wznowiła działanie po błędzie");
+    localStorage.setItem("wy:big:" + bad, "1");
+    localStorage.removeItem("wy:ok:" + bad);
+    if (cfg.model === bad || +m[1] >= 2) { cfg.model = bad === "turbo" && +m[1] < 2 ? "small" : "base"; saveCfg(); }
+    ask(`Model „${MODELS[bad].name}” jest za duży`, `Telefonowi zabrakło pamięci przy jego wczytywaniu. Wybrany jest teraz model „${MODELS[cfg.model].name}”. Nagrania i tekst są bezpieczne – rozpoznawanie wznowisz przyciskiem.`, "OK", true);
+  }
+
+  // raport błędu z części Androida (z poprzedniego uruchomienia)
+  function crashReport() {
+    const t = A.crashLog();
+    if (!t) return;
+    ask("Wcześniej wystąpił błąd", "Skopiuj raport i wklej go w rozmowie z Claude – pomoże znaleźć przyczynę.", "Kopiuj raport", true).then((ok) => {
+      if (ok) { A.copyText(t); snack("Skopiowano raport błędu"); }
+    });
   }
 
   // 1.1: duży model w wersji 4-bitowej – usuń pliki poprzedniej (fp16, ponad 1 GB), jeśli zostały
@@ -793,7 +812,8 @@
 
   async function init() {
     applyTheme();
-    afterCrash();
+    try { afterCrash(); } catch (e) { console.error(e); }
+    try { crashReport(); } catch (e) { console.error(e); }
     migrate().catch(() => {});
     for (const L of (await tx("readonly", (o) => o.getAll())) || []) lecs.set(L.id, L);
     const st = state();

@@ -4,6 +4,7 @@ import android.Manifest;
 import android.app.Activity;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.content.SharedPreferences;
 import android.content.res.Configuration;
 import android.graphics.Color;
 import android.net.Uri;
@@ -26,6 +27,10 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
 import java.io.ByteArrayInputStream;
+import java.io.File;
+import java.io.FileWriter;
+import java.io.PrintWriter;
+import java.io.StringWriter;
 import java.io.InputStream;
 import java.util.HashMap;
 import java.util.Map;
@@ -36,9 +41,27 @@ public class MainActivity extends Activity {
     Bridge bridge;
     int insetTop, insetBottom;
 
+    /** Zapis błędów do pliku crash.txt – strona pokaże raport przy następnym uruchomieniu. */
+    static void log(File dir, String text) {
+        try (FileWriter f = new FileWriter(new File(dir, "crash.txt"), true)) {
+            f.write(new java.util.Date() + " · Android " + Build.VERSION.RELEASE + " · " + Build.MANUFACTURER + " " + Build.MODEL + "\n" + text + "\n\n");
+        } catch (Exception ignored) { }
+    }
+
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
+        final File dir = getFilesDir();
+        final Thread.UncaughtExceptionHandler prev = Thread.getDefaultUncaughtExceptionHandler();
+        Thread.setDefaultUncaughtExceptionHandler(new Thread.UncaughtExceptionHandler() {
+            @Override
+            public void uncaughtException(Thread t, Throwable e) {
+                StringWriter sw = new StringWriter();
+                e.printStackTrace(new PrintWriter(sw));
+                log(dir, "Wątek " + t.getName() + ":\n" + sw);
+                if (prev != null) prev.uncaughtException(t, e);
+            }
+        });
         Window w = getWindow();
         w.setStatusBarColor(Color.TRANSPARENT);
         w.setNavigationBarColor(Color.TRANSPARENT);
@@ -51,8 +74,8 @@ public class MainActivity extends Activity {
                     | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION);
         }
 
-        bars();
         createWeb("");
+        bars();
     }
 
     /** Tworzy WebView ze stroną aplikacji; query = np. "?crash=1" po awarii procesu strony. */
@@ -200,12 +223,17 @@ public class MainActivity extends Activity {
         @Override
         public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) {
             Log.w("Wyklady", "renderer gone, crash=" + d.didCrash());
+            // licznik awarii w krótkim czasie: strona po kolejnej awarii nie wczytuje niczego sama
+            SharedPreferences sp = getSharedPreferences("wy", MODE_PRIVATE);
+            long now = System.currentTimeMillis();
+            int n = now - sp.getLong("goneAt", 0) < 180000 ? sp.getInt("goneN", 0) + 1 : 1;
+            sp.edit().putLong("goneAt", now).putInt("goneN", n).commit();
             if (web == v) {
                 ViewGroup p = (ViewGroup) v.getParent();
                 if (p != null) p.removeView(v);
                 v.destroy();
                 web = null;
-                createWeb("?crash=1");
+                createWeb("?crash=" + n);
             }
             return true;
         }

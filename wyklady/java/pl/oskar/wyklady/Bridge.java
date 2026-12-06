@@ -65,6 +65,41 @@ public class Bridge {
         return sb.append('}').toString();
     }
 
+    // ---------- trwałe znaczniki (zapis natychmiastowy, przetrwa awarię strony) ----------
+
+    @JavascriptInterface
+    public String prefGet(String k) {
+        return a.getSharedPreferences("wy", MainActivity.MODE_PRIVATE).getString("js:" + k, "");
+    }
+
+    @JavascriptInterface
+    public void prefSet(String k, String v) {
+        a.getSharedPreferences("wy", MainActivity.MODE_PRIVATE).edit().putString("js:" + k, v).commit();
+    }
+
+    /** Raport z poprzedniej awarii (i usuwa go). */
+    @JavascriptInterface
+    public String crashLog() {
+        File f = new File(a.getFilesDir(), "crash.txt");
+        if (!f.exists()) return "";
+        try {
+            byte[] b = new byte[(int) Math.min(f.length(), 20000)];
+            try (FileInputStream in = new FileInputStream(f)) {
+                int n = in.read(b);
+                f.delete();
+                return n > 0 ? new String(b, 0, n, "UTF-8") : "";
+            }
+        } catch (Exception e) {
+            return "";
+        }
+    }
+
+    @JavascriptInterface
+    public void copyText(String t) {
+        android.content.ClipboardManager cm = (android.content.ClipboardManager) a.getSystemService(MainActivity.CLIPBOARD_SERVICE);
+        cm.setPrimaryClip(android.content.ClipData.newPlainText("Wykłady", t));
+    }
+
     /** Pamięć RAM telefonu w MB (duży model potrzebuje jej dużo). */
     @JavascriptInterface
     public double ramMB() {
