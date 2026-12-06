@@ -1,7 +1,12 @@
 // Transkrypcja na urządzeniu: Whisper (transformers.js) w osobnym wątku.
-import { pipeline, env, Tensor } from "https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/dist/transformers.min.js";
+import { pipeline, env, Tensor } from "./lib/transformers.min.js";
 
 env.allowLocalModels = false;
+// silnik ONNX z plików aplikacji (bez pobierania z internetu)
+env.backends.onnx.wasm.wasmPaths = {
+  mjs: new URL("lib/ort/ort-wasm-simd-threaded.asyncify.mjs", location.href).href,
+  wasm: new URL("lib/ort/ort-wasm-simd-threaded.asyncify.wasm", location.href).href,
+};
 
 let asr = null;
 let loaded = "";

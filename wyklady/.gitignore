@@ -1,0 +1,5 @@
+build/
+signing/
+www/lib/transformers.min.js
+www/lib/ort/
+*.apk
