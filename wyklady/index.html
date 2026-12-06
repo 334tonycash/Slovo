@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wykłady</title>
+<meta name="description" content="Nagrywanie wykładów z transkrypcją na urządzeniu i eksportem do PDF.">
+<meta name="theme-color" content="#f5f2ec">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Wykłady">
+<style>
+@font-face{font-family:"PT";src:url(lib/PT_Sans-Web-Regular.ttf);font-weight:400}
+@font-face{font-family:"PT";src:url(lib/PT_Sans-Web-Bold.ttf);font-weight:700}
+:root{--bg:#f5f2ec;--card:#fffdf9;--ink:#1c1b19;--mut:#76716a;--line:#e3ddd2;--red:#c8372d;--redd:#a92b22;--ok:#3d7a4a}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "PT",system-ui,sans-serif}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,[contenteditable]:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#app{max-width:720px;margin:0 auto;padding:max(12px,env(safe-area-inset-top)) 20px calc(40px + env(safe-area-inset-bottom))}
+.top{display:flex;align-items:center;gap:8px;min-height:56px}
+.top h1{flex:1;margin:0;font-size:26px;line-height:1.2;letter-spacing:-.01em}
+.ttl{font-size:22px!important;padding:4px 6px;margin-left:-6px!important;border-radius:6px}
+.ttl:focus{background:var(--card);outline:1px solid var(--line)}
+.ib{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;color:var(--mut)}
+.ib:hover{background:var(--line);color:var(--ink)}
+h2{font-size:13px;font-weight:700;color:var(--mut);margin:28px 0 8px;letter-spacing:.02em}
+.hero{padding:28px 0 8px;text-align:center}
+.recbig{display:inline-flex;flex-direction:column;align-items:center;gap:14px;font-weight:700;font-size:18px}
+.recbig svg{width:96px;height:96px;padding:28px;border-radius:50%;background:var(--red);color:#fff;stroke-width:1.6;box-shadow:0 6px 18px rgba(200,55,45,.28);transition:transform .15s,background .15s}
+.recbig:hover svg{background:var(--redd)}
+.recbig:active svg{transform:scale(.96)}
+.langs{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:26px 0 4px}
+.langs button{padding:7px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-size:15px}
+.langs [aria-checked=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.mline{font-size:14px;color:var(--mut);margin:14px 0 0}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--line);margin-right:7px;vertical-align:1px}
+.dot.ok{background:var(--ok)}.dot.err{background:var(--red)}
+.dot.load{background:var(--mut);animation:bl 1s infinite alternate}
+@keyframes bl{to{opacity:.25}}
+.link{color:var(--ink);text-decoration:underline;text-underline-offset:3px;font-size:14px;margin-top:6px;padding:6px}
+.list{margin-top:18px}
+.item{display:block;width:100%;text-align:left;padding:14px 16px;margin-bottom:8px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.item:hover{border-color:#cfc7b9}
+.it{display:block;font-weight:700}
+.im{display:block;font-size:14px;color:var(--mut)}
+.red{color:var(--red)}
+.empty{color:var(--mut);font-size:15px;text-align:center;margin:24px auto;max-width:420px}
+.meta{color:var(--mut);font-size:14px;margin:0 0 4px}
+.recbar{margin:16px 0 8px;padding:20px;background:var(--card);border:1px solid var(--line);border-radius:16px;text-align:center}
+.clock{font-size:46px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1.1}
+.meter{height:4px;background:var(--line);border-radius:2px;margin:14px auto 18px;max-width:260px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--red);transform-origin:left;transform:scaleX(0);transition:transform .2s linear}
+.rbtns{display:flex;justify-content:center;gap:12px}
+.rb{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:99px;border:1px solid var(--line);font-weight:700}
+.rb.stop{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.rb.stop svg{fill:currentColor;width:16px;height:16px}
+.note{font-size:13px;color:var(--mut);margin:14px 0 0}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:15px}
+.btn:hover{border-color:#cfc7b9}
+.btn.main{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:700}
+.btn.del{color:var(--red);margin-left:auto}
+.btn:disabled{opacity:.5;cursor:progress}
+.qline{font-size:14px;color:var(--mut);min-height:1px;margin:10px 0 0}
+.trans{margin-top:14px}
+.seg{display:flex;gap:14px;margin:0 0 14px}
+.seg time{flex:none;width:44px;padding-top:3px;font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums;text-align:right}
+.seg .tx{flex:1;min-width:0;border-radius:6px;padding:0 4px;margin:0 -4px}
+.seg .tx:focus{background:var(--card);outline:1px solid var(--line)}
+.wait{color:var(--mut);font-style:italic}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.opt[aria-checked=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.opt .sz{color:var(--mut);font-size:14px}
+.opt small,.sw small{display:block;color:var(--mut);font-size:14px;line-height:1.4;margin-top:2px}
+.sw{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.sw input{width:20px;height:20px;margin:3px 0 0;accent-color:var(--ink)}
+.info{padding-left:18px;color:var(--mut);font-size:14px;margin:28px 0 0}
+.info li{margin-bottom:6px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script src="app.js"></script>
+</body>
+</html>
