@@ -77,6 +77,9 @@ function detectDevice(){const mm=q=>{try{return matchMedia(q).matches}catch(e){r
 function applyDevice(){const r=document.documentElement,d=detectDevice();
   r.dataset.dev=d;r.dataset.orient=innerWidth>innerHeight?"land":"port";r.dataset.input=matchMedia("(hover:hover) and (pointer:fine)").matches?"mouse":"touch";DEV=d}
 let DEV="phone";
+/* wysokość okna z rzeczywistego rozmiaru (100vh/100dvh na Androidzie nie nadąża za chowaniem pasków systemowych) */
+function appH(){const h=innerHeight;if(h>0)document.documentElement.style.setProperty("--app-h",h+"px")}
+{let t=0;const f=()=>{appH();clearTimeout(t);t=setTimeout(appH,350)};addEventListener("resize",f);addEventListener("orientationchange",f);document.addEventListener("fullscreenchange",f);document.addEventListener("visibilitychange",()=>{if(!document.hidden)f()})}
 addEventListener("resize",()=>{const o=DEV;applyDevice();if(o!==DEV&&VIEW==="home"&&OL)orbit(OL.lv,OL.gi,OL.si)});
 /* 8.4: tło – obraz pod menu (albo na wszystkich ekranach), plamy, ruch, przyciemnienie; kółka szklane */
 const BG_DIR="bg/";
@@ -411,7 +414,7 @@ function goBack(){history.length>1?history.back():(location.hash="")}
    EKRAN TEMATÓW – tylko tematy (postęp/numery do włączenia w Ustawieniach)
    ====================================================================== */
 const GROUPS=["Studia eurazjatyckie","Rosjoznawstwo","Gramatyka"];
-const VERSION="10.3";
+const VERSION="10.4";
 function greeting(){const h=new Date().getHours();return h>=5&&h<18?"Добрый день":"Добрый вечер"}
 /* ---------- Menu główne: kółka na orbicie ----------
    poziom 0: „Начать”; 1: Studia / Nauka / Moje pliki (#o); 2: sekcja (#o/S, #o/N); 3: tematy kierunku (#o/<nr>); 4: podgrupa (#o/<nr>/<nr>). */
@@ -3580,7 +3583,7 @@ function smSkip(t){if(!t||!t.closest)return true;
   /* element z własnym przewijaniem w pionie – zostaje zwykłe przewijanie */
   for(let n=t;n&&n!==document.body&&n!==document.documentElement;n=n.parentElement){const cs=getComputedStyle(n);
     if(/(auto|scroll)/.test(cs.overflowY)&&n.scrollHeight>n.clientHeight+2)return true}
-  return smMax()<4}
+  return smMax()<12}
 function smSetOff(o){SM.off=o;const el=smTarget();if(!el)return;el.style.transform=o?`translate3d(0,${o.toFixed(1)}px,0)`:"";el.style.willChange=o?"transform":""}
 /* gumka: im dalej, tym mocniejszy opór; połowa efektu systemowego */
 const smBand=x=>{const h=innerHeight;return Math.sign(x)*(1-1/(Math.abs(x)*.55/h+1))*h*.35};

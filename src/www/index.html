@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=3, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>Slovo</title>
-<script>try{var s0=JSON.parse(localStorage.getItem("settings")||"{}"),t0=s0.theme||"system";if(t0==="system")t0=window.AndroidApp&&AndroidApp.isNight?(AndroidApp.isNight()?"dark":"light"):(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");if(t0==="light"||t0==="dark")document.documentElement.setAttribute("data-theme",t0);if(s0.ldBar)document.documentElement.classList.add("ldbar")}catch(e){}</script>
+<script>try{var s0=JSON.parse(localStorage.getItem("settings")||"{}"),t0=s0.theme||"system";if(t0==="system")t0=window.AndroidApp&&AndroidApp.isNight?(AndroidApp.isNight()?"dark":"light"):(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");if(t0==="light"||t0==="dark")document.documentElement.setAttribute("data-theme",t0);if(s0.ldBar)document.documentElement.classList.add("ldbar")}catch(e){}document.documentElement.style.setProperty("--app-h",innerHeight+"px")</script>
 <style>@font-face{font-family:"PT Sans";src:url(fonts/PT_Sans-Web-Regular.ttf);font-weight:400;font-display:swap}
 @font-face{font-family:"PT Sans";src:url(fonts/PT_Sans-Web-Bold.ttf);font-weight:700;font-display:swap}
 @font-face{font-family:"Marck Script";src:url(fonts/MarckScript-Regular.ttf);font-display:block}
@@ -22,7 +22,8 @@
 }
 *{box-sizing:border-box}
 html{font-size:calc(16px * var(--ts) * var(--tb));-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{margin:0;min-height:100vh;color:var(--ink);line-height:1.5;-webkit-tap-highlight-color:transparent}
+html,body{overscroll-behavior-y:none}
+body{margin:0;min-height:var(--app-h,100vh);color:var(--ink);line-height:1.5;-webkit-tap-highlight-color:transparent}
 body.locked{overflow:hidden}
 [hidden]{display:none!important}
 button,input{font:inherit;color:inherit}
@@ -534,7 +535,7 @@ to{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){
 .resume{animation:none}
 }
-.home3{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;position:relative;overflow:hidden}
+.home3{display:flex;flex-direction:column;min-height:var(--app-h,100dvh);position:relative;overflow:hidden}
 .h3head{display:flex;padding:calc(var(--s3) + env(safe-area-inset-top,0px)) var(--s3) 0}
 .h3main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--s4);padding:var(--s2) var(--s3)}
 .stage{position:relative;flex:none}
@@ -1538,7 +1539,7 @@ to{transform:translate3d(3%,-2%,0) rotate(4deg)}
 @media (prefers-reduced-motion:reduce){
 .plus1,.tix.playing .n::before{animation:none}
 }
-#fiszki:not([hidden]){display:flex;flex-direction:column;min-height:calc(100dvh - var(--bar-h) - var(--nav-h) - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 72px)}
+#fiszki:not([hidden]){display:flex;flex-direction:column;min-height:calc(var(--app-h,100dvh) - var(--bar-h) - var(--nav-h) - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 72px)}
 #fiszki .card{flex:1 1 auto;min-height:min(34vh,320px)}
 #fiszki .judge{margin-top:26px}
 #fiszki .fsess{margin:20px 0 6px}
@@ -1589,7 +1590,7 @@ to{transform:translate3d(3%,-2%,0) rotate(4deg)}
 [data-dev="tablet"][data-orient="land"] .tabnav .tabs{flex-direction:column;gap:var(--s2);padding:var(--s3) 0}
 [data-dev="tablet"][data-orient="land"] .tab{flex:0 0 auto;min-height:72px}
 [data-dev="tablet"][data-orient="land"] .content{padding-bottom:calc(var(--s6) + env(safe-area-inset-bottom,0px))}
-[data-dev="tablet"][data-orient="land"] #fiszki:not([hidden]){min-height:calc(100dvh - var(--bar-h) - 72px)}
+[data-dev="tablet"][data-orient="land"] #fiszki:not([hidden]){min-height:calc(var(--app-h,100dvh) - var(--bar-h) - 72px)}
 :root[data-dev="desktop"]{--tb:1;--gutter:32px}
 [data-dev="desktop"] .wrap{max-width:60rem}
 [data-dev="desktop"] .screen.scr-topic{padding-left:104px}
@@ -1597,7 +1598,7 @@ to{transform:translate3d(3%,-2%,0) rotate(4deg)}
 [data-dev="desktop"] .tabnav .tabs{flex-direction:column;gap:var(--s2);padding:var(--s3) 0}
 [data-dev="desktop"] .tab{flex:0 0 auto;min-height:72px}
 [data-dev="desktop"] .content{padding-bottom:var(--s6)}
-[data-dev="desktop"] #fiszki:not([hidden]){min-height:calc(100dvh - var(--bar-h) - 72px)}
+[data-dev="desktop"] #fiszki:not([hidden]){min-height:calc(var(--app-h,100dvh) - var(--bar-h) - 72px)}
 [data-dev="desktop"] #fiszki .card{max-width:44rem;margin-left:auto;margin-right:auto;width:100%}
 [data-dev="desktop"] .kbdhint{display:block}
 [data-dev="desktop"] .dygrid{grid-template-columns:repeat(4,1fr)}
@@ -1680,7 +1681,6 @@ body.fzlock #fiszki .fprog2{padding-top:12px;margin-bottom:14px}
 #fiszki .fsess b{font-size:1.25rem}
 #fiszki .fsess small{font-size:.8125rem}
 }
-html.smscroll,html.smscroll body{overscroll-behavior-y:none}
 /* bez pasków przewijania jak na stronach internetowych – przewija się palcem, kółkiem i klawiaturą */
 *{scrollbar-width:none}
 ::-webkit-scrollbar{display:none;width:0;height:0}
