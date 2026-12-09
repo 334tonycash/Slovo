@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=3, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>Slovo</title>
-<script>try{var s0=JSON.parse(localStorage.getItem("settings")||"{}"),t0=s0.theme||"system";if(t0==="system")t0=window.AndroidApp&&AndroidApp.isNight?(AndroidApp.isNight()?"dark":"light"):(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");if(t0==="light"||t0==="dark")document.documentElement.setAttribute("data-theme",t0);if(s0.ldBar)document.documentElement.classList.add("ldbar")}catch(e){}document.documentElement.style.setProperty("--app-h",innerHeight+"px")</script>
+<script>try{var s0=JSON.parse(localStorage.getItem("settings")||"{}"),t0=s0.theme||"system";if(t0==="system")t0=window.AndroidApp&&AndroidApp.isNight?(AndroidApp.isNight()?"dark":"light"):(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");if(t0==="light"||t0==="dark")document.documentElement.setAttribute("data-theme",t0);if(s0.ldBar)document.documentElement.classList.add("ldbar")}catch(e){}</script>
 <style>@font-face{font-family:"PT Sans";src:url(fonts/PT_Sans-Web-Regular.ttf);font-weight:400;font-display:swap}
 @font-face{font-family:"PT Sans";src:url(fonts/PT_Sans-Web-Bold.ttf);font-weight:700;font-display:swap}
 @font-face{font-family:"Marck Script";src:url(fonts/MarckScript-Regular.ttf);font-display:block}
@@ -23,6 +23,7 @@
 *{box-sizing:border-box}
 html{font-size:calc(16px * var(--ts) * var(--tb));-webkit-text-size-adjust:100%;text-size-adjust:100%}
 html,body{overscroll-behavior-y:none}
+#vhp{position:fixed;left:0;top:0;bottom:0;width:0;visibility:hidden;pointer-events:none}
 body{margin:0;min-height:var(--app-h,100vh);color:var(--ink);line-height:1.5;-webkit-tap-highlight-color:transparent}
 body.locked{overflow:hidden}
 [hidden]{display:none!important}
