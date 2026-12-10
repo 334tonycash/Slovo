@@ -50,7 +50,7 @@ function highlight(text,q){
 
 /* ---------- Ustawienia ---------- */
 /* domyślne ustawienia po instalacji (8.42: zestaw Oskara z 28.11.2026, bez zdjęcia tła) */
-const DEFAULTS={"voice":"piper","pvoice":"dmitri","aiTr":true,"aiWhy":true,"nfDone":"ok","odmKind":"std","odmSteps":"case","odmCases":"all","odmC1":true,"odmC2":true,"odmC3":true,"odmC4":true,"odmC5":true,"ntSound":"dzwonek","ntProv":true,"ntFact":true,"ntAkt":true,"dateLang":"ru","dateNum":"both","hz":"max","bg":"tram","bgWhere":"start","bgDim":"h","bgBlur":"s","histDays":"30","calDays":"30","notif":true,"ntOn1":true,"ntOn2":true,"ntOn3":true,"ntT1":"08:00","ntT2":"14:00","ntT3":"20:00","ntWeather":true,"ntWord":true,"flip":"flip","theme":"dark","textSize":"s","accents":true,"ttsRate":"n","exKbd":true,"fquiz":false,"ansMode":"click","pickMode":"form","showTyping":true,"ldBar":false,"showDykt":true,"showDaily":true,"umiem":false,"games":false,"txTasks":false,"ctxCard":false,"exam":false,"examLen":"30","exRule":true,"exSelf":true,"drillOn":true,"tileFakes":true,"slMode":"pen","hwStyle":"adult","hwTrace":true,"hwCopy":true,"hwMem":true,"hwSize":"m","hwPaper":"lines","hwSave":true,"hwKSize":"m","hwKFull":true,"hwKGuard":true,"lkPrep":"topic","lkLong":"first","sound":true,"haptics":true,"celebrate":true,"showStreak":true,"odmMode":"click","odmLevel":"hard","streakFisz":true,"streakOdm":true,"streakNews":true,"streakSluch":false,"v60":true,"dailyN":"25","newsN":"3","srcMeduza":true,"srcSwoboda":true,"showFiles":true,"showStudia":true,"showNauka":true,"showGram":true,"offDays":"7","showBadges":true,"goalC":"20","goalR":"1","goalW":"1","v29":true,"v31":true,"v41":true,"v51":true,"v511":true,"order1":["files","sec:N","sec:S"],"v612":true,"v616":true};
+const DEFAULTS={"odmPl":false,"voice":"piper","pvoice":"dmitri","aiTr":true,"aiWhy":true,"nfDone":"ok","odmKind":"std","odmSteps":"case","odmCases":"all","odmC1":true,"odmC2":true,"odmC3":true,"odmC4":true,"odmC5":true,"ntSound":"dzwonek","ntProv":true,"ntFact":true,"ntAkt":true,"dateLang":"ru","dateNum":"both","hz":"max","bg":"tram","bgWhere":"start","bgDim":"h","bgBlur":"s","histDays":"30","calDays":"30","notif":true,"ntOn1":true,"ntOn2":true,"ntOn3":true,"ntT1":"08:00","ntT2":"14:00","ntT3":"20:00","ntWeather":true,"ntWord":true,"flip":"flip","theme":"dark","textSize":"s","accents":true,"ttsRate":"n","exKbd":true,"fquiz":false,"ansMode":"click","pickMode":"form","showTyping":true,"ldBar":false,"showDykt":true,"showDaily":true,"umiem":false,"games":false,"txTasks":false,"ctxCard":false,"exam":false,"examLen":"30","exRule":true,"exSelf":true,"drillOn":true,"tileFakes":true,"slMode":"pen","hwStyle":"adult","hwTrace":true,"hwCopy":true,"hwMem":true,"hwSize":"m","hwPaper":"lines","hwSave":true,"hwKSize":"m","hwKFull":true,"hwKGuard":true,"lkPrep":"topic","lkLong":"first","sound":true,"haptics":true,"celebrate":true,"showStreak":true,"odmMode":"click","odmLevel":"hard","streakFisz":true,"streakOdm":true,"streakNews":true,"streakSluch":false,"v60":true,"dailyN":"25","newsN":"3","srcMeduza":true,"srcSwoboda":true,"showFiles":true,"showStudia":true,"showNauka":true,"showGram":true,"offDays":"7","showBadges":true,"goalC":"20","goalR":"1","goalW":"1","v29":true,"v31":true,"v41":true,"v51":true,"v511":true,"order1":["files","sec:N","sec:S"],"v612":true,"v616":true};
 let S=Object.assign({},DEFAULTS,store.get("settings",{}));
 /* migracje z wersji 2.9–5.27 usunięte w 7.6 – wszystkie urządzenia je przeszły */
 /* 6.0: czysty wygląd z projektu także w zainstalowanej aplikacji (postęp i pozostałe ustawienia zostają) */
@@ -416,7 +416,7 @@ function goBack(){history.length>1?history.back():(location.hash="")}
    EKRAN TEMATÓW – tylko tematy (postęp/numery do włączenia w Ustawieniach)
    ====================================================================== */
 const GROUPS=["Studia eurazjatyckie","Rosjoznawstwo","Gramatyka"];
-const VERSION="10.5";
+const VERSION="10.6";
 function greeting(){const h=new Date().getHours();return h>=5&&h<18?"Добрый день":"Добрый вечер"}
 /* ---------- Menu główne: kółka na orbicie ----------
    poziom 0: „Начать”; 1: Studia / Nauka / Moje pliki (#o); 2: sekcja (#o/S, #o/N); 3: tematy kierunku (#o/<nr>); 4: podgrupa (#o/<nr>/<nr>). */
@@ -982,6 +982,7 @@ const SETPAGES={
     {h:"Trening – przypadki",when:()=>S.odmKind==="train",items:[{r:"odmCases",o:[["all","Wszystkie wymieszane"],["pick","Wybrane"],["auto","Więcej tych, w których się mylisz","Liczone ze statystyk pod Odmianą dnia."]]}]},
     {h:"Trening – wybrane przypadki",when:()=>S.odmKind==="train"&&S.odmCases==="pick",hi:"Zaznacz co najmniej jeden. • Mianownika nie ma, bo to forma podstawowa.",items:["Dopełniacz","Celownik","Biernik","Narzędnik","Miejscownik"].map((l,i)=>({s:"odmC"+(i+1),l}))},
     {h:"Odmiana dnia – poziom",items:[{r:"odmLevel",o:[["easy","Łatwiejszy","Krótkie zdania, tylko liczba pojedyncza."],["hard","Trudniejszy","Dłuższe zdania, rzadsze przyimki (без, благодаря, на фоне…), liczba mnoga."]]}],f:"Po zmianie poziomu dostajesz nowe zdania na dziś."},
+    {h:"Odmiana dnia – tłumaczenie",hi:"Pod zdaniem jest zasłonięty pasek. Stuknij go, żeby zobaczyć całe zdanie po polsku.",items:[{s:"odmPl",l:"Zdanie po polsku"}]},
     {h:"Odmiana dnia – odpowiadanie",items:[{r:"odmMode",o:[["click","Klikam formę","Wybierasz poprawną formę spośród kilku."],["type","Wpisuję końcówki","Dopisujesz końcówki przymiotnika i rzeczownika."]]}]}]},
   dzn:{t:"Newsy dnia",ic:"text",c:"#FF3B30",up:"",groups:[
     {h:"Ile dziennie",items:[{r:"newsN",o:[["1","1"],["3","3"],["5","5"]]}],hi:"Tyle newsów przeczytasz (Newsy dnia) i wysłuchasz (Słuchanie dnia), żeby zaliczyć dzień."},
@@ -1013,8 +1014,8 @@ const SETPAGES={
     {h:"Kalendarz – jak daleko wstecz",items:[{r:"calDays",o:[["7","7 dni"],["14","14 dni"],["30","30 dni"],["60","60 dni"]]}],hi:"Kalendarz 📅 jest w karcie serii w „Na dziś” i na dole Newsów, Słuchania i Odmiany. • Sięga najwyżej tak daleko jak historia dni.",f:()=>calDays()<(+S.calDays||30)?`Teraz najwyżej ${calDays()} dni.`:""}]},
   gry:{t:"Gry",ic:"play",c:"#FF2D55",up:"",groups:[
     {h:"Gra: Imiesłowy",items:[{html:()=>gqSetRows("im")}]},
-    {h:"Gra: Rozkaz",items:[{html:()=>gqSetRows("rz")}],hi:"Zakres zadań wybierasz na ekranie gry. • Zadania od AI wymagają klucza (Asystent AI)."}],
-    acts:{gqs:b=>{const k=b.dataset.k,c=store.get("gq:"+k+":cfg",{})||{};if(b.dataset.f==="ai")c.ai=!gqCfg(k).ai;else c.mode=b.dataset.v;store.set("gq:"+k+":cfg",c);buzz(6);const y=scrollY;settingsView("gry");scrollTo(0,y)}}},
+    {h:"Gra: Rozkaz",items:[{html:()=>gqSetRows("rz")}],hi:"Zakres zadań wybierasz na ekranie gry. • Zdanie po polsku: pod rosyjskim zdaniem jest zasłonięty pasek, stuknij go, żeby zobaczyć tłumaczenie. • Zadania od AI wymagają klucza (Asystent AI)."}],
+    acts:{gqs:b=>{const k=b.dataset.k,c=store.get("gq:"+k+":cfg",{})||{};if(b.dataset.f==="ai")c.ai=!gqCfg(k).ai;else if(b.dataset.f==="pl")c.pl=!gqCfg(k).pl;else c.mode=b.dataset.v;store.set("gq:"+k+":cfg",c);buzz(6);const y=scrollY;settingsView("gry");scrollTo(0,y)}}},
   typ:{t:"Klawiatura",ic:"keyboard",c:"#30B0C7",up:"",groups:[
     {h:"Sprawdzanie",items:[{r:"typeStrict",o:[["0","Pobłażliwe","ё = е, wielkość liter bez znaczenia, interpunkcja wpisuje się sama."],["1","Ścisłe","Każdy znak musi się zgadzać."]]}]}]},
   pismo:{t:"Pismo ręczne",ic:"pen",c:"#00A6A0",up:"",groups:[
@@ -1073,6 +1074,7 @@ const SETPAGES={
 /* 8.57: ustawienia gier (te same co na ekranie gry) */
 function gqSetRows(k){const c=gqCfg(k);
   return [["click","Klikam odpowiedź"],["type","Wpisuję odpowiedź"]].map(([v,l])=>`<div class="irow" role="radio" tabindex="0" data-act="gqs" data-k="${k}" data-v="${v}" aria-checked="${c.mode===v}"><span class="lb">${l}</span>${icon("check","tick")}</div>`).join("")+
+    `<div class="irow static" data-act="gqs" data-k="${k}" data-f="pl"><span class="lb">Zdanie po polsku</span><span class="switch" role="switch" tabindex="0" aria-checked="${c.pl}" aria-label="Zdanie po polsku"><span class="tr"></span></span></div>`+
     `<div class="irow static" data-act="gqs" data-k="${k}" data-f="ai"><span class="lb">Zadania od AI</span><span class="switch" role="switch" tabindex="0" aria-checked="${c.ai}" aria-label="Zadania od AI"><span class="tr"></span></span></div>`}
 /* kolejność i widoczność kółek */
 function ordRows(k,names){const o=menuOrder(k,true);
@@ -3786,7 +3788,7 @@ function dyHist(el,day){el.onclick=null;el.innerHTML=`<p class="lsub">Wczytuję�
               gap=`<span class="odgap">…</span>`;opts=`<div class="kopts">${klShuf([it.ans,...cs],rng).map(o=>`<button type="button" class="kopt" lang="ru" data-ho="${i}" data-v="${esc(o)}">${esc(o)}</button>`).join("")}</div>`}
             else{gap=`<span class="odgap">…</span>`;opts=`<div class="hodin"><input class="rukin" data-hi="${i}" lang="ru" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Wpisz brakujące słowa"><button type="button" class="btn small" data-hc="${i}">Sprawdź</button></div>`}}
           return `<div class="ex odex ${an?an.ok?"ok":"bad":""}"><p class="q"><span class="n">${i+1}.</span><span lang="ru">${ruH(pre||"")}</span>${gap}<span lang="ru">${ruH(post||"")}</span></p>${opts}
-          <p class="odhint"><span lang="ru">${ruH(it.nom||"")}</span>${it.plw?" · "+esc(it.plw):""}${an?an.ok?(lt?" · dobrze, później":" · dobrze"):` · ${lt?"później – ":""}Twoja odpowiedź: <span lang="ru" class="hbad">${esc(an.v||"—")}</span>`:past?"":" · bez odpowiedzi"}</p>${it.pltr&&an?`<p class="odtr">${esc(it.pltr)}</p>`:""}</div>`}).join("")}</div>`:""}
+          <p class="odhint"><span lang="ru">${ruH(it.nom||"")}</span>${it.plw?" · "+esc(it.plw):""}${an?an.ok?(lt?" · dobrze, później":" · dobrze"):` · ${lt?"później – ":""}Twoja odpowiedź: <span lang="ru" class="hbad">${esc(an.v||"—")}</span>`:past?"":" · bez odpowiedzi"}</p>${(it.plq||it.pltr)&&an?`<p class="odtr">${esc(it.plq||it.pltr)}</p>`:""}</div>`}).join("")}</div>`:""}
       ${!cards.length&&tk.some(x=>x.k==="fiszki")?`<h3 class="dyh">Fiszki dnia</h3><p class="lsub">Zestaw z tego dnia się nie zapisał.</p>`:""}
       ${!od.length&&tk.some(x=>x.k==="odm")?`<h3 class="dyh">Odmiana dnia</h3><p class="lsub">Zestaw z tego dnia się nie zapisał.</p>`:""}
       ${!(r.news||[]).length&&!(r.sl||[]).length&&!cards.length&&!od.length&&!tk.length?`<p class="lsub">Tego dnia nie było zapisanych zadań.</p>`:""}
@@ -4034,6 +4036,31 @@ const OD_OK={тёплый:["комната","море","дом","письмо","
 const OD_NOT={новый:["брат","сестра","бабушка"],молодой:["бабушка"],любимый:["врач","журналист","преподаватель"]};
 const OD_FIT=(a,n)=>(!OD_OK[a]||OD_OK[a].includes(n))&&!(OD_NOT[a]||[]).includes(n);
 const OD_BAD=(n,tp)=>(tp.startsWith("Мы вышли из")&&["письмо","окно","книга","море","площадь","машина","платье","подарок","фильм","улица","озеро"].includes(n))||(tp.startsWith("Мы подошли к")&&["платье","фильм","подарок"].includes(n))||(tp.startsWith("Мы подошли к")&&["письмо","книга"].includes(n))||(tp.startsWith("Я доволен")&&["окно","море","площадь","здание"].includes(n));
+/* 10.6: polskie zdanie pod rosyjskim (pokazuje się po stuknięciu) – polskie przymiotniki i imiesłowy w przypadkach, szablony z data/grypl.js */
+const GPL=()=>window.ROSYJSKI_GPL||{N:{},T:{},PAST:{},PZ:[],RZ:{},AP:[],TR:{}};
+const PL_VIR=[["ący","ący"],["any","ani"],["ony","eni"],["ty","ci"],["ny","ni"],["ry","rzy"],["dy","dzi"],["ły","li"],["ki","cy"],["gi","dzy"],["ży","zi"],["wy","wi"],["y","i"]];
+function plAdj(a,g,c,pl){const hard=/y$/.test(a),b=hard?a.slice(0,-1):a,ne=hard?b+"e":a+"e",f=/[kg]i$/.test(a)?a.slice(0,-1):b;
+  if(pl){if(g==="mp"&&c===0){const v=PL_VIR.find(([e])=>a.endsWith(e));return v?a.slice(0,-v[0].length)+v[1]:a}return [ne,a+"ch",a+"m",g==="mp"?a+"ch":ne,a+"mi",a+"ch"][c]}
+  if(g==="f")return [f+"a",b+"ej",b+"ej",f+"ą",f+"ą",b+"ej"][c];
+  return [g==="n"?ne:a,b+"ego",b+"emu",g==="mp"?b+"ego":g==="n"?ne:a,a+"m",a+"m"][c]}
+/* fraza z imiesłowem: odmienia się pierwszy przymiotnik; „który …” dostaje rodzaj i liczbę rzeczownika */
+function plPhr(p,g,c,pl){const w=p.split(" ");
+  if(w[0]==="który"){const P=GPL().PAST,i=w.findIndex(x=>P[x]),k=pl?(g==="mp"?2:3):g==="f"?0:g==="n"?1:-1;
+    w[0]=pl?(g==="mp"?"którzy":"które"):g==="f"?"która":g==="n"?"które":"który";if(i>0&&k>=0)w[i]=P[w[i]].split(" ")[k];return w.join(" ")}
+  const i=w.findIndex(x=>x.length>2&&/[yi]$/.test(x));if(i>=0)w[i]=plAdj(w[i],g,c,pl);return w.join(" ")}
+const plG=n=>(GPL().N[n]||[])[0];
+const plN=(n,c,pl)=>{const x=GPL().N[n];return x?x[pl?2:1].split(" ")[c]:""};
+const plFix=s=>s.replace(/(^|[\s(])([zZ]) (?=[sSzZśŚźŹ][^aąeęioóuy\s])/g,"$1$2e ").replace(/(^|[\s(])([wW]) (?=[wWfF][^aąeęioóuy\s])/g,"$1$2e ").replace(/\s+([,.!?])/g,"$1").replace(/^\S/,x=>x.toUpperCase());
+/* {0}…{5} – polski przypadek frazy, {DO} – dokąd, {W} – gdzie (plac, ulica: na; morze, jezioro: nad) */
+function plFill(t,n,ph){if(!t)return "";const x=n==="море"||n==="озеро"?2:OD_NA.includes(n)?1:0;
+  return plFix(t.replace("{DO}",()=>x===2?"nad "+ph(3):x?"na "+ph(3):"do "+ph(1)).replace("{W}",()=>x===2?"Nad "+ph(4):x?"Na "+ph(5):"W "+ph(5)).replace(/\{(\d)\}/,(m,c)=>ph(+c)))}
+function odPl(a,n,tk,pl){const G=GPL(),[k,i]=tk.split(":"),t=(G.T[k]||[])[+i],g=plG(n);if(!t||!g||!OD_A[a])return "";
+  return plFill(t,n,c=>plAdj(OD_A[a][2],g,c,pl)+" "+plN(n,c,pl))}
+const PLV=new Set;
+const plVeil=t=>t?`<span class="plv${PLV.has(t)?" on":""}" role="button" tabindex="0" aria-expanded="${PLV.has(t)}" data-plv="${esc(t)}"><span class="plh">Pokaż po polsku</span><span class="plt">${esc(t)}</span></span>`:"";
+const plOpen=v=>{if(!v||v.classList.contains("on"))return;v.classList.add("on");v.setAttribute("aria-expanded","true");PLV.add(v.dataset.plv);buzz(4)};
+document.addEventListener("click",e=>{const v=e.target.closest&&e.target.closest(".plv");if(v)plOpen(v)});
+document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList&&e.target.classList.contains("plv")){e.preventDefault();plOpen(e.target)}});
 /* 8.45: które przypadki losować – null = wszystkie; want() = przypadek wylosowany wg błędów (tryb „więcej tych, w których się mylisz”) */
 function odPickT(T,rng,want){const c=want?want():null,L=c?T.filter(t=>t[0]===c):T;return L.length?L[Math.floor(rng()*L.length)]:null}
 function odSet(used,rng,want,max){rng=rng||Math.random;max=max||10;if(S.odmLevel!=="easy")return odSetHard(rng,used,want,max);used=used||new Set;const out=[],seen=new Set;let guard=0;
@@ -4042,7 +4069,7 @@ function odSet(used,rng,want,max){rng=rng||Math.random;max=max||10;if(S.odmLevel
     const key=n+tp[1];if(!OD_FIT(a,n))continue;if(seen.has(key)||seen.has(n)&&out.length<8||OD_BAD(n,tp[1]))continue;
     const uk=a+"|"+n+"|"+tp[1]+"|e";if(used.has(uk)&&guard<500)continue;seen.add(key);seen.add(n);
     const c=tp[0],forms=[0,1,2,3,4,5].map(k=>[odAdj(a,g,k,anim),OD_N[n][2+k]]);
-    out.push({uk,a,n,c,tpl:odFix(tp[1],forms[c].join(" ")),pltr:tp[2],forms,nom:forms[0].join(" "),ans:forms[c].join(" "),plw:OD_A[a][2]+" + "+OD_N[n][8]})}
+    out.push({uk,a,n,c,tpl:odFix(tp[1],forms[c].join(" ")),pltr:tp[2],plq:odPl(a,n,(anim?"P":"T")+":"+T.indexOf(tp),false),forms,nom:forms[0].join(" "),ans:forms[c].join(" "),plw:OD_A[a][2]+" + "+OD_N[n][8]})}
   return out}
 function odFix(tpl,ph){const v=/^[аеёиоуыэюя]/i.test(ph),cc=/^[сзшж][^аеёиоуыэюя]/i.test(ph);
   return tpl.replace(/(^|\s)([оО]) \{\}/,(m,a,o)=>a+(v?o+"б":o)+" {}").replace(/(^|\s)([сС]) \{\}/,(m,a,c)=>a+(cc?c+"о":c)+" {}")}
@@ -4056,7 +4083,7 @@ function odSetHard(rng,used,want,max){rng=rng||Math.random;used=used||new Set;ma
     const na=OD_NA.includes(n);let tpl=odFix(tp[1].replace("{в}",na?"на":"в").replace("{В}",na?"На":"В"),forms[c].join(" "));
     const uk=a+"|"+n+"|"+tp[1]+"|"+(pl?1:0);if(used.has(uk)&&guard<1300)continue;
     seen.add(key);seen.add(n);
-    out.push({uk,a,n,c,pl,tpl,pltr:tp[2],forms,nom:forms[0].join(" "),ans:forms[c].join(" "),plw:OD_A[a][2]+" + "+OD_N[n][8]+(pl?" (lm.)":"")})}
+    out.push({uk,a,n,c,pl,tpl,pltr:tp[2],plq:odPl(a,n,kind+":"+T.indexOf(tp),pl),forms,nom:forms[0].join(" "),ans:forms[c].join(" "),plw:OD_A[a][2]+" + "+OD_N[n][8]+(pl?" (lm.)":"")})}
   return out}
 const odStem=arr=>{let p=arr[0];arr.forEach(x=>{let i=0;while(i<p.length&&i<x.length&&p[i]===x[i])i++;p=p.slice(0,i)});return p};
 /* 8.20: zestaw Odmiany dnia powstaje od razu (nie dopiero po wejściu), więc każdy dzień ma go w historii/kalendarzu */
@@ -4116,7 +4143,7 @@ function dyOdm(el,X){const d=DAY(),C=X?X.cfg:S;let st=X?X.st:odmState();
       opts=`<div class="kopts">${all.map(o=>`<button type="button" class="kopt" lang="ru" data-i="${i}" data-v="${esc(o)}">${esc(o)}</button>`).join("")}</div>`}
     const showWhy=tr&&(r||k.c!=null&&!needR);/* przy pytaniu „Dlaczego?” powód jeszcze ukryty */
     return `<div class="ex odex${r?r.ok?" ok":" bad":""}${it.rv||it.rep?" odrep":""}" id="od${i}">${it.rep?`<p class="odtag">${icon("reset")}<span>Jeszcze raz</span></p>`:it.rv?`<p class="odtag">${icon("reset")}<span>Powtórka błędu</span></p>`:""}<p class="q"><span class="n">${i+1}.</span><span lang="ru">${ruH(pre)}</span>${gap}<span lang="ru">${ruH(post)}</span></p>
-      <p class="odhint">${esc(it.plw)}${r&&!tr?` · <b>${OD_CASE[it.c]}${it.pl?", lm.":""}</b>`:""}</p>${it.pltr?`<p class="odtr">${esc(it.pltr)}</p>`:""}
+      <p class="odhint">${esc(it.plw)}${r&&!tr?` · <b>${OD_CASE[it.c]}${it.pl?", lm.":""}</b>`:""}</p>${C.odmPl&&it.plq?plVeil(it.plq):""}
       ${showWhy?why(it,k):""}${r&&r.f===false&&r.v?`<p class="odyour">Twoja odpowiedź: <s lang="ru">${esc(r.v)}</s></p>`:""}
       ${opts}${type&&formNow?`<div class="acts"><button type="button" class="btn primary small" data-chk="${i}">Sprawdź</button><button type="button" class="btn text small" data-give="${i}">Pokaż</button></div>`:""}</div>`};
   const stats=()=>{if(!tr)return "";const S2=store.get("odm:stat",{}),C=S2.c||{},T2=S2.t||{};
@@ -4154,7 +4181,7 @@ function dyOdm(el,X){const d=DAY(),C=X?X.cfg:S;let st=X?X.st:odmState();
   draw()}
 /* ---------- 8.49: Odmiana bez końca (Nauka) ---------- */
 const ODX_K=["odmKind","odmSteps","odmCases","odmC1","odmC2","odmC3","odmC4","odmC5","odmLevel","odmMode"];
-function odxCfg(){const c=store.get("odx:cfg",{}),o={};ODX_K.forEach(k=>{o[k]=k in c?c[k]:S[k]});return o}
+function odxCfg(){const c=store.get("odx:cfg",{}),o={};ODX_K.forEach(k=>{o[k]=k in c?c[k]:S[k]});o.odmPl=!!c.odmPl;return o}
 const odxSig=c=>ODX_K.map(k=>String(c[k])).join(",");
 /* zdania układa ten sam generator co Odmiana dnia – na chwilę z ustawieniami gry */
 function odxGen(cfg,used){const keep={};ODX_K.forEach(k=>{keep[k]=S[k];S[k]=cfg[k]});
@@ -4179,11 +4206,13 @@ function odxMenu(el){const c=odxCfg(),st=store.get("odx:st",null),cont=st&&st.si
     ${c.odmKind==="train"?row("Kroki w zdaniu",seg("odmSteps",[["case","Przypadek → forma"],["reason","Przypadek → powód → forma"],["form","Tylko forma"]]))+
       row("Przypadki",seg("odmCases",[["all","Wszystkie"],["auto","Gdzie się mylę"],["pick","Wybrane"]])+(c.odmCases==="pick"?`<div class="chips oxc">${[1,2,3,4,5].map(k=>`<button type="button" class="chip" data-oc="${k}" aria-pressed="${c["odmC"+k]!==false}">${OD_CASE[k]}</button>`).join("")}</div>`:"")):""}
     ${row("Zdania",seg("odmLevel",[["easy","Łatwiejsze"],["hard","Trudniejsze"]]))}
-    ${row("Odpowiadanie",seg("odmMode",[["click","Klikam formę"],["type","Wpisuję końcówki"]]))}</div>
+    ${row("Odpowiadanie",seg("odmMode",[["click","Klikam formę"],["type","Wpisuję końcówki"]]))}
+    ${row("Tłumaczenie",`<div class="chips gqc"><button type="button" class="chip" id="oxpl" aria-pressed="${c.odmPl}">Zdanie po polsku</button></div>`)}</div>
     `;
   el.onclick=e=>{const b=e.target.closest("button");if(!b)return;const cf=store.get("odx:cfg",{}),set=(k,v)=>{const now=odxCfg();now[k]=v;store.set("odx:cfg",Object.assign(cf,now));buzz(6);const y=scrollY;odxMenu(el);scrollTo(0,y)};
     const sg=b.closest(".seg");if(sg&&b.dataset.v!=null){set(sg.id.slice(3),b.dataset.v);return}
     if(b.dataset.oc){const k="odmC"+b.dataset.oc,now=odxCfg();if(now[k]!==false&&[1,2,3,4,5].filter(x=>now["odmC"+x]!==false).length<2){toast("Zostaw co najmniej jeden przypadek","info");return}set(k,now[k]===false);return}
+    if(b.id==="oxpl"){set("odmPl",!c.odmPl);return}
     if(b.id==="oxnew"){store.del("odx:st");toast("Licznik gry wyzerowany","info");odxMenu(el);return}
     if(b.id==="oxgo"){buzz(8);hpush("odmiana/gra");route()}}}
 function odxGame(el){const cfg=odxCfg(),sig=odxSig(cfg);let st=store.get("odx:st",null);
@@ -4261,31 +4290,29 @@ const PH=[
 const PT_PERS=Object.keys(OD_N).filter(n=>OD_N[n][1]);
 const pick1=(a,r)=>a[Math.floor(r()*a.length)];
 /* zadanie: imiesłów w zdaniu (z szablonów Odmiany dnia) */
-function genPtSent(types,r){for(let guard=0;guard<300;guard++){
+function genPtSent(types,r,cat){for(let guard=0;guard<300;guard++){
   const ph=pick1(PH.filter(x=>types.includes(x[1])),r);if(!ph)return null;const [inf,type,nom,base,compl,ns,plp]=ph;
   const nouns=ns==="H"?PT_PERS:ns.split(" "),n=pick1(nouns,r),[g,anim]=OD_N[n],place=OD_PLACES.includes(n);
   const kind=anim?"h":place&&r()<.5?"p":"t",tp=pick1(OD_TH[kind],r);if(tp[4]&&!tp[4].includes(n))continue;if(tp[1].includes(n.slice(0,5)))continue;
-  const pl=!tp[3]&&r()<.4,c=tp[0],nf=pl?OD_PL[n].split(" ")[c]:OD_N[n][2+c],[ans]=pDecl(nom,g,c,anim,pl);
+  const pl=!tp[3]&&r()<.4,c=tp[0],nf=pl?OD_PL[n].split(" ")[c]:OD_N[n][2+c],[ans]=pDecl(nom,g,c,anim,pl),pg=plG(n);
+  const plq=plFill(GPL().T[kind][OD_TH[kind].indexOf(tp)],n,k=>{const x=plPhr(plp,pg,k,pl);return plN(n,k,pl)+(/^któr/.test(x)?", "+x+"\u0001":" "+x)}).replace(/\u0001(?=[.,!?…;:]|$)/g,"").replace(/\u0001/g,",");
   const na=OD_NA.includes(n);let tpl=odFix(tp[1].replace("{в}",na?"на":"в").replace("{В}",na?"На":"В"),nf);
   const i=tpl.indexOf("{}"),after=tpl.slice(i+2),end=/^\s*[.,!?…]/.test(after);
   const q=tpl.slice(0,i)+nf+", ("+inf+") ___ "+compl+(end?"":",")+after;
   const opts=[...new Set([ans,...[0,1,2,3,4,5].map(k=>pDecl(nom,g,k,anim,pl)[0]),pDecl(nom,g,c,anim,!pl)[0]])].slice(0,6);
   const alt=PH.find(x=>x[0]===inf&&x[1]!==type);if(alt)opts.push(pDecl(alt[2],g,c,anim,pl)[0]);
-  return {key:"g|"+type+"|"+inf+"|"+n+"|"+c+"|"+(pl?1:0)+"|"+tp[1].slice(0,12),type,cat:"wybor",gen:1,q,
-    sub:`Wstaw ${PT_L[type]} od „${inf}” – w przypadku, liczbie i rodzaju rzeczownika „${nf}”.`,
+  const fo=cat==="forma";
+  return {key:(fo?"f|":"g|")+type+"|"+inf+"|"+n+"|"+c+"|"+(pl?1:0)+"|"+tp[1].slice(0,12),type,cat:fo?"forma":"wybor",gen:1,q,plq,
+    sub:fo?`Utwórz ${PT_L[type]} od „${inf}” w formie pasującej do zdania.`:`Wstaw ${PT_L[type]} od „${inf}” – w przypadku, liczbie i rodzaju rzeczownika „${nf}”.`,
     K:{a:[ans],k:ans,pl:`${tp[2]} (… = ${OD_N[n][8]}${pl?", lm.":""} – ${plp})`,opts:[...new Set(opts)],
       why:[ptHow(type,inf,nom,base),ptAgree(nom,g,c,anim,pl,nf)]}}}
   return null}
-/* zadanie: forma imiesłowu od bezokolicznika w podanym przypadku (z list czasowników w tematach) */
-function genPtForm(types,r){const src={cter:"imczyn",cprz:"imczprz",bter:"imbter",bprz:"imbier",przys:"imprzys"},ok=types.filter(t=>src[t]);if(!ok.length)return null;
-  const type=pick1(ok,r),t=findTopic(src[type]),set=t&&t.exsets&&t.exsets[0];if(!set)return null;const it=pick1(set.items,r),nom=firstAlt(it.a[0]),inf=it.q;
-  const base=it.k?String(it.k).split(" → ")[0]:"";
-  if(type==="przys")return {key:"f|przys|"+inf,type,cat:"forma",gen:1,q:inf,sub:`Utwórz ${PT_L.przys}${it.pl?` (${it.pl})`:""}.`,K:{a:it.a.flatMap(alts),k:nom,pl:it.pl,why:[ptHow("przys",inf,nom,base)]}};
-  const nomOnly=r()<.25,g=pick1(["m","f","n"],r),c=nomOnly?0:Math.floor(r()*6),pl=!nomOnly&&r()<.35,anim=r()<.5;
-  const [ans]=pDecl(nom,nomOnly?"m":g,c,anim,pl),fl=nomOnly?"mianownik, lp., r. męski":gForm(g,c,anim,pl).replace(/\.$/,"");
-  const opts=[...new Set([ans,...[0,1,2,3,4,5].map(k=>pDecl(nom,g,k,anim,pl)[0]),pDecl(nom,g,c,anim,!pl)[0]])];
-  return {key:"f|"+type+"|"+inf+"|"+g+c+(pl?1:0),type,cat:"forma",gen:1,q:inf,sub:`Utwórz ${PT_L[type]} → ${fl}.`,
-    K:{a:[ans],k:ans,pl:it.pl,opts:opts.slice(0,6),why:[ptHow(type,inf,nom,base),nomOnly?"":ptAgree(nom,g,c,anim,pl,"")].filter(Boolean)}}}
+/* zadanie: forma imiesłowu od bezokolicznika – zawsze w zdaniu (przysłówkowy: zdania z grypl.js, pozostałe: jak „Wybór formy w zdaniu”) */
+function genPtForm(types,r){const ok=types.filter(t=>PT_L[t]);if(!ok.length)return null;const type=pick1(ok,r);
+  if(type!=="przys")return genPtSent([type],r,"forma");
+  const z=pick1(GPL().PZ,r);if(!z)return null;
+  return {key:"f|przys|"+z[0]+"|"+z[2].slice(0,14),type,cat:"forma",gen:1,q:z[2],plq:z[3],sub:`Utwórz ${PT_L.przys} od „${z[0]}”.`,
+    K:{a:[z[1]],k:z[1],pl:z[3],opts:[...new Set([z[1],...z[4].split(" ")])],why:[ptHow("przys",z[0],z[1],"")]}}}
 /* ---------- tryb rozkazujący ---------- */
 const RZ_WHY={v:(x,o)=>`Forma <b lang="ru">они ${esc(o)}</b> – po odcięciu końcówki temat kończy się na <b>samogłoskę</b> → <b>-й / -йте</b>.`,
   e:(x,o)=>`Forma <b lang="ru">они ${esc(o)}</b> – temat na <b>spółgłoskę</b>, a w formie <b>я</b> akcent pada na <b>końcówkę</b> → <b>-и / -ите</b>.`,
@@ -4293,11 +4320,12 @@ const RZ_WHY={v:(x,o)=>`Forma <b lang="ru">они ${esc(o)}</b> – po odcięciu
   x:x=>/ава/.test(x[0])?"Czasowniki na <b>-авать</b> tworzą rozkaz od bezokolicznika – <b>-ва-</b> zostaje: дава-ть → давай.":/^(пить|бить|лить|шить)$/.test(x[0])?"<b>пить, бить, лить, шить</b> mają w rozkazie <b>-ей</b>: пей, бей, лей, шей.":x[0]==="помнить"?"Po <b>dwóch spółgłoskach</b> zawsze <b>-и</b>, nawet gdy akcent pada na temat: по́мни.":"Forma <b>nieregularna</b> – trzeba ją zapamiętać."};
 const rzWhy=x=>{const o=String(x[1]).split(" (")[0].replace(/́/g,""),pl=s=>s.replace(/́/g,"");
   return [RZ_WHY[x[5]](x,o),`${/ся$/.test(x[0])?"Zwrotny: po samogłosce <b>-ся</b>, po spółgłosce <b>-сь</b>. ":""}<b>ты</b>: <b lang="ru">${esc(pl(x[2]))}</b>, <b>вы</b> (kilka osób albo grzecznie): <b lang="ru">${esc(pl(x[3]))}</b> = forma ты + <b>-те</b>.`]};
-function genRzForm(types,r){const V=window.ROSYJSKI_ROZKAZ||[];const ks=types.filter(t=>t==="ty"||t==="vy");if(!V.length||!ks.length)return null;
-  const x=pick1(V,r),k=pick1(ks,r),pl=s=>s.replace(/́/g,""),ans=pl(x[k==="ty"?2:3]),o=pl(String(x[1]).split(" (")[0]);
-  const t=pl(x[2]),oth=/и$/.test(t)?t.slice(0,-1)+"ь":/[ьй]$/.test(t)?t.slice(0,-1)+"и":t+"и";
-  return {key:"rf|"+x[0]+"|"+k,type:k,cat:"forma",gen:1,q:x[0]+" → "+(k==="ty"?"ты":"вы")+" ___",sub:`Utwórz tryb rozkazujący – forma na „${k==="ty"?"ты":"вы"}”${x[4]?` (${x[4]})`:""}.`,
-    K:{a:[ans],k:ans,pl:x[4],opts:[...new Set([ans,pl(x[k==="ty"?3:2]),k==="ty"?oth:oth+"те",x[0],o])],why:rzWhy(x)}}}
+function genRzForm(types,r){const V=window.ROSYJSKI_ROZKAZ||[],RZ=GPL().RZ;const ks=types.filter(t=>t==="ty"||t==="vy");if(!V.length||!ks.length)return null;
+  const x=pick1(V.filter(v=>RZ[v[0]]),r);if(!x)return null;const z=RZ[x[0]],k=pick1(ks,r),vy=k==="vy",pl=s=>s.replace(/́/g,""),ans=pl(x[vy?3:2]),o=pl(String(x[1]).split(" (")[0]);
+  const t=pl(x[2]),oth=/и$/.test(t)?t.slice(0,-1)+"ь":/[ьй]$/.test(t)?t.slice(0,-1)+"и":t+"и",lc=s=>s.charAt(0).toLowerCase()+s.slice(1),dot=s=>/[.!?]$/.test(s)?"":".";
+  const q=(vy?"Друзья, ":"Саша, ")+lc(z[0]).replace("___",`(${x[0]}) ___`)+dot(z[0]),plq=plFix((vy?"Przyjaciele, ":"Saszo, ")+lc(z[2]).replace("{}",vy?z[1].replace(/^(\S+)/,"$1cie"):z[1])+dot(z[2]));
+  return {key:"rf|"+x[0]+"|"+k,type:k,cat:"forma",gen:1,q,plq,sub:`Utwórz tryb rozkazujący – forma na „${vy?"вы":"ты"}”${x[4]?` (${x[4]})`:""}.`,
+    K:{a:[ans],k:ans,pl:plq,opts:[...new Set([ans,pl(x[vy?2:3]),vy?oth+"те":oth,x[0],o])],why:rzWhy(x)}}}
 /* pary aspektowe: [ndk, ты, вы, dk, ты, вы, dopełnienie, polski, ostrzeżenie OK, czynność powtarzalna OK, мы dk, он dk] */
 const AP=[["открывать","открывай","открывайте","открыть","открой","откройте","окно","otworzyć okno",0,1,"откроем","откроет"],["закрывать","закрывай","закрывайте","закрыть","закрой","закройте","дверь","zamknąć drzwi",0,1,"закроем","закроет"],
  ["читать","читай","читайте","прочитать","прочитай","прочитайте","этот текст","przeczytać ten tekst",0,1,"прочитаем","прочитает"],["писать","пиши","пишите","написать","напиши","напишите","письмо","napisać list",0,1,"напишем","напишет"],
@@ -4311,11 +4339,13 @@ const AP=[["открывать","открывай","открывайте","от�
  ["разбивать","разбивай","разбивайте","разбить","разбей","разбейте","чашку","stłuc filiżankę",1,0],["простужаться","простужайся","простужайтесь","простудиться","простудись","простудитесь","","przeziębić się",1,0]];
 function genRzSent(types,r){const ok=types.filter(t=>t==="asp"||t==="dav");if(!ok.length)return null;const type=pick1(ok,r);
   for(let guard=0;guard<50;guard++){const p=pick1(AP,r),vy=r()<.5,i=vy?2:1,ndk=p[i],pf=p[3+i],c=p[6]?" "+p[6]:"",who=vy?"вы":"ты";
+    const z=GPL().AP[AP.indexOf(p)]||["","","","",""],vf=s=>vy?s.replace(/^(\S+)/,"$1cie"):s,my=s=>s.replace(/^(\S+)/,"$1my"),ob=s=>s?" "+s:"";
     if(type==="asp"){const ctx=pick1([0,1,2,3],r);
       if((ctx===0||ctx===2)&&p[8])continue;if(ctx===2&&!p[9])continue;if(ctx===3&&!p[8])continue;
       const L=[[`Пожалуйста, ___${c}.`,pf,"Jednorazowa, konkretna prośba → aspekt <b>dokonany</b>."],[`Не ___${c}!`,ndk,"Zakaz (<b>не</b> + rozkaz: nie rób tego) → aspekt <b>niedokonany</b>."],
         [`___${c} каждый день.`,ndk,"Czynność powtarzana, ogólna rada → aspekt <b>niedokonany</b>."],[`Смотри${vy?"те":""}, не ___${c}!`,pf,"Ostrzeżenie (uważaj, żeby się nie stało) → <b>не</b> + aspekt <b>dokonany</b>."]][ctx];
-      return {key:"ra|"+p[0]+"|"+ctx+"|"+i,type:"asp",cat:"wybor",gen:1,q:L[0].replace("___",`(${p[0]} / ${p[3]}) ___`),sub:`Wybierz aspekt i utwórz rozkaz na „${who}”.`,
+      const plq=z[0]?plFix([`Proszę, ${vf(z[1])}${ob(z[3])}.`,`Nie ${vf(z[0])}${ob(z[4])}!`,`${vf(z[0])}${ob(z[3])} codziennie.`,`Uważaj${vy?"cie":""}, nie ${vf(z[1])}${ob(z[4])}!`][ctx]):"";
+      return {key:"ra|"+p[0]+"|"+ctx+"|"+i,type:"asp",cat:"wybor",gen:1,q:L[0].replace("___",`(${p[0]} / ${p[3]}) ___`),plq,sub:`Wybierz aspekt i utwórz rozkaz na „${who}”.`,
         K:{a:[L[1]],k:L[1],pl:p[7],opts:[p[1],p[2],p[4],p[5]],
           why:[L[2],`Pary: <b lang="ru">${esc(p[0])}</b> (ndk) → <b lang="ru">${esc(ndk)}</b>; <b lang="ru">${esc(p[3])}</b> (dk) → <b lang="ru">${esc(pf)}</b>. Na „${who}”: ${vy?"forma z <b>-те</b>":"forma bez -те"}.`]}}}
     if(!p[10])continue;const ctx=pick1([0,1,2],r);
@@ -4323,7 +4353,8 @@ function genRzSent(types,r){const ok=types.filter(t=>t==="asp"||t==="dav");if(!o
     const L=[[`Давайте ___${c}!`,p[10],`<b>Давайте</b> + forma <b>мы</b> czasownika <b>dokonanego</b> – zachęta do jednej konkretnej czynności: ${esc(p[3])} → мы ${esc(p[10])}.`,"Давайте + forma мы czasownika dokonanego (jedna czynność)"],
       [`Пусть он ___${c}.`,p[11],`<b>Пусть</b> + 3. osoba (он / она / они): niech zrobi = czas przyszły dokonany ${esc(p[3])} → он ${esc(p[11])}.`,"Пусть + forma он czasownika dokonanego"],
       [`Давайте ___${c} каждый день!`,p[0],`<b>Давайте</b> + <b>bezokolicznik niedokonany</b> – zachęta do czynności ogólnej, powtarzanej.`,"Давайте + bezokolicznik niedokonany (czynność powtarzana)"]][ctx];
-    return {key:"rd|"+p[0]+"|"+ctx,type:"dav",cat:"wybor",gen:1,q:L[0].replace("___",`(${p[0]} / ${p[3]}) ___`),sub:`Wstaw właściwą formę: ${L[3]}.`,
+    const plq=z[0]?plFix([`${my(z[1])}${ob(z[3])}!`,`Niech on ${z[2]}${ob(z[3])}.`,`${my(z[0])}${ob(z[3])} codziennie!`][ctx]):"";
+    return {key:"rd|"+p[0]+"|"+ctx,type:"dav",cat:"wybor",gen:1,q:L[0].replace("___",`(${p[0]} / ${p[3]}) ___`),plq,sub:`Wstaw właściwą formę: ${L[3]}.`,
       K:{a:[L[1]],k:L[1],pl:p[7],opts:[...new Set([p[10],p[11],p[0],p[3],p[4]])],why:[L[2]]}}}
   return null}
 /* jedno wygenerowane zadanie do gry; null – brak w wybranym zakresie */
@@ -4461,15 +4492,16 @@ const GQ={
 const GQ_SUB={ty:()=>"Utwórz tryb rozkazujący – forma na „ты”.",vy:()=>"Utwórz tryb rozkazujący – forma na „вы”.",asp:()=>"Wybierz aspekt w trybie rozkazującym.",dav:()=>"Wstaw давай / давайте / пусть albo właściwą formę czasownika.",
   krot:()=>"Forma pełna czy krótka? Przekształć słowo z nawiasu.",strb:()=>"Strona bierna – wstaw właściwą formę.",mix:()=>"Wstaw imiesłów w przypadku, liczbie i rodzaju rzeczownika."};
 function gqCfg(kind){const G=GQ[kind],c=store.get("gq:"+kind+":cfg",{});
-  return {cats:Array.isArray(c.cats)&&c.cats.length?c.cats:G.cats.map(x=>x[0]),types:Array.isArray(c.types)&&c.types.length?c.types:G.types.map(x=>x[0]),mode:c.mode==="type"?"type":c.mode==="click"?"click":(S.ansMode==="type"?"type":"click"),ai:!!c.ai}}
+  return {cats:Array.isArray(c.cats)&&c.cats.length?c.cats:G.cats.map(x=>x[0]),types:Array.isArray(c.types)&&c.types.length?c.types:G.types.map(x=>x[0]),mode:c.mode==="type"?"type":c.mode==="click"?"click":(S.ansMode==="type"?"type":"click"),ai:!!c.ai,pl:!!c.pl}}
 function gqPool(kind,cfg){const G=GQ[kind],out=[];
-  G.src.forEach(([id,si,cat,ty])=>{const t=findTopic(id),set=t&&t.exsets&&t.exsets[si];if(!set||!cfg.cats.includes(cat))return;const rules=((window.ROSYJSKI_REGULY||{})[id]||{}).sets||[];
+  G.src.forEach(([id,si,cat,ty])=>{const t=findTopic(id),set=t&&t.exsets&&t.exsets[si];if(!set||!cfg.cats.includes(cat)||cat==="forma")return;const rules=((window.ROSYJSKI_REGULY||{})[id]||{}).sets||[];
     set.items.forEach((g,i)=>{const type=typeof ty==="function"?ty(g.q):ty;if(!cfg.types.includes(type))return;
       const K={a:g.a.flatMap(alts),k:g.k||firstAlt(g.a[0]),pl:g.pl,free:!!set.free,rule:g.rule||set.rule||rules[si],opts:g.opts};
       if(cat==="forma"&&PT_L[type])K.why=[ptHow(type,g.q,firstAlt(g.a[0]),g.k?String(g.k).split(" → ")[0]:"")];
       if(cat==="forma"&&kind==="rz"){const x=(window.ROSYJSKI_ROZKAZ||[]).find(v=>v[0]===g.q.split(" →")[0]);if(x)K.why=rzWhy(x)}
       const sub=g.sub||(cat==="forma"&&PT_L[type]?"Utwórz "+PT_L[type]+" (mianownik, r. męski).":cat==="ktory"?(PT_L[type]?`Zamień „который” na ${PT_L[type]} – w przypadku, liczbie i rodzaju rzeczownika.`:"Zamień „который” na właściwy imiesłów – w przypadku, liczbie i rodzaju rzeczownika."):(GQ_SUB[type]?GQ_SUB[type](g.q):""));
-      out.push({key:id+"|"+si+"|"+i,type,cat,q:gqHint(g,type),sub,K})})});
+      const tr=GPL().TR[g.q]||(/___/.test(g.q)&&!/→/.test(g.q)&&/\s/.test(g.pl||"")?String(g.pl).replace(/\s*\([^)]*\)\s*$/,""):"");
+      out.push({key:id+"|"+si+"|"+i,type,cat,q:gqHint(g,type),plq:tr,sub,K})})});
   return out}
 /* 8.53: przy luce zawsze słowo do przekształcenia – pełna/krótka: forma podstawowa (r. m.), wybór aspektu: obie formy z karty */
 function mascNom(w){let sj="";if(/ся$/.test(w)){sj="ся";w=w.slice(0,-2)}const m=w.match(/(ыми|ими|ого|его|ому|ему|ая|яя|ое|ее|ые|ие|ую|юю|ой|ей|ым|им|ых|их|ый|ий)$/);if(!m)return null;if(m[1]==="ой")return w+sj;/* живой, плохой – akcentowane -ой */
@@ -4502,11 +4534,13 @@ function gqMenu(el,kind){const G=GQ[kind],c=gqCfg(kind),n=gqPool(kind,c).length,
       <div class="gsrow"><span class="gsl">Zakres</span>${chips("types",G.types)}</div>
       <div class="gsrow"><span class="gsl">Odpowiadanie</span>${segHTML("gq-mode",[["click","Klikam"],["type","Wpisuję"]],c.mode,"full")}</div>
       ${aiOn()?`<div class="gsrow"><span class="gsl">AI${infoBtn("Co kilka zadań – zdanie ułożone przez AI z wybranego zakresu. • AI przygotowuje zapas z wyprzedzeniem, więc grasz bez czekania. • Zadania od AI mogą zawierać błędy – są oznaczone.","Wyjaśnienie: AI")}</span><div class="chips gqc"><button type="button" class="chip" id="gqai" aria-pressed="${c.ai}">Zadania od AI</button></div></div>`:""}</div>
+      <div class="gsrow"><span class="gsl">Tłumaczenie</span><div class="chips gqc"><button type="button" class="chip" id="gqpl" aria-pressed="${c.pl}">Zdanie po polsku</button></div></div>
     <p class="gsnote">Zadania generowane bez końca${n?` + ${n} z kart z zajęć`:""}.</p>
     ${gqStatsHTML(kind)}${Object.keys(gqStat(kind)).length?`<div class="acts" style="justify-content:center"><button type="button" class="btn text small" id="gqreset">Wyzeruj wyniki</button></div>`:""}`;
   el.onclick=e=>{const b=e.target.closest("button");if(!b||b.disabled)return;const cf=gqCfg(kind),re=()=>{store.set("gq:"+kind+":cfg",cf);store.del("gq:"+kind+":ses");buzz(6);const y=scrollY;gqMenu(el,kind);scrollTo(0,y)};
     if(b.dataset.f){const f=b.dataset.f,v=b.dataset.v,on=cf[f].includes(v);if(on&&cf[f].length<2){toast("Zostaw co najmniej jedno","info");return}cf[f]=on?cf[f].filter(x=>x!==v):[...cf[f],v];re();return}
     if(b.closest("#gq-mode")&&b.dataset.v){cf.mode=b.dataset.v;re();return}
+    if(b.id==="gqpl"){cf.pl=!cf.pl;store.set("gq:"+kind+":cfg",cf);buzz(6);const y=scrollY;gqMenu(el,kind);scrollTo(0,y);return}
     if(b.id==="gqai"){cf.ai=!cf.ai;re();if(cf.ai)aiqFill(kind,cf);return}
     if(b.id==="gqreset"){confirmSheet("Wyzerować wyniki gry?","Statystyki tej gry zaczną się od zera.","Wyzeruj",()=>{store.del("gq:"+kind+":stat");store.del("gq:"+kind+":exam");gqMenu(el,kind)},true);return}
     if(b.id==="gqgo"){buzz(8);hpush((kind==="im"?"imgra":"rzgra")+"/gra");route();return}
@@ -4531,7 +4565,7 @@ function gqRun(el,kind,exam){const cfg=gqCfg(kind),pool=gqPool(kind,cfg),klik=cf
     :`<p class="lsub oxst"><span><b>${ses.n}</b> ${plural(ses.n,"zadanie","zadania","zadań")}</span><span class="g"><b>${ses.ok}</b> dobrze</span><span><b>${ses.streak}</b> z rzędu</span>${ses.pend.length?`<span><b>${ses.pend.length}</b> do poprawy</span>`:""}</p>`;
   const draw=()=>{cur=pick();done=false;seed++;const K=cur.K,id="gqx";K.m=klik?klModel(id+seed,K,cur.q):null;
     el.innerHTML=`${head()}<div class="ex${klik?" klik":""} gqex" id="${id}">${cur.rep?`<p class="odtag">${icon("reset")}<span>Powtórka błędu</span></p>`:""}${cur.sub?`<p class="gqsub">${esc(cur.sub)}</p>`:""}
-      <p class="q" lang="ru">${ruH(cur.q)}</p>
+      <p class="q" lang="ru">${ruH(cur.q)}</p>${cfg.pl?plVeil(cur.plq||(cur.ai&&/\s/.test(cur.K.pl||"")?cur.K.pl:"")):""}
       ${klik?klHTML(id,K.m):`<input id="in-${id}" class="rukin" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" lang="ru" enterkeyhint="done" placeholder="Wpisz po rosyjsku"${S.exKbd?' inputmode="none"':""}><div class="acts"><button type="button" class="btn primary" id="gqchk">${X?"Dalej":"Sprawdź"}</button>${X?"":`<button type="button" class="btn text" id="gqgive">Nie wiem</button>`}</div>`}
       <div class="fb" id="gqfb" hidden></div></div><div class="acts gqnext" id="gqnx" hidden><button type="button" class="btn primary" id="gqnext">${icon("right")}<span>Następne</span></button></div>`;
     if(!klik){const i=$("#in-"+id);i.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();if(done)gonext();else $("#gqchk").click()}};if(DEV!=="phone")setTimeout(()=>i.focus({preventScroll:true}),50)}};
