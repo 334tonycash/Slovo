@@ -416,7 +416,7 @@ function goBack(){history.length>1?history.back():(location.hash="")}
    EKRAN TEMATÓW – tylko tematy (postęp/numery do włączenia w Ustawieniach)
    ====================================================================== */
 const GROUPS=["Studia eurazjatyckie","Rosjoznawstwo","Gramatyka"];
-const VERSION="10.6";
+const VERSION="10.7";
 function greeting(){const h=new Date().getHours();return h>=5&&h<18?"Добрый день":"Добрый вечер"}
 /* ---------- Menu główne: kółka na orbicie ----------
    poziom 0: „Начать”; 1: Studia / Nauka / Moje pliki (#o); 2: sekcja (#o/S, #o/N); 3: tematy kierunku (#o/<nr>); 4: podgrupa (#o/<nr>/<nr>). */
@@ -556,14 +556,15 @@ function orbit(lv,gi,si){{const aw=(lv||0)>0;["spill","gear"].forEach(id=>{const
   /* wejście kółek: najpierw środek, potem satelity po kolei */
   const wait=Math.max(0,SPLASH_UNTIL-Date.now());
   setTimeout(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>st.classList.add("on"))),wait);
-  const leave=(el,go,checked)=>{if(!checked&&navLocked())return;st.classList.add("busy");buzz(8);el.classList.add("picked");st.classList.add("leaving");setTimeout(go,reduceMotion()?0:220)};
+  if(!st._inkL){st._inkL=1;st.addEventListener("pointerdown",e=>{st._tp={x:e.clientX,y:e.clientY}},true)}
+  const leave=(el,go,checked)=>{if(!checked&&navLocked())return;st.classList.add("busy");buzz(8);inkBlot(el,st._tp);el.classList.add("picked");st.classList.add("leaving");setTimeout(go,reduceMotion()?0:300)};
   const born=Date.now();
   $("#ocenter").onclick=()=>{
     if(navLocked())return;
     if(lv>0&&Date.now()-born<300)return;/* drugie szybkie stuknięcie nie cofa o kolejny poziom */
     if(lv===0)return leave($("#ocenter"),()=>{hpush("o");route()},true);
-    st.classList.add("busy");buzz(8);const parent=lv===4?"o/"+gi:lv===3?"o/"+secOfGroup(G[gi]):lv===2?"o":"";
-    const hs=history.state;if(hs&&hs.up===parent)history.back();else location.replace("#"+parent)
+    st.classList.add("busy");buzz(8);inkBlot($("#ocenter"),st._tp);const parent=lv===4?"o/"+gi:lv===3?"o/"+secOfGroup(G[gi]):lv===2?"o":"";
+    setTimeout(()=>{const hs=history.state;if(hs&&hs.up===parent)history.back();else location.replace("#"+parent)},reduceMotion()?0:180)
   };
   /* obracanie orbity palcem (z bezwładnością); krótkie stuknięcie dalej wybiera kółko */
   const sats=[...st.querySelectorAll(".sat")],base=sats.map((_,i)=>(n===2?-Math.PI*.75:-Math.PI/2)+i*2*Math.PI/n);
@@ -3383,6 +3384,11 @@ function orbPop(k){if(S.sound===false)return;try{const c=actx();if(!c)return;con
 /* 8.7: szklana nuta zderzenia kółek – każde kółko inna nuta akordu (pentatonika), głośność od siły uderzenia */
 /* krótkie podświetlenie elementu – przez Web Animations, żeby nie restartować jego własnych animacji CSS */
 /* uderzenie kółka: kropla atramentu – cienki obrys w kolorze atramentu rozchodzi się i blednie */
+/* 10.7: stuknięcie w kółko – kleks atramentu rozlewa się z miejsca dotyku i wypełnia kółko */
+function inkBlot(el,pt){if(!el||reduceMotion())return;const r=el.getBoundingClientRect(),w=el.offsetWidth,h=el.offsetHeight;if(!r.width||!w)return;
+  const k=w/r.width,inR=pt&&pt.x>=r.left&&pt.x<=r.right&&pt.y>=r.top&&pt.y<=r.bottom,x=inR?(pt.x-r.left)*k:w/2,y=inR?(pt.y-r.top)*k:h/2;
+  const d=Math.ceil(2.1*Math.hypot(Math.max(x,w-x),Math.max(y,h-y))),b=document.createElement("span");
+  b.className="inkb";b.style.cssText=`left:${Math.round(x-d/2)}px;top:${Math.round(y-d/2)}px;width:${d}px;height:${d}px`;const wr=document.createElement("span");wr.className="inkw";wr.append(b);el.prepend(wr);el.classList.add("inked")}
 function flash(el){try{if(el._fl)el._fl.cancel();el._fl=el.animate([{outline:"2.5px solid color-mix(in srgb,var(--accent) 70%,transparent)",outlineOffset:"-1px"},{outline:"1.5px solid color-mix(in srgb,var(--accent) 28%,transparent)",outlineOffset:"9px",offset:.55},{outline:"1px solid color-mix(in srgb,var(--accent) 0%,transparent)",outlineOffset:"16px"}],{duration:reduceMotion()?1:620,easing:"cubic-bezier(.23,1,.32,1)"})}catch(e){}}
 /* każdy poziom menu ma swoją melodię (pentatonika w innej tonacji) */
 const MELS=[[293.66,369.99,440,493.88,587.33,739.99,880,987.77],   /* start – D-dur (oktawę niżej, ciszej) */
