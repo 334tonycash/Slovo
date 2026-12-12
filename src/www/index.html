@@ -2069,8 +2069,9 @@ html.av .b-topic em{color:var(--ink);font-weight:500;font-variant-numeric:tabula
 
 html.av .c-back .ic,html.av .orb.c-back .ic{color:var(--ink);stroke-width:1.8}
 /* „Начать” – kleks atramentu z odręcznym napisem */
-html.av .c-start,html.av .orb.col.c-start{background:var(--accent)!important;color:var(--on-accent)!important;box-shadow:none!important;animation:none!important;transition:transform .2s var(--ease-out)}
-html.av .c-start:active{transform:scale(.96)}
+html.av .c-start,html.av .orb.col.c-start{background:var(--accent)!important;color:var(--on-accent)!important;box-shadow:none!important;animation:none!important}
+html.av .c-start:active{scale:.96}
+html.av .stage .c-start:not(.free):active{scale:1;transform:translate(-50%,-50%) scale(.96)}
 html.av .orb.col.c-start b{font-family:var(--hand);font-weight:400;font-size:1.9em;letter-spacing:0;line-height:1}
 html.av .orb.col.c-start small{color:var(--on-accent)!important;opacity:.78;font-weight:500;letter-spacing:0}
 html.av .c-back,html.av .gearbtn{background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)!important}

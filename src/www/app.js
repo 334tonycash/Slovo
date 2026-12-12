@@ -416,7 +416,7 @@ function goBack(){history.length>1?history.back():(location.hash="")}
    EKRAN TEMATÓW – tylko tematy (postęp/numery do włączenia w Ustawieniach)
    ====================================================================== */
 const GROUPS=["Studia eurazjatyckie","Rosjoznawstwo","Gramatyka"];
-const VERSION="10.8";
+const VERSION="10.9";
 function greeting(){const h=new Date().getHours();return h>=5&&h<18?"Добрый день":"Добрый вечер"}
 /* ---------- Menu główne: kółka na orbicie ----------
    poziom 0: „Начать”; 1: Studia / Nauka / Moje pliki (#o); 2: sekcja (#o/S, #o/N); 3: tematy kierunku (#o/<nr>); 4: podgrupa (#o/<nr>/<nr>). */
@@ -1355,10 +1355,14 @@ function judge(c,yes){
   const u=new Set(UNK[dir]);ids.forEach(id=>yes?u.delete(id):u.add(id));UNK[dir]=[...u];
   saveSrs();srsSets();
   try{feel(yes);act("c");dayMark(c,yes)}catch(e){}
+  /* 10.9: licznik liczy karty – ta sama karta odłożona kilka razy to jedno „nie umiem”, a gdy potem ją umiesz, przechodzi na „umiem” */
+  if(yes){SESS.fn.delete(c.id);SESS.fy.add(c.id)}else{SESS.fy.delete(c.id);SESS.fn.add(c.id);SESS.fm.add(c.id)}fsCount()
 }
+const fsCount=()=>{SESS.y=SESS.fy.size;SESS.n=SESS.fn.size};
+const fsLeft=l=>l.filter(c=>c&&!SESS.fn.has(c.id)).length;
 /* Cofanie oceny: zapamiętujemy wpisy karty (i jej powtórzeń) sprzed oceny */
-function snapMarks(c){const dir=curDir(),m=SRS[dir];return {c,dir,ent:idsOf(c).map(id=>[id,m[id]?m[id].slice():null]),unk:UNK[dir].slice(),sy:SESS.y,sn:SESS.n}}
-function restoreMarks(h){const m=SRS[h.dir];h.ent.forEach(([id,e])=>{if(e)m[id]=e;else delete m[id]});UNK[h.dir]=h.unk;if(h.sy!=null){SESS.y=h.sy;SESS.n=h.sn;SESS.done=false}saveSrs();srsSets()}
+function snapMarks(c){const dir=curDir(),m=SRS[dir];return {c,dir,ent:idsOf(c).map(id=>[id,m[id]?m[id].slice():null]),unk:UNK[dir].slice(),sy:SESS.y,sn:SESS.n,fs:[[...SESS.fy],[...SESS.fn],[...SESS.fm]]}}
+function restoreMarks(h){const m=SRS[h.dir];h.ent.forEach(([id,e])=>{if(e)m[id]=e;else delete m[id]});UNK[h.dir]=h.unk;if(h.fs){SESS.fy=new Set(h.fs[0]);SESS.fn=new Set(h.fs[1]);SESS.fm=new Set(h.fs[2]);fsCount();SESS.done=false}saveSrs();srsSets()}
 const undoBtn=id=>`<button type="button" class="btn undo" id="${id}" aria-label="Cofnij ostatnią ocenę" disabled>${icon("undo")}<span>Cofnij</span></button>`;
 const shortWord=c=>{const w=stripAcc(F.dir==="pl"?c.pl:c.ru);return w.length>28?w.slice(0,27)+"…":w};
 
@@ -2188,15 +2192,15 @@ function buildQueue(){F.hist=[];srsSets();
   F.queue=mix(all);sessReset();next()}
 function next(){F.cur=F.queue.shift()||null;F.flip=false;F.quizRes=null;fqSave();drawCard()}
 /* 8.49: przerwana sesja fiszek wraca po wyjściu z tematu i po ponownym uruchomieniu (kolejka, liczniki, talia) */
-function fqSave(list){if(!F||!T)return;const q=list||[F.cur,...F.queue];store.set("fq:"+T.id,{src:F.src,dir:F.dir,ord:F.ord,q:q.filter(Boolean).map(c=>c.id),y:SESS.y,n:SESS.n})}
+function fqSave(list){if(!F||!T)return;const q=list||[F.cur,...F.queue];store.set("fq:"+T.id,{src:F.src,dir:F.dir,ord:F.ord,q:q.filter(Boolean).map(c=>c.id),fy:[...SESS.fy],fn:[...SESS.fn],fm:[...SESS.fm]})}
 function fqRestore(){const s=store.get("fq:"+T.id,null);if(!s||s.src!==F.src||s.dir!==F.dir||s.ord!==F.ord||!Array.isArray(s.q)||!s.q.length)return false;
   srsSets();const cards=deckCards(),by=new Map(cards.map(c=>[c.id,c])),q=s.q.map(id=>by.get(id)).filter(c=>c&&!known.has(c.id));if(!q.length)return false;
   const inq=new Set(q.map(c=>c.id));cards.forEach(c=>{if(!known.has(c.id)&&!inq.has(c.id))q.push(c)});/* nowe słowa dopisane w międzyczasie – na koniec */
-  F.hist=[];F.today=new Set;F.newOk=true;F.day=DAY();F.queue=q;sessReset();SESS.y=s.y|0;SESS.n=s.n|0;next();return true}
+  F.hist=[];F.today=new Set;F.newOk=true;F.day=DAY();F.queue=q;sessReset();const ar=a=>Array.isArray(a)?a:[];SESS.fy=new Set(ar(s.fy));SESS.fn=new Set(ar(s.fn));SESS.fm=new Set(ar(s.fm));fsCount();next();return true}
 function drawCard(){
   const tot=deckCards();
   {const kk=tot.filter(mastered).length,b2=$("#fbar2");if(b2)b2.style.width=(tot.length?kk/tot.length*100:0)+"%";const f2=$("#ffull2");if(f2)f2.hidden=!F.cur||(!F.newOk&&isNewCard(F.cur));
-   const q=x=>$(x);if(q("#fsy")){q("#fsy").textContent=SESS.y;q("#fsn").textContent=SESS.n;q("#fsl").textContent=F.queue.length+(F.cur?1:0)}
+   const q=x=>$(x);if(q("#fsy")){q("#fsy").textContent=SESS.y;q("#fsn").textContent=SESS.n;q("#fsl").textContent=fsLeft([F.cur,...F.queue])}
    const ds=$("#fdecksub");if(ds)ds.textContent=`${srcLabel(F.src)} · ${DIR_L[F.dir]} · ${ORD_L[F.ord]}`;}
   const card=$("#card");
   const gate=F.cur&&!F.newOk&&isNewCard(F.cur);
@@ -2207,7 +2211,7 @@ function drawCard(){
     if(gate)card.innerHTML=`${icon("check")}<div class="front">Powtórki na dziś zrobione</div><p>Następne są nowe karty (${left}). Możesz się ich uczyć teraz albo wrócić jutro.</p>
       <div class="row" style="flex-wrap:wrap;justify-content:center"><button type="button" class="btn" id="fdeck2">Zmień talię</button><button type="button" class="btn primary" id="fnew">Ucz się nowych</button></div>`;
     else{const all=tot.length&&tot.filter(mastered).length===tot.length;
-      if(SESS.y+SESS.n>0&&!SESS.done){SESS.done=true;const y=SESS.y,n=SESS.n;setTimeout(()=>celebrate({title:all?"Umiesz całą talię":"Talia przerobiona",sub:(T.ru||"")+" · "+tot.length+" "+plural(tot.length,"karta","karty","kart"),y,n,perfect:!n,again:n?"Powtórz trudne":null,onAgain:()=>{F.newOk=true;buildQueue()}}),250)}
+      if(SESS.fy.size+SESS.fm.size>0&&!SESS.done){SESS.done=true;const y=SESS.fy.size,n=SESS.fm.size;setTimeout(()=>celebrate({title:all?"Umiesz całą talię":"Talia przerobiona",sub:(T.ru||"")+" · "+tot.length+" "+plural(tot.length,"karta","karty","kart"),y,n,perfect:!n,again:n?"Powtórz trudne":null,onAgain:()=>{F.newOk=true;buildQueue()}}),250)}
       card.innerHTML=`${icon("check")}<div class="front">${all?"Umiesz całą talię.":"Talia przerobiona."}</div><p>${tot.length} ${plural(tot.length,"karta","karty","kart")} w talii „${esc(srcLabel(F.src))}”. Możesz wybrać inną talię albo zacząć ją od nowa.</p>
       <div class="row" style="flex-wrap:wrap;justify-content:center"><button type="button" class="btn primary" id="fdeck2">Zmień talię</button><button type="button" class="btn text" id="fagain">Zacznij od nowa…</button></div>`}
     $("#fjudge").hidden=!F.hist.length;$("#fjudge").classList.add("onlyundo");$("#fno").hidden=$("#fyes").hidden=true;$("#fundo").disabled=!F.hist.length;
@@ -2460,14 +2464,14 @@ function drawFull(){
   {const tot=deckCards(),kk=tot.filter(mastered).length,pb=$("#fspbar");if(pb)pb.style.width=(tot.length?kk/tot.length*100:0)+"%"}
   {
     $("#fspos").textContent=FS.list.length?`Zostało: ${FS.list.length}`:"";
-    {const q=x=>$(x);if(q("#fs2l")){q("#fs2l").textContent=FS.list.length;q("#fs2y").textContent=SESS.y;q("#fs2n").textContent=SESS.n;requestAnimationFrame(()=>fsessAlign("#fsess2"))}}
+    {const q=x=>$(x);if(q("#fs2l")){q("#fs2l").textContent=fsLeft(FS.list);q("#fs2y").textContent=SESS.y;q("#fs2n").textContent=SESS.n;requestAnimationFrame(()=>fsessAlign("#fsess2"))}}
     $("#fsyes").disabled=$("#fsno").disabled=!c;$("#fsundo").disabled=!FS.hist.length;
   }
   const card=$("#fscard");card.dataset.lean="";
   if(gate){const left=FS.list.slice(FS.i).filter(isNewCard).length;card.className="card done";
     card.innerHTML=`${icon("check")}<div class="front">Powtórki na dziś zrobione</div><p>Następne są nowe karty (${left}).</p><div class="row" style="flex-wrap:wrap;justify-content:center"><button type="button" class="btn" id="fsend">Zamknij</button><button type="button" class="btn primary" id="fsnew">Ucz się nowych</button></div>`;
     $("#fsend").onclick=goBack;$("#fsnew").onclick=()=>{F.newOk=true;FS.gate=false;drawFull()};return}
-  if(!c&&SESS.y+SESS.n>0&&!SESS.done){SESS.done=true;const y=SESS.y,n=SESS.n;setTimeout(()=>celebrate({title:"Talia przerobiona",sub:T?T.ru:"",y,n,perfect:!n}),300)}
+  if(!c&&SESS.fy.size+SESS.fm.size>0&&!SESS.done){SESS.done=true;const y=SESS.fy.size,n=SESS.fm.size;setTimeout(()=>celebrate({title:"Talia przerobiona",sub:T?T.ru:"",y,n,perfect:!n}),300)}
   if(!c){card.className="card done";card.innerHTML=`${icon("check")}<div class="front">Talia przerobiona.</div><button type="button" class="btn primary" id="fsend">Zamknij pełny ekran</button>`;$("#fsend").onclick=goBack;return}
   paintCard(card,c,FS.flip);
 }
@@ -3862,8 +3866,8 @@ function savedDel(i,after){const l=savedList(),x=l[i];if(!x)return;confirmSheet(
 addEventListener("hashchange",()=>{VIEW_T0=Date.now()});
 const AG={};function aGap(key){const now=Date.now(),l=Math.max(AG[key]||0,VIEW_T0);AG[key]=now;return Math.min(Math.max(0,now-l),60e3)}
 const durTxt=ms=>{const s=Math.max(1,Math.round(ms/1000));if(s<60)return s+" s";const m=Math.floor(s/60),r=s%60;return r&&m<10?`${m} min ${r} s`:`${Math.round(s/60)} min`};
-let COMBO=0;const SESS={y:0,n:0,ms:0,done:false};
-function sessReset(){SESS.y=0;SESS.n=0;SESS.ms=0;AG.sess=Date.now();SESS.done=false}
+let COMBO=0;const SESS={y:0,n:0,ms:0,done:false,fy:new Set,fn:new Set,fm:new Set};
+function sessReset(){SESS.y=0;SESS.n=0;SESS.ms=0;AG.sess=Date.now();SESS.done=false;SESS.fy=new Set;SESS.fn=new Set;SESS.fm=new Set}
 function feel(ok){SESS.ms+=aGap("sess");if(ok){COMBO++;SESS.y++;stat6("combo",COMBO,true);
     if([5,10,20,30,50,75,100].includes(COMBO)){sfx("combo",COMBO);comboPop(COMBO);buzz([10,40,10])}else sfx("ok",COMBO)}
   else{COMBO=0;SESS.n++;sfx("no")}}
