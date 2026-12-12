@@ -24,7 +24,7 @@ const st=await p.evaluate(()=>{window.__fx("sfx","stamp");return 1});
 /* dźwięki: każdy gra bez błędów, przez wspólną szynę, z rozsądną głośnością */
 const snd=await p.evaluate(async()=>{const out={};for(const k of ["tap","flip","swipe","ok","no","combo","done","gold","badge","stamp","ring"]){out[k]=0}
   const C=window.AudioContext,P=C.prototype.createBufferSource,Q=C.prototype.createOscillator;let nb=0,no=0;C.prototype.createBufferSource=function(){nb++;return P.call(this)};C.prototype.createOscillator=function(){no++;return Q.call(this)};
-  const r={};for(const k of Object.keys(out)){nb=0;no=0;window.__fx("sfx",k,2);r[k]=[nb,no]}C.prototype.createBufferSource=P;C.prototype.createOscillator=Q;return r});
+  const r={};for(const k of Object.keys(out)){await new Promise(z=>setTimeout(z,1000));nb=0;no=0;window.__fx("sfx",k,2);r[k]=[nb,no]}C.prototype.createBufferSource=P;C.prototype.createOscillator=Q;return r});
 ok("Stuknięcie i kartka to szum (bez tonów)",snd.tap[1]===0&&snd.tap[0]===1&&snd.flip[0]===1&&snd.flip[1]===0&&snd.swipe[1]===0,JSON.stringify(snd));
 ok("Dobra odpowiedź: ptaszek ołówkiem i ciepła nuta",snd.ok[0]===2&&snd.ok[1]>=2);
 ok("Zła odpowiedź: jedna cicha nuta, bez szumu",snd.no[0]===0&&snd.no[1]>=1&&snd.no[1]<=3);

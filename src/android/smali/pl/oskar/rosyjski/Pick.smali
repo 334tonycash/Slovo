@@ -549,3 +549,192 @@
     :cond_0
     return-object v0
 .end method
+
+# 10.8: plik kopii poza aplikacją – utworzenie (keep), połączenie z istniejącym (link), zapis, odczyt, nazwa, odłączenie
+.method public keep(Ljava/lang/String;Ljava/lang/String;)V
+    .locals 2
+    .annotation runtime Landroid/webkit/JavascriptInterface;
+    .end annotation
+
+    :try_start_0
+    sput-object p1, Lpl/oskar/rosyjski/Pick;->outName:Ljava/lang/String;
+    const-string v0, "application/json"
+    sput-object v0, Lpl/oskar/rosyjski/Pick;->outMime:Ljava/lang/String;
+    const-string v0, "UTF-8"
+    invoke-virtual {p2, v0}, Ljava/lang/String;->getBytes(Ljava/lang/String;)[B
+    move-result-object v1
+    sput-object v1, Lpl/oskar/rosyjski/Pick;->outBytes:[B
+    const-string v0, "keep"
+    invoke-virtual {p0, v0}, Lpl/oskar/rosyjski/Pick;->go(Ljava/lang/String;)V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    goto :goto_0
+    :catchall_0
+    move-exception v0
+    const/4 v0, 0x3
+    sput v0, Lpl/oskar/rosyjski/Pick;->st:I
+    :goto_0
+    return-void
+.end method
+
+.method public link()V
+    .locals 1
+    .annotation runtime Landroid/webkit/JavascriptInterface;
+    .end annotation
+
+    const-string v0, "link"
+    invoke-virtual {p0, v0}, Lpl/oskar/rosyjski/Pick;->go(Ljava/lang/String;)V
+    return-void
+.end method
+
+.method prefs()Landroid/content/SharedPreferences;
+    .locals 3
+
+    iget-object v0, p0, Lpl/oskar/rosyjski/Pick;->a:Landroid/app/Activity;
+    const-string v1, "pick"
+    const/4 v2, 0x0
+    invoke-virtual {v0, v1, v2}, Landroid/app/Activity;->getSharedPreferences(Ljava/lang/String;I)Landroid/content/SharedPreferences;
+    move-result-object v0
+    return-object v0
+.end method
+
+.method keepUri()Landroid/net/Uri;
+    .locals 3
+
+    invoke-virtual {p0}, Lpl/oskar/rosyjski/Pick;->prefs()Landroid/content/SharedPreferences;
+    move-result-object v0
+    const-string v1, "keep"
+    const/4 v2, 0x0
+    invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v0
+    if-nez v0, :cond_0
+    return-object v2
+    :cond_0
+    invoke-static {v0}, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;
+    move-result-object v0
+    return-object v0
+.end method
+
+.method public keepWrite(Ljava/lang/String;)I
+    .locals 4
+    .annotation runtime Landroid/webkit/JavascriptInterface;
+    .end annotation
+
+    invoke-virtual {p0}, Lpl/oskar/rosyjski/Pick;->keepUri()Landroid/net/Uri;
+    move-result-object v0
+    if-nez v0, :cond_0
+    const/4 v0, 0x0
+    return v0
+    :cond_0
+    :try_start_0
+    iget-object v1, p0, Lpl/oskar/rosyjski/Pick;->a:Landroid/app/Activity;
+    invoke-virtual {v1}, Landroid/app/Activity;->getContentResolver()Landroid/content/ContentResolver;
+    move-result-object v1
+    const-string v2, "wt"
+    invoke-virtual {v1, v0, v2}, Landroid/content/ContentResolver;->openOutputStream(Landroid/net/Uri;Ljava/lang/String;)Ljava/io/OutputStream;
+    move-result-object v1
+    const-string v2, "UTF-8"
+    invoke-virtual {p1, v2}, Ljava/lang/String;->getBytes(Ljava/lang/String;)[B
+    move-result-object v2
+    invoke-virtual {v1, v2}, Ljava/io/OutputStream;->write([B)V
+    invoke-virtual {v1}, Ljava/io/OutputStream;->close()V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    const/4 v0, 0x1
+    return v0
+    :catchall_0
+    move-exception v0
+    const/4 v0, -0x1
+    return v0
+.end method
+
+.method public keepRead()Ljava/lang/String;
+    .locals 6
+    .annotation runtime Landroid/webkit/JavascriptInterface;
+    .end annotation
+
+    const-string v5, ""
+    invoke-virtual {p0}, Lpl/oskar/rosyjski/Pick;->keepUri()Landroid/net/Uri;
+    move-result-object v0
+    if-nez v0, :cond_0
+    return-object v5
+    :cond_0
+    :try_start_0
+    iget-object v1, p0, Lpl/oskar/rosyjski/Pick;->a:Landroid/app/Activity;
+    invoke-virtual {v1}, Landroid/app/Activity;->getContentResolver()Landroid/content/ContentResolver;
+    move-result-object v1
+    invoke-virtual {v1, v0}, Landroid/content/ContentResolver;->openInputStream(Landroid/net/Uri;)Ljava/io/InputStream;
+    move-result-object v0
+    new-instance v1, Ljava/io/ByteArrayOutputStream;
+    invoke-direct {v1}, Ljava/io/ByteArrayOutputStream;-><init>()V
+    const/high16 v2, 0x10000
+    new-array v2, v2, [B
+    :loop
+    invoke-virtual {v0, v2}, Ljava/io/InputStream;->read([B)I
+    move-result v3
+    if-lez v3, :done
+    const/4 v4, 0x0
+    invoke-virtual {v1, v2, v4, v3}, Ljava/io/ByteArrayOutputStream;->write([BII)V
+    goto :loop
+    :done
+    invoke-virtual {v0}, Ljava/io/InputStream;->close()V
+    invoke-virtual {v1}, Ljava/io/ByteArrayOutputStream;->toByteArray()[B
+    move-result-object v1
+    new-instance v0, Ljava/lang/String;
+    const-string v2, "UTF-8"
+    invoke-direct {v0, v1, v2}, Ljava/lang/String;-><init>([BLjava/lang/String;)V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    return-object v0
+    :catchall_0
+    move-exception v0
+    return-object v5
+.end method
+
+.method public keepName()Ljava/lang/String;
+    .locals 2
+    .annotation runtime Landroid/webkit/JavascriptInterface;
+    .end annotation
+
+    const-string v1, ""
+    invoke-virtual {p0}, Lpl/oskar/rosyjski/Pick;->keepUri()Landroid/net/Uri;
+    move-result-object v0
+    if-nez v0, :cond_0
+    return-object v1
+    :cond_0
+    invoke-virtual {v0}, Landroid/net/Uri;->getLastPathSegment()Ljava/lang/String;
+    move-result-object v0
+    if-nez v0, :cond_1
+    return-object v1
+    :cond_1
+    return-object v0
+.end method
+
+.method public keepClear()V
+    .locals 4
+    .annotation runtime Landroid/webkit/JavascriptInterface;
+    .end annotation
+
+    invoke-virtual {p0}, Lpl/oskar/rosyjski/Pick;->keepUri()Landroid/net/Uri;
+    move-result-object v0
+    if-eqz v0, :cond_0
+    :try_start_0
+    iget-object v1, p0, Lpl/oskar/rosyjski/Pick;->a:Landroid/app/Activity;
+    invoke-virtual {v1}, Landroid/app/Activity;->getContentResolver()Landroid/content/ContentResolver;
+    move-result-object v1
+    const/4 v2, 0x3
+    invoke-virtual {v1, v0, v2}, Landroid/content/ContentResolver;->releasePersistableUriPermission(Landroid/net/Uri;I)V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    :catchall_0
+    :cond_0
+    invoke-virtual {p0}, Lpl/oskar/rosyjski/Pick;->prefs()Landroid/content/SharedPreferences;
+    move-result-object v0
+    invoke-interface {v0}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
+    move-result-object v0
+    const-string v1, "keep"
+    invoke-interface {v0, v1}, Landroid/content/SharedPreferences$Editor;->remove(Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
+    move-result-object v0
+    invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->commit()Z
+    return-void
+.end method

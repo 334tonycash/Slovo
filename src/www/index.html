@@ -570,13 +570,6 @@ to{opacity:1;transform:none}
 .stage.leaving .center:not(.picked){opacity:0;transform:translate(-50%,-50%) scale(.7)}
 .stage.leaving .sat.picked{transform:translate(-50%,-50%) scale(1.15);z-index:3}
 .stage.leaving .center.picked{transform:translate(-50%,-50%) scale(1.12)}
-/* kleks atramentu po stuknięciu (inkBlot) */
-.orb.inked{isolation:isolate}
-.inkw{position:absolute;inset:0;z-index:-1;border-radius:50%;overflow:hidden;pointer-events:none}
-.inkb{position:absolute;pointer-events:none;border-radius:46% 54% 43% 57%/56% 44% 56% 44%;background:var(--inkc,var(--accent));transform:scale(0) rotate(-24deg);animation:inkb .36s cubic-bezier(.22,1,.36,1) forwards}
-@keyframes inkb{60%{border-radius:52% 48% 55% 45%/45% 55% 46% 54%}to{transform:scale(1) rotate(0);border-radius:50%}}
-html .stage .orb.inked,html .stage .orb.inked :is(b,small,em,i,.ic){color:var(--on-accent)!important;transition:color .16s .08s}
-.c-start{--inkc:color-mix(in srgb,var(--accent) 58%,var(--ink))}
 .orb-empty{position:absolute;left:0;right:0;top:calc(50% + var(--c)/2 + 16px);text-align:center;color:var(--muted)}
 .h3below{min-height:56px;justify-content:center}
 .resume2{display:flex;align-items:center;gap:10px;padding:6px 20px 6px 8px;color:var(--ink);cursor:pointer;text-align:left;animation:rise .65s .39s cubic-bezier(.2,.8,.2,1) both;transition:scale .15s}
@@ -2076,7 +2069,8 @@ html.av .b-topic em{color:var(--ink);font-weight:500;font-variant-numeric:tabula
 
 html.av .c-back .ic,html.av .orb.c-back .ic{color:var(--ink);stroke-width:1.8}
 /* „Начать” – kleks atramentu z odręcznym napisem */
-html.av .c-start,html.av .orb.col.c-start{background:var(--accent)!important;color:var(--on-accent)!important;box-shadow:none!important;animation:none!important}
+html.av .c-start,html.av .orb.col.c-start{background:var(--accent)!important;color:var(--on-accent)!important;box-shadow:none!important;animation:none!important;transition:transform .2s var(--ease-out)}
+html.av .c-start:active{transform:scale(.96)}
 html.av .orb.col.c-start b{font-family:var(--hand);font-weight:400;font-size:1.9em;letter-spacing:0;line-height:1}
 html.av .orb.col.c-start small{color:var(--on-accent)!important;opacity:.78;font-weight:500;letter-spacing:0}
 html.av .c-back,html.av .gearbtn{background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)!important}
@@ -2272,6 +2266,7 @@ html.av .celebr .medal.avmedal{animation:zsmedal .5s var(--avspring) both}
 <script src="topics/sad.js"></script>
 <script src="topics/kultura.js"></script>
 <script src="topics/kleski.js"></script>
+<script src="topics/katastrofy.js"></script>
 <script src="topics/gramatyka.js"></script>
 <script src="topics/imieslowy.js"></script>
 <script src="topics/rzeczowniki.js"></script>

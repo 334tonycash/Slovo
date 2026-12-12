@@ -249,7 +249,7 @@ function ttsOfflineNote(){if(lkOn()){const v=LK().VOICES.find(x=>x[0]===S.pvoice
     const vs=speechSynthesis.getVoices().filter(x=>/^ru/i.test(x.lang));if(!vs.length)return "Nie widzę rosyjskiego głosu w tym urządzeniu – dodaj go w ustawieniach systemu (Dostępność → Mowa).";
     const l=vs.find(x=>x.localService);return l?`✓ Głos „${esc(l.name)}” jest w urządzeniu – czytanie działa bez internetu.`:"Rosyjski głos w tej przeglądarce korzysta z internetu."}catch(e){return ""}}
 function ttsAvailable(){return !!(window.AndroidApp||window.speechSynthesis)||lkOn()}
-function speak(text){
+function speak(text){stopAudio();
   text=stripAcc(firstAlt(String(text))).replace(/\s+\/\s+/g,", ");
   if(lkOn()){lkSay(text,null,()=>speakSys(text));return}speakSys(text)}
 function speakSys(text){
@@ -416,7 +416,7 @@ function goBack(){history.length>1?history.back():(location.hash="")}
    EKRAN TEMATÓW – tylko tematy (postęp/numery do włączenia w Ustawieniach)
    ====================================================================== */
 const GROUPS=["Studia eurazjatyckie","Rosjoznawstwo","Gramatyka"];
-const VERSION="10.7";
+const VERSION="10.8";
 function greeting(){const h=new Date().getHours();return h>=5&&h<18?"Добрый день":"Добрый вечер"}
 /* ---------- Menu główne: kółka na orbicie ----------
    poziom 0: „Начать”; 1: Studia / Nauka / Moje pliki (#o); 2: sekcja (#o/S, #o/N); 3: tematy kierunku (#o/<nr>); 4: podgrupa (#o/<nr>/<nr>). */
@@ -556,15 +556,14 @@ function orbit(lv,gi,si){{const aw=(lv||0)>0;["spill","gear"].forEach(id=>{const
   /* wejście kółek: najpierw środek, potem satelity po kolei */
   const wait=Math.max(0,SPLASH_UNTIL-Date.now());
   setTimeout(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>st.classList.add("on"))),wait);
-  if(!st._inkL){st._inkL=1;st.addEventListener("pointerdown",e=>{st._tp={x:e.clientX,y:e.clientY}},true)}
-  const leave=(el,go,checked)=>{if(!checked&&navLocked())return;st.classList.add("busy");buzz(8);inkBlot(el,st._tp);el.classList.add("picked");st.classList.add("leaving");setTimeout(go,reduceMotion()?0:300)};
+  const leave=(el,go,checked)=>{if(!checked&&navLocked())return;st.classList.add("busy");buzz(8);el.classList.add("picked");st.classList.add("leaving");setTimeout(go,reduceMotion()?0:220)};
   const born=Date.now();
   $("#ocenter").onclick=()=>{
     if(navLocked())return;
     if(lv>0&&Date.now()-born<300)return;/* drugie szybkie stuknięcie nie cofa o kolejny poziom */
     if(lv===0)return leave($("#ocenter"),()=>{hpush("o");route()},true);
-    st.classList.add("busy");buzz(8);inkBlot($("#ocenter"),st._tp);const parent=lv===4?"o/"+gi:lv===3?"o/"+secOfGroup(G[gi]):lv===2?"o":"";
-    setTimeout(()=>{const hs=history.state;if(hs&&hs.up===parent)history.back();else location.replace("#"+parent)},reduceMotion()?0:180)
+    st.classList.add("busy");buzz(8);const parent=lv===4?"o/"+gi:lv===3?"o/"+secOfGroup(G[gi]):lv===2?"o":"";
+    const hs=history.state;if(hs&&hs.up===parent)history.back();else location.replace("#"+parent)
   };
   /* obracanie orbity palcem (z bezwładnością); krótkie stuknięcie dalej wybiera kółko */
   const sats=[...st.querySelectorAll(".sat")],base=sats.map((_,i)=>(n===2?-Math.PI*.75:-Math.PI/2)+i*2*Math.PI/n);
@@ -1044,10 +1043,11 @@ const SETPAGES={
   adv:{t:"Zaawansowane",ic:"sliders",c:"#8E8E93",up:"",after:k=>{if(k==="hz")setTimeout(()=>{if(VIEW==="settings"&&SET_PG==="adv"){const y=scrollY;settingsView("adv");scrollTo(0,y)}},600)},groups:[
     {h:"Dodatki",items:[{s:"games",l:"Gry ze słówek",d:"„Który nie pasuje?” i „Do której grupy?” w Słówkach."},{s:"txTasks",l:"Zadania do tekstów",d:"Ogólny sens, prawda / fałsz i „Znajdź w tekście” pod tekstami."},{s:"umiem",l:"„Już umiem” i samoocena"},{s:"ldBar",l:"Pasek ładowania",d:"Pasek postępu i opis etapu na dole ekranu powitania."}]},
     {h:"Płynność",when:()=>hzMax()>60,items:[{r:"hz",o:[["max","Najwyższa – "+hzMax()+" Hz","Animacje i przewijanie tak płynne, jak pozwala ekran. • Zużywa trochę więcej baterii."],["60","60 Hz","Oszczędza baterię."]]}],f:()=>{let n=0;try{n=AndroidHz.now()}catch(e){}return n?"Teraz: "+n+" Hz.":""}},
+    {h:"Plik z kopią",hi:"Postęp zapisuje się sam w pliku, który wskażesz w telefonie, np. w Dokumentach. • Jest w nim wszystko z Kopii postępu: fiszki, słowa i zapisane newsy, Moje pliki, kalendarz. • Plik zostaje po odinstalowaniu aplikacji. Po ponownej instalacji wybierz „Połącz z istniejącym plikiem” i wczytaj postęp.",items:[{html:()=>KP()?(kpName()?`<div class="irow static"><span class="lb">${esc(kpName())}<small>${kpStatus()}</small></span></div><button type="button" class="irow hasic" data-act="kpnow">${sq("share","#34C759")}<span class="lb">Zapisz teraz</span>${icon("chev","chv")}</button><button type="button" class="irow" data-act="kpoff"><span class="lb" style="color:var(--bad)">Odłącz plik</span></button>`:`<button type="button" class="irow hasic" data-act="kpnew">${sq("folder","#34C759")}<span class="lb">Utwórz nowy plik</span>${icon("chev","chv")}</button><button type="button" class="irow hasic" data-act="kplink">${sq("download","#007AFF")}<span class="lb">Połącz z istniejącym plikiem</span>${icon("chev","chv")}</button>`):`<div class="irow static"><span class="lb"><small>Automatyczny plik działa w aplikacji na Androida. Tutaj zapisuj postęp ręcznie w „Kopia postępu”.</small></span></div>`}]},
     {h:"Przenoszenie ustawień",hi:"Zapisz ustawienia do pliku i wczytaj go w Slovo na innym urządzeniu. • Postępu (fiszki, wyniki) to nie przenosi, do tego służy Kopia postępu.",items:[{html:()=>`<button type="button" class="irow hasic" data-act="setout">${sq("share","#34C759")}<span class="lb">Zapisz ustawienia do pliku</span>${icon("chev","chv")}</button><button type="button" class="irow hasic" data-act="setin">${sq("download","#007AFF")}<span class="lb">Wczytaj ustawienia z pliku</span>${icon("chev","chv")}</button>${store.get("setbk:prev",null)?`<button type="button" class="irow hasic" data-act="setundo">${sq("reset","#FF9500")}<span class="lb">Cofnij wczytanie ustawień</span>${icon("undo","chv")}</button>`:""}`}]},
     {items:[{html:()=>`<button type="button" class="irow" data-act="reset"><span class="lb" style="color:var(--bad)">Przywróć ustawienia domyślne</span></button>`}]},
     {h:"Informacje",items:[{html:()=>`<div class="irow static"><span class="lb"><small>Słownik w newsach: Wikisłownik (pl.wiktionary.org), CC BY-SA 4.0. Tłumaczenie z internetu: Tłumacz Google (szybkie), MyMemory (zapas), z kluczem – Gemini. Artykuły pobierają się z Radia Swoboda i Meduzy tylko na tym urządzeniu. Wzory pisma: Marck Script (Denis Masharov) i Bad Script, SIL Open Font License 1.1. Czcionki PT Serif (ParaType) i Onest, SIL Open Font License.</small></span></div>`}]}],
-    acts:{setout:()=>setOut(),setin:()=>setIn(),setundo:()=>confirmSheet("Cofnąć wczytanie ustawień?","Wrócą ustawienia sprzed ostatniego wczytania pliku.","Cofnij",()=>{const p=store.get("setbk:prev",null);if(p&&setApply(p,false)){store.del("setbk:prev");setDone("Przywrócono poprzednie ustawienia")}},true),reset:()=>confirmSheet("Przywrócić ustawienia domyślne?","Ustawienia wrócą do stanu z pierwszego uruchomienia. • Postęp, fiszki i wyniki zostają.","Przywróć",()=>{S=Object.assign({},DEFAULTS,{v29:true,v31:true,v41:true,v51:true,v511:true});saveSettings();applyLook();applyAccent();try{typing().setStrict(true)}catch(e){}toast("Przywrócono ustawienia domyślne");setTimeout(()=>settingsView("adv"),250)},true)}},
+    acts:{kpnew:()=>kpNew(),kplink:()=>kpLink(),kpoff:()=>kpOff(),kpnow:()=>{kpWrite(true);toast("Zapisano kopię w pliku")},setout:()=>setOut(),setin:()=>setIn(),setundo:()=>confirmSheet("Cofnąć wczytanie ustawień?","Wrócą ustawienia sprzed ostatniego wczytania pliku.","Cofnij",()=>{const p=store.get("setbk:prev",null);if(p&&setApply(p,false)){store.del("setbk:prev");setDone("Przywrócono poprzednie ustawienia")}},true),reset:()=>confirmSheet("Przywrócić ustawienia domyślne?","Ustawienia wrócą do stanu z pierwszego uruchomienia. • Postęp, fiszki i wyniki zostają.","Przywróć",()=>{S=Object.assign({},DEFAULTS,{v29:true,v31:true,v41:true,v51:true,v511:true});saveSettings();applyLook();applyAccent();try{typing().setStrict(true)}catch(e){}toast("Przywrócono ustawienia domyślne");setTimeout(()=>settingsView("adv"),250)},true)}},
   ai:{t:"Asystent AI",ic:"spark",c:"#AC8E68",up:"",groups:[
     {h:"Klucz Gemini",hi:"Darmowy klucz od Google. AI łączy się prosto z telefonu, bez serwera. • Jak zdobyć: „Otwórz Google AI Studio” → zaloguj się kontem Google → „Create API key” → skopiuj klucz i wklej tutaj. • Darmowy limit wystarcza do nauki. Gdy się wyczerpie, AI wraca po chwili. • Klucz zostaje w telefonie, a z synchronizacją przechodzi na inne urządzenia.",
       items:[{html:()=>`<div class="irow static aifld"><label class="lb" for="aigkey">Klucz</label><input id="aigkey" class="aiin" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="AIza…" value="${esc(aiCfg().gkey)}"></div>
@@ -1088,7 +1088,7 @@ function ordMove(b,d){const k=b.dataset.k,x=b.dataset.x,o=menuOrder(k,true),i=o.
 const BK_TAG="ROSYJSKI-KOPIA";
 /* 8.32: kopia = cały postęp: fiszki, ćwiczenia, Moje pliki (zapisane, kartki, zestawy), słowa z newsów, newsy i słuchanie, seria i kalendarz (IndexedDB).
    Poza kopią: ustawienia (i zdjęcie tła), podpowiedzi, pamięć podręczna (zapas artykułów offline, pogoda) i zapasowe kopie */
-const BK_SKIP=/^(backup:prev|setbk:prev|pool:.*|wx|proxy|sync:.*|nt:test|sl:ink|glos:ok)$/;
+const BK_SKIP=/^(kp:.*|backup:prev|setbk:prev|pool:.*|wx|proxy|sync:.*|nt:test|sl:ink|glos:ok)$/;
 const notProgress=k=>BK_SKIP.test(k)||SET_KEYS.includes(k)||k.startsWith("hint:");
 function backupObj(){const data={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!notProgress(k))data[k]=localStorage.getItem(k)}}catch(e){}return data}
 function backupFull(cb){histAll(h=>cb({app:BK_TAG,v:2,date:new Date().toISOString(),data:backupObj(),hist:h}))}
@@ -1124,15 +1124,37 @@ function backupIn(){const AP=!!(window.AndroidPick&&AndroidPick.pickFile);
     const when=d.date?new Date(d.date):null,whenS=when&&!isNaN(when)?when.toLocaleDateString("pl-PL")+" "+when.toLocaleTimeString("pl-PL",{hour:"2-digit",minute:"2-digit"}):"nieznana data";
     const len=k=>{try{const v=JSON.parse(d.data[k]||"[]");return Array.isArray(v)?v.length:0}catch(e){return 0}},hd=Array.isArray(d.hist)?d.hist.length:0,
       more=[[len("saved"),"zapisany","zapisane","zapisanych"," w Moich plikach"],[len("hw:notes"),"kartka","kartki","kartek",""],[len("newsdeck"),"słowo","słowa","słów"," z newsów"],[hd,"dzień","dni","dni"," w kalendarzu"]].filter(x=>x[0]).map(([n,a,b,c,t])=>n+" "+plural(n,a,b,c)+t).join(", ");
-    confirmSheet("Wczytać tę kopię?",`Kopia z ${whenS}: ${umiem} ${plural(umiem,"karta","karty","kart")} „Umiem” (PL → RU) w ${srs.length} ${plural(srs.length,"temacie","tematach","tematach")}${more?"; "+more:""}. Obecny postęp zostanie zastąpiony, ale możesz to cofnąć w Ustawieniach („Cofnij wczytanie”). • Ustawienia zostają bez zmian.`,"Wczytaj",()=>{
-      backupFull(prev=>{
-        if(!restoreData(d.data,true)){toast("Nie udało się wczytać kopii. Postęp się nie zmienił","alert");return}
-        histReplace(d.hist,()=>{
-          /* do cofnięcia: poprzedni postęp; kalendarz tylko, jeśli się zmieści w pamięci */
-          const keep=h=>{try{localStorage.setItem("backup:prev",JSON.stringify({date:prev.date,data:prev.data,hist:h}));return true}catch(e){return false}};
-          if(!keep(Array.isArray(d.hist)?prev.hist:undefined))keep(undefined);
-          toast("Wczytano kopię");setTimeout(()=>{location.hash="";location.reload()},700)})})})};
+    confirmSheet("Wczytać tę kopię?",`Kopia z ${whenS}: ${umiem} ${plural(umiem,"karta","karty","kart")} „Umiem” (PL → RU) w ${srs.length} ${plural(srs.length,"temacie","tematach","tematach")}${more?"; "+more:""}. Obecny postęp zostanie zastąpiony, ale możesz to cofnąć w Ustawieniach („Cofnij wczytanie”). • Ustawienia zostają bez zmian.`,"Wczytaj",()=>bkApply(d))};
 }
+function bkApply(d){
+  backupFull(prev=>{
+    if(!restoreData(d.data,true)){toast("Nie udało się wczytać kopii. Postęp się nie zmienił","alert");return}
+    histReplace(d.hist,()=>{
+      /* do cofnięcia: poprzedni postęp; kalendarz tylko, jeśli się zmieści w pamięci */
+      const keep=h=>{try{localStorage.setItem("backup:prev",JSON.stringify({date:prev.date,data:prev.data,hist:h}));return true}catch(e){return false}};
+      if(!keep(Array.isArray(d.hist)?prev.hist:undefined))keep(undefined);
+      toast("Wczytano kopię");setTimeout(()=>{location.hash="";location.reload()},700)})})}
+/* 10.8: plik z kopią w wybranym miejscu telefonu (Android) – zapisuje się sam po zmianach i zostaje po odinstalowaniu */
+const KP=()=>!!(window.AndroidPick&&AndroidPick.keepWrite);
+const kpName=()=>{try{return KP()?String(AndroidPick.keepName()||"").split(/[\/:]/).pop():""}catch(e){return ""}};
+const kpGet=k=>{try{return localStorage.getItem("kp:"+k)}catch(e){return null}},kpSet=(k,v)=>{try{v==null?localStorage.removeItem("kp:"+k):localStorage.setItem("kp:"+k,v)}catch(e){}};
+let KP_T=0,KP_DUE=false,KP_LAST="";
+function kpWrite(force){KP_DUE=false;clearTimeout(KP_T);if(!kpName())return;
+  backupFull(o=>{const body=JSON.stringify([o.data,o.hist]);if(!force&&body===KP_LAST)return;let r=-1;try{r=AndroidPick.keepWrite(JSON.stringify(o))}catch(e){}
+    if(r===1){KP_LAST=body;kpSet("t",String(Date.now()));kpSet("err",null)}else if(r===-1){if(!kpGet("err"))toast("Nie udało się zapisać pliku z kopią","alert");kpSet("err","1")}kpRe()})}
+function kpSoon(ms){if(!KP()||!kpName())return;KP_DUE=true;clearTimeout(KP_T);KP_T=setTimeout(kpWrite,ms||8000)}
+const kpRe=()=>{if(VIEW==="settings"&&SET_PG==="adv"){const y=scrollY;settingsView("adv");scrollTo(0,y)}};
+function kpStatus(){const n=kpName();if(!n)return "";const t=+kpGet("t")||0;
+  return kpGet("err")?"Ostatni zapis się nie udał. Połącz plik jeszcze raz.":t?"Zapisano "+new Date(t).toLocaleDateString("pl-PL")+" "+new Date(t).toLocaleTimeString("pl-PL",{hour:"2-digit",minute:"2-digit"})+".":"Czeka na pierwszy zapis."}
+function kpNew(){backupFull(o=>pickWait(A=>A.keep("slovo-kopia.json",JSON.stringify(o)),r=>{if(r!=="ok")return;kpSet("t",String(Date.now()));kpSet("err",null);toast("Kopia będzie się zapisywać w tym pliku");kpRe()}))}
+function kpLink(){pickWait(A=>A.link(),t=>{if(t==null)return;const raw=String(t).trim();kpSet("err",null);
+  if(!raw){kpSet("t",null);kpWrite();toast("Kopia będzie się zapisywać w tym pliku");return}
+  let d=null;try{d=JSON.parse(raw)}catch(e){}
+  if(!d||d.app!==BK_TAG||!d.data||typeof d.data!=="object"||Array.isArray(d.data)){try{AndroidPick.keepClear()}catch(e){}kpRe();toast("To nie jest plik z kopią Slovo","alert");return}
+  kpSet("t",d.date?String(Date.parse(d.date)||""):null);kpRe();
+  const when=d.date?new Date(d.date):null,whenS=when&&!isNaN(when)?when.toLocaleDateString("pl-PL")+" "+when.toLocaleTimeString("pl-PL",{hour:"2-digit",minute:"2-digit"}):"nieznana data";
+  confirmSheet("Wczytać postęp z pliku?",`W pliku jest kopia z ${whenS}. • „Wczytaj” zastąpi obecny postęp tym z pliku. • „Anuluj” zostawi obecny postęp i przy następnej zmianie zapisze go w tym pliku.`,"Wczytaj",()=>bkApply(d),true)})}
+function kpOff(){confirmSheet("Odłączyć plik z kopią?","Plik zostaje w telefonie, ale Slovo przestanie go uzupełniać.","Odłącz",()=>{try{AndroidPick.keepClear()}catch(e){}kpSet("t",null);kpSet("err",null);clearTimeout(KP_T);KP_DUE=false;KP_LAST="";setTimeout(kpRe,0)},true)}
 /* ======================================================================
    8.38 – SYNCHRONIZACJA przez Google Drive (ukryty folder aplikacji „appDataFolder”)
    Jeden plik slovo-sync.json: {keys:{klucz:[wartość,czas zmiany]}, hist:{dzień:rekord}}.
@@ -1153,7 +1175,7 @@ let SY={busy:false,again:false,timer:0,fileId:null,tok:null,tokExp:0,applying:fa
 const syncTokSave=()=>store.set("sync:tok",SY.tok?{tok:SY.tok,exp:SY.tokExp}:null);
 let SMT=null;const smt=()=>SMT||(SMT=store.get("sync:mt",{}));
 let SMT_T=0;const smtSave=()=>{clearTimeout(SMT_T);SMT_T=setTimeout(()=>{try{localStorage.setItem("sync:mt",JSON.stringify(smt()))}catch(e){}},400)};
-SYNC_HOOK=k=>{if(SY.applying||notProgress(k))return;smt()[k]=Date.now();smtSave();if(syncOn())syncSoon(5000)};
+SYNC_HOOK=k=>{if(notProgress(k))return;kpSoon();if(SY.applying)return;smt()[k]=Date.now();smtSave();if(syncOn())syncSoon(5000)};
 function syncSoon(ms){clearTimeout(SY.timer);SY.timer=setTimeout(()=>syncNow(),ms)}
 /* --- połączenie z Drive: Android (natywnie, z tokenem odświeżania) albo przeglądarka (Google Identity Services) --- */
 function andCall(start){return new Promise(res=>{const A=window.AndroidSync;try{start(A)}catch(e){res(null);return}
@@ -1533,7 +1555,7 @@ let AUD=null,AUDINFO=null,PLAYVIS=true;
 const mmss=x=>{x=Math.max(0,Math.floor(x||0));return Math.floor(x/60)+":"+String(x%60).padStart(2,"0")};
 function stopAudio(){if(AUD){try{AUD.pause()}catch(e){}}}
 /* aplikacja w tle (Android onPause / zakładka ukryta): wycisz nagranie i wymowę */
-window.__appHidden=()=>{try{histSave(true)}catch(e){}try{if(window.AndroidNotif){AndroidNotif.foreground(false);ntSync(true)}}catch(e){}stopAudio();try{if(window.AndroidApp)AndroidApp.stop();else if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}};
+window.__appHidden=()=>{try{histSave(true)}catch(e){}try{if(KP_DUE)kpWrite()}catch(e){}try{if(window.AndroidNotif){AndroidNotif.foreground(false);ntSync(true)}}catch(e){}stopAudio();try{if(window.AndroidApp)AndroidApp.stop();else if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}};
 document.addEventListener("visibilitychange",()=>{if(document.hidden)window.__appHidden()});
 function playerHTML(i,x){return `<div class="player" data-p="${i}">
   <button type="button" class="pbtn" data-a="play" aria-label="Odtwórz nagranie">${icon("play")}</button>
@@ -1688,7 +1710,7 @@ function setupPlayer(box){
   if(window.IntersectionObserver){const io=new IntersectionObserver(es=>{es.forEach(en=>{if(AUD===a){PLAYVIS=en.isIntersecting;mini()}})});io.observe(box)}
   a.addEventListener("error",()=>{if(ready)toast("Nie udało się odtworzyć nagrania","alert")});
   box.onclick=e=>{const b=e.target.closest("button");if(!b)return;const k=b.dataset.a;
-    if(k==="play")load(()=>{if(a.paused){if(AUD&&AUD!==a)stopAudio();AUD=a;a.playbackRate=SPEEDS[si];a.play().catch(()=>{});try{actOnce("t"+(T?T.id:"")+i,"r","listen")}catch(e){}}else a.pause()});
+    if(k==="play")load(()=>{if(a.paused){if(AUD&&AUD!==a)stopAudio();stopSpeak();AUD=a;a.playbackRate=SPEEDS[si];a.play().catch(()=>{});try{actOnce("t"+(T?T.id:"")+i,"r","listen")}catch(e){}}else a.pause()});
     if(k==="back")load(()=>{a.currentTime=Math.max(0,a.currentTime-5);paint()});
     if(k==="speed"){si=(si+1)%SPEEDS.length;a.playbackRate=SPEEDS[si];sp.textContent=String(SPEEDS[si]).replace(".",",")+"×"}};
   seek.oninput=()=>{seeking=true;seek.style.setProperty("--p",(seek.value/10)+"%");if(a.duration)tm.textContent=mmss(seek.value/1000*a.duration)};
@@ -2894,12 +2916,12 @@ function dySluch(el){const t=slToday(),notes=slNotes();el.onclick=null;
   else if(t.mem&&isOnline())freshen(ch=>{if(ch&&VIEW==="daily"&&DY.sub==="sluch")dySluch(el)})}
 let SLPCUR=null;const SL_UP=new Set();
 /* jedno zdanie lektorem i wywołanie done po zakończeniu (Android: sprawdzanie isSpeaking, przeglądarka: onend) */
-function sayRaw(text,done){text=stripAcc(String(text));if(lkOn()){lkSay(text,done,()=>sayRawSys(text,done));return}sayRawSys(text,done)}
+function sayRaw(text,done){stopAudio();text=stripAcc(String(text));if(lkOn()){lkSay(text,done,()=>sayRawSys(text,done));return}sayRawSys(text,done)}
 /* 8.61: cały tekst jednym ciągiem od zdania „from”; onIdx(i) – które zdanie teraz czyta.
    Naturalny głos: nagrania przygotowane przy starcie (slPreload), fragmenty jeden za drugim bez przerw.
    Głos telefonu: duże bloki zdań (Android do 3000 znaków), bieżące zdanie liczone z czasu */
 let SYS_TOK=0;
-function sayLong(sents,from,onIdx,done){const ps=sents.slice(from).map(x=>stripAcc(String(x)));
+function sayLong(sents,from,onIdx,done){stopAudio();const ps=sents.slice(from).map(x=>stripAcc(String(x)));
   if(lkOn()){LK().say("",{voice:S.pvoice,ls:lkLs(),fast:S.lkLong!=="whole",parts:ps,onPart:k=>onIdx(from+k)},done,e=>{if(e&&e.message==="stop")return;LK_FAIL=true;toast("Naturalny głos nie działa na tym urządzeniu. Czyta syntezator telefonu","alert");sysLong(sents,from,onIdx,done)});return}
   sysLong(sents,from,onIdx,done)}
 function sysLong(sents,from,onIdx,done){const tok=++SYS_TOK,max=window.AndroidApp?3000:900,cps=14*(TTS_RATE[S.ttsRate]||.9)/.9;let i=from;
@@ -3301,7 +3323,7 @@ function newsWordPop(word,sentence,art,tapped){
   /* po zamknięciu okienka podświetlenie słowa gaśnie przez 2 s */
   if(tapped){const mo=new MutationObserver(()=>{if(o.classList.contains("closing")||!o.isConnected){tapped.classList.remove("on");mo.disconnect()}});mo.observe(o,{attributes:true});}
   o.addEventListener("click",e=>{const m=e.target.closest("#nwmark");if(!m||!art||art.id==null)return;e.stopPropagation();const on=m.getAttribute("aria-pressed")!=="true";
-    wMarkSet(art.id,word,on);nfdMark(art,word,sentence,on,res);m.setAttribute("aria-pressed",on);m.querySelector("span").textContent=on?"Oznaczone":"Oznacz";buzz(on?[8,30,8]:6);if(on)sfx("tap");
+    wMarkSet(art.id,word,on);nfdMark(art,word,sentence,on,res);m.setAttribute("aria-pressed",on);m.querySelector("span").textContent=on?"Oznaczone":"Oznacz";buzz(on?[8,30,8]:6);
     applyMarks(tapped&&tapped.closest(".dyread,.slorig")||document,art.id);toast(on?"Słowo oznaczone na stałe":"Oznaczenie usunięte","info")},true);
   let res=null;
   const paint=()=>{const r=o.querySelector("#nwres"),add=o.querySelector("#nwadd");if(!r)return;
@@ -3354,7 +3376,7 @@ function actx(){if(!AC){try{const C=window.AudioContext||window.webkitAudioConte
 function tone(f,at,dur,type,vol,slide){const c=actx();if(!c)return;const t=c.currentTime+at,o=c.createOscillator(),g=c.createGain();
   o.type=type||"sine";o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+dur);
   g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol||.08,t+.006);g.gain.exponentialRampToValueAtTime(0.001,t+dur);
-  o.connect(g);g.connect(bus(c));o.onended=()=>{o.disconnect();g.disconnect()};o.start(t);o.stop(t+dur+.02)}
+  o.connect(g);g.connect(sOut(c));o.onended=()=>{o.disconnect();g.disconnect()};o.start(t);o.stop(t+dur+.02)}
 /* 10.1 „papier i pióro”: szum o fakturze papieru (włókna = wolno zmienna amplituda), przez filtr pasmowy i wspólną szynę */
 const NZ={};
 function paperBuf(c,dur,grain,atk){const key=dur+"_"+grain+"_"+atk+"_"+c.sampleRate;if(NZ[key])return NZ[key];const R=c.sampleRate,n=Math.floor(R*dur),b=c.createBuffer(1,n,R),d=b.getChannelData(0);
@@ -3363,7 +3385,7 @@ function paperBuf(c,dur,grain,atk){const key=dur+"_"+grain+"_"+atk+"_"+c.sampleR
   return NZ[key]=b}
 function noise(at,dur,vol,f1,f2,q,atk){const c=actx();if(!c)return;const t=c.currentTime+(at||0),s=c.createBufferSource(),bp=c.createBiquadFilter(),g=c.createGain();
   s.buffer=paperBuf(c,dur,dur>.05?1:0,atk||(dur>.05?.18:.08));bp.type="bandpass";bp.Q.value=q||1.2;bp.frequency.setValueAtTime(f1,t);if(f2&&f2!==f1)bp.frequency.exponentialRampToValueAtTime(f2,t+dur);
-  g.gain.setValueAtTime(vol,t);s.connect(bp);bp.connect(g);g.connect(bus(c));s.onended=()=>{s.disconnect();bp.disconnect();g.disconnect()};s.start(t)}
+  g.gain.setValueAtTime(vol,t);s.connect(bp);bp.connect(g);g.connect(sOut(c));s.onended=()=>{s.disconnect();bp.disconnect();g.disconnect()};s.start(t)}
 /* stuknięcie ołówka: 10 ms szumu, pasmo ~4 kHz, Q 3 */
 const pencil=(at,vol,f)=>noise(at,.011,vol,f||4200,f||4200,3);
 /* „ptaszek” ołówkiem: dwa krótkie pociągnięcia grafitu po papierze */
@@ -3384,11 +3406,6 @@ function orbPop(k){if(S.sound===false)return;try{const c=actx();if(!c)return;con
 /* 8.7: szklana nuta zderzenia kółek – każde kółko inna nuta akordu (pentatonika), głośność od siły uderzenia */
 /* krótkie podświetlenie elementu – przez Web Animations, żeby nie restartować jego własnych animacji CSS */
 /* uderzenie kółka: kropla atramentu – cienki obrys w kolorze atramentu rozchodzi się i blednie */
-/* 10.7: stuknięcie w kółko – kleks atramentu rozlewa się z miejsca dotyku i wypełnia kółko */
-function inkBlot(el,pt){if(!el||reduceMotion())return;const r=el.getBoundingClientRect(),w=el.offsetWidth,h=el.offsetHeight;if(!r.width||!w)return;
-  const k=w/r.width,inR=pt&&pt.x>=r.left&&pt.x<=r.right&&pt.y>=r.top&&pt.y<=r.bottom,x=inR?(pt.x-r.left)*k:w/2,y=inR?(pt.y-r.top)*k:h/2;
-  const d=Math.ceil(2.1*Math.hypot(Math.max(x,w-x),Math.max(y,h-y))),b=document.createElement("span");
-  b.className="inkb";b.style.cssText=`left:${Math.round(x-d/2)}px;top:${Math.round(y-d/2)}px;width:${d}px;height:${d}px`;const wr=document.createElement("span");wr.className="inkw";wr.append(b);el.prepend(wr);el.classList.add("inked")}
 function flash(el){try{if(el._fl)el._fl.cancel();el._fl=el.animate([{outline:"2.5px solid color-mix(in srgb,var(--accent) 70%,transparent)",outlineOffset:"-1px"},{outline:"1.5px solid color-mix(in srgb,var(--accent) 28%,transparent)",outlineOffset:"9px",offset:.55},{outline:"1px solid color-mix(in srgb,var(--accent) 0%,transparent)",outlineOffset:"16px"}],{duration:reduceMotion()?1:620,easing:"cubic-bezier(.23,1,.32,1)"})}catch(e){}}
 /* każdy poziom menu ma swoją melodię (pentatonika w innej tonacji) */
 const MELS=[[293.66,369.99,440,493.88,587.33,739.99,880,987.77],   /* start – D-dur (oktawę niżej, ciszej) */
@@ -3410,16 +3427,25 @@ function bus(c){if(BUS&&BUS.context===c)return BUS;const cm=c.createDynamicsComp
   cm.threshold.value=-20;cm.knee.value=18;cm.ratio.value=3;cm.attack.value=.003;cm.release.value=.18;lp.type="lowpass";lp.frequency.value=7500;lp.Q.value=.5;
   cm.connect(lp);lp.connect(c.destination);return BUS=cm}
 /* ciepła nuta (filcowe pianino): sinus podstawowy z lekkim opadem wysokości przy ataku, cicha oktawa i krótki alikwot */
-function mar(f,at,vol,dur){const c=actx();if(!c)return;const t=c.currentTime+(at||0)+.004,D=dur||.5,out=bus(c);
+function mar(f,at,vol,dur){const c=actx();if(!c)return;const t=c.currentTime+(at||0)+.004,D=dur||.5,out=sOut(c);
   [[1,1,D],[2,.16,D*.35],[3.98,.05,D*.1]].forEach(([m,a,d])=>{if(f*m>9000)return;const o=c.createOscillator(),g=c.createGain();o.type="sine";
     o.frequency.setValueAtTime(f*m*1.012,t);o.frequency.exponentialRampToValueAtTime(f*m,t+.035);
     g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol*a,t+.006);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(out);o.onended=()=>{o.disconnect();g.disconnect()};o.start(t);o.stop(t+d+.03)})}
 /* tło akordu: ciche sinusy z łagodnym wejściem */
-function pad(fs,at,vol,dur){const c=actx();if(!c)return;const t=c.currentTime+(at||0),out=bus(c);
+function pad(fs,at,vol,dur){const c=actx();if(!c)return;const t=c.currentTime+(at||0),out=sOut(c);
   fs.forEach(f=>{const o=c.createOscillator(),g=c.createGain();o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.08);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g);g.connect(out);o.onended=()=>{o.disconnect();g.disconnect()};o.start(t);o.stop(t+dur+.05)})}
 const SCALE=[1046.5,1174.66,1318.51,1567.98,1760,2093,2349.32,2637.02];   /* C-dur pentatonika od C6 */
+/* 10.8: jeden dźwięk naraz – każdy efekt gra przez własny „głos”; nowy, co najmniej tak samo ważny, wycisza poprzedni w 50 ms,
+   mniej ważny tuż po ważniejszym nie gra (stuknięcie nie zagłusza ptaszka ani akordu), ten sam dźwięk nie gra dwa razy pod rząd */
+const SFX_P={tap:0,flip:1,swipe:1,no:2,ok:2,ring:2,badge:3,combo:3,stamp:3,done:4,gold:4};
+const SND={k:"",t:-1e9,p:-1,g:null};let VOICE=null;
+const sOut=c=>VOICE&&VOICE.context===c?VOICE:bus(c);
 /* 10.1 „papier i pióro”: stuknięcie ołówka, szelest kartki, ptaszek przy dobrej odpowiedzi, cicha nuta przy złej, kartka + akord przy ukończeniu, pieczątka */
-function sfx(k,n){if(S.sound===false)return;try{
+function sfx(k,n){if(S.sound===false)return;const now=performance.now(),p=SFX_P[k]||0,dt=now-SND.t;
+  if(SND.k===k&&dt<90)return;if(p<SND.p&&dt<(SND.p>=3?900:SND.p>=2?320:160))return;
+  try{const c=actx();if(!c)return;
+  if(SND.g&&p>=SND.p&&dt<2500){const g=SND.g.gain,t=c.currentTime;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(0,t+.05)}
+  const v=c.createGain();v.connect(bus(c));VOICE=v;Object.assign(SND,{k,t:now,p,g:v});setTimeout(()=>{try{v.disconnect()}catch(e){}},3500);
   const up=Math.pow(2,Math.min(n||0,12)/12);
   if(k==="tap")pencil(0,.5);
   else if(k==="flip")noise(0,.15,.24,n?1500:1900,n?3200:4200,.9);
@@ -3432,8 +3458,8 @@ function sfx(k,n){if(S.sound===false)return;try{
   else if(k==="badge"){tick(0,.12);mar(783.99,.04,.08,.6);mar(1174.66,.11,.07,.75)}
   else if(k==="stamp"){tone(140,0,.13,"sine",.32,62);noise(0,.045,.3,900,1500,1.4,.05)}
   else if(k==="ring"){mar(1046.5,0,.07,.6);mar(1396.91,.11,.06,.8)}
-}catch(e){}}
-document.addEventListener("click",e=>{const b=e.target.closest("button,.irow,[role=button]");if(b&&!b.matches(".card,.flipcard")&&!b.closest(".judge,.kopts,.ktiles,.kline,.kpool")&&!b.disabled)sfx("tap")},true);
+}catch(e){}finally{VOICE=null}}
+document.addEventListener("click",e=>{const b=e.target.closest("button,.irow,[role=button]");if(b&&!b.matches(".card,.flipcard")&&!b.closest(".judge,.kopts,.ktiles,.kline,.kpool")&&!b.disabled){const t0=performance.now();setTimeout(()=>{if(SND.t<t0)sfx("tap")},0)}},true);
 
 /* --- aktywność dnia: c = słówka (fiszki, ćwiczenia), r = czytanie i słuchanie, w = pisanie --- */
 function actLog(){const a=store.get("act",{});return a&&typeof a==="object"?a:{}}

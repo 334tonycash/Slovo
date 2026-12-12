@@ -3,6 +3,7 @@ window.ROSYJSKI_UMIEM={
 sad:["Nazywam po rosyjsku przestępstwo, karę i etapy postępowania sądowego","Rozumiem tekst o wyrokach zaocznych bez tłumaczenia","Tłumaczę zdania o aresztowaniu i wyroku z polskiego na rosyjski","Znam pary aspektowe czasowników prawniczych"],
 kultura:["Nazywam zawody i miejsca związane z kinem, teatrem i muzyką","Rozumiem krótką wiadomość kulturalną bez tłumaczenia","Znam wszystkie słowa z karty „Leksyka”","Opowiem w 2–3 zdaniach o wydarzeniu kulturalnym"],
 kleski:["Nazywam rodzaje klęsk żywiołowych","Nazywam służby ratunkowe i ich działania","Rozumiem komunikat o powodzi, pożarze albo trzęsieniu ziemi","Znam wyrażenia o pomocy poszkodowanym"],
+katastrofy:["Opisuję po rosyjsku pożar, wybuch i awarię prądu","Rozumiem komunikat o wypadku w kopalni albo elektrowni","Znam nazwy służb, instalacji i elektrowni (ТЭС, АЭС, ГЭС)","Rozumiem wiadomość o żałobie po katastrofie"],
 wybory:["Nazywam etapy wyborów i głosowania","Rozumiem wiadomość o wynikach wyborów","Tłumaczę zdania o wyborach z polskiego na rosyjski","Rozumiem liczby: frekwencja, procenty, mandaty"],
 gram:["Odmieniam нести, вести, везти w czasie teraźniejszym","Tworzę czas przeszły: нёс, несла, вёл, вела","Rozróżniam znaczenia czasowników z przedrostkami (привести, перевести…)","Tłumaczę zdania z tymi czasownikami"],
 strbier:["Wiem, kiedy użyć быть + forma krótka, a kiedy -ся","Tworzę formę krótką: обсуждён, обсуждена, обсуждены","Wykonawcę czynności stawiam w narzędniku","Tłumaczę zdania w stronie biernej"],
