@@ -3,9 +3,9 @@
 <p align="center">Aplikacja do nauki rosyjskiego dla osób mówiących po polsku.<br>Android i Windows 11.</p>
 
 <p align="center">
-  <img src="zrzuty/na-dzis.png" width="240" alt="Ekran Na dziś: słowo dnia, fiszki, newsy, słuchanie i odmiana">
-  <img src="zrzuty/gramatyka.png" width="240" alt="Ekran Gramatyka: czasowniki, imiesłowy, rzeczowniki, przymiotniki, zaimki, liczebniki">
-  <img src="zrzuty/cwiczenia.png" width="240" alt="Ekran Ćwiczenia: pisanie, odmiana, imiesłowy, rozkaz, rozmowa">
+  <img src="zrzuty/na-dzis.png" width="31%" alt="Ekran Na dziś: słowo dnia, fiszki, newsy, słuchanie i odmiana">
+  <img src="zrzuty/gramatyka.png" width="31%" alt="Ekran Gramatyka: czasowniki, imiesłowy, rzeczowniki, przymiotniki, zaimki, liczebniki">
+  <img src="zrzuty/cwiczenia.png" width="31%" alt="Ekran Ćwiczenia: pisanie, odmiana, imiesłowy, rozkaz, rozmowa">
 </p>
 
 ## Pobieranie
