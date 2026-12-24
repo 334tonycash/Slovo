@@ -14,8 +14,8 @@ Aktualna wersja: **12.21**
 
 | System | Plik | Rozmiar | Wymagania |
 |---|---|---|---|
-| Android | [Slovo-Android-12.21.apk](https://github.com/334tonycash/Slovo/raw/main/Slovo-Android-12.21.apk) | 4 MB | Android 10 lub nowszy |
-| Windows | [Slovo-Windows-12.21.exe](https://github.com/334tonycash/Slovo/raw/main/Slovo-Windows-12.21.exe) | 97 MB | Windows 11, 64-bit |
+| Android | [Slovo-Android-12.21.apk](https://github.com/334tonycash/Slovo/releases/download/v12.21/Slovo-Android-12.21.apk) | 4 MB | Android 10 lub nowszy |
+| Windows | [Slovo-Windows-12.21.exe](https://github.com/334tonycash/Slovo/releases/download/v12.21/Slovo-Windows-12.21.exe) | 97 MB | Windows 11, 64-bit |
 
 ## Co jest w środku
 
