@@ -1,32 +1,58 @@
-# Slovo
+<p align="center"><img src="zrzuty/ikona.png" width="96" alt="Ikona Slovo"></p>
+<h1 align="center">Slovo</h1>
+<p align="center">Aplikacja do nauki rosyjskiego dla osób mówiących po polsku.<br>Android i Windows 11.</p>
 
-Aplikacja do nauki rosyjskiego: fiszki, gramatyka z ćwiczeniami, odmiana, pisanie, słuchanie i codzienne newsy po rosyjsku z tłumaczeniem słów.
+<p align="center">
+  <img src="zrzuty/na-dzis.png" width="240" alt="Ekran Na dziś: słowo dnia, fiszki, newsy, słuchanie i odmiana">
+  <img src="zrzuty/gramatyka.png" width="240" alt="Ekran Gramatyka: czasowniki, imiesłowy, rzeczowniki, przymiotniki, zaimki, liczebniki">
+  <img src="zrzuty/cwiczenia.png" width="240" alt="Ekran Ćwiczenia: pisanie, odmiana, imiesłowy, rozkaz, rozmowa">
+</p>
 
-## Pobierz wersję 12.21
+## Pobieranie
 
-- **[Android](https://github.com/334tonycash/Slovo/raw/main/Slovo-Android-12.21.apk)** (plik APK, telefon i tablet)
-- **[Windows 11](https://github.com/334tonycash/Slovo/raw/main/Slovo-Windows-12.21.exe)** (instalator EXE, 64-bit)
+Aktualna wersja: **12.21**
 
-## Instalacja na Androidzie
+| System | Plik | Rozmiar | Wymagania |
+|---|---|---|---|
+| Android | [Slovo-Android-12.21.apk](https://github.com/334tonycash/Slovo/raw/main/Slovo-Android-12.21.apk) | 4 MB | Android 10 lub nowszy |
+| Windows | [Slovo-Windows-12.21.exe](https://github.com/334tonycash/Slovo/raw/main/Slovo-Windows-12.21.exe) | 97 MB | Windows 11, 64-bit |
 
-1. Pobierz plik APK i otwórz go.
-2. Jeśli telefon zapyta, zezwól przeglądarce na instalowanie nieznanych aplikacji.
-3. Stuknij „Zainstaluj”.
+## Co jest w środku
 
-## Instalacja na Windows 11
+- Codzienny zestaw: słowo dnia, fiszki, trzy newsy, słuchanie i zdania do odmiany.
+- Gramatyka od czasowników po liczebniki, z ćwiczeniami do każdego tematu.
+- Artykuły z Meduzy i Radia Swoboda. Stuknięcie słowa pokazuje tłumaczenie, a słowo można od razu dodać do fiszek.
+- Pisanie cyrylicą na klawiaturze i odręcznie, palcem lub rysikiem.
+- Tematy ze studiów: sąd i kara, wybory, ekonomia, rosjoznawstwo.
 
-1. Pobierz plik EXE i otwórz go.
-2. Windows może pokazać niebieskie okno „System Windows ochronił ten komputer”, bo program nie ma płatnego podpisu. Kliknij „Więcej informacji”, a potem „Uruchom mimo to”.
-3. Kliknij „Zainstaluj”. Uprawnienia administratora nie są potrzebne.
+## Instalacja
 
-## Aktualizacja
+**Android.** Otwórz pobrany plik APK. Jeśli system o to zapyta, pozwól przeglądarce instalować aplikacje z tego źródła.
 
-Pobierz stąd nowszy plik i zainstaluj go na starej wersji. Postęp zostaje.
+**Windows.** Otwórz pobrany plik EXE. Program nie ma płatnego podpisu cyfrowego, więc Windows może wyświetlić ostrzeżenie SmartScreen. Wybierz „Więcej informacji”, potem „Uruchom mimo to”. Uprawnienia administratora nie są potrzebne.
 
-## Przenoszenie postępu
+Nowszą wersję instaluje się na starej. Postęp i ustawienia zostają.
 
-Postęp jest zapisany tylko na Twoim urządzeniu. Żeby go przenieść, zapisz kopię do pliku w ustawieniach (Kopia postępu) i wczytaj ten plik na drugim urządzeniu.
+## AI (opcjonalnie)
 
-## AI z własnym kluczem
+Rozmowa po rosyjsku i część podpowiedzi korzystają z modelu Gemini. Potrzebny jest własny klucz, który można bezpłatnie utworzyć w [Google AI Studio](https://aistudio.google.com/apikey) i wkleić w Ustawieniach, w sekcji „Asystent AI”. Reszta aplikacji działa bez klucza.
 
-Slovo działa bez AI. Jeśli chcesz z niego korzystać, wejdź w Ustawienia, wybierz „Asystent AI” i wklej własny klucz Gemini. Darmowy klucz założysz w [Google AI Studio](https://aistudio.google.com/apikey). Zostaje tylko na Twoim urządzeniu.
+## Dane
+
+Slovo nie ma kont ani własnego serwera. Postęp i klucz AI są zapisane na urządzeniu. Na inne urządzenie postęp przenosi się plikiem: Ustawienia → Kopia postępu.
+
+Do internetu aplikacja łączy się po newsy, pogodę, tłumaczenia i głosy lektora oraz z Gemini, jeśli wpisano klucz.
+
+<details>
+<summary>Sumy kontrolne SHA-256</summary>
+
+```
+3df40e5bee0871c56d5055f3450214d4118101b68945e625718df46cd45e7b36  Slovo-Android-12.21.apk
+811a8a93aedfd292bc135055abfbcef60b0522c2ec07393709421070cf44120a  Slovo-Windows-12.21.exe
+```
+
+</details>
+
+## Źródła
+
+Słownik: [Wikisłownik](https://pl.wiktionary.org) (CC BY-SA 4.0). Akcenty: RUAccent (MIT). Czcionki: Rubik, Marck Script i Bad Script (SIL Open Font License 1.1). Artykuły należą do Meduzy i Radia Swoboda, a aplikacja pobiera je bezpośrednio z ich serwisów.
