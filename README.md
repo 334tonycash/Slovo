@@ -1,6 +1,6 @@
 <p align="center"><img src="zrzuty/ikona.png" width="96" alt="Ikona Slovo"></p>
 <h1 align="center">Slovo</h1>
-<p align="center">Aplikacja do nauki rosyjskiego dla osób mówiących po polsku.<br>Android i Windows 11.</p>
+<p align="center">Aplikacja do nauki rosyjskiego dla osób z moich studiów eurazjatyckich.<br>Android i Windows 11.</p>
 
 <p align="center">
   <img src="zrzuty/na-dzis.png" width="31%" alt="Ekran Na dziś: słowo dnia, fiszki, newsy, słuchanie i odmiana">
@@ -19,11 +19,13 @@ Aktualna wersja: **12.21**
 
 ## Co jest w środku
 
+Słownictwo i ćwiczenia są ułożone pod nasze zajęcia.
+
+- Tematy z zajęć: sąd i kara, wybory, ekonomia, znaki zodiaku, a osobno rosjoznawstwo.
 - Codzienny zestaw: słowo dnia, fiszki, trzy newsy, słuchanie i zdania do odmiany.
 - Gramatyka od czasowników po liczebniki, z ćwiczeniami do każdego tematu.
 - Artykuły z Meduzy i Radia Swoboda. Stuknięcie słowa pokazuje tłumaczenie, a słowo można od razu dodać do fiszek.
 - Pisanie cyrylicą na klawiaturze i odręcznie, palcem lub rysikiem.
-- Tematy ze studiów: sąd i kara, wybory, ekonomia, rosjoznawstwo.
 
 ## Instalacja
 
